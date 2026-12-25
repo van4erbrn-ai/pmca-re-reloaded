@@ -19,6 +19,12 @@ pub const MSC_PID: u16 = 0x0F4F;
 /// Senser PID after promotion.
 pub const SENSER_PID: u16 = 0x0336;
 
+/// SHA-256 DigestInfo prefix (RFC 8017, section 9.2, Notes 1).
+const SHA256_DIGEST_INFO_PREFIX: [u8; 19] = [
+    0x30, 0x31, 0x30, 0x0d, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01,
+    0x65, 0x03, 0x04, 0x02, 0x01, 0x05, 0x00, 0x04, 0x20,
+];
+
 /// Configuration for the bypass run.
 #[derive(Debug, Clone)]
 pub struct BypassConfig {
@@ -164,10 +170,10 @@ fn send_auth_packet<B: UsbBackend>(
 
 /// Signs hostNonce || camNonce with RSA-4096 PKCS1v15-SHA256.
 ///
-/// Uses the raw `Pkcs1v15Sign` API so that the SHA-256 digest is computed
-/// with this crate's `sha2` version (0.11) and passed as raw bytes, avoiding
-/// the `Digest` trait-version conflict between `sha2 0.11` and `rsa 0.9`'s
-/// internal `sha2 0.10`.
+/// Computes the SHA-256 digest with this crate's `sha2` (0.11), prepends the
+/// RFC 8017 DigestInfo prefix manually, and signs with `new_unprefixed()`.
+/// This avoids the `Digest` trait-version conflict between `sha2 0.11` and
+/// the `sha2 0.10` that `rsa 0.9` uses internally.
 fn sign_nonce(key_path: &Path, host_nonce: &[u8], cam_nonce: &[u8]) -> Result<Vec<u8>> {
     let pem = std::fs::read_to_string(key_path)
         .map_err(|e| Error::Senser(format!("key read failed: {e}")))?;
@@ -180,8 +186,12 @@ fn sign_nonce(key_path: &Path, host_nonce: &[u8], cam_nonce: &[u8]) -> Result<Ve
     msg.extend_from_slice(cam_nonce);
 
     let digest = Sha256::digest(&msg);
-    let padding = Pkcs1v15Sign::new::<Sha256>();
-    key.sign(padding, &digest)
+    let mut em = Vec::with_capacity(SHA256_DIGEST_INFO_PREFIX.len() + digest.len());
+    em.extend_from_slice(&SHA256_DIGEST_INFO_PREFIX);
+    em.extend_from_slice(&digest);
+
+    let padding = Pkcs1v15Sign::new_unprefixed();
+    key.sign(padding, &em)
         .map_err(|e| Error::Senser(format!("sign failed: {e}")))
 }
 
