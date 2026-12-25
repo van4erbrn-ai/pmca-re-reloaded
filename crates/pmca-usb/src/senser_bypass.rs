@@ -1,17 +1,12 @@
 //! Experimental Senser v2 bypass for A7V / ILCE-7M5 (FW 2.00).
 //!
-//! This module implements the KICK->promotion window probe: after a successful
-//! KICK (ret=6, data0=1) it sends pFunc candidates on the same MSC handle
-//! before USB re-enumeration to PID 0x0336.
-//!
 //! Not part of the upstream protocol. Use at your own risk.
 
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use rsa::pkcs1v15::SigningKey;
+use rsa::pkcs1v15::Pkcs1v15Sign;
 use rsa::pkcs8::DecodePrivateKey;
-use rsa::signature::{SignatureEncoding, Signer};
 use rsa::RsaPrivateKey;
 use sha2::{Digest, Sha256};
 
@@ -168,18 +163,26 @@ fn send_auth_packet<B: UsbBackend>(
 }
 
 /// Signs hostNonce || camNonce with RSA-4096 PKCS1v15-SHA256.
+///
+/// Uses the raw `Pkcs1v15Sign` API so that the SHA-256 digest is computed
+/// with this crate's `sha2` version (0.11) and passed as raw bytes, avoiding
+/// the `Digest` trait-version conflict between `sha2 0.11` and `rsa 0.9`'s
+/// internal `sha2 0.10`.
 fn sign_nonce(key_path: &Path, host_nonce: &[u8], cam_nonce: &[u8]) -> Result<Vec<u8>> {
     let pem = std::fs::read_to_string(key_path)
         .map_err(|e| Error::Senser(format!("key read failed: {e}")))?;
     let key = RsaPrivateKey::from_pkcs8_pem(&pem)
         .or_else(|_| RsaPrivateKey::from_pkcs1_pem(&pem))
         .map_err(|e| Error::Senser(format!("key parse failed: {e}")))?;
-    let signing_key = SigningKey::<Sha256>::new(key);
+
     let mut msg = Vec::with_capacity(host_nonce.len() + cam_nonce.len());
     msg.extend_from_slice(host_nonce);
     msg.extend_from_slice(cam_nonce);
-    let sig = signing_key.sign(&msg);
-    Ok(sig.to_bytes().to_vec())
+
+    let digest = Sha256::digest(&msg);
+    let padding = Pkcs1v15Sign::new::<Sha256>();
+    key.sign(padding, &digest)
+        .map_err(|e| Error::Senser(format!("sign failed: {e}")))
 }
 
 /// Runs the bypass: optional blob, StartSenser, HOP/STEP/JUMP/KICK, then probe.
@@ -192,31 +195,26 @@ pub fn run_bypass<B: UsbBackend>(
 ) -> Result<BypassReport> {
     let mut report = BypassReport::default();
 
-    // Optional blob write before StartSenser.
     if let Some(blob) = &cfg.blob {
         msc_write_0x7a(backend, ep_in, ep_out, cfg.blob_va, blob)?;
     }
 
     let mut auth = SenserAuthDevice::new(backend, ep_in, ep_out, product_id);
 
-    // StartSenser (vendor 0x43, wValue 0x37FF, wIndex 0xD7AA).
     if !cfg.skip_start {
         let _ = auth.request_start();
     }
 
-    // HOP: cmd=1, data='C'
     let (hop_ret, hop_data) = send_auth_packet(&mut auth, 1, b"C")?;
     report.hop_ret = hop_ret;
     if hop_ret != 9 {
         return Err(Error::Senser(format!("HOP ret={hop_ret}")));
     }
-    let key_id = u32::from_le_bytes([
+    let _key_id = u32::from_le_bytes([
         hop_data[0x11], hop_data[0x12], hop_data[0x13], hop_data[0x14],
     ]);
     let cam_nonce = hop_data[0x15..0x35].to_vec();
-    let _ = key_id;
 
-    // STEP: cmd=0x0A, data={0x0006 u16, 512 u32, hostNonce[32]}
     let host_nonce = Sha256::digest(
         b"poc".iter().chain(time_seed().iter()).copied().collect::<Vec<u8>>().as_slice(),
     );
@@ -230,7 +228,6 @@ pub fn run_bypass<B: UsbBackend>(
         return Err(Error::Senser(format!("STEP ret={step_ret}")));
     }
 
-    // JUMP: cmd=0x0C, data=signature(512 bytes)
     let sig = sign_nonce(&cfg.key_path, &host_nonce, &cam_nonce)?;
     let (jump_ret, _) = send_auth_packet(&mut auth, 0x0C, &sig)?;
     report.jump_ret = jump_ret;
@@ -238,7 +235,6 @@ pub fn run_bypass<B: UsbBackend>(
         return Err(Error::Senser(format!("JUMP ret={jump_ret}")));
     }
 
-    // KICK: cmd=7, data=0xff + zeros
     let mut kick_data = vec![0u8; 0x200];
     kick_data[0] = 0xff;
     let (kick_ret, kick_resp) = send_auth_packet(&mut auth, 7, &kick_data)?;
@@ -248,7 +244,6 @@ pub fn run_bypass<B: UsbBackend>(
     }
     let t_kick = Instant::now();
 
-    // Probe window on the same handle.
     let candidates = [
         ("product s4 v0", pkt_productinfo(1, 0)),
         ("memdump s16 v0", pkt_memdump(0x0C017EB0, 0x20, 1, 0)),
