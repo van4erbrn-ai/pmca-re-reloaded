@@ -72,6 +72,7 @@ pub mod recycle_bin;
 #[cfg(all(windows, feature = "hardware"))]
 pub mod scsi_passthrough;
 pub mod senser;
+pub mod senser_bypass;
 pub mod senser_camera;
 pub mod sony;
 pub mod sony_extcmd;
@@ -104,69 +105,28 @@ pub enum Error {
     #[error("usb transfer failed: {0}")]
     Transfer(String),
     /// The device is bound to a driver that cannot carry raw USB transfers.
-    ///
-    /// Distinct from [`Error::Transfer`] because the remedy is completely
-    /// different: no amount of re-plugging or swapping cables helps, the OS
-    /// simply has to hand the device to a driver that allows raw access.
     #[error("the device is claimed by a driver that does not allow raw USB access: {0}")]
     Driver(String),
     /// The OS refused to open the device for lack of permission.
-    ///
-    /// On Linux the raw USB node is root-only by default, so opening it as an
-    /// ordinary user fails with `EACCES`. The remedy is a one-off udev rule,
-    /// not a different cable, which is why this is kept apart from
-    /// [`Error::Transfer`] whose message sends the user cable-hunting.
     #[error("permission to open the USB device was denied: {0}")]
     Permission(String),
     /// Another holder has claimed the interface.
-    ///
-    /// On Linux a userspace holder (a desktop media monitor, another program)
-    /// keeps the interface, so claiming it fails with `EBUSY`. Kept apart from
-    /// [`Error::Transfer`] whose message would send the user cable-hunting; the
-    /// kernel-driver case is already resolved by claiming with a detach.
     #[error("the USB interface is held by another program: {0}")]
     Busy(String),
     /// macOS hands the mass-storage interface only to a process run as root.
-    ///
-    /// The system's disk driver holds it, and capturing the device from that
-    /// driver is reserved for root. Kept apart from [`Error::Busy`]: the remedy
-    /// is running with `sudo`, not closing another program.
     #[error("taking the camera's mass-storage connection from macOS needs root")]
     NeedsRoot,
     /// A mass-storage camera is bound to `USBSTOR` but has no drive letter.
-    ///
-    /// Deliberately not folded into [`Error::Driver`], whose advice is to bind
-    /// WinUSB: here that advice is actively harmful. `USBSTOR` is the *right*
-    /// driver for this mode — the SCSI pass-through path needs it — and
-    /// replacing it would break the very transport that is missing. The camera
-    /// simply has not presented a volume, which usually means it is still
-    /// waking up, is asking on its display which USB mode to use, or has no
-    /// card inserted.
     #[error("the camera is bound to the mass-storage driver but exposes no drive")]
     NoMassStorageVolume,
     /// The camera is still in application-install mode.
-    ///
-    /// Some models stay in that mode after an
-    /// installation until they are switched off. The mode offers only the
-    /// install proxy and basic PTP object access — no external commands, no
-    /// reconnect request — so nothing can be sent over USB to end it, and every
-    /// other operation fails. Kept apart from [`Error::Driver`], whose advice
-    /// (assign WinUSB) would send the user off in the wrong direction.
     #[error("the camera is still in application-install mode")]
     AppInstallMode,
     /// The camera is in the USB mode "PC Remote" and cannot be switched to
     /// mass storage from there.
-    ///
-    /// The mode answers Sony's remote-control extension but not the request
-    /// that makes MTP mode reconnect as mass storage. Kept apart from
-    /// [`Error::Driver`]: the remedy is the camera's USB setting, not a driver.
     #[error("the camera is in the USB mode \"PC Remote\", which cannot switch to mass storage")]
     RemoteMode,
     /// A bulk endpoint returned a STALL / halt condition.
-    ///
-    /// For mass-storage transfers this is an expected part of the Bulk-Only
-    /// protocol (the device signals a short/omitted data phase); callers clear
-    /// the halt and read the command status wrapper to obtain the real result.
     #[error("endpoint STALL condition")]
     Stall,
     /// The device returned a malformed or unexpected response.
@@ -174,21 +134,12 @@ pub enum Error {
     Protocol(&'static str),
     /// A mass-storage command failed with a non-zero CSW / SCSI status byte
     /// and no accompanying sense data.
-    ///
-    /// This is the transport-level failure: the device rejected the command
-    /// without saying why. See [`Error::MscSense`] for the case where the
-    /// device did explain itself.
     #[error("mass-storage command failed (SCSI status {status})")]
     MscStatus {
         /// The CSW / SCSI status byte returned by the device.
         status: u8,
     },
     /// A mass-storage command failed and the device returned sense data.
-    ///
-    /// Kept separate from [`Error::MscStatus`] because the two numbers come
-    /// from different fields of the SCSI protocol and are not comparable; a
-    /// single shared variant made a sense key indistinguishable from a status
-    /// byte in the error message.
     #[error("mass-storage command failed (sense key {key:#04x}, ASC {asc:#04x}/{ascq:#04x})")]
     MscSense {
         /// SCSI sense key.
@@ -199,11 +150,6 @@ pub enum Error {
         ascq: u8,
     },
     /// An MTP command failed with a non-OK PTP response code.
-    ///
-    /// The MTP counterpart of [`Error::MscStatus`]. The response code is the
-    /// only thing the camera said about the failure, so it is carried here
-    /// rather than folded into a generic protocol error — without it, every
-    /// distinct rejection looks alike from the outside.
     #[error("MTP command failed in the {phase} phase (response code {code:#06x})")]
     PtpResponse {
         /// Which half of the exchange failed: `"write"` or `"read"`.
@@ -212,19 +158,9 @@ pub enum Error {
         code: u16,
     },
     /// The camera rejected the command as one it does not implement.
-    ///
-    /// Sony cameras answer an unknown external command with the SCSI
-    /// "illegal request" sense key rather than a dedicated status, so a model
-    /// that simply lacks a feature is indistinguishable from a real fault
-    /// unless that key is given its own meaning here. In MTP mode the same
-    /// refusal arrives as one of the PTP "not supported" response codes.
     #[error("the camera does not support this command")]
     Unsupported,
     /// The firmware updater reported a non-OK per-chunk status.
-    ///
-    /// Carries the human-readable meaning of the first offending status code
-    /// (e.g. "invalid model", "AC adapter required"), matching the reference
-    /// `_statusToStr` mapping.
     #[error("firmware updater rejected the operation: {0}")]
     UpdaterStatus(String),
     /// A service-mode (senser) operation failed or was rejected.
@@ -234,13 +170,6 @@ pub enum Error {
     #[error("no device found")]
     NoDevice,
     /// No camera was found, but Windows lists a USB device it could not set up.
-    ///
-    /// A camera that stops answering mid-session can be left in this state;
-    /// it then shows as an unknown device with vendor id 0000 instead of a
-    /// Sony device. Kept apart from [`Error::NoDevice`], whose advice (cable,
-    /// switching it off and on) does not help: the camera recovers once its
-    /// battery is out for a moment, and a port left blocked once another port
-    /// is used or Windows restarts.
     #[error("a USB device is connected but Windows could not set it up: {0}")]
     EnumerationFailed(String),
     /// A camera is connected but in no USB data mode: switched off and
@@ -263,10 +192,6 @@ pub enum Error {
 
 impl Error {
     /// A stable identifier for this kind of failure.
-    ///
-    /// Front-ends map the code onto a translated message. It is deliberately
-    /// decoupled from the [`Display`](std::fmt::Display) text so that rewording
-    /// an English message cannot silently break a translation.
     pub fn code(&self) -> &'static str {
         match self {
             Error::Transfer(_) => "usb-transfer",
@@ -295,9 +220,6 @@ impl Error {
     }
 
     /// The variable part of the message, if this variant carries one.
-    ///
-    /// A translated message can only cover the fixed wording; the detail is
-    /// appended verbatim so that diagnostics survive translation.
     pub fn detail(&self) -> Option<String> {
         match self {
             Error::Transfer(s)
@@ -335,9 +257,6 @@ pub type Result<T> = std::result::Result<T, Error>;
 pub const ENDPOINT_IN: u8 = 0x80;
 
 /// Minimal bulk USB transport used by all higher-level protocol code.
-///
-/// Implementors move raw bytes on bulk endpoints; the semantics of those bytes
-/// (CBW/CSW, PTP containers, …) live in the protocol modules above.
 pub trait UsbBackend {
     /// Read up to `length` bytes from endpoint `ep` (an IN endpoint address).
     fn read(&mut self, ep: u8, length: usize) -> Result<Vec<u8>>;
@@ -356,10 +275,6 @@ pub trait UsbBackend {
     }
 
     /// Issue a vendor-specific host-to-device control transfer.
-    ///
-    /// Used by the service-mode (senser) handshake to start and stop the
-    /// camera's senser subsystem. Default: unsupported, since most transports
-    /// (mass-storage, MTP) never need it.
     fn vendor_request_out(
         &mut self,
         _request: u8,
