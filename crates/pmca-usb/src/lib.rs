@@ -80,8 +80,6 @@ pub mod sony_remote;
 pub mod sony_updater;
 #[cfg(all(windows, feature = "hardware"))]
 pub mod winusb_install;
-// Same API, empty behaviour, so the cleanup calls need no `cfg` at their call
-// sites. See the module for why "nothing to do" is the right answer elsewhere.
 #[cfg(not(all(windows, feature = "hardware")))]
 #[path = "winusb_install/unsupported.rs"]
 pub mod winusb_install;
@@ -172,8 +170,7 @@ pub enum Error {
     /// No camera was found, but Windows lists a USB device it could not set up.
     #[error("a USB device is connected but Windows could not set it up: {0}")]
     EnumerationFailed(String),
-    /// A camera is connected but in no USB data mode: switched off and
-    /// charging, or waiting on its display for the USB mode to be chosen.
+    /// A camera is connected but in no USB data mode.
     #[error("the camera is connected but not in a USB data mode")]
     CameraNotReady,
     /// More than one candidate device was found.
@@ -182,10 +179,7 @@ pub enum Error {
     /// The service-mode key material the user supplies is not loaded.
     #[error("the service-mode key material is not available")]
     MissingKeys,
-    /// The camera uses the newer, RSA-signed service handshake ("Senser v2",
-    /// found on the BIONZ XR / CXD90057 bodies such as the ILCE-7M5). Entering
-    /// it needs Sony's private signing key, which is not available, so the
-    /// service shell cannot reach these cameras.
+    /// The camera uses the newer, RSA-signed service handshake ("Senser v2").
     #[error("this camera uses the newer, RSA-signed service mode that cannot be entered")]
     SenserV2Unsupported,
 }
@@ -283,5 +277,33 @@ pub trait UsbBackend {
         _data: &[u8],
     ) -> Result<()> {
         Err(Error::Protocol("vendor control transfers are not supported by this backend"))
+    }
+}
+
+impl<B: UsbBackend + ?Sized> UsbBackend for &mut B {
+    fn read(&mut self, ep: u8, length: usize) -> Result<Vec<u8>> {
+        (**self).read(ep, length)
+    }
+
+    fn write(&mut self, ep: u8, data: &[u8]) -> Result<()> {
+        (**self).write(ep, data)
+    }
+
+    fn clear_halt(&mut self, ep: u8) -> Result<()> {
+        (**self).clear_halt(ep)
+    }
+
+    fn reset(&mut self) -> Result<()> {
+        (**self).reset()
+    }
+
+    fn vendor_request_out(
+        &mut self,
+        request: u8,
+        value: u16,
+        index: u16,
+        data: &[u8],
+    ) -> Result<()> {
+        (**self).vendor_request_out(request, value, index, data)
     }
 }
