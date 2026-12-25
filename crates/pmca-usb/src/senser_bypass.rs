@@ -5,6 +5,7 @@
 use std::path::Path;
 use std::time::{Duration, Instant};
 
+use rsa::pkcs1::DecodeRsaPrivateKey;
 use rsa::pkcs1v15::Pkcs1v15Sign;
 use rsa::pkcs8::DecodePrivateKey;
 use rsa::RsaPrivateKey;
@@ -169,11 +170,6 @@ fn send_auth_packet<B: UsbBackend>(
 }
 
 /// Signs hostNonce || camNonce with RSA-4096 PKCS1v15-SHA256.
-///
-/// Computes the SHA-256 digest with this crate's `sha2` (0.11), prepends the
-/// RFC 8017 DigestInfo prefix manually, and signs with `new_unprefixed()`.
-/// This avoids the `Digest` trait-version conflict between `sha2 0.11` and
-/// the `sha2 0.10` that `rsa 0.9` uses internally.
 fn sign_nonce(key_path: &Path, host_nonce: &[u8], cam_nonce: &[u8]) -> Result<Vec<u8>> {
     let pem = std::fs::read_to_string(key_path)
         .map_err(|e| Error::Senser(format!("key read failed: {e}")))?;
