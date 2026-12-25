@@ -502,4 +502,251 @@ mod tests {
         let expected_header =
             SenserPacketHeader { size: 3, p_func: 0x10, sequence: 1, ..Default::default() };
         assert_eq!(&backend.writes[0].data[..SENSER_HEADER_SIZE], &expected_header.pack());
-        assert_eq!
+        assert_eq!(&backend.writes[0].data[SENSER_HEADER_SIZE..], b"\x01\x02\x03");
+    }
+
+    #[test]
+    fn unpadded_model_reads_payload_in_a_second_transfer() {
+        let header = SenserPacketHeader { size: 5, sequence: 1, response: 1, ..Default::default() };
+        let mut backend = MockBackend::new();
+        backend.queue_read(EP_IN, header.pack().to_vec());
+        backend.queue_read(EP_IN, b"hello".to_vec());
+
+        let mut dev = SenserDevice::new(backend, endpoints(), PID_SENSER_EXTENDED);
+        let (res, data) = dev.send_packet_buffered(0x10, b"x").unwrap();
+        assert_eq!(res, 1);
+        assert_eq!(data, b"hello");
+    }
+
+    #[test]
+    fn rejects_mismatched_sequence() {
+        let mut backend = MockBackend::new();
+        backend.queue_read(EP_IN, reply(99, 0, b"", 0));
+        let mut dev = SenserDevice::new(backend, endpoints(), PID_SENSER_EXTENDED);
+        assert!(matches!(dev.send_packet_buffered(0x10, b"x"), Err(Error::Protocol(_))));
+    }
+
+    #[test]
+    fn sequence_increments_between_packets() {
+        let mut backend = MockBackend::new();
+        backend.queue_read(EP_IN, reply(1, 1, b"", 0));
+        backend.queue_read(EP_IN, reply(2, 1, b"", 0));
+        let mut dev = SenserDevice::new(backend, endpoints(), PID_SENSER_EXTENDED);
+        dev.send_packet_buffered(0x10, b"a").unwrap();
+        dev.send_packet_buffered(0x10, b"b").unwrap();
+        let backend = dev.into_inner();
+        assert_eq!(backend.writes[1].data[6..8], 2u16.to_le_bytes());
+    }
+
+    #[test]
+    fn a_reply_over_one_mebibyte_arrives_in_packets_with_their_own_headers() {
+        let total = 0x2478f8usize;
+        let payload: Vec<u8> = (0..total).map(|i| (i % 251) as u8).collect();
+        let mut backend = MockBackend::new();
+        for (n, packet) in payload.chunks(SENSER_MAX_SIZE).enumerate() {
+            let size = (total - n * SENSER_MAX_SIZE) as u32;
+            let header = SenserPacketHeader { size, sequence: 1, ..Default::default() };
+            backend.queue_read(EP_IN, header.pack().to_vec());
+            for block in packet.chunks(SENSER_CHUNK_SIZE) {
+                backend.queue_read(EP_IN, block.to_vec());
+                if block.len() % SENSER_MIN_SIZE == 0 {
+                    backend.queue_read(EP_IN, Vec::new());
+                }
+            }
+        }
+
+        let mut dev = SenserDevice::new(backend, endpoints(), PID_SENSER_EXTENDED);
+        let (_, data) = dev.send_packet_buffered(0x40, b"x").unwrap();
+        assert_eq!(data, payload);
+    }
+
+    #[test]
+    fn a_request_over_one_mebibyte_is_framed_like_the_cameras_own_replies() {
+        let request = vec![0x5a; 0x2478f8 + 8];
+        let mut backend = MockBackend::new();
+        backend.queue_read(EP_IN, reply(1, 0, b"", 0));
+        let mut dev = SenserDevice::new(backend, endpoints(), PID_SENSER_EXTENDED);
+        dev.send_packet_buffered(0x40, &request).unwrap();
+
+        let writes = dev.into_inner().writes;
+        let frames: Vec<(u32, usize)> = writes
+            .iter()
+            .map(|w| (SenserPacketHeader::unpack(&w.data).unwrap().size, w.data.len()))
+            .collect();
+        assert_eq!(
+            frames,
+            vec![
+                (0x247900, SENSER_HEADER_SIZE + SENSER_MAX_SIZE),
+                (0x147900, SENSER_HEADER_SIZE + SENSER_MAX_SIZE),
+                (0x47900, SENSER_HEADER_SIZE + 0x47900),
+            ]
+        );
+        let payload: Vec<u8> =
+            writes.iter().flat_map(|w| w.data[SENSER_HEADER_SIZE..].to_vec()).collect();
+        assert_eq!(payload, request);
+    }
+
+    #[test]
+    fn trace_records_transfers_until_the_camera_falls_silent() {
+        let header = SenserPacketHeader { size: 3, sequence: 1, ..Default::default() };
+        let mut backend = MockBackend::new();
+        backend.queue_read(EP_IN, header.pack().to_vec());
+        backend.queue_read(EP_IN, b"abc".to_vec());
+        backend.queue_read(EP_IN, Vec::new());
+
+        let mut dev = SenserDevice::new(backend, endpoints(), PID_SENSER_EXTENDED);
+        let trace = dev.trace_packet(0x40, b"x", 1 << 20).unwrap();
+        assert_eq!(trace.transfers, vec![SENSER_HEADER_SIZE, 3, 0]);
+        assert_eq!(&trace.data[SENSER_HEADER_SIZE..], b"abc");
+        assert!(trace.end.is_some());
+        assert_eq!(dev.sequence, 2);
+    }
+
+    #[test]
+    fn terminal_writes_are_chunked() {
+        let mut dev = SenserDevice::new(MockBackend::new(), endpoints(), PID_SENSER_EXTENDED);
+        dev.write_terminal(&[0x41u8; 0x41]).unwrap();
+        let backend = dev.into_inner();
+        assert_eq!(backend.writes.len(), 2);
+        assert_eq!(backend.writes[0].ep, 0x04);
+        assert_eq!(backend.writes[0].data.len(), 0x40);
+        assert_eq!(backend.writes[1].data.len(), 1);
+    }
+
+    fn auth_reply(ret: u16, payload: &[u8]) -> Vec<u8> {
+        let mut d = vec![0u8; AUTH_PACKET_SIZE];
+        d[0..2].copy_from_slice(&(!ret).to_be_bytes());
+        d[4..4 + payload.len()].copy_from_slice(payload);
+        d
+    }
+
+    #[test]
+    fn start_and_stop_issue_vendor_requests() {
+        let mut dev = SenserAuthDevice::new(MockBackend::new(), EP_IN, EP_OUT, 0x02a9);
+        dev.start();
+        dev.stop();
+        let backend = dev.into_inner();
+        assert_eq!(backend.vendor_requests.len(), 2);
+        assert_eq!(
+            (
+                backend.vendor_requests[0].request,
+                backend.vendor_requests[0].value,
+                backend.vendor_requests[0].index
+            ),
+            VENDOR_REQUEST_START_SENSER
+        );
+        assert_eq!(
+            (
+                backend.vendor_requests[1].request,
+                backend.vendor_requests[1].value,
+                backend.vendor_requests[1].index
+            ),
+            VENDOR_REQUEST_STOP_SENSER
+        );
+    }
+
+    #[test]
+    fn authenticate_answers_sha1_challenges() {
+        let challenge = [0x11u8, 0x22, 0x33, 0x44, 0x55];
+        let mut backend = MockBackend::new();
+        for _ in 0..SENSER_ROUNDS {
+            backend.queue_read(EP_IN, auth_reply(2, &challenge));
+            backend.queue_read(EP_IN, auth_reply(4, &[]));
+        }
+        backend.queue_read(EP_IN, auth_reply(6, &[1]));
+
+        let mut dev = SenserAuthDevice::new(backend, EP_IN, EP_OUT, 0x02a9);
+        dev.authenticate().unwrap();
+
+        let backend = dev.into_inner();
+        assert_eq!(backend.writes.len(), 7);
+        let expected = sha1_faulty(&challenge[..4]);
+        assert_eq!(backend.writes[1].data[4], 1);
+        assert_eq!(&backend.writes[1].data[5..5 + expected.len()], &expected);
+    }
+
+    fn install_fake_senser_keys() -> [Vec<u8>; 6] {
+        let mk = |seed: u8| -> Vec<u8> {
+            (0..SENSER_KEY_SIZE).map(|i| (i as u8).wrapping_add(seed)).collect()
+        };
+        let ids = [
+            KeyId::SenserSha1A,
+            KeyId::SenserSha1B,
+            KeyId::SenserSha1C,
+            KeyId::SenserSha256A,
+            KeyId::SenserSha256B,
+            KeyId::SenserSha256C,
+        ];
+        let keys: [Vec<u8>; 6] =
+            std::array::from_fn(|i| mk(u8::try_from(i).expect("six keys") + 1));
+        for (id, key) in ids.into_iter().zip(keys.iter()) {
+            keystore::install_unchecked(id, key.clone());
+        }
+        keys
+    }
+
+    #[test]
+    fn authenticate_answers_sha256_challenges_with_keys() {
+        let _g = keystore::test_guard();
+        let keys = install_fake_senser_keys();
+        let challenge = vec![0x5au8; SENSER_KEY_SIZE];
+        let mut backend = MockBackend::new();
+        for _ in 0..SENSER_ROUNDS {
+            backend.queue_read(EP_IN, auth_reply(8, &challenge));
+            backend.queue_read(EP_IN, auth_reply(4, &[]));
+        }
+        backend.queue_read(EP_IN, auth_reply(6, &[1]));
+
+        let mut dev = SenserAuthDevice::new(backend, EP_IN, EP_OUT, PID_SENSER_EXTENDED);
+        dev.authenticate().unwrap();
+
+        let backend = dev.into_inner();
+        let mut message = challenge.clone();
+        message.extend_from_slice(&keys[3]);
+        let expected = Sha256::digest(&message);
+        assert_eq!(&backend.writes[1].data[5..5 + expected.len()], &expected[..]);
+        keystore::clear();
+    }
+
+    #[test]
+    fn authenticate_without_keys_is_refused() {
+        let _g = keystore::test_guard();
+        keystore::clear();
+        let challenge = vec![0x5au8; SENSER_KEY_SIZE];
+        let mut backend = MockBackend::new();
+        backend.queue_read(EP_IN, auth_reply(8, &challenge));
+        let mut dev = SenserAuthDevice::new(backend, EP_IN, EP_OUT, PID_SENSER_EXTENDED);
+        assert!(matches!(dev.authenticate(), Err(Error::MissingKeys)));
+    }
+
+    #[test]
+    fn authenticate_rejects_unknown_algorithm() {
+        let mut backend = MockBackend::new();
+        backend.queue_read(EP_IN, auth_reply(3, &[0; 8]));
+        let mut dev = SenserAuthDevice::new(backend, EP_IN, EP_OUT, 0x02a9);
+        assert!(matches!(dev.authenticate(), Err(Error::Senser(_))));
+    }
+
+    #[test]
+    fn authenticate_detects_senser_v2() {
+        let mut backend = MockBackend::new();
+        backend.queue_read(EP_IN, auth_reply(9, &[2, 0, 0, 0]));
+        let mut dev = SenserAuthDevice::new(backend, EP_IN, EP_OUT, 0x02a9);
+        assert!(matches!(dev.authenticate(), Err(Error::SenserV2Unsupported)));
+    }
+
+    #[test]
+    fn authenticate_reports_final_error_code() {
+        let challenge = [0u8; 8];
+        let mut backend = MockBackend::new();
+        for _ in 0..SENSER_ROUNDS {
+            backend.queue_read(EP_IN, auth_reply(2, &challenge));
+            backend.queue_read(EP_IN, auth_reply(4, &[]));
+        }
+        backend.queue_read(EP_IN, auth_reply(6, &[7]));
+
+        let mut dev = SenserAuthDevice::new(backend, EP_IN, EP_OUT, 0x02a9);
+        let err = dev.authenticate().unwrap_err();
+        assert!(matches!(err, Error::Senser(ref m) if m.contains('7')));
+    }
+}
