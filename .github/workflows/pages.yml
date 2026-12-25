@@ -1,0 +1,91 @@
+name: Pages
+
+# Publishes the project website from docs/ to GitHub Pages.
+# GitHub's built-in "deploy from a branch" build checks out the whole
+# repository including its submodules, which hangs; this workflow checks out
+# docs/ only. Settings → Pages → Source must be set to "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/pages.yml"
+      - "scripts/verify-apt-snapshot.*"
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.APT_PUBLISH == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: apt-publish
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: false
+          ref: main
+          sparse-checkout: |
+            docs/
+            scripts/verify-apt-snapshot.sh
+            scripts/verify-apt-snapshot.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./docs
+          destination: ./_site
+
+      - name: Check APT publishing configuration
+        if: vars.APT_PUBLISH == 'true'
+        env:
+          APT_SIGNING_FINGERPRINT: ${{ vars.APT_SIGNING_FINGERPRINT }}
+        run: |
+          : "${APT_SIGNING_FINGERPRINT:?Missing APT signing fingerprint}"
+
+      - name: Check out the signed snapshot
+        if: vars.APT_PUBLISH == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: apt-snapshot
+          path: apt-snapshot
+          persist-credentials: false
+
+      - name: Verify and stage the signed APT snapshot
+        if: vars.APT_PUBLISH == 'true'
+        env:
+          APT_SIGNING_FINGERPRINT: ${{ vars.APT_SIGNING_FINGERPRINT }}
+        run: bash scripts/verify-apt-snapshot.sh apt-snapshot "$APT_SIGNING_FINGERPRINT" _site/apt
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

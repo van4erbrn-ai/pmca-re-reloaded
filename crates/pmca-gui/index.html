@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--
+  Modern Fluent-styled shell for the PMCA toolkit GUI.
+
+  The look and feel intentionally mirrors UniGetUI: a left navigation rail,
+  Fluent design surfaces (Mica-like translucency, accent color, light/dark
+  themes) and rounded controls, all from hand-written CSS in src/styles.css.
+
+  The light/dark choice lives on the `data-theme` attribute below; `system`
+  defers to the OS via `prefers-color-scheme`.
+
+  All user-visible strings are referenced by i18n key via `data-i18n` and are
+  filled in at runtime from the shared Fluent (.ftl) language files, so the
+  GUI and CLI stay perfectly in sync and translators only edit /locales.
+-->
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="app-title">PMCA-RE RELOADED – Camera Toolkit</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <!-- Icons on a 16x16 grid, drawn in currentColor; the stroke comes from the referencing <svg>. -->
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-pin" viewBox="0 0 16 16"><path fill="currentColor" d="M5.5 1.5h5l-1 1v3.5L12 9H4l2.5-3V2.5z"/><path d="M8 9v5.5"/></symbol>
+      <symbol id="i-unpin" viewBox="0 0 16 16"><g transform="rotate(45 8 8)"><path d="M5.5 1.5h5l-1 1v3.5L12 9H4l2.5-3V2.5z"/><path d="M8 9v5.5"/></g></symbol>
+      <symbol id="i-home" viewBox="0 0 16 16"><path d="M1.8 7.6 8 2.3l6.2 5.3"/><path d="M3.5 6.3v7.2h3.3V10h2.4v3.5h3.3V6.3"/></symbol>
+      <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.3v4.2"/><path d="M8 4.7v.1" stroke-width="2"/></symbol>
+      <symbol id="i-apps" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 16 16"><path d="M10.6 1.6a3.8 3.8 0 0 0-3.4 5.2l-5.1 5.1a1.4 1.4 0 0 0 2 2l5.1-5.1a3.8 3.8 0 0 0 5.2-3.4l-2.2 1.3-1.8-1 .1-2z"/></symbol>
+      <symbol id="i-tweaks" viewBox="0 0 16 16"><path d="M2 4h2.5M7.5 4H14M2 8h7M12 8h2M2 12h2.5M7.5 12H14"/><circle cx="6" cy="4" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="6" cy="12" r="1.5"/></symbol>
+      <symbol id="i-backup" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="3.5" rx="1"/><path d="M2.6 6v6.6a1 1 0 0 0 1 1h8.8a1 1 0 0 0 1-1V6M6.4 9h3.2"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.1"/><circle cx="8" cy="8" r="4.7"/><path stroke-width="2.3" stroke-linecap="butt" d="M8 1.2v2.1M8 12.7v2.1M1.2 8h2.1M12.7 8h2.1M3.2 3.2l1.5 1.5M11.3 11.3l1.5 1.5M3.2 12.8l1.5-1.5M11.3 4.7l1.5-1.5"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.7" ry="6.5"/><path d="M1.5 8h13"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="1.2"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></symbol>
+      <symbol id="i-library" viewBox="0 0 16 16"><path d="M2.5 2.5h2.6v11H2.5zM6.6 2.5h2.6v11H6.6z"/><path d="m10.6 3.4 2.5-.7 2.4 10.4-2.5.6z"/></symbol>
+    </svg>
+
+    <div class="app">
+      <!-- Pinned, unpinned and the overlay are driven by classes on .app; see nav.ts. -->
+      <nav class="nav-rail" aria-label="main">
+        <div class="nav-brand">
+          <!-- The program icon doubles as the expand button while the rail is unpinned; see nav.ts. -->
+          <button type="button" id="nav-expand" class="nav-logo"><img class="logo-on-light" src="/src-tauri/icons/128x128.png" alt="" /><img class="logo-on-dark" src="/src-tauri/icons/icon-on-dark.png" alt="" /></button>
+          <div class="nav-brand-text nav-label"><span class="nav-brand-name">PMCA-RE RELOADED</span><span id="nav-brand-sub" class="nav-brand-sub"></span></div>
+        </div>
+        <!-- The camera card: polled from the bus by nav.ts; the model is the one last read in this session. A click opens the camera info. -->
+        <button type="button" id="camera-status" class="camera-card" data-state="none"><span class="nav-dot" aria-hidden="true"></span><span class="nav-label camera-card-text" role="status"><span id="camera-status-text"></span><span id="camera-status-hint" class="camera-card-hint"></span></span></button>
+        <!-- One entry per area; its pages are listed in #area-pages below and shown as tabs. -->
+        <button class="nav-item" data-area="overview"><svg class="nav-icon" aria-hidden="true"><use href="#i-home"/></svg><span class="nav-label" data-i18n="area-overview">Overview</span></button>
+        <button class="nav-item" data-area="apps"><svg class="nav-icon" aria-hidden="true"><use href="#i-apps"/></svg><span class="nav-label" data-i18n="nav-group-apps">Applications</span></button>
+        <button class="nav-item" data-area="camera"><svg class="nav-icon" aria-hidden="true"><use href="#i-tweaks"/></svg><span class="nav-label" data-i18n="area-camera">Camera settings</span></button>
+        <button class="nav-item" data-area="backup"><svg class="nav-icon" aria-hidden="true"><use href="#i-backup"/></svg><span class="nav-label" data-i18n="area-backup">Back up and check</span></button>
+        <!-- Shown only once the library is switched on under Settings, General. -->
+        <button class="nav-item" data-area="library"><svg class="nav-icon" aria-hidden="true"><use href="#i-library"/></svg><span class="nav-label" data-i18n="area-library">Library</span></button>
+        <button class="nav-item" data-area="workshop"><svg class="nav-icon" aria-hidden="true"><use href="#i-wrench"/></svg><span class="nav-label" data-i18n="area-workshop">Workshop</span><svg class="nav-icon nav-lock" aria-hidden="true" hidden><use href="#i-lock"/></svg></button>
+        <div class="nav-spacer"></div>
+        <button class="nav-item" data-area="help"><svg class="nav-icon" aria-hidden="true"><use href="#i-info"/></svg><span class="nav-label" data-i18n="area-help">Help</span></button>
+        <button class="nav-item" data-area="settings"><svg class="nav-icon" aria-hidden="true"><use href="#i-settings"/></svg><span class="nav-label" data-i18n="nav-settings">Settings</span></button>
+        <div class="nav-foot">
+          <!-- Filled in by main.ts from the running build, never typed in here. A click checks for updates. -->
+          <button type="button" id="version-check" class="nav-version" data-i18n-title="update-check-hint"><span data-i18n="about-version">Version</span> <span id="app-version"></span></button>
+          <button type="button" id="nav-pin" class="nav-tool"><svg class="nav-icon" aria-hidden="true"><use href="#i-pin"/></svg></button>
+        </div>
+      </nav>
+
+      <!--
+        Every page, once: its area, its view, its tab label and the highest risk
+        level among its actions. areas.ts builds the tabs from this list; the
+        welcome map and an i18n test read it too.
+      -->
+      <template id="area-pages">
+        <i data-area="overview" data-view="welcome" data-label="nav-welcome"></i>
+        <i data-area="overview" data-view="info" data-label="nav-camera-info"></i>
+        <i data-area="overview" data-view="compat" data-label="docs-compatibility"></i>
+        <i data-area="apps" data-view="store" data-label="store-heading" data-risk="change"></i>
+        <i data-area="apps" data-view="install-file" data-label="page-install-file" data-risk="change"></i>
+        <i data-area="apps" data-view="apk-convert" data-label="page-apk-convert"></i>
+        <i data-area="apps" data-view="app-backup" data-label="page-app-backup" data-risk="danger"></i>
+        <i data-area="apps" data-view="projects" data-label="page-projects"></i>
+        <i data-area="camera" data-view="tweaks" data-label="nav-tweaks" data-risk="change"></i>
+        <i data-area="camera" data-view="gps" data-label="nav-gps" data-risk="change"></i>
+        <i data-area="camera" data-view="wifi" data-label="page-wifi" data-risk="change"></i>
+        <i data-area="camera" data-view="stream" data-label="stream-heading" data-risk="change"></i>
+        <i data-area="backup" data-view="backup" data-label="nav-backup" data-risk="danger"></i>
+        <i data-area="backup" data-view="analysis" data-label="nav-analysis" data-risk="change"></i>
+        <i data-area="backup" data-view="tools" data-label="nav-tools"></i>
+        <i data-area="library" data-view="files" data-label="page-library-files" data-risk="change"></i>
+        <i data-area="library" data-view="card" data-label="page-library-card" data-risk="change"></i>
+        <i data-area="workshop" data-view="firmware" data-label="nav-firmware" data-risk="danger"></i>
+        <i data-area="workshop" data-view="service" data-label="nav-service" data-risk="danger"></i>
+        <i data-area="workshop" data-view="updater" data-label="nav-updater" data-risk="danger"></i>
+        <i data-area="workshop" data-view="diagnose" data-label="nav-diagnose"></i>
+        <i data-area="help" data-view="fit" data-label="welcome-compat-heading"></i>
+        <i data-area="help" data-view="where" data-label="welcome-where-heading"></i>
+        <i data-area="help" data-view="privacy" data-label="welcome-privacy-heading"></i>
+        <i data-area="settings" data-view="general" data-label="page-general"></i>
+        <i data-area="settings" data-view="translation" data-label="page-translation"></i>
+        <i data-area="settings" data-view="extensions" data-label="nav-extensions"></i>
+        <i data-area="settings" data-view="license" data-label="nav-license"></i>
+      </template>
+
+      <main class="content">
+        <header class="content-header">
+          <!-- The open area, filled in by areas.ts on every view change. -->
+          <h1 id="area-title" data-i18n="area-overview">Overview</h1>
+          <div class="header-controls">
+            <!-- Windows only; filled in by setupElevationBadge in main.ts. -->
+            <button type="button" id="elevation-badge" class="elevation-badge" hidden></button>
+            <!-- The native list stays on top, invisible, so keyboard and screen readers keep a real select. -->
+            <div class="lang-picker">
+              <svg class="lang-icon" aria-hidden="true"><use href="#i-globe"/></svg>
+              <span id="lang-code" aria-hidden="true"></span>
+              <select id="lang-select" data-i18n-title="settings-language"></select>
+            </div>
+            <!-- Cycles system / light / dark; icon and label come from preferences.ts. -->
+            <button type="button" id="theme-switch" class="theme-switch"></button>
+          </div>
+        </header>
+
+        <!-- The pages of the open area; hidden while it has only one. -->
+        <div id="area-tabs" class="tabbar area-tabs" role="tablist"></div>
+
+        <section id="view" class="view"></section>
+
+        <footer class="notice" data-i18n="notice-experimental">
+          This is experimental software. Use at your own risk.
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

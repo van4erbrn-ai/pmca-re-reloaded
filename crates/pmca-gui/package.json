@@ -1,0 +1,23 @@
+{
+  "name": "pmca-gui",
+  "version": "1.21.0",
+  "private": true,
+  "description": "Modern Fluent-style GUI for PMCA-RE RELOADED (Tauri front-end).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "build": "tsc --noEmit && vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "~2.12.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@tauri-apps/cli": "~2.12.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
