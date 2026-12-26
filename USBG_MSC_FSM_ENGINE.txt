@@ -1,0 +1,4920 @@
+
+##################################################
+USB MSC FSM ENGINE DEEP AUDIT
+##################################################
+PROGRAM: libInfraMscServer.so
+IMAGE BASE: 00100000
+OUTPUT: C:\1\USBG_MSC_FSM_ENGINE.txt
+PROCESSOR: AARCH64
+
+PART 1 - FSM ENGINE FUNCTIONS
+
+--------------------------------------------------
+TARGET ADDRESS: 00105620
+--------------------------------------------------
+NAME: DispatchEventMain
+ENTRY: 00105620
+BODY: [[00105620, 0010562f]]
+SIGNATURE: undefined DispatchEventMain(int param_1, uint param_2, void * param_3)
+
+DECOMPILE:
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UFW::Fsm::DispatchEventMain(int param_1,uint param_2,void *param_3)
+
+{
+  (*(code *)PTR_DispatchEventMain_001201b0)(param_1,param_2);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+00105620  adrp x16,0x120000
+00105624  ldr x17,[x16, #0x1b0]
+00105628  add x16,x16,#0x1b0
+0010562c  br x17
+
+CALLS:
+0010562c -> 00121110  DispatchEventMain
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00105620
+FROM: 00106030 TYPE: UNCONDITIONAL_CALL CALLER: DispatchEvent
+REFERENCE COUNT: 1
+
+--------------------------------------------------
+TARGET ADDRESS: 001054b0
+--------------------------------------------------
+NAME: Init
+ENTRY: 001054b0
+BODY: [[001054b0, 001054bf]]
+SIGNATURE: undefined Init(int param_1)
+
+DECOMPILE:
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UFW::Fsm::Init(int param_1)
+
+{
+  (*(code *)PTR_Init_001200f8)(param_1);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+001054b0  adrp x16,0x120000
+001054b4  ldr x17,[x16, #0xf8]
+001054b8  add x16,x16,#0xf8
+001054bc  br x17
+
+CALLS:
+001054bc -> 001210a0  Init
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 001054b0
+FROM: 0010614c TYPE: UNCONDITIONAL_CALL CALLER: ThreadMain
+REFERENCE COUNT: 1
+
+--------------------------------------------------
+TARGET ADDRESS: 00105be0
+--------------------------------------------------
+NAME: FUN_00105be0
+ENTRY: 00105be0
+BODY: [[00105be0, 00105c0f]]
+SIGNATURE: undefined FUN_00105be0(void)
+
+DECOMPILE:
+
+void FUN_00105be0(int *param_1)
+
+{
+  int iVar1;
+  
+  do {
+    if (*param_1 == 0) {
+      return;
+    }
+    iVar1 = osal_wai_sem_tmo(*param_1,0xffffffff);
+  } while (iVar1 != 0);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+00105be0  stp x29,x30,[sp, #-0x20]!
+00105be4  mov x29,sp
+00105be8  str x19,[sp, #0x10]
+00105bec  mov x19,x0
+00105bf0  ldr w0,[x19]
+00105bf4  cbz w0,0x00105c04
+00105bf8  mov w1,#0xffffffff
+00105bfc  bl 0x00105320
+00105c00  cbnz w0,0x00105bf0
+00105c04  ldr x19,[sp, #0x10]
+00105c08  ldp x29,x30,[sp], #0x20
+00105c0c  ret
+
+CALLS:
+00105bfc -> 00105320  osal_wai_sem_tmo
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00105be0
+FROM: 0010cba0 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010cfac TYPE: DATA CALLER: NO_FUNCTION
+FROM: 00106b28 TYPE: UNCONDITIONAL_CALL CALLER: ConfigureFuncCmd
+FROM: 00107100 TYPE: UNCONDITIONAL_CALL CALLER: mstrgInOutCb
+FROM: 0010601c TYPE: UNCONDITIONAL_CALL CALLER: DispatchEvent
+FROM: 00106494 TYPE: UNCONDITIONAL_CALL CALLER: MediaStatusAckWaitSet
+FROM: 0010650c TYPE: UNCONDITIONAL_CALL CALLER: MediaStatusAckWaitSet
+FROM: 0010655c TYPE: UNCONDITIONAL_CALL CALLER: MediaStatusAckWaitSet
+FROM: 00107eb8 TYPE: UNCONDITIONAL_CALL CALLER: GuardStartWaitSetFunc_MassOut
+FROM: 00109954 TYPE: UNCONDITIONAL_CALL CALLER: jobMassStorageOUT
+FROM: 00109e48 TYPE: UNCONDITIONAL_CALL CALLER: jobMassStorageIN
+FROM: 0010a254 TYPE: UNCONDITIONAL_CALL CALLER: setMediaStatusCb
+FROM: 0010a2e4 TYPE: UNCONDITIONAL_CALL CALLER: setMediaStatusCb
+REFERENCE COUNT: 13
+
+--------------------------------------------------
+TARGET ADDRESS: 001059c0
+--------------------------------------------------
+NAME: osal_sig_sem
+ENTRY: 001059c0
+BODY: [[001059c0, 001059cf]]
+SIGNATURE: undefined osal_sig_sem(void)
+
+DECOMPILE:
+
+void osal_sig_sem(void)
+
+{
+  (*(code *)PTR_osal_sig_sem_00120380)();
+  return;
+}
+
+
+
+INSTRUCTIONS:
+001059c0  adrp x16,0x120000
+001059c4  ldr x17,[x16, #0x380]
+001059c8  add x16,x16,#0x380
+001059cc  br x17
+
+CALLS:
+001059cc -> 00121220  osal_sig_sem
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 001059c0
+FROM: 00106b58 TYPE: UNCONDITIONAL_CALL CALLER: ConfigureFuncCmd
+FROM: 00107158 TYPE: UNCONDITIONAL_CALL CALLER: mstrgInOutCb
+FROM: 001064a4 TYPE: UNCONDITIONAL_CALL CALLER: MediaStatusAckWaitSet
+FROM: 00106530 TYPE: UNCONDITIONAL_CALL CALLER: MediaStatusAckWaitSet
+FROM: 00106538 TYPE: UNCONDITIONAL_CALL CALLER: MediaStatusAckWaitSet
+FROM: 00106574 TYPE: UNCONDITIONAL_CALL CALLER: MediaStatusAckWaitSet
+FROM: 00107ed0 TYPE: UNCONDITIONAL_CALL CALLER: GuardStartWaitSetFunc_MassOut
+FROM: 0010996c TYPE: UNCONDITIONAL_CALL CALLER: jobMassStorageOUT
+FROM: 00109e60 TYPE: UNCONDITIONAL_CALL CALLER: jobMassStorageIN
+FROM: 0010a310 TYPE: UNCONDITIONAL_CALL CALLER: setMediaStatusCb
+FROM: 00106040 TYPE: UNCONDITIONAL_CALL CALLER: DispatchEvent
+FROM: 0010a324 TYPE: UNCONDITIONAL_CALL CALLER: setMediaStatusCb
+REFERENCE COUNT: 12
+
+--------------------------------------------------
+TARGET ADDRESS: 00105ffc
+--------------------------------------------------
+NAME: DispatchEvent
+ENTRY: 00105ffc
+BODY: [[00105ffc, 00106043]]
+SIGNATURE: undefined DispatchEvent(ObjMsg * param_1)
+
+DECOMPILE:
+
+/* MassStorageServer::DispatchEvent(MWF::ObjMsg*) */
+
+void MassStorageServer::DispatchEvent(ObjMsg *param_1)
+
+{
+  uint uVar1;
+  
+  uVar1 = MWF::ObjMsg::GetMessageId();
+  FUN_00105be0(param_1 + 0x45c);
+  UFW::Fsm::DispatchEventMain((int)param_1 + 0x510,uVar1,(void *)0x1);
+  osal_sig_sem(*(undefined4 *)(param_1 + 0x45c));
+  return;
+}
+
+
+
+INSTRUCTIONS:
+00105ffc  stp x29,x30,[sp, #-0x20]!
+00106000  mov x29,sp
+00106004  stp x19,x20,[sp, #0x10]
+00106008  mov x19,x0
+0010600c  mov x0,x1
+00106010  bl 0x00105300
+00106014  mov w20,w0
+00106018  add x0,x19,#0x45c
+0010601c  bl 0x00105be0
+00106020  mov w1,w20
+00106024  add x0,x19,#0x510
+00106028  mov x3,#0x0
+0010602c  mov w2,#0x1
+00106030  bl 0x00105620
+00106034  ldr w0,[x19, #0x45c]
+00106038  ldp x19,x20,[sp, #0x10]
+0010603c  ldp x29,x30,[sp], #0x20
+00106040  b 0x001059c0
+
+CALLS:
+00106010 -> 00105300  GetMessageId
+0010601c -> 00105be0  FUN_00105be0
+00106030 -> 00105620  DispatchEventMain
+00106040 -> 001059c0  osal_sig_sem
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00105ffc
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 001200a8 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010541c TYPE: COMPUTED_CALL CALLER: DispatchEvent
+FROM: 0010cbd0 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d0a8 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 5
+
+--------------------------------------------------
+TARGET ADDRESS: 001063dc
+--------------------------------------------------
+NAME: jobVbusOnEvt
+ENTRY: 001063dc
+BODY: [[001063dc, 0010640f]]
+SIGNATURE: undefined jobVbusOnEvt(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobVbusOnEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobVbusOnEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  FUN_00105c10(7,8,0x7bd);
+  *(undefined4 *)((long)param_3 + 0x5c) = 1;
+  return;
+}
+
+
+
+INSTRUCTIONS:
+001063dc  stp x29,x30,[sp, #-0x20]!
+001063e0  mov w1,#0x8
+001063e4  mov w0,#0x7
+001063e8  mov x29,sp
+001063ec  str x19,[sp, #0x10]
+001063f0  mov x19,x2
+001063f4  mov w2,#0x7bd
+001063f8  bl 0x00105c10
+001063fc  mov w0,#0x1
+00106400  str w0,[x19, #0x5c]
+00106404  ldr x19,[sp, #0x10]
+00106408  ldp x29,x30,[sp], #0x20
+0010640c  ret
+
+CALLS:
+001063f8 -> 00105c10  FUN_00105c10
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 001063dc
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cc00 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d190 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 00106410
+--------------------------------------------------
+NAME: jobVbusOffEvt
+ENTRY: 00106410
+BODY: [[00106410, 0010643f]]
+SIGNATURE: undefined jobVbusOffEvt(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobVbusOffEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobVbusOffEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  FUN_00105c10(7,9,0x7d9);
+  *(undefined4 *)((long)param_3 + 0x5c) = 0;
+  return;
+}
+
+
+
+INSTRUCTIONS:
+00106410  stp x29,x30,[sp, #-0x20]!
+00106414  mov w1,#0x9
+00106418  mov w0,#0x7
+0010641c  mov x29,sp
+00106420  str x19,[sp, #0x10]
+00106424  mov x19,x2
+00106428  mov w2,#0x7d9
+0010642c  bl 0x00105c10
+00106430  str wzr,[x19, #0x5c]
+00106434  ldr x19,[sp, #0x10]
+00106438  ldp x29,x30,[sp], #0x20
+0010643c  ret
+
+CALLS:
+0010642c -> 00105c10  FUN_00105c10
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00106410
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cc08 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d1b4 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 0010a3c8
+--------------------------------------------------
+NAME: jobMediaMountEvt
+ENTRY: 0010a3c8
+BODY: [[0010a3c8, 0010a593]]
+SIGNATURE: undefined jobMediaMountEvt(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobMediaMountEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobMediaMountEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  ObjMsg *pOVar7;
+  
+  FUN_00105c10(7,0xb,0x81a);
+  if (param_3 == (void *)0x0) {
+    uVar6 = 0x81e;
+  }
+  else {
+    pOVar7 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar7 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar7);
+      if (iVar1 == 0) {
+        iVar1 = GetPinFromObjMsg(param_3,pOVar7);
+        if (-1 < iVar1) {
+          *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x60) = 1;
+          lVar5 = MWF::ObjMsg::GetParam(pOVar7,0x1000,7);
+          if (lVar5 == 0) {
+            *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x13c) = 2;
+            FUN_00105c10(2,2,0x84b);
+          }
+          else {
+            iVar2 = MWF::ParamStd_Template<int,(MWF::Param::Type)7>::GetValue();
+            uVar3 = 1;
+            if (iVar2 != 0) {
+              uVar3 = 2;
+            }
+            *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x13c) = uVar3;
+          }
+          iVar2 = GetLunFromMediaInfo(param_3,pOVar7);
+          if (iVar2 < 0) {
+            return;
+          }
+          iVar1 = MassStorageChangeMedia
+                            (param_3,iVar2,*(int *)((long)param_3 + (long)iVar1 * 4 + 0x13c),iVar1);
+          if (iVar1 != 0) {
+            FUN_00105c10(2,2,0x859);
+            FUN_00105c10(3,iVar1,iVar2);
+          }
+          StartFuncCmdSnd(param_1,param_2,param_3);
+          return;
+        }
+        uVar4 = 0x833;
+      }
+      else {
+        if (iVar1 == 0xffff) {
+          iVar1 = GetLunFromMediaInfo(param_3,pOVar7);
+          if (iVar1 < 0) {
+            return;
+          }
+          ReqForcedMscEvtSnd(param_3);
+          return;
+        }
+        uVar4 = 0x86f;
+      }
+      FUN_00105c10(2,2,uVar4);
+      uVar6 = 0;
+      uVar4 = 3;
+      goto LAB_0010a40c;
+    }
+    uVar6 = 0x827;
+  }
+  iVar1 = 2;
+  uVar4 = 2;
+LAB_0010a40c:
+  FUN_00105c10(uVar4,iVar1,uVar6);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+0010a3c8  stp x29,x30,[sp, #-0x50]!
+0010a3cc  mov x29,sp
+0010a3d0  stp x19,x20,[sp, #0x10]
+0010a3d4  mov x19,x2
+0010a3d8  mov w2,#0x81a
+0010a3dc  stp x21,x22,[sp, #0x20]
+0010a3e0  mov x22,x0
+0010a3e4  mov w0,#0x7
+0010a3e8  stp x23,x24,[sp, #0x30]
+0010a3ec  mov w23,w1
+0010a3f0  mov w1,#0xb
+0010a3f4  str x25,[sp, #0x40]
+0010a3f8  bl 0x00105c10
+0010a3fc  cbnz x19,0x0010a424
+0010a400  mov w2,#0x81e
+0010a404  mov w1,#0x2
+0010a408  mov w0,w1
+0010a40c  ldp x19,x20,[sp, #0x10]
+0010a410  ldp x21,x22,[sp, #0x20]
+0010a414  ldp x23,x24,[sp, #0x30]
+0010a418  ldr x25,[sp, #0x40]
+0010a41c  ldp x29,x30,[sp], #0x50
+0010a420  b 0x00105c10
+0010a424  ldr x20,[x19, #0x508]
+0010a428  cbnz x20,0x0010a434
+0010a42c  mov w2,#0x827
+0010a430  b 0x0010a404
+0010a434  mov x1,x20
+0010a438  mov x0,x19
+0010a43c  bl 0x001053c0
+0010a440  mov w21,w0
+0010a444  cbnz w0,0x0010a53c
+0010a448  mov x1,x20
+0010a44c  mov x0,x19
+0010a450  bl 0x001054e0
+0010a454  mov w21,w0
+0010a458  tbz w0,#0x1f,0x0010a47c
+0010a45c  mov w2,#0x833
+0010a460  mov w1,#0x2
+0010a464  mov w0,w1
+0010a468  bl 0x00105c10
+0010a46c  mov w1,w21
+0010a470  mov w2,#0x0
+0010a474  mov w0,#0x3
+0010a478  b 0x0010a40c
+0010a47c  add x24,x19,w0, SXTW  #0x2
+0010a480  mov w25,#0x1
+0010a484  mov x0,x20
+0010a488  mov w2,#0x7
+0010a48c  mov w1,#0x1000
+0010a490  str w25,[x24, #0x60]
+0010a494  bl 0x00105640
+0010a498  cbz x0,0x0010a524
+0010a49c  bl 0x001052c0
+0010a4a0  cmp w0,#0x0
+0010a4a4  mov w0,#0x2
+0010a4a8  csel w25,w25,w0,eq
+0010a4ac  str w25,[x24, #0x13c]
+0010a4b0  mov x1,x20
+0010a4b4  mov x0,x19
+0010a4b8  bl 0x00105850
+0010a4bc  mov w20,w0
+0010a4c0  tbnz w0,#0x1f,0x0010a57c
+0010a4c4  ldr w2,[x24, #0x13c]
+0010a4c8  mov w3,w21
+0010a4cc  mov w1,w0
+0010a4d0  mov x0,x19
+0010a4d4  bl 0x00105540
+0010a4d8  mov w21,w0
+0010a4dc  cbz w0,0x0010a500
+0010a4e0  mov w1,#0x2
+0010a4e4  mov w2,#0x859
+0010a4e8  mov w0,w1
+0010a4ec  bl 0x00105c10
+0010a4f0  mov w2,w20
+0010a4f4  mov w1,w21
+0010a4f8  mov w0,#0x3
+0010a4fc  bl 0x00105c10
+0010a500  mov x2,x19
+0010a504  mov w1,w23
+0010a508  mov x0,x22
+0010a50c  ldp x19,x20,[sp, #0x10]
+0010a510  ldp x21,x22,[sp, #0x20]
+0010a514  ldp x23,x24,[sp, #0x30]
+0010a518  ldr x25,[sp, #0x40]
+0010a51c  ldp x29,x30,[sp], #0x50
+0010a520  b 0x00105900
+0010a524  mov w1,#0x2
+0010a528  str w1,[x24, #0x13c]
+0010a52c  mov w0,w1
+0010a530  mov w2,#0x84b
+0010a534  bl 0x00105c10
+0010a538  b 0x0010a4b0
+0010a53c  mov w0,#0xffff
+0010a540  cmp w21,w0
+0010a544  b.ne 0x0010a574
+0010a548  mov x1,x20
+0010a54c  mov x0,x19
+0010a550  bl 0x00105850
+0010a554  tbnz w0,#0x1f,0x0010a57c
+0010a558  mov x0,x19
+0010a55c  ldp x19,x20,[sp, #0x10]
+0010a560  ldp x21,x22,[sp, #0x20]
+0010a564  ldp x23,x24,[sp, #0x30]
+0010a568  ldr x25,[sp, #0x40]
+0010a56c  ldp x29,x30,[sp], #0x50
+0010a570  b 0x001059b0
+0010a574  mov w2,#0x86f
+0010a578  b 0x0010a460
+0010a57c  ldp x19,x20,[sp, #0x10]
+0010a580  ldp x21,x22,[sp, #0x20]
+0010a584  ldp x23,x24,[sp, #0x30]
+0010a588  ldr x25,[sp, #0x40]
+0010a58c  ldp x29,x30,[sp], #0x50
+0010a590  ret
+
+CALLS:
+0010a3f8 -> 00105c10  FUN_00105c10
+0010a420 -> 00105c10  FUN_00105c10
+0010a43c -> 001053c0  ParseMediaInfo
+0010a450 -> 001054e0  GetPinFromObjMsg
+0010a468 -> 00105c10  FUN_00105c10
+0010a494 -> 00105640  GetParam
+0010a49c -> 001052c0  GetValue
+0010a4b8 -> 00105850  GetLunFromMediaInfo
+0010a4d4 -> 00105540  MassStorageChangeMedia
+0010a4ec -> 00105c10  FUN_00105c10
+0010a4fc -> 00105c10  FUN_00105c10
+0010a520 -> 00105900  StartFuncCmdSnd
+0010a534 -> 00105c10  FUN_00105c10
+0010a550 -> 00105850  GetLunFromMediaInfo
+0010a570 -> 001059b0  ReqForcedMscEvtSnd
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010a3c8
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ce20 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010dc74 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 001075c4
+--------------------------------------------------
+NAME: jobMediaUnmountEvt
+ENTRY: 001075c4
+BODY: [[001075c4, 001076ef]]
+SIGNATURE: undefined jobMediaUnmountEvt(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobMediaUnmountEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobMediaUnmountEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined8 uVar4;
+  ObjMsg *pOVar5;
+  
+  FUN_00105c10(7,0xc,0x88c);
+  if (param_3 == (void *)0x0) {
+    iVar1 = 0x890;
+  }
+  else {
+    pOVar5 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar5 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar5);
+      if (iVar1 == 0) {
+        iVar1 = GetPinFromObjMsg(param_3,pOVar5);
+        if (iVar1 < 0) {
+          uVar4 = 0x8a5;
+          goto LAB_00107644;
+        }
+        *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x60) = 0;
+        *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x13c) = 2;
+        iVar2 = GetLunFromMediaInfo(param_3,pOVar5);
+        if (iVar2 < 0) {
+          FUN_00105c10(2,2,0x8bf);
+          iVar3 = iVar2;
+        }
+        else {
+          iVar3 = MassStorageChangeMedia(param_3,iVar2,2,iVar1);
+          if (iVar3 == 0) {
+            return;
+          }
+          FUN_00105c10(2,2,0x8ba);
+          iVar1 = iVar2;
+        }
+      }
+      else {
+        uVar4 = 0x8c4;
+LAB_00107644:
+        FUN_00105c10(2,2,uVar4);
+        iVar3 = iVar1;
+        iVar1 = 0;
+      }
+      uVar4 = 3;
+      goto LAB_001075f8;
+    }
+    iVar1 = 0x899;
+  }
+  iVar3 = 2;
+  uVar4 = 2;
+LAB_001075f8:
+  FUN_00105c10(uVar4,iVar3,iVar1);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+001075c4  stp x29,x30,[sp, #-0x30]!
+001075c8  mov w1,#0xc
+001075cc  mov w0,#0x7
+001075d0  mov x29,sp
+001075d4  stp x19,x20,[sp, #0x10]
+001075d8  mov x19,x2
+001075dc  mov w2,#0x88c
+001075e0  stp x21,x22,[sp, #0x20]
+001075e4  bl 0x00105c10
+001075e8  cbnz x19,0x00107608
+001075ec  mov w2,#0x890
+001075f0  mov w1,#0x2
+001075f4  mov w0,w1
+001075f8  ldp x19,x20,[sp, #0x10]
+001075fc  ldp x21,x22,[sp, #0x20]
+00107600  ldp x29,x30,[sp], #0x30
+00107604  b 0x00105c10
+00107608  ldr x21,[x19, #0x508]
+0010760c  cbnz x21,0x00107618
+00107610  mov w2,#0x899
+00107614  b 0x001075f0
+00107618  mov x1,x21
+0010761c  mov x0,x19
+00107620  bl 0x001053c0
+00107624  mov w20,w0
+00107628  cbnz w0,0x001076d8
+0010762c  mov x1,x21
+00107630  mov x0,x19
+00107634  bl 0x001054e0
+00107638  mov w20,w0
+0010763c  tbz w0,#0x1f,0x0010765c
+00107640  mov w2,#0x8a5
+00107644  mov w1,#0x2
+00107648  mov w0,w1
+0010764c  bl 0x00105c10
+00107650  mov w1,w20
+00107654  mov w2,#0x0
+00107658  b 0x001076b4
+0010765c  add x0,x19,w0, SXTW  #0x2
+00107660  mov w22,#0x2
+00107664  mov x1,x21
+00107668  str wzr,[x0, #0x60]
+0010766c  str w22,[x0, #0x13c]
+00107670  mov x0,x19
+00107674  bl 0x00105850
+00107678  mov w21,w0
+0010767c  tbnz w0,#0x1f,0x001076bc
+00107680  mov w1,w0
+00107684  mov w3,w20
+00107688  mov x0,x19
+0010768c  mov w2,w22
+00107690  bl 0x00105540
+00107694  mov w19,w0
+00107698  cbz w0,0x001076e0
+0010769c  mov w1,w22
+001076a0  mov w2,#0x8ba
+001076a4  mov w0,w22
+001076a8  bl 0x00105c10
+001076ac  mov w2,w21
+001076b0  mov w1,w19
+001076b4  mov w0,#0x3
+001076b8  b 0x001075f8
+001076bc  mov w1,w22
+001076c0  mov w2,#0x8bf
+001076c4  mov w0,w22
+001076c8  bl 0x00105c10
+001076cc  mov w2,w20
+001076d0  mov w1,w21
+001076d4  b 0x001076b4
+001076d8  mov w2,#0x8c4
+001076dc  b 0x00107644
+001076e0  ldp x19,x20,[sp, #0x10]
+001076e4  ldp x21,x22,[sp, #0x20]
+001076e8  ldp x29,x30,[sp], #0x30
+001076ec  ret
+
+CALLS:
+001075e4 -> 00105c10  FUN_00105c10
+00107604 -> 00105c10  FUN_00105c10
+00107620 -> 001053c0  ParseMediaInfo
+00107634 -> 001054e0  GetPinFromObjMsg
+0010764c -> 00105c10  FUN_00105c10
+00107674 -> 00105850  GetLunFromMediaInfo
+00107690 -> 00105540  MassStorageChangeMedia
+001076a8 -> 00105c10  FUN_00105c10
+001076c8 -> 00105c10  FUN_00105c10
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 001075c4
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ccc8 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d588 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 00109d38
+--------------------------------------------------
+NAME: jobFileSystemMountEvt
+ENTRY: 00109d38
+BODY: [[00109d38, 00109e17]]
+SIGNATURE: undefined jobFileSystemMountEvt(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobFileSystemMountEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobFileSystemMountEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ObjMsg *pOVar4;
+  
+  pOVar4 = *(ObjMsg **)((long)param_3 + 0x508);
+  FUN_00105c10(7,0xd,0x8e0);
+  if (pOVar4 == (ObjMsg *)0x0) {
+    iVar1 = 2;
+    uVar2 = 2;
+    uVar3 = 0x8e4;
+  }
+  else {
+    iVar1 = ParseMediaInfo(param_3,pOVar4);
+    if (iVar1 == 0) {
+      iVar1 = GetPinFromObjMsg(param_3,pOVar4);
+      if (-1 < iVar1) {
+        *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x80) = 1;
+        MediaUnmountCmdSnd(param_3,iVar1);
+        StartFuncCmdSnd(param_1,param_2,param_3);
+        return;
+      }
+      uVar2 = 0x8ef;
+    }
+    else {
+      uVar2 = 0x8ff;
+    }
+    FUN_00105c10(2,2,uVar2);
+    uVar3 = 0;
+    uVar2 = 3;
+  }
+  FUN_00105c10(uVar2,iVar1,uVar3);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+00109d38  stp x29,x30,[sp, #-0x40]!
+00109d3c  mov x29,sp
+00109d40  str x23,[sp, #0x30]
+00109d44  ldr x23,[x2, #0x508]
+00109d48  stp x19,x20,[sp, #0x10]
+00109d4c  mov x19,x2
+00109d50  mov w2,#0x8e0
+00109d54  stp x21,x22,[sp, #0x20]
+00109d58  mov x21,x0
+00109d5c  mov w22,w1
+00109d60  mov w0,#0x7
+00109d64  mov w1,#0xd
+00109d68  bl 0x00105c10
+00109d6c  cbnz x23,0x00109d90
+00109d70  mov w1,#0x2
+00109d74  mov w0,w1
+00109d78  mov w2,#0x8e4
+00109d7c  ldp x19,x20,[sp, #0x10]
+00109d80  ldp x21,x22,[sp, #0x20]
+00109d84  ldr x23,[sp, #0x30]
+00109d88  ldp x29,x30,[sp], #0x40
+00109d8c  b 0x00105c10
+00109d90  mov x1,x23
+00109d94  mov x0,x19
+00109d98  bl 0x001053c0
+00109d9c  mov w20,w0
+00109da0  cbnz w0,0x00109e10
+00109da4  mov x1,x23
+00109da8  mov x0,x19
+00109dac  bl 0x001054e0
+00109db0  mov w20,w0
+00109db4  tbz w0,#0x1f,0x00109dd8
+00109db8  mov w2,#0x8ef
+00109dbc  mov w1,#0x2
+00109dc0  mov w0,w1
+00109dc4  bl 0x00105c10
+00109dc8  mov w1,w20
+00109dcc  mov w2,#0x0
+00109dd0  mov w0,#0x3
+00109dd4  b 0x00109d7c
+00109dd8  add x0,x19,w20, SXTW  #0x2
+00109ddc  mov w1,#0x1
+00109de0  str w1,[x0, #0x80]
+00109de4  mov w1,w20
+00109de8  mov x0,x19
+00109dec  bl 0x001055e0
+00109df0  mov x2,x19
+00109df4  mov w1,w22
+00109df8  mov x0,x21
+00109dfc  ldp x19,x20,[sp, #0x10]
+00109e00  ldp x21,x22,[sp, #0x20]
+00109e04  ldr x23,[sp, #0x30]
+00109e08  ldp x29,x30,[sp], #0x40
+00109e0c  b 0x00105900
+00109e10  mov w2,#0x8ff
+00109e14  b 0x00109dbc
+
+CALLS:
+00109d68 -> 00105c10  FUN_00105c10
+00109d8c -> 00105c10  FUN_00105c10
+00109d98 -> 001053c0  ParseMediaInfo
+00109dac -> 001054e0  GetPinFromObjMsg
+00109dc4 -> 00105c10  FUN_00105c10
+00109dec -> 001055e0  MediaUnmountCmdSnd
+00109e0c -> 00105900  StartFuncCmdSnd
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00109d38
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cde0 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010dae4 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 0010746c
+--------------------------------------------------
+NAME: jobFileSystemUnmountEvt
+ENTRY: 0010746c
+BODY: [[0010746c, 00107527]]
+SIGNATURE: undefined jobFileSystemUnmountEvt(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobFileSystemUnmountEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobFileSystemUnmountEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ObjMsg *pOVar4;
+  
+  FUN_00105c10(7,0xe,0x91b);
+  if (param_3 == (void *)0x0) {
+    uVar3 = 0x91f;
+  }
+  else {
+    pOVar4 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar4 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar4);
+      if (iVar1 == 0) {
+        iVar1 = GetPinFromObjMsg(param_3,pOVar4);
+        if (-1 < iVar1) {
+          *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x80) = 0;
+          return;
+        }
+        uVar2 = 0x933;
+      }
+      else {
+        uVar2 = 0x93d;
+      }
+      FUN_00105c10(2,2,uVar2);
+      uVar3 = 0;
+      uVar2 = 3;
+      goto LAB_001074a0;
+    }
+    uVar3 = 0x928;
+  }
+  iVar1 = 2;
+  uVar2 = 2;
+LAB_001074a0:
+  FUN_00105c10(uVar2,iVar1,uVar3);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+0010746c  stp x29,x30,[sp, #-0x30]!
+00107470  mov w1,#0xe
+00107474  mov w0,#0x7
+00107478  mov x29,sp
+0010747c  stp x19,x20,[sp, #0x10]
+00107480  mov x20,x2
+00107484  mov w2,#0x91b
+00107488  str x21,[sp, #0x20]
+0010748c  bl 0x00105c10
+00107490  cbnz x20,0x001074b0
+00107494  mov w2,#0x91f
+00107498  mov w1,#0x2
+0010749c  mov w0,w1
+001074a0  ldp x19,x20,[sp, #0x10]
+001074a4  ldr x21,[sp, #0x20]
+001074a8  ldp x29,x30,[sp], #0x30
+001074ac  b 0x00105c10
+001074b0  ldr x21,[x20, #0x508]
+001074b4  cbnz x21,0x001074c0
+001074b8  mov w2,#0x928
+001074bc  b 0x00107498
+001074c0  mov x1,x21
+001074c4  mov x0,x20
+001074c8  bl 0x001053c0
+001074cc  mov w19,w0
+001074d0  cbnz w0,0x00107520
+001074d4  mov x1,x21
+001074d8  mov x0,x20
+001074dc  bl 0x001054e0
+001074e0  mov w19,w0
+001074e4  tbz w0,#0x1f,0x00107508
+001074e8  mov w2,#0x933
+001074ec  mov w1,#0x2
+001074f0  mov w0,w1
+001074f4  bl 0x00105c10
+001074f8  mov w1,w19
+001074fc  mov w2,#0x0
+00107500  mov w0,#0x3
+00107504  b 0x001074a0
+00107508  add x19,x20,w19, SXTW  #0x2
+0010750c  ldr x21,[sp, #0x20]
+00107510  str wzr,[x19, #0x80]
+00107514  ldp x19,x20,[sp, #0x10]
+00107518  ldp x29,x30,[sp], #0x30
+0010751c  ret
+00107520  mov w2,#0x93d
+00107524  b 0x001074ec
+
+CALLS:
+0010748c -> 00105c10  FUN_00105c10
+001074ac -> 00105c10  FUN_00105c10
+001074c8 -> 001053c0  ParseMediaInfo
+001074dc -> 001054e0  GetPinFromObjMsg
+001074f4 -> 00105c10  FUN_00105c10
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010746c
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ccb8 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d528 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 0010a594
+--------------------------------------------------
+NAME: jobInsertMediaEvt
+ENTRY: 0010a594
+BODY: [[0010a594, 0010a6bf]]
+SIGNATURE: undefined jobInsertMediaEvt(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobInsertMediaEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobInsertMediaEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ObjMsg *pOVar4;
+  
+  FUN_00105c10(7,0xf,0x959);
+  if (param_3 == (void *)0x0) {
+    uVar3 = 0x95d;
+  }
+  else {
+    pOVar4 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar4 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar4);
+      if (iVar1 == 0) {
+        iVar1 = GetPinFromObjMsg(param_3,pOVar4);
+        if (-1 < iVar1) {
+          *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0xa0) = 1;
+          *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0xc0) = 0;
+          StartFuncCmdSnd(param_1,param_2,param_3);
+          return;
+        }
+        uVar2 = 0x972;
+      }
+      else {
+        if (iVar1 == 0xffff) {
+          iVar1 = GetLunFromMediaInfo(param_3,pOVar4);
+          if (iVar1 < 0) {
+            return;
+          }
+          ReqForcedMscEvtSnd(param_3);
+          return;
+        }
+        uVar2 = 0x99a;
+      }
+      FUN_00105c10(2,2,uVar2);
+      uVar3 = 0;
+      uVar2 = 3;
+      goto LAB_0010a5d4;
+    }
+    uVar3 = 0x966;
+  }
+  iVar1 = 2;
+  uVar2 = 2;
+LAB_0010a5d4:
+  FUN_00105c10(uVar2,iVar1,uVar3);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+0010a594  stp x29,x30,[sp, #-0x40]!
+0010a598  mov x29,sp
+0010a59c  stp x19,x20,[sp, #0x10]
+0010a5a0  mov x19,x2
+0010a5a4  mov w2,#0x959
+0010a5a8  stp x21,x22,[sp, #0x20]
+0010a5ac  mov x22,x0
+0010a5b0  mov w0,#0x7
+0010a5b4  str x23,[sp, #0x30]
+0010a5b8  mov w23,w1
+0010a5bc  mov w1,#0xf
+0010a5c0  bl 0x00105c10
+0010a5c4  cbnz x19,0x0010a5e8
+0010a5c8  mov w2,#0x95d
+0010a5cc  mov w1,#0x2
+0010a5d0  mov w0,w1
+0010a5d4  ldp x19,x20,[sp, #0x10]
+0010a5d8  ldp x21,x22,[sp, #0x20]
+0010a5dc  ldr x23,[sp, #0x30]
+0010a5e0  ldp x29,x30,[sp], #0x40
+0010a5e4  b 0x00105c10
+0010a5e8  ldr x21,[x19, #0x508]
+0010a5ec  cbnz x21,0x0010a5f8
+0010a5f0  mov w2,#0x966
+0010a5f4  b 0x0010a5cc
+0010a5f8  mov x1,x21
+0010a5fc  mov x0,x19
+0010a600  bl 0x001053c0
+0010a604  mov w20,w0
+0010a608  cbnz w0,0x0010a670
+0010a60c  mov x1,x21
+0010a610  mov x0,x19
+0010a614  bl 0x001054e0
+0010a618  mov w20,w0
+0010a61c  tbz w0,#0x1f,0x0010a640
+0010a620  mov w2,#0x972
+0010a624  mov w1,#0x2
+0010a628  mov w0,w1
+0010a62c  bl 0x00105c10
+0010a630  mov w1,w20
+0010a634  mov w2,#0x0
+0010a638  mov w0,#0x3
+0010a63c  b 0x0010a5d4
+0010a640  add x20,x19,w0, SXTW  #0x2
+0010a644  mov w0,#0x1
+0010a648  mov x2,x19
+0010a64c  mov w1,w23
+0010a650  str w0,[x20, #0xa0]
+0010a654  mov x0,x22
+0010a658  str wzr,[x20, #0xc0]
+0010a65c  ldp x19,x20,[sp, #0x10]
+0010a660  ldp x21,x22,[sp, #0x20]
+0010a664  ldr x23,[sp, #0x30]
+0010a668  ldp x29,x30,[sp], #0x40
+0010a66c  b 0x00105900
+0010a670  mov w0,#0xffff
+0010a674  cmp w20,w0
+0010a678  b.ne 0x0010a6a4
+0010a67c  mov x1,x21
+0010a680  mov x0,x19
+0010a684  bl 0x00105850
+0010a688  tbnz w0,#0x1f,0x0010a6ac
+0010a68c  mov x0,x19
+0010a690  ldp x19,x20,[sp, #0x10]
+0010a694  ldp x21,x22,[sp, #0x20]
+0010a698  ldr x23,[sp, #0x30]
+0010a69c  ldp x29,x30,[sp], #0x40
+0010a6a0  b 0x001059b0
+0010a6a4  mov w2,#0x99a
+0010a6a8  b 0x0010a624
+0010a6ac  ldp x19,x20,[sp, #0x10]
+0010a6b0  ldp x21,x22,[sp, #0x20]
+0010a6b4  ldr x23,[sp, #0x30]
+0010a6b8  ldp x29,x30,[sp], #0x40
+0010a6bc  ret
+
+CALLS:
+0010a5c0 -> 00105c10  FUN_00105c10
+0010a5e4 -> 00105c10  FUN_00105c10
+0010a600 -> 001053c0  ParseMediaInfo
+0010a614 -> 001054e0  GetPinFromObjMsg
+0010a62c -> 00105c10  FUN_00105c10
+0010a66c -> 00105900  StartFuncCmdSnd
+0010a684 -> 00105850  GetLunFromMediaInfo
+0010a6a0 -> 001059b0  ReqForcedMscEvtSnd
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010a594
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ce28 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010dcd8 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 001094f4
+--------------------------------------------------
+NAME: jobStartFuncCmp_Err
+ENTRY: 001094f4
+BODY: [[001094f4, 001095cf] [00109600, 0010960f]]
+SIGNATURE: undefined jobStartFuncCmp_Err(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobStartFuncCmp_Err(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStartFuncCmp_Err(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  ObjMsg *this;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,3,0x65b);
+  this = operator_new(0x10);
+                    /* try { // try from 00109540 to 00109543 has its CatchHandler @ 001095d0 */
+  MWF::ObjMsg::ObjMsg(this,0x3a00,0x1006);
+  iVar1 = (int)aPStack_18;
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109560 to 00109563 has its CatchHandler @ 001095e8 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109584 to 00109587 has its CatchHandler @ 001095fc */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1000);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,this,0x1006);
+  MWF::ObjMsg::~ObjMsg(this);
+  operator_delete(this,0x10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+INSTRUCTIONS:
+001094f4  stp x29,x30,[sp, #-0x50]!
+001094f8  mov x29,sp
+001094fc  stp x21,x22,[sp, #0x20]
+00109500  adrp x21,0x11f000
+00109504  mov x22,x2
+00109508  ldr x0,[x21, #0xf88]
+0010950c  mov w2,#0x65b
+00109510  stp x19,x20,[sp, #0x10]
+00109514  ldr x1,[x0]
+00109518  str x1,[sp, #0x48]
+0010951c  mov x1,#0x0
+00109520  mov w1,#0x3
+00109524  mov w0,#0x7
+00109528  bl 0x00105c10
+0010952c  mov x0,#0x10
+00109530  bl 0x00105650
+00109534  mov w2,#0x1006
+00109538  mov x20,x0
+0010953c  mov w1,#0x3a00
+00109540  bl 0x00105330
+00109544  add x19,sp,#0x38
+00109548  mov w1,#0x1
+0010954c  mov x0,x19
+00109550  bl 0x00105430
+00109554  mov x2,x19
+00109558  mov x0,x20
+0010955c  mov w1,#0x1001
+00109560  bl 0x001059a0
+00109564  mov x0,x19
+00109568  bl 0x001053d0
+0010956c  mov x0,x19
+00109570  mov w1,#0x1
+00109574  bl 0x00105430
+00109578  mov x2,x19
+0010957c  mov x0,x20
+00109580  mov w1,#0x1000
+00109584  bl 0x001059a0
+00109588  mov x0,x19
+0010958c  bl 0x001053d0
+00109590  mov x1,x20
+00109594  mov w2,#0x1006
+00109598  mov x0,x22
+0010959c  bl 0x00105730
+001095a0  mov x0,x20
+001095a4  bl 0x00105810
+001095a8  mov x0,x20
+001095ac  mov x1,#0x10
+001095b0  bl 0x00105680
+001095b4  ldr x19,[x21, #0xf88]
+001095b8  ldr x0,[sp, #0x48]
+001095bc  ldr x1,[x19]
+001095c0  subs x0,x0,x1
+001095c4  mov x1,#0x0
+001095c8  b.eq 0x00109600
+001095cc  bl 0x001053b0
+00109600  ldp x19,x20,[sp, #0x10]
+00109604  ldp x21,x22,[sp, #0x20]
+00109608  ldp x29,x30,[sp], #0x50
+0010960c  ret
+
+CALLS:
+00109528 -> 00105c10  FUN_00105c10
+00109530 -> 00105650  operator.new
+00109540 -> 00105330  ObjMsg
+00109550 -> 00105430  ParamStd_Template
+00109560 -> 001059a0  AddParam
+00109568 -> 001053d0  ~ParamStd_Template
+00109574 -> 00105430  ParamStd_Template
+00109584 -> 001059a0  AddParam
+0010958c -> 001053d0  ~ParamStd_Template
+0010959c -> 00105730  SndMsgToUpperSync
+001095a4 -> 00105810  ~ObjMsg
+001095b0 -> 00105680  operator.delete
+001095cc -> 001053b0  __stack_chk_fail
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 001094f4
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cda0 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d970 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e268 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e271 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e27b TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e286 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 7
+
+--------------------------------------------------
+TARGET ADDRESS: 00109610
+--------------------------------------------------
+NAME: jobStopFuncCmp_Err
+ENTRY: 00109610
+BODY: [[00109610, 001096eb] [0010971c, 0010972b]]
+SIGNATURE: undefined jobStopFuncCmp_Err(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobStopFuncCmp_Err(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStopFuncCmp_Err(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  ObjMsg *this;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,6,0x706);
+  this = operator_new(0x10);
+                    /* try { // try from 0010965c to 0010965f has its CatchHandler @ 001096ec */
+  MWF::ObjMsg::ObjMsg(this,0x3a00,0x1008);
+  iVar1 = (int)aPStack_18;
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 0010967c to 0010967f has its CatchHandler @ 00109704 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 001096a0 to 001096a3 has its CatchHandler @ 00109718 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1000);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,this,0x1008);
+  MWF::ObjMsg::~ObjMsg(this);
+  operator_delete(this,0x10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+INSTRUCTIONS:
+00109610  stp x29,x30,[sp, #-0x50]!
+00109614  mov x29,sp
+00109618  stp x21,x22,[sp, #0x20]
+0010961c  adrp x21,0x11f000
+00109620  mov x22,x2
+00109624  ldr x0,[x21, #0xf88]
+00109628  mov w2,#0x706
+0010962c  stp x19,x20,[sp, #0x10]
+00109630  ldr x1,[x0]
+00109634  str x1,[sp, #0x48]
+00109638  mov x1,#0x0
+0010963c  mov w1,#0x6
+00109640  mov w0,#0x7
+00109644  bl 0x00105c10
+00109648  mov x0,#0x10
+0010964c  bl 0x00105650
+00109650  mov w2,#0x1008
+00109654  mov x20,x0
+00109658  mov w1,#0x3a00
+0010965c  bl 0x00105330
+00109660  add x19,sp,#0x38
+00109664  mov w1,#0x1
+00109668  mov x0,x19
+0010966c  bl 0x00105430
+00109670  mov x2,x19
+00109674  mov x0,x20
+00109678  mov w1,#0x1001
+0010967c  bl 0x001059a0
+00109680  mov x0,x19
+00109684  bl 0x001053d0
+00109688  mov x0,x19
+0010968c  mov w1,#0x1
+00109690  bl 0x00105430
+00109694  mov x2,x19
+00109698  mov x0,x20
+0010969c  mov w1,#0x1000
+001096a0  bl 0x001059a0
+001096a4  mov x0,x19
+001096a8  bl 0x001053d0
+001096ac  mov x1,x20
+001096b0  mov w2,#0x1008
+001096b4  mov x0,x22
+001096b8  bl 0x00105730
+001096bc  mov x0,x20
+001096c0  bl 0x00105810
+001096c4  mov x0,x20
+001096c8  mov x1,#0x10
+001096cc  bl 0x00105680
+001096d0  ldr x19,[x21, #0xf88]
+001096d4  ldr x0,[sp, #0x48]
+001096d8  ldr x1,[x19]
+001096dc  subs x0,x0,x1
+001096e0  mov x1,#0x0
+001096e4  b.eq 0x0010971c
+001096e8  bl 0x001053b0
+0010971c  ldp x19,x20,[sp, #0x10]
+00109720  ldp x21,x22,[sp, #0x20]
+00109724  ldp x29,x30,[sp], #0x50
+00109728  ret
+
+CALLS:
+00109644 -> 00105c10  FUN_00105c10
+0010964c -> 00105650  operator.new
+0010965c -> 00105330  ObjMsg
+0010966c -> 00105430  ParamStd_Template
+0010967c -> 001059a0  AddParam
+00109684 -> 001053d0  ~ParamStd_Template
+00109690 -> 00105430  ParamStd_Template
+001096a0 -> 001059a0  AddParam
+001096a8 -> 001053d0  ~ParamStd_Template
+001096b8 -> 00105730  SndMsgToUpperSync
+001096c0 -> 00105810  ~ObjMsg
+001096cc -> 00105680  operator.delete
+001096e8 -> 001053b0  __stack_chk_fail
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00109610
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cda8 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d9a0 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e28e TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e297 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e2a1 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e2ac TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 7
+
+--------------------------------------------------
+TARGET ADDRESS: 00107e1c
+--------------------------------------------------
+NAME: GuardStartFuncConnect
+ENTRY: 00107e1c
+BODY: [[00107e1c, 00107e83]]
+SIGNATURE: undefined GuardStartFuncConnect(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::GuardStartFuncConnect(UFW::Fsm*, int, void*) */
+
+bool MassStorageServer::GuardStartFuncConnect(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  
+  *(undefined4 *)((long)param_3 + 0xe0) = 0;
+  *(undefined4 *)((long)param_3 + 0x108) = 0;
+  iVar1 = DriveListMaking(param_3);
+  if (iVar1 != 0) {
+    FUN_00105c10(2,2,0x122c);
+    FUN_00105c10(3,iVar1,0);
+    *(undefined4 *)((long)param_3 + 0x104) = 1;
+  }
+  return iVar1 == 0;
+}
+
+
+
+INSTRUCTIONS:
+00107e1c  stp x29,x30,[sp, #-0x20]!
+00107e20  mov x0,x2
+00107e24  mov x29,sp
+00107e28  stp x19,x20,[sp, #0x10]
+00107e2c  mov x19,x2
+00107e30  str wzr,[x2, #0xe0]
+00107e34  str wzr,[x2, #0x108]
+00107e38  bl 0x001054f0
+00107e3c  cbz w0,0x00107e7c
+00107e40  mov w1,#0x2
+00107e44  mov w20,w0
+00107e48  mov w2,#0x122c
+00107e4c  mov w0,w1
+00107e50  bl 0x00105c10
+00107e54  mov w0,#0x3
+00107e58  mov w1,w20
+00107e5c  mov w2,#0x0
+00107e60  bl 0x00105c10
+00107e64  mov w0,#0x1
+00107e68  str w0,[x19, #0x104]
+00107e6c  mov w0,#0x0
+00107e70  ldp x19,x20,[sp, #0x10]
+00107e74  ldp x29,x30,[sp], #0x20
+00107e78  ret
+00107e7c  mov w0,#0x1
+00107e80  b 0x00107e70
+
+CALLS:
+00107e38 -> 001054f0  DriveListMaking
+00107e50 -> 00105c10  FUN_00105c10
+00107e60 -> 00105c10  FUN_00105c10
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00107e1c
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cd18 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d720 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 00108f2c
+--------------------------------------------------
+NAME: jobStartFuncCmd
+ENTRY: 00108f2c
+BODY: [[00108f2c, 0010931f] [0010934c, 0010936b]]
+SIGNATURE: undefined jobStartFuncCmd(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobStartFuncCmd(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStartFuncCmd(Fsm *param_1,int param_2,void *param_3)
+
+{
+  ushort uVar1;
+  bool bVar2;
+  char cVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  uint *puVar8;
+  ulong uVar9;
+  long lVar10;
+  ObjMsg *pOVar11;
+  ulong *puVar12;
+  ulong uVar13;
+  uint local_260;
+  uint local_25c;
+  ulong local_258;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_250 [16];
+  GetMediaInfo aGStack_240 [131];
+  char local_1bd;
+  ulong local_158;
+  uint local_150;
+  ulong local_148;
+  uint local_140;
+  char local_18 [8];
+  char local_10 [8];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  pOVar11 = *(ObjMsg **)((long)param_3 + 0x508);
+  builtin_strncpy(local_10,"\x01\x01\x01\x01\x01\x01\x01\x01",8);
+  FUN_00105c10(7,1,0x52d);
+  iVar4 = ParamCheck_START_FUNC_CMD(pOVar11);
+  if (iVar4 != 0) goto LAB_00109220;
+  if (*(int *)((long)param_3 + 0x468) == 1) {
+    uVar1 = *(ushort *)((long)param_3 + 0x58);
+    *(undefined4 *)((long)param_3 + 0x104) = 0;
+    iVar4 = *(int *)((long)param_3 + 0x46c);
+    local_260 = 0;
+    local_25c = 0;
+    local_258 = 0;
+    iVar5 = UsbSyncAllocPhysBuffer(uVar1,0x190800,&local_260,&local_258,&local_25c);
+    if (iVar5 != 0) goto LAB_00109220;
+    *(uint *)((long)param_3 + 0x4e0) = local_260;
+    local_158 = local_258;
+    local_150 = local_25c;
+    iVar5 = UsbSyncAllocPhysBuffer(uVar1,0x190800,&local_260,&local_258,&local_25c);
+    if (iVar5 != 0) goto LAB_00109220;
+    *(uint *)((long)param_3 + 0x4e4) = local_260;
+    local_148 = local_258;
+    local_140 = local_25c;
+    puVar12 = &local_158;
+    puVar8 = (uint *)((long)param_3 + 0x4e8);
+    for (iVar5 = 0; iVar5 < iVar4 + 1; iVar5 = iVar5 + 1) {
+      bVar2 = false;
+      while( true ) {
+        local_260 = 0;
+        local_25c = 0;
+        local_258 = 0;
+        iVar6 = UsbSyncAllocPhysBuffer(uVar1,0x190800,&local_260,&local_258,&local_25c);
+        if (iVar6 != 0) goto LAB_00109220;
+        if (bVar2) break;
+        bVar2 = true;
+        *puVar8 = local_260;
+        puVar12[9] = local_258;
+        *(uint *)(puVar12 + 10) = local_25c;
+      }
+      puVar8[4] = local_260;
+      puVar12[0xb] = local_258;
+      *(uint *)(puVar12 + 0xc) = local_25c;
+      puVar12 = puVar12 + 9;
+      puVar8 = puVar8 + 1;
+    }
+    uVar7 = usbgmscif_init(*(undefined4 *)((long)param_3 + 0x46c),(long)param_3 + 0x4a0,
+                           PTR_mstrgInOutCb_0011ffc0,&local_158);
+    if (uVar7 >> 0x10 != 0) {
+      FUN_00105c10(2,2,0x59d);
+      FUN_00105c10(3,*(undefined2 *)((long)param_3 + 0x46c),uVar7);
+    }
+    cVar3 = UFW::ModelType::isOmodel();
+    iVar4 = *(int *)((long)param_3 + 0x46c);
+    for (lVar10 = 0; (int)lVar10 <= iVar4; lVar10 = lVar10 + 1) {
+      local_18[lVar10 + 8] = cVar3;
+    }
+    uVar13 = 0;
+    while( true ) {
+      if (*(int *)((long)param_3 + 0x46c) < (int)uVar13) break;
+      puVar8 = (uint *)GetMediaInfoFromLun(param_3,(int)uVar13);
+      if (puVar8 == (uint *)0x0) {
+        FUN_00105c10(2,2,0x5dc);
+        uVar13 = uVar13 & 0xffffffff;
+        uVar9 = (ulong)*(uint *)((long)param_3 + 0x46c);
+        goto LAB_00109218;
+      }
+      if (((char)puVar8[2] == '\x01') && (puVar8[0xd] == 6)) {
+        uVar7 = Backup_read(0xdf0000,local_18);
+        local_18[uVar13 + 8] = 1 < uVar7 || local_18[0] != '\x01';
+      }
+      iVar4 = MSCMediaMgr::getMediaInfo(*puVar8,aGStack_240,*(uint *)((long)param_3 + 0x50));
+      if (iVar4 == 0) {
+        if (local_1bd == '\x01') {
+          cVar3 = doWriteProtect();
+          local_18[uVar13 + 8] = cVar3 != '\0';
+        }
+      }
+      else {
+        FUN_00105c10(2,2,0x5d5);
+        FUN_00105c10(3,iVar4,uVar13 & 0xffffffff);
+      }
+      uVar13 = uVar13 + 1;
+    }
+    uVar9 = usbgmscif_setReadOnly(local_10);
+    uVar13 = uVar9 & 0xffffffff;
+    if ((uint)uVar9 >> 0x10 == 0) goto LAB_00109220;
+    FUN_00105c10(2,2,0x5ea);
+    uVar9 = uVar13;
+  }
+  else {
+    FUN_00105c10(2,2,0x5ef);
+    uVar13 = (ulong)*(ushort *)((long)param_3 + 0x468);
+    uVar9 = 0;
+  }
+LAB_00109218:
+  FUN_00105c10(3,uVar13,uVar9);
+LAB_00109220:
+  if (*(int *)((long)param_3 + 0x468) != 1) {
+    pOVar11 = operator_new(0x10);
+                    /* try { // try from 00109240 to 00109243 has its CatchHandler @ 00109320 */
+    MWF::ObjMsg::ObjMsg(pOVar11,0x3a00,0x1006);
+    iVar4 = (int)aPStack_250;
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar4);
+                    /* try { // try from 001092b0 to 001092b3 has its CatchHandler @ 00109338 */
+    MWF::ObjMsg::AddParam((uint)pOVar11,(Param *)0x1001);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_250);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar4);
+                    /* try { // try from 001092d4 to 001092d7 has its CatchHandler @ 00109348 */
+    MWF::ObjMsg::AddParam((uint)pOVar11,(Param *)0x1000);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_250);
+    SndMsgToUpperSync(param_3,pOVar11,0x1006);
+    MWF::ObjMsg::~ObjMsg(pOVar11);
+    operator_delete(pOVar11,0x10);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+INSTRUCTIONS:
+00108f2c  sub sp,sp,#0x2d0
+00108f30  stp x29,x30,[sp]
+00108f34  mov x29,sp
+00108f38  stp x21,x22,[sp, #0x20]
+00108f3c  adrp x22,0x11f000
+00108f40  ldr x0,[x22, #0xf88]
+00108f44  stp x19,x20,[sp, #0x10]
+00108f48  mov x19,x2
+00108f4c  ldr x1,[x0]
+00108f50  str x1,[sp, #0x2c8]
+00108f54  mov x1,#0x0
+00108f58  orr x0,xzr,#0x101010101010101
+00108f5c  ldr x20,[x2, #0x508]
+00108f60  mov w1,#0x1
+00108f64  mov w2,#0x52d
+00108f68  stp x23,x24,[sp, #0x30]
+00108f6c  stp x25,x26,[sp, #0x40]
+00108f70  stp x27,x28,[sp, #0x50]
+00108f74  str x0,[sp, #0x2c0]
+00108f78  mov w0,#0x7
+00108f7c  bl 0x00105c10
+00108f80  mov x0,x20
+00108f84  bl 0x001056b0
+00108f88  cbnz w0,0x00109220
+00108f8c  ldr w0,[x19, #0x468]
+00108f90  cmp w0,#0x1
+00108f94  b.ne 0x00109278
+00108f98  ldrh w25,[x19, #0x58]
+00108f9c  add x26,sp,#0x74
+00108fa0  str wzr,[x19, #0x104]
+00108fa4  add x27,sp,#0x78
+00108fa8  add x28,sp,#0x70
+00108fac  mov w1,#0x800
+00108fb0  ldr w24,[x19, #0x46c]
+00108fb4  mov x4,x26
+00108fb8  mov x3,x27
+00108fbc  mov x2,x28
+00108fc0  mov w0,w25
+00108fc4  movk w1,#0x19, LSL #16
+00108fc8  stp wzr,wzr,[sp, #0x70]
+00108fcc  str xzr,[sp, #0x78]
+00108fd0  bl 0x001056f0
+00108fd4  cbnz w0,0x00109220
+00108fd8  ldr w0,[sp, #0x70]
+00108fdc  mov w1,#0x800
+00108fe0  str w0,[x19, #0x4e0]
+00108fe4  mov x4,x26
+00108fe8  ldr x0,[sp, #0x78]
+00108fec  str x0,[sp, #0x178]
+00108ff0  ldr w0,[sp, #0x74]
+00108ff4  mov x3,x27
+00108ff8  mov x2,x28
+00108ffc  movk w1,#0x19, LSL #16
+00109000  str w0,[sp, #0x180]
+00109004  mov w0,w25
+00109008  bl 0x001056f0
+0010900c  cbnz w0,0x00109220
+00109010  ldr w0,[sp, #0x70]
+00109014  add x20,sp,#0x178
+00109018  str w0,[x19, #0x4e4]
+0010901c  mov w1,#0x800
+00109020  ldr x0,[sp, #0x78]
+00109024  add w24,w24,#0x1
+00109028  add x21,x19,#0x4e8
+0010902c  mov x6,x20
+00109030  str x0,[sp, #0x188]
+00109034  mov w23,#0x0
+00109038  ldr w0,[sp, #0x74]
+0010903c  movk w1,#0x19, LSL #16
+00109040  str w0,[sp, #0x190]
+00109044  cmp w23,w24
+00109048  b.ge 0x001090c4
+0010904c  mov w5,#0x0
+00109050  mov x4,x26
+00109054  mov x3,x27
+00109058  mov x2,x28
+0010905c  mov w0,w25
+00109060  str w5,[sp, #0x64]
+00109064  str x6,[sp, #0x68]
+00109068  stp wzr,wzr,[sp, #0x70]
+0010906c  str xzr,[sp, #0x78]
+00109070  bl 0x001056f0
+00109074  cbnz w0,0x00109220
+00109078  ldr w5,[sp, #0x64]
+0010907c  mov w1,#0x800
+00109080  ldp w3,w0,[sp, #0x70]
+00109084  movk w1,#0x19, LSL #16
+00109088  ldr x6,[sp, #0x68]
+0010908c  ldr x2,[sp, #0x78]
+00109090  cbnz w5,0x001090a8
+00109094  mov w5,#0x1
+00109098  str w3,[x21]
+0010909c  str x2,[x20, #0x48]
+001090a0  str w0,[x20, #0x50]
+001090a4  b 0x00109050
+001090a8  add w23,w23,#0x1
+001090ac  add x20,x20,#0x48
+001090b0  add x21,x21,#0x4
+001090b4  str w3,[x21, #0xc]
+001090b8  str x2,[x20, #0x10]
+001090bc  str w0,[x20, #0x18]
+001090c0  b 0x00109044
+001090c4  adrp x2,0x11f000
+001090c8  ldr w0,[x19, #0x46c]
+001090cc  mov x3,x6
+001090d0  add x1,x19,#0x4a0
+001090d4  ldr x2,[x2, #0xfc0]
+001090d8  bl 0x00105980
+001090dc  mov w20,w0
+001090e0  negs wzr,w0, LSR #0x10
+001090e4  b.eq 0x00109108
+001090e8  mov w1,#0x2
+001090ec  mov w2,#0x59d
+001090f0  mov w0,w1
+001090f4  bl 0x00105c10
+001090f8  ldrh w1,[x19, #0x46c]
+001090fc  mov w2,w20
+00109100  mov w0,#0x3
+00109104  bl 0x00105c10
+00109108  bl 0x00105720
+0010910c  and w0,w0,#0xff
+00109110  ldr w3,[x19, #0x46c]
+00109114  add x2,sp,#0x2c0
+00109118  mov x1,#0x0
+0010911c  cmp w3,w1
+00109120  b.lt 0x00109130
+00109124  strb w0,[x1, x2]
+00109128  add x1,x1,#0x1
+0010912c  b 0x0010911c
+00109130  add x24,sp,#0x2b8
+00109134  add x23,sp,#0x2c0
+00109138  add x25,sp,#0x90
+0010913c  mov x20,#0x0
+00109140  ldr w0,[x19, #0x46c]
+00109144  mov w26,w20
+00109148  cmp w0,w20
+0010914c  b.lt 0x00109248
+00109150  mov w1,w20
+00109154  mov x0,x19
+00109158  bl 0x00105630
+0010915c  mov x21,x0
+00109160  cbz x0,0x00109200
+00109164  ldrb w27,[x0, #0x8]
+00109168  cmp w27,#0x1
+0010916c  b.ne 0x001091a0
+00109170  ldr w0,[x0, #0x34]
+00109174  cmp w0,#0x6
+00109178  b.ne 0x001091a0
+0010917c  mov x1,x24
+00109180  mov w0,#0xdf0000
+00109184  bl 0x001056e0
+00109188  cmp w0,#0x1
+0010918c  b.hi 0x0010919c
+00109190  ldrb w0,[sp, #0x2b8]
+00109194  cmp w0,#0x1
+00109198  cset w27,ne
+0010919c  strb w27,[x20, x23]
+001091a0  ldr w0,[x21]
+001091a4  mov x1,x25
+001091a8  ldr w2,[x19, #0x50]
+001091ac  bl 0x001059f0
+001091b0  mov w21,w0
+001091b4  cbnz w0,0x001091dc
+001091b8  ldrb w0,[sp, #0x113]
+001091bc  cmp w0,#0x1
+001091c0  b.ne 0x001091d4
+001091c4  bl 0x00105310
+001091c8  tst w0,#0xff
+001091cc  cset w0,ne
+001091d0  strb w0,[x23, x20]
+001091d4  add x20,x20,#0x1
+001091d8  b 0x00109140
+001091dc  mov w1,#0x2
+001091e0  mov w2,#0x5d5
+001091e4  mov w0,w1
+001091e8  bl 0x00105c10
+001091ec  mov w2,w26
+001091f0  mov w1,w21
+001091f4  mov w0,#0x3
+001091f8  bl 0x00105c10
+001091fc  b 0x001091d4
+00109200  mov w1,#0x2
+00109204  mov w2,#0x5dc
+00109208  mov w0,w1
+0010920c  bl 0x00105c10
+00109210  ldr w2,[x19, #0x46c]
+00109214  mov w1,w20
+00109218  mov w0,#0x3
+0010921c  bl 0x00105c10
+00109220  ldr w0,[x19, #0x468]
+00109224  cmp w0,#0x1
+00109228  b.eq 0x00109304
+0010922c  mov x0,#0x10
+00109230  bl 0x00105650
+00109234  mov w2,#0x1006
+00109238  mov x21,x0
+0010923c  mov w1,#0x3a00
+00109240  bl 0x00105330
+00109244  b 0x00109294
+00109248  add x0,sp,#0x2c0
+0010924c  bl 0x00105570
+00109250  mov w20,w0
+00109254  negs wzr,w0, LSR #0x10
+00109258  b.eq 0x00109220
+0010925c  mov w1,#0x2
+00109260  mov w2,#0x5ea
+00109264  mov w0,w1
+00109268  bl 0x00105c10
+0010926c  mov w2,w20
+00109270  mov w1,w20
+00109274  b 0x00109218
+00109278  mov w1,#0x2
+0010927c  mov w2,#0x5ef
+00109280  mov w0,w1
+00109284  bl 0x00105c10
+00109288  ldrh w1,[x19, #0x468]
+0010928c  mov w2,#0x0
+00109290  b 0x00109218
+00109294  add x20,sp,#0x80
+00109298  mov w1,#0x1
+0010929c  mov x0,x20
+001092a0  bl 0x00105430
+001092a4  mov x2,x20
+001092a8  mov x0,x21
+001092ac  mov w1,#0x1001
+001092b0  bl 0x001059a0
+001092b4  mov x0,x20
+001092b8  bl 0x001053d0
+001092bc  mov x0,x20
+001092c0  mov w1,#0x7
+001092c4  bl 0x00105430
+001092c8  mov x2,x20
+001092cc  mov x0,x21
+001092d0  mov w1,#0x1000
+001092d4  bl 0x001059a0
+001092d8  mov x0,x20
+001092dc  bl 0x001053d0
+001092e0  mov x1,x21
+001092e4  mov w2,#0x1006
+001092e8  mov x0,x19
+001092ec  bl 0x00105730
+001092f0  mov x0,x21
+001092f4  bl 0x00105810
+001092f8  mov x0,x21
+001092fc  mov x1,#0x10
+00109300  bl 0x00105680
+00109304  ldr x22,[x22, #0xf88]
+00109308  ldr x0,[sp, #0x2c8]
+0010930c  ldr x1,[x22]
+00109310  subs x0,x0,x1
+00109314  mov x1,#0x0
+00109318  b.eq 0x0010934c
+0010931c  bl 0x001053b0
+0010934c  ldp x29,x30,[sp]
+00109350  ldp x19,x20,[sp, #0x10]
+00109354  ldp x21,x22,[sp, #0x20]
+00109358  ldp x23,x24,[sp, #0x30]
+0010935c  ldp x25,x26,[sp, #0x40]
+00109360  ldp x27,x28,[sp, #0x50]
+00109364  add sp,sp,#0x2d0
+00109368  ret
+
+CALLS:
+00108f7c -> 00105c10  FUN_00105c10
+00108f84 -> 001056b0  ParamCheck_START_FUNC_CMD
+00108fd0 -> 001056f0  UsbSyncAllocPhysBuffer
+00109008 -> 001056f0  UsbSyncAllocPhysBuffer
+00109070 -> 001056f0  UsbSyncAllocPhysBuffer
+001090d8 -> 00105980  usbgmscif_init
+001090f4 -> 00105c10  FUN_00105c10
+00109104 -> 00105c10  FUN_00105c10
+00109108 -> 00105720  isOmodel
+00109158 -> 00105630  GetMediaInfoFromLun
+00109184 -> 001056e0  Backup_read
+001091ac -> 001059f0  getMediaInfo
+001091c4 -> 00105310  doWriteProtect
+001091e8 -> 00105c10  FUN_00105c10
+001091f8 -> 00105c10  FUN_00105c10
+0010920c -> 00105c10  FUN_00105c10
+0010921c -> 00105c10  FUN_00105c10
+00109230 -> 00105650  operator.new
+00109240 -> 00105330  ObjMsg
+0010924c -> 00105570  usbgmscif_setReadOnly
+00109268 -> 00105c10  FUN_00105c10
+00109284 -> 00105c10  FUN_00105c10
+001092a0 -> 00105430  ParamStd_Template
+001092b0 -> 001059a0  AddParam
+001092b8 -> 001053d0  ~ParamStd_Template
+001092c4 -> 00105430  ParamStd_Template
+001092d4 -> 001059a0  AddParam
+001092dc -> 001053d0  ~ParamStd_Template
+001092ec -> 00105730  SndMsgToUpperSync
+001092f4 -> 00105810  ~ObjMsg
+00109300 -> 00105680  operator.delete
+0010931c -> 001053b0  __stack_chk_fail
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00108f2c
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cd90 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d8f4 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e20b TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e216 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e221 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e22c TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 7
+
+--------------------------------------------------
+TARGET ADDRESS: 00107e84
+--------------------------------------------------
+NAME: GuardStartFuncUnlink
+ENTRY: 00107e84
+BODY: [[00107e84, 00107e93]]
+SIGNATURE: undefined GuardStartFuncUnlink(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::GuardStartFuncUnlink(UFW::Fsm*, int, void*) */
+
+bool MassStorageServer::GuardStartFuncUnlink(Fsm *param_1,int param_2,void *param_3)
+
+{
+  return *(int *)((long)param_3 + 0x468) == 1;
+}
+
+
+
+INSTRUCTIONS:
+00107e84  ldr w0,[x2, #0x468]
+00107e88  cmp w0,#0x1
+00107e8c  cset w0,eq
+00107e90  ret
+
+CALLS:
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00107e84
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cd20 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d748 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 0010ac1c
+--------------------------------------------------
+NAME: jobConnectingEntry
+ENTRY: 0010ac1c
+BODY: [[0010ac1c, 0010ad97] [0010addc, 0010adeb]]
+SIGNATURE: undefined jobConnectingEntry(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobConnectingEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobConnectingEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  uint uVar1;
+  ObjMsg *pOVar2;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,0x15,0xcda);
+  pOVar2 = operator_new(0x10);
+                    /* try { // try from 0010ac6c to 0010ac6f has its CatchHandler @ 0010ad98 */
+  MWF::ObjMsg::ObjMsg(pOVar2,0x3a00,0x1001002);
+  uVar1 = (uint)aPStack_18;
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(uVar1);
+                    /* try { // try from 0010ac8c to 0010ac8f has its CatchHandler @ 0010adb0 */
+  MWF::ObjMsg::AddParam((uint)pOVar2,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,pOVar2,0x1001002);
+  MWF::ObjMsg::~ObjMsg(pOVar2);
+  operator_delete(pOVar2,0x10);
+  if (*(int *)((long)param_3 + 0x468) == 1) {
+    pOVar2 = operator_new(0x10);
+                    /* try { // try from 0010ace4 to 0010ace7 has its CatchHandler @ 0010adc4 */
+    MWF::ObjMsg::ObjMsg(pOVar2,0x6103,0x83001);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(uVar1);
+                    /* try { // try from 0010ad00 to 0010ad03 has its CatchHandler @ 0010adc8 */
+    MWF::ObjMsg::AddParam((uint)pOVar2,(Param *)0x1008);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+    MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::ParamStd_Template(uVar1);
+                    /* try { // try from 0010ad24 to 0010ad27 has its CatchHandler @ 0010adcc */
+    MWF::ObjMsg::AddParam((uint)pOVar2,(Param *)0x1003);
+    MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::~ParamStd_Template
+              ((ParamStd_Template<unsigned_int,(MWF::Param::Type)8> *)aPStack_18);
+    SndMsgToLowerSync(param_3,pOVar2,0x83001);
+    MWF::ObjMsg::~ObjMsg(pOVar2);
+    operator_delete(pOVar2,0x10);
+  }
+  else {
+    FUN_00105c10(2,2,0xcf9);
+    FUN_00105c10(3,*(undefined2 *)((long)param_3 + 0x468),0);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+INSTRUCTIONS:
+0010ac1c  stp x29,x30,[sp, #-0x50]!
+0010ac20  mov x29,sp
+0010ac24  stp x21,x22,[sp, #0x20]
+0010ac28  adrp x22,0x11f000
+0010ac2c  mov x21,x2
+0010ac30  ldr x0,[x22, #0xf88]
+0010ac34  mov w2,#0xcda
+0010ac38  stp x19,x20,[sp, #0x10]
+0010ac3c  ldr x1,[x0]
+0010ac40  str x1,[sp, #0x48]
+0010ac44  mov x1,#0x0
+0010ac48  mov w1,#0x15
+0010ac4c  mov w0,#0x7
+0010ac50  bl 0x00105c10
+0010ac54  mov x0,#0x10
+0010ac58  bl 0x00105650
+0010ac5c  mov w2,#0x1002
+0010ac60  mov x20,x0
+0010ac64  movk w2,#0x100, LSL #16
+0010ac68  mov w1,#0x3a00
+0010ac6c  bl 0x00105330
+0010ac70  add x19,sp,#0x38
+0010ac74  mov w1,#0x1
+0010ac78  mov x0,x19
+0010ac7c  bl 0x00105430
+0010ac80  mov x2,x19
+0010ac84  mov x0,x20
+0010ac88  mov w1,#0x1001
+0010ac8c  bl 0x001059a0
+0010ac90  mov x0,x19
+0010ac94  bl 0x001053d0
+0010ac98  mov x1,x20
+0010ac9c  mov w2,#0x1002
+0010aca0  movk w2,#0x100, LSL #16
+0010aca4  mov x0,x21
+0010aca8  bl 0x00105730
+0010acac  mov x0,x20
+0010acb0  bl 0x00105810
+0010acb4  mov x0,x20
+0010acb8  mov x1,#0x10
+0010acbc  bl 0x00105680
+0010acc0  ldr w0,[x21, #0x468]
+0010acc4  cmp w0,#0x1
+0010acc8  b.ne 0x0010ad74
+0010accc  mov x0,#0x10
+0010acd0  bl 0x00105650
+0010acd4  mov w2,#0x3001
+0010acd8  mov x20,x0
+0010acdc  movk w2,#0x8, LSL #16
+0010ace0  mov w1,#0x6103
+0010ace4  bl 0x00105330
+0010ace8  mov x0,x19
+0010acec  mov w1,#0x1
+0010acf0  bl 0x00105430
+0010acf4  mov x2,x19
+0010acf8  mov x0,x20
+0010acfc  mov w1,#0x1008
+0010ad00  bl 0x001059a0
+0010ad04  mov x0,x19
+0010ad08  bl 0x001053d0
+0010ad0c  ldr w1,[x21, #0x15c]
+0010ad10  mov x0,x19
+0010ad14  bl 0x001057e0
+0010ad18  mov x2,x19
+0010ad1c  mov x0,x20
+0010ad20  mov w1,#0x1003
+0010ad24  bl 0x001059a0
+0010ad28  mov x0,x19
+0010ad2c  bl 0x001058c0
+0010ad30  mov x1,x20
+0010ad34  mov w2,#0x3001
+0010ad38  movk w2,#0x8, LSL #16
+0010ad3c  mov x0,x21
+0010ad40  bl 0x001053f0
+0010ad44  mov x0,x20
+0010ad48  bl 0x00105810
+0010ad4c  mov x0,x20
+0010ad50  mov x1,#0x10
+0010ad54  bl 0x00105680
+0010ad58  ldr x19,[x22, #0xf88]
+0010ad5c  ldr x0,[sp, #0x48]
+0010ad60  ldr x1,[x19]
+0010ad64  subs x0,x0,x1
+0010ad68  mov x1,#0x0
+0010ad6c  b.eq 0x0010addc
+0010ad70  bl 0x001053b0
+0010ad74  mov w1,#0x2
+0010ad78  mov w2,#0xcf9
+0010ad7c  mov w0,w1
+0010ad80  bl 0x00105c10
+0010ad84  ldrh w1,[x21, #0x468]
+0010ad88  mov w2,#0x0
+0010ad8c  mov w0,#0x3
+0010ad90  bl 0x00105c10
+0010ad94  b 0x0010ad58
+0010addc  ldp x19,x20,[sp, #0x10]
+0010ade0  ldp x21,x22,[sp, #0x20]
+0010ade4  ldp x29,x30,[sp], #0x50
+0010ade8  ret
+
+CALLS:
+0010ac50 -> 00105c10  FUN_00105c10
+0010ac58 -> 00105650  operator.new
+0010ac6c -> 00105330  ObjMsg
+0010ac7c -> 00105430  ParamStd_Template
+0010ac8c -> 001059a0  AddParam
+0010ac94 -> 001053d0  ~ParamStd_Template
+0010aca8 -> 00105730  SndMsgToUpperSync
+0010acb0 -> 00105810  ~ObjMsg
+0010acbc -> 00105680  operator.delete
+0010acd0 -> 00105650  operator.new
+0010ace4 -> 00105330  ObjMsg
+0010acf0 -> 00105430  ParamStd_Template
+0010ad00 -> 001059a0  AddParam
+0010ad08 -> 001053d0  ~ParamStd_Template
+0010ad14 -> 001057e0  ParamStd_Template
+0010ad24 -> 001059a0  AddParam
+0010ad2c -> 001058c0  ~ParamStd_Template
+0010ad40 -> 001053f0  SndMsgToLowerSync
+0010ad48 -> 00105810  ~ObjMsg
+0010ad54 -> 00105680  operator.delete
+0010ad70 -> 001053b0  __stack_chk_fail
+0010ad80 -> 00105c10  FUN_00105c10
+0010ad90 -> 00105c10  FUN_00105c10
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010ac1c
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ce58 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010de2c TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e41e TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e427 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e431 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e43c TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e447 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e453 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 9
+
+--------------------------------------------------
+TARGET ADDRESS: 0010936c
+--------------------------------------------------
+NAME: jobStartFuncCmp
+ENTRY: 0010936c
+BODY: [[0010936c, 001094ab] [001094e0, 001094f3]]
+SIGNATURE: undefined jobStartFuncCmp(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobStartFuncCmp(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStartFuncCmp(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  ObjMsg *this;
+  undefined8 uVar4;
+  long lVar5;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,2,0x620);
+  if (param_3 == (void *)0x0) {
+    uVar4 = 0x624;
+  }
+  else {
+    lVar5 = *(long *)((long)param_3 + 0x508);
+    if (lVar5 != 0) {
+      this = operator_new(0x10);
+                    /* try { // try from 001093fc to 001093ff has its CatchHandler @ 001094ac */
+      MWF::ObjMsg::ObjMsg(this,0x3a00,0x1006);
+      iVar1 = (int)aPStack_18;
+      MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+      uVar2 = (uint)this;
+                    /* try { // try from 0010941c to 0010941f has its CatchHandler @ 001094c4 */
+      MWF::ObjMsg::AddParam(uVar2,(Param *)0x1001);
+      MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+      lVar5 = MWF::ObjMsg::GetParam((uint)lVar5);
+      if (lVar5 == 0) {
+        MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109450 to 00109453 has its CatchHandler @ 001094d8 */
+        MWF::ObjMsg::AddParam(uVar2,(Param *)0x1000);
+      }
+      else {
+        iVar3 = MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::GetValue();
+        ChangeErrCdUsbCtrlToAPP(iVar3);
+        MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109478 to 0010947b has its CatchHandler @ 001094dc */
+        MWF::ObjMsg::AddParam(uVar2,(Param *)0x1000);
+      }
+      MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+      SndMsgToUpperSync(param_3,this,0x1006);
+      MWF::ObjMsg::~ObjMsg(this);
+      operator_delete(this,0x10);
+      goto LAB_001093bc;
+    }
+    uVar4 = 0x62c;
+  }
+  FUN_00105c10(2,2,uVar4);
+LAB_001093bc:
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+INSTRUCTIONS:
+0010936c  stp x29,x30,[sp, #-0x60]!
+00109370  mov x29,sp
+00109374  stp x21,x22,[sp, #0x20]
+00109378  adrp x21,0x11f000
+0010937c  mov x22,x2
+00109380  ldr x0,[x21, #0xf88]
+00109384  mov w2,#0x620
+00109388  stp x19,x20,[sp, #0x10]
+0010938c  ldr x1,[x0]
+00109390  str x1,[sp, #0x58]
+00109394  mov x1,#0x0
+00109398  mov w1,#0x2
+0010939c  mov w0,#0x7
+001093a0  str x23,[sp, #0x30]
+001093a4  bl 0x00105c10
+001093a8  cbnz x22,0x001093d8
+001093ac  mov w2,#0x624
+001093b0  mov w1,#0x2
+001093b4  mov w0,w1
+001093b8  bl 0x00105c10
+001093bc  ldr x19,[x21, #0xf88]
+001093c0  ldr x0,[sp, #0x58]
+001093c4  ldr x1,[x19]
+001093c8  subs x0,x0,x1
+001093cc  mov x1,#0x0
+001093d0  b.eq 0x001094e0
+001093d4  bl 0x001053b0
+001093d8  ldr x23,[x22, #0x508]
+001093dc  cbnz x23,0x001093e8
+001093e0  mov w2,#0x62c
+001093e4  b 0x001093b0
+001093e8  mov x0,#0x10
+001093ec  bl 0x00105650
+001093f0  mov w2,#0x1006
+001093f4  mov x20,x0
+001093f8  mov w1,#0x3a00
+001093fc  bl 0x00105330
+00109400  add x19,sp,#0x48
+00109404  mov w1,#0x1
+00109408  mov x0,x19
+0010940c  bl 0x00105430
+00109410  mov x2,x19
+00109414  mov x0,x20
+00109418  mov w1,#0x1001
+0010941c  bl 0x001059a0
+00109420  mov x0,x19
+00109424  bl 0x001053d0
+00109428  mov x0,x23
+0010942c  mov w1,#0x1000
+00109430  bl 0x00105750
+00109434  cbnz x0,0x00109458
+00109438  mov x0,x19
+0010943c  mov w1,#0x8
+00109440  bl 0x00105430
+00109444  mov x2,x19
+00109448  mov x0,x20
+0010944c  mov w1,#0x1000
+00109450  bl 0x001059a0
+00109454  b 0x0010947c
+00109458  bl 0x001052e0
+0010945c  bl 0x001058d0
+00109460  mov w1,w0
+00109464  mov x0,x19
+00109468  bl 0x00105430
+0010946c  mov x2,x19
+00109470  mov x0,x20
+00109474  mov w1,#0x1000
+00109478  bl 0x001059a0
+0010947c  mov x0,x19
+00109480  bl 0x001053d0
+00109484  mov x1,x20
+00109488  mov w2,#0x1006
+0010948c  mov x0,x22
+00109490  bl 0x00105730
+00109494  mov x0,x20
+00109498  bl 0x00105810
+0010949c  mov x0,x20
+001094a0  mov x1,#0x10
+001094a4  bl 0x00105680
+001094a8  b 0x001093bc
+001094e0  ldp x19,x20,[sp, #0x10]
+001094e4  ldp x21,x22,[sp, #0x20]
+001094e8  ldr x23,[sp, #0x30]
+001094ec  ldp x29,x30,[sp], #0x60
+001094f0  ret
+
+CALLS:
+001093a4 -> 00105c10  FUN_00105c10
+001093b8 -> 00105c10  FUN_00105c10
+001093d4 -> 001053b0  __stack_chk_fail
+001093ec -> 00105650  operator.new
+001093fc -> 00105330  ObjMsg
+0010940c -> 00105430  ParamStd_Template
+0010941c -> 001059a0  AddParam
+00109424 -> 001053d0  ~ParamStd_Template
+00109430 -> 00105750  GetParam
+00109440 -> 00105430  ParamStd_Template
+00109450 -> 001059a0  AddParam
+00109458 -> 001052e0  GetValue
+0010945c -> 001058d0  ChangeErrCdUsbCtrlToAPP
+00109468 -> 00105430  ParamStd_Template
+00109478 -> 001059a0  AddParam
+00109480 -> 001053d0  ~ParamStd_Template
+00109490 -> 00105730  SndMsgToUpperSync
+00109498 -> 00105810  ~ObjMsg
+001094a4 -> 00105680  operator.delete
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010936c
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cd98 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d93c TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e234 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e23f TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e24a TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e255 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e260 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 8
+
+--------------------------------------------------
+TARGET ADDRESS: 00109e18
+--------------------------------------------------
+NAME: jobMassStorageIN
+ENTRY: 00109e18
+BODY: [[00109e18, 00109edb]]
+SIGNATURE: undefined jobMassStorageIN(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobMassStorageIN(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobMassStorageIN(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  
+  FUN_00105c10(7,0x12,0xb0f);
+  FUN_00105be0((long)param_3 + 0x1a4);
+  MSC_MSTRG_ARG_SET((int *)((long)param_3 + 0x180),4,8);
+  osal_sig_sem(*(undefined4 *)((long)param_3 + 0x1a4));
+  *(undefined4 *)((long)param_3 + 0x110) = 1;
+  piVar3 = (int *)((long)param_3 + 0x430);
+  jobReqActivateByPeerEvt(param_1,param_2,param_3);
+  do {
+    piVar1 = (int *)((long)param_3 + 0x1b0);
+    iVar2 = 0;
+    do {
+      if ((-1 < piVar1[0x13]) && (*piVar3 == *piVar1)) {
+        MediaUnmountCmdSnd(param_3,iVar2);
+        break;
+      }
+      iVar2 = iVar2 + 1;
+      piVar1 = piVar1 + 0x14;
+    } while (iVar2 != 8);
+    piVar3 = piVar3 + 1;
+    if (piVar3 == (int *)((long)param_3 + 0x450)) {
+      return;
+    }
+  } while( true );
+}
+
+
+
+INSTRUCTIONS:
+00109e18  stp x29,x30,[sp, #-0x30]!
+00109e1c  mov x29,sp
+00109e20  stp x19,x20,[sp, #0x10]
+00109e24  mov x19,x2
+00109e28  mov w2,#0xb0f
+00109e2c  str x21,[sp, #0x20]
+00109e30  mov w21,w1
+00109e34  mov w1,#0x12
+00109e38  mov x20,x0
+00109e3c  mov w0,#0x7
+00109e40  bl 0x00105c10
+00109e44  add x0,x19,#0x1a4
+00109e48  bl 0x00105be0
+00109e4c  mov w2,#0x8
+00109e50  mov w1,#0x4
+00109e54  add x0,x19,#0x180
+00109e58  bl 0x00105400
+00109e5c  ldr w0,[x19, #0x1a4]
+00109e60  bl 0x001059c0
+00109e64  mov w0,#0x1
+00109e68  mov w1,w21
+00109e6c  add x21,x19,#0x450
+00109e70  str w0,[x19, #0x110]
+00109e74  mov x0,x20
+00109e78  add x20,x19,#0x430
+00109e7c  mov x2,x19
+00109e80  bl 0x00105690
+00109e84  add x0,x19,#0x1b0
+00109e88  mov w1,#0x0
+00109e8c  ldr w2,[x0, #0x4c]
+00109e90  tbnz w2,#0x1f,0x00109ec8
+00109e94  ldr w2,[x0]
+00109e98  ldr w3,[x20]
+00109e9c  cmp w3,w2
+00109ea0  b.ne 0x00109ec8
+00109ea4  mov x0,x19
+00109ea8  bl 0x001055e0
+00109eac  add x20,x20,#0x4
+00109eb0  cmp x20,x21
+00109eb4  b.ne 0x00109e84
+00109eb8  ldp x19,x20,[sp, #0x10]
+00109ebc  ldr x21,[sp, #0x20]
+00109ec0  ldp x29,x30,[sp], #0x30
+00109ec4  ret
+00109ec8  add w1,w1,#0x1
+00109ecc  add x0,x0,#0x50
+00109ed0  cmp w1,#0x8
+00109ed4  b.ne 0x00109e8c
+00109ed8  b 0x00109eac
+
+CALLS:
+00109e40 -> 00105c10  FUN_00105c10
+00109e48 -> 00105be0  FUN_00105be0
+00109e58 -> 00105400  MSC_MSTRG_ARG_SET
+00109e60 -> 001059c0  osal_sig_sem
+00109e80 -> 00105690  jobReqActivateByPeerEvt
+00109ea8 -> 001055e0  MediaUnmountCmdSnd
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00109e18
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cde8 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010db24 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 00107e94
+--------------------------------------------------
+NAME: GuardStartWaitSetFunc_MassOut
+ENTRY: 00107e94
+BODY: [[00107e94, 00107ee7]]
+SIGNATURE: undefined GuardStartWaitSetFunc_MassOut(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::GuardStartWaitSetFunc_MassOut(UFW::Fsm*, int, void*) */
+
+undefined8 MassStorageServer::GuardStartWaitSetFunc_MassOut(Fsm *param_1,int param_2,void *param_3)
+
+{
+  *(undefined4 *)((long)param_3 + 0x110) = 0;
+  if (*(int *)((long)param_3 + 0xe0) == 1) {
+    return 1;
+  }
+  FUN_00105be0((long)param_3 + 0x1a4,param_2);
+  MSC_MSTRG_ARG_SET((int *)((long)param_3 + 0x180),4,8);
+  osal_sig_sem(*(undefined4 *)((long)param_3 + 0x1a4));
+  return 0;
+}
+
+
+
+INSTRUCTIONS:
+00107e94  ldr w0,[x2, #0xe0]
+00107e98  str wzr,[x2, #0x110]
+00107e9c  cmp w0,#0x1
+00107ea0  b.eq 0x00107ee4
+00107ea4  stp x29,x30,[sp, #-0x20]!
+00107ea8  add x0,x2,#0x1a4
+00107eac  mov x29,sp
+00107eb0  str x19,[sp, #0x10]
+00107eb4  mov x19,x2
+00107eb8  bl 0x00105be0
+00107ebc  add x0,x19,#0x180
+00107ec0  mov w2,#0x8
+00107ec4  mov w1,#0x4
+00107ec8  bl 0x00105400
+00107ecc  ldr w0,[x19, #0x1a4]
+00107ed0  bl 0x001059c0
+00107ed4  mov w0,#0x0
+00107ed8  ldr x19,[sp, #0x10]
+00107edc  ldp x29,x30,[sp], #0x20
+00107ee0  ret
+00107ee4  ret
+
+CALLS:
+00107eb8 -> 00105be0  FUN_00105be0
+00107ec8 -> 00105400  MSC_MSTRG_ARG_SET
+00107ed0 -> 001059c0  osal_sig_sem
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00107e94
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cd28 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d75c TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 0010992c
+--------------------------------------------------
+NAME: jobMassStorageOUT
+ENTRY: 0010992c
+BODY: [[0010992c, 001099a7]]
+SIGNATURE: undefined jobMassStorageOUT(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobMassStorageOUT(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobMassStorageOUT(Fsm *param_1,int param_2,void *param_3)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  
+  FUN_00105c10(7,0x13,0xc31);
+  FUN_00105be0((long)param_3 + 0x1a4);
+  MSC_MSTRG_ARG_SET((int *)((long)param_3 + 0x180),4,8);
+  osal_sig_sem(*(undefined4 *)((long)param_3 + 0x1a4));
+  *(undefined4 *)((long)param_3 + 0x110) = 0;
+  puVar1 = (undefined4 *)((long)param_3 + 0x11c);
+  do {
+    puVar1[0xd5] = 0;
+    puVar2 = puVar1 + 1;
+    *puVar1 = 0;
+    puVar1 = puVar2;
+  } while (puVar2 != (undefined4 *)((long)param_3 + 0x13c));
+  *(undefined4 *)((long)param_3 + 0x10c) = 0;
+  StopFuncCmpSnd(param_1,0,param_3);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+0010992c  stp x29,x30,[sp, #-0x20]!
+00109930  mov w1,#0x13
+00109934  mov x29,sp
+00109938  stp x19,x20,[sp, #0x10]
+0010993c  mov x19,x2
+00109940  mov w2,#0xc31
+00109944  mov x20,x0
+00109948  mov w0,#0x7
+0010994c  bl 0x00105c10
+00109950  add x0,x19,#0x1a4
+00109954  bl 0x00105be0
+00109958  mov w1,#0x4
+0010995c  add x0,x19,#0x180
+00109960  mov w2,#0x8
+00109964  bl 0x00105400
+00109968  ldr w0,[x19, #0x1a4]
+0010996c  bl 0x001059c0
+00109970  str wzr,[x19, #0x110]
+00109974  add x1,x19,#0x11c
+00109978  add x0,x19,#0x13c
+0010997c  str wzr,[x1, #0x354]
+00109980  str wzr,[x1], #0x4
+00109984  cmp x1,x0
+00109988  b.ne 0x0010997c
+0010998c  str wzr,[x19, #0x10c]
+00109990  mov x2,x19
+00109994  mov x0,x20
+00109998  mov w1,#0x0
+0010999c  ldp x19,x20,[sp, #0x10]
+001099a0  ldp x29,x30,[sp], #0x20
+001099a4  b 0x00105610
+
+CALLS:
+0010994c -> 00105c10  FUN_00105c10
+00109954 -> 00105be0  FUN_00105be0
+00109964 -> 00105400  MSC_MSTRG_ARG_SET
+0010996c -> 001059c0  osal_sig_sem
+001099a4 -> 00105610  StopFuncCmpSnd
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010992c
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cdc0 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010da28 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 0010a7bc
+--------------------------------------------------
+NAME: jobUnlinkedEntry
+ENTRY: 0010a7bc
+BODY: [[0010a7bc, 0010a87b] [0010a8a8, 0010a8b7]]
+SIGNATURE: undefined jobUnlinkedEntry(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobUnlinkedEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobUnlinkedEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  ObjMsg *this;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,0x16,0xd13);
+  this = operator_new(0x10);
+                    /* try { // try from 0010a80c to 0010a80f has its CatchHandler @ 0010a87c */
+  MWF::ObjMsg::ObjMsg(this,0x3a00,0x1001003);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template((int)aPStack_18);
+                    /* try { // try from 0010a82c to 0010a82f has its CatchHandler @ 0010a894 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,this,0x1001003);
+  MWF::ObjMsg::~ObjMsg(this);
+  operator_delete(this,0x10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+INSTRUCTIONS:
+0010a7bc  stp x29,x30,[sp, #-0x50]!
+0010a7c0  mov x29,sp
+0010a7c4  stp x19,x20,[sp, #0x10]
+0010a7c8  adrp x20,0x11f000
+0010a7cc  ldr x0,[x20, #0xf88]
+0010a7d0  stp x21,x22,[sp, #0x20]
+0010a7d4  mov x22,x2
+0010a7d8  ldr x1,[x0]
+0010a7dc  str x1,[sp, #0x48]
+0010a7e0  mov x1,#0x0
+0010a7e4  mov w2,#0xd13
+0010a7e8  mov w1,#0x16
+0010a7ec  mov w0,#0x7
+0010a7f0  bl 0x00105c10
+0010a7f4  mov x0,#0x10
+0010a7f8  bl 0x00105650
+0010a7fc  mov w2,#0x1003
+0010a800  mov x19,x0
+0010a804  movk w2,#0x100, LSL #16
+0010a808  mov w1,#0x3a00
+0010a80c  bl 0x00105330
+0010a810  add x21,sp,#0x38
+0010a814  mov w1,#0x1
+0010a818  mov x0,x21
+0010a81c  bl 0x00105430
+0010a820  mov x2,x21
+0010a824  mov x0,x19
+0010a828  mov w1,#0x1001
+0010a82c  bl 0x001059a0
+0010a830  mov x0,x21
+0010a834  bl 0x001053d0
+0010a838  mov x1,x19
+0010a83c  mov w2,#0x1003
+0010a840  movk w2,#0x100, LSL #16
+0010a844  mov x0,x22
+0010a848  bl 0x00105730
+0010a84c  mov x0,x19
+0010a850  bl 0x00105810
+0010a854  mov x0,x19
+0010a858  mov x1,#0x10
+0010a85c  bl 0x00105680
+0010a860  ldr x20,[x20, #0xf88]
+0010a864  ldr x0,[sp, #0x48]
+0010a868  ldr x1,[x20]
+0010a86c  subs x0,x0,x1
+0010a870  mov x1,#0x0
+0010a874  b.eq 0x0010a8a8
+0010a878  bl 0x001053b0
+0010a8a8  ldp x19,x20,[sp, #0x10]
+0010a8ac  ldp x21,x22,[sp, #0x20]
+0010a8b0  ldp x29,x30,[sp], #0x50
+0010a8b4  ret
+
+CALLS:
+0010a7f0 -> 00105c10  FUN_00105c10
+0010a7f8 -> 00105650  operator.new
+0010a80c -> 00105330  ObjMsg
+0010a81c -> 00105430  ParamStd_Template
+0010a82c -> 001059a0  AddParam
+0010a834 -> 001053d0  ~ParamStd_Template
+0010a848 -> 00105730  SndMsgToUpperSync
+0010a850 -> 00105810  ~ObjMsg
+0010a85c -> 00105680  operator.delete
+0010a878 -> 001053b0  __stack_chk_fail
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010a7bc
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ce38 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010dd60 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e3a6 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e3af TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e3b9 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 6
+
+--------------------------------------------------
+TARGET ADDRESS: 001076f0
+--------------------------------------------------
+NAME: jobPullOutMediaEvt
+ENTRY: 001076f0
+BODY: [[001076f0, 0010782f]]
+SIGNATURE: undefined jobPullOutMediaEvt(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobPullOutMediaEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobPullOutMediaEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  int iVar4;
+  ObjMsg *pOVar5;
+  
+  FUN_00105c10(7,0x10,0x9b7);
+  if (param_3 == (void *)0x0) {
+    iVar4 = 0x9bb;
+  }
+  else {
+    pOVar5 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar5 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar5);
+      if (iVar1 == 0) {
+        iVar2 = GetPinFromObjMsg(param_3,pOVar5);
+        if (iVar2 < 0) {
+          FUN_00105c10(2,2,0x9d0);
+          iVar4 = 0;
+        }
+        else {
+          *(undefined4 *)((long)param_3 + (long)iVar2 * 4 + 0xa0) = 0;
+          *(undefined4 *)((long)param_3 + (long)iVar2 * 4 + 0xc0) = 1;
+          *(undefined4 *)((long)param_3 + (long)iVar2 * 4 + 0x13c) = 2;
+          iVar1 = GetLunFromMediaInfo(param_3,pOVar5);
+          if (iVar1 < 0) {
+            uVar3 = 0x9ef;
+            goto LAB_001077fc;
+          }
+          iVar2 = MassStorageChangeMedia(param_3,iVar1,2,iVar2);
+          if (iVar2 == 0) {
+            return;
+          }
+          FUN_00105c10(2,2,0x9ea);
+          iVar4 = iVar1;
+        }
+      }
+      else {
+        uVar3 = 0x9f4;
+LAB_001077fc:
+        FUN_00105c10(2,2,uVar3);
+        iVar4 = 0;
+        iVar2 = iVar1;
+      }
+      uVar3 = 3;
+      goto LAB_00107728;
+    }
+    iVar4 = 0x9c4;
+  }
+  iVar2 = 2;
+  uVar3 = 2;
+LAB_00107728:
+  FUN_00105c10(uVar3,iVar2,iVar4);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+001076f0  stp x29,x30,[sp, #-0x40]!
+001076f4  mov w1,#0x10
+001076f8  mov w0,#0x7
+001076fc  mov x29,sp
+00107700  stp x19,x20,[sp, #0x10]
+00107704  mov x19,x2
+00107708  mov w2,#0x9b7
+0010770c  stp x21,x22,[sp, #0x20]
+00107710  str x23,[sp, #0x30]
+00107714  bl 0x00105c10
+00107718  cbnz x19,0x0010773c
+0010771c  mov w2,#0x9bb
+00107720  mov w1,#0x2
+00107724  mov w0,w1
+00107728  ldp x19,x20,[sp, #0x10]
+0010772c  ldp x21,x22,[sp, #0x20]
+00107730  ldr x23,[sp, #0x30]
+00107734  ldp x29,x30,[sp], #0x40
+00107738  b 0x00105c10
+0010773c  ldr x23,[x19, #0x508]
+00107740  cbnz x23,0x0010774c
+00107744  mov w2,#0x9c4
+00107748  b 0x00107720
+0010774c  mov x1,x23
+00107750  mov x0,x19
+00107754  bl 0x001053c0
+00107758  mov w20,w0
+0010775c  cbnz w0,0x00107814
+00107760  mov x1,x23
+00107764  mov x0,x19
+00107768  bl 0x001054e0
+0010776c  mov w21,w0
+00107770  tbz w0,#0x1f,0x00107794
+00107774  mov w1,#0x2
+00107778  mov w2,#0x9d0
+0010777c  mov w0,w1
+00107780  bl 0x00105c10
+00107784  mov w1,w21
+00107788  mov w2,#0x0
+0010778c  mov w0,#0x3
+00107790  b 0x00107728
+00107794  add x0,x19,w0, SXTW  #0x2
+00107798  mov w1,#0x1
+0010779c  mov w22,#0x2
+001077a0  str wzr,[x0, #0xa0]
+001077a4  str w1,[x0, #0xc0]
+001077a8  mov x1,x23
+001077ac  str w22,[x0, #0x13c]
+001077b0  mov x0,x19
+001077b4  bl 0x00105850
+001077b8  mov w20,w0
+001077bc  tbnz w0,#0x1f,0x001077f8
+001077c0  mov w1,w0
+001077c4  mov w3,w21
+001077c8  mov x0,x19
+001077cc  mov w2,w22
+001077d0  bl 0x00105540
+001077d4  mov w19,w0
+001077d8  cbz w0,0x0010781c
+001077dc  mov w1,w22
+001077e0  mov w2,#0x9ea
+001077e4  mov w0,w22
+001077e8  bl 0x00105c10
+001077ec  mov w2,w20
+001077f0  mov w1,w19
+001077f4  b 0x0010778c
+001077f8  mov w2,#0x9ef
+001077fc  mov w1,#0x2
+00107800  mov w0,w1
+00107804  bl 0x00105c10
+00107808  mov w1,w20
+0010780c  mov w2,#0x0
+00107810  b 0x0010778c
+00107814  mov w2,#0x9f4
+00107818  b 0x001077fc
+0010781c  ldp x19,x20,[sp, #0x10]
+00107820  ldp x21,x22,[sp, #0x20]
+00107824  ldr x23,[sp, #0x30]
+00107828  ldp x29,x30,[sp], #0x40
+0010782c  ret
+
+CALLS:
+00107714 -> 00105c10  FUN_00105c10
+00107738 -> 00105c10  FUN_00105c10
+00107754 -> 001053c0  ParseMediaInfo
+00107768 -> 001054e0  GetPinFromObjMsg
+00107780 -> 00105c10  FUN_00105c10
+001077b4 -> 00105850  GetLunFromMediaInfo
+001077d0 -> 00105540  MassStorageChangeMedia
+001077e8 -> 00105c10  FUN_00105c10
+00107804 -> 00105c10  FUN_00105c10
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 001076f0
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ccd0 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d5c0 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 0010aaf4
+--------------------------------------------------
+NAME: jobStopFuncCmd
+ENTRY: 0010aaf4
+BODY: [[0010aaf4, 0010abd3] [0010ac08, 0010ac1b]]
+SIGNATURE: undefined jobStopFuncCmd(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobStopFuncCmd(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStopFuncCmd(Fsm *param_1,int param_2,void *param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  ObjMsg aOStack_28 [16];
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,4,0x6b3);
+  *(undefined4 *)((long)param_3 + 0xe0) = 0;
+  *(undefined8 *)((long)param_3 + 0x104) = 0;
+  *(undefined4 *)((long)param_3 + 0x118) = 1;
+  MWF::ObjMsg::ObjMsg(aOStack_28);
+  uVar1 = (uint)aPStack_18;
+                    /* try { // try from 0010ab5c to 0010ab5f has its CatchHandler @ 0010ac00 */
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(uVar1);
+  uVar2 = (uint)aOStack_28;
+                    /* try { // try from 0010ab6c to 0010ab6f has its CatchHandler @ 0010abd4 */
+  MWF::ObjMsg::AddParam(uVar2,(Param *)0x1008);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+                    /* try { // try from 0010ab80 to 0010ab83 has its CatchHandler @ 0010ac00 */
+  MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::ParamStd_Template(uVar1);
+                    /* try { // try from 0010ab90 to 0010ab93 has its CatchHandler @ 0010abf0 */
+  MWF::ObjMsg::AddParam(uVar2,(Param *)0x1003);
+  MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::~ParamStd_Template
+            ((ParamStd_Template<unsigned_int,(MWF::Param::Type)8> *)aPStack_18);
+                    /* try { // try from 0010abac to 0010abaf has its CatchHandler @ 0010ac00 */
+  SndMsgToLowerSync(param_3,aOStack_28,0x83002);
+  MWF::ObjMsg::~ObjMsg(aOStack_28);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+INSTRUCTIONS:
+0010aaf4  stp x29,x30,[sp, #-0x70]!
+0010aaf8  mov x29,sp
+0010aafc  stp x21,x22,[sp, #0x20]
+0010ab00  adrp x22,0x11f000
+0010ab04  add x21,sp,#0x48
+0010ab08  ldr x0,[x22, #0xf88]
+0010ab0c  stp x19,x20,[sp, #0x10]
+0010ab10  mov x19,x2
+0010ab14  ldr x1,[x0]
+0010ab18  str x1,[sp, #0x68]
+0010ab1c  mov x1,#0x0
+0010ab20  mov w2,#0x6b3
+0010ab24  mov w1,#0x4
+0010ab28  mov w0,#0x7
+0010ab2c  str x23,[sp, #0x30]
+0010ab30  bl 0x00105c10
+0010ab34  add x0,x19,#0x200
+0010ab38  str wzr,[x19, #0xe0]
+0010ab3c  mov w23,#0x1
+0010ab40  add x20,sp,#0x58
+0010ab44  stur xzr,[x0, #-0xfc]
+0010ab48  mov x0,x21
+0010ab4c  str w23,[x19, #0x118]
+0010ab50  bl 0x00105a00
+0010ab54  mov w1,w23
+0010ab58  mov x0,x20
+0010ab5c  bl 0x00105430
+0010ab60  mov x2,x20
+0010ab64  mov x0,x21
+0010ab68  mov w1,#0x1008
+0010ab6c  bl 0x001059a0
+0010ab70  mov x0,x20
+0010ab74  bl 0x001053d0
+0010ab78  ldr w1,[x19, #0x15c]
+0010ab7c  mov x0,x20
+0010ab80  bl 0x001057e0
+0010ab84  mov x2,x20
+0010ab88  mov x0,x21
+0010ab8c  mov w1,#0x1003
+0010ab90  bl 0x001059a0
+0010ab94  mov x0,x20
+0010ab98  bl 0x001058c0
+0010ab9c  mov w2,#0x3002
+0010aba0  mov x1,x21
+0010aba4  mov x0,x19
+0010aba8  movk w2,#0x8, LSL #16
+0010abac  bl 0x001053f0
+0010abb0  mov x0,x21
+0010abb4  bl 0x00105810
+0010abb8  ldr x22,[x22, #0xf88]
+0010abbc  ldr x0,[sp, #0x68]
+0010abc0  ldr x1,[x22]
+0010abc4  subs x0,x0,x1
+0010abc8  mov x1,#0x0
+0010abcc  b.eq 0x0010ac08
+0010abd0  bl 0x001053b0
+0010ac08  ldp x19,x20,[sp, #0x10]
+0010ac0c  ldp x21,x22,[sp, #0x20]
+0010ac10  ldr x23,[sp, #0x30]
+0010ac14  ldp x29,x30,[sp], #0x70
+0010ac18  ret
+
+CALLS:
+0010ab30 -> 00105c10  FUN_00105c10
+0010ab50 -> 00105a00  ObjMsg
+0010ab5c -> 00105430  ParamStd_Template
+0010ab6c -> 001059a0  AddParam
+0010ab74 -> 001053d0  ~ParamStd_Template
+0010ab80 -> 001057e0  ParamStd_Template
+0010ab90 -> 001059a0  AddParam
+0010ab98 -> 001058c0  ~ParamStd_Template
+0010abac -> 001053f0  SndMsgToLowerSync
+0010abb4 -> 00105810  ~ObjMsg
+0010abd0 -> 001053b0  __stack_chk_fail
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010aaf4
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ce50 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010ddf8 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e3f5 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e416 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 5
+
+--------------------------------------------------
+TARGET ADDRESS: 00107ee8
+--------------------------------------------------
+NAME: GuardStartWaitSetFunc_CompStop
+ENTRY: 00107ee8
+BODY: [[00107ee8, 00107f07]]
+SIGNATURE: undefined GuardStartWaitSetFunc_CompStop(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::GuardStartWaitSetFunc_CompStop(UFW::Fsm*, int, void*) */
+
+bool MassStorageServer::GuardStartWaitSetFunc_CompStop(Fsm *param_1,int param_2,void *param_3)
+
+{
+  bool bVar1;
+  
+  *(undefined4 *)((long)param_3 + 0xe0) = 1;
+  bVar1 = *(int *)((long)param_3 + 0x110) == 0;
+  if (bVar1) {
+    *(undefined4 *)((long)param_3 + 0x118) = 0;
+  }
+  return bVar1;
+}
+
+
+
+INSTRUCTIONS:
+00107ee8  ldr w1,[x2, #0x110]
+00107eec  mov w0,#0x1
+00107ef0  str w0,[x2, #0xe0]
+00107ef4  cbnz w1,0x00107f00
+00107ef8  str wzr,[x2, #0x118]
+00107efc  ret
+00107f00  mov w0,#0x0
+00107f04  b 0x00107efc
+
+CALLS:
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00107ee8
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cd30 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d780 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 00106728
+--------------------------------------------------
+NAME: jobReconnectingEntry
+ENTRY: 00106728
+BODY: [[00106728, 00106737]]
+SIGNATURE: undefined jobReconnectingEntry(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobReconnectingEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobReconnectingEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  FUN_00105c10(7,0x17,0xd34);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+00106728  mov w2,#0xd34
+0010672c  mov w1,#0x17
+00106730  mov w0,#0x7
+00106734  b 0x00105c10
+
+CALLS:
+00106734 -> 00105c10  FUN_00105c10
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00106728
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cc30 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d264 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 001098dc
+--------------------------------------------------
+NAME: jobStopFuncCmp
+ENTRY: 001098dc
+BODY: [[001098dc, 0010992b]]
+SIGNATURE: undefined jobStopFuncCmp(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobStopFuncCmp(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStopFuncCmp(Fsm *param_1,int param_2,void *param_3)
+
+{
+  FUN_00105c10(7,5,0x6e9);
+  *(undefined4 *)((long)param_3 + 0xe0) = 1;
+  StopFuncCmpSnd(param_1,param_2,param_3);
+  return;
+}
+
+
+
+INSTRUCTIONS:
+001098dc  stp x29,x30,[sp, #-0x30]!
+001098e0  mov x29,sp
+001098e4  stp x19,x20,[sp, #0x10]
+001098e8  mov x19,x2
+001098ec  mov x20,x0
+001098f0  mov w2,#0x6e9
+001098f4  mov w0,#0x7
+001098f8  str x21,[sp, #0x20]
+001098fc  mov w21,w1
+00109900  mov w1,#0x5
+00109904  bl 0x00105c10
+00109908  mov w1,w21
+0010990c  mov w0,#0x1
+00109910  ldr x21,[sp, #0x20]
+00109914  str w0,[x19, #0xe0]
+00109918  mov x2,x19
+0010991c  mov x0,x20
+00109920  ldp x19,x20,[sp, #0x10]
+00109924  ldp x29,x30,[sp], #0x30
+00109928  b 0x00105610
+
+CALLS:
+00109904 -> 00105c10  FUN_00105c10
+00109928 -> 00105610  StopFuncCmpSnd
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 001098dc
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cdb8 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010da00 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 00109edc
+--------------------------------------------------
+NAME: jobActivateEntry
+ENTRY: 00109edc
+BODY: [[00109edc, 00109f5f]]
+SIGNATURE: undefined jobActivateEntry(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobActivateEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobActivateEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)((long)param_3 + 0x430);
+  FUN_00105c10(7,0x18,0xd49);
+  do {
+    piVar1 = (int *)((long)param_3 + 0x1b0);
+    iVar2 = 0;
+    do {
+      if ((-1 < piVar1[0x13]) && (*piVar3 == *piVar1)) {
+        MediaUnmountCmdSnd(param_3,iVar2);
+        break;
+      }
+      iVar2 = iVar2 + 1;
+      piVar1 = piVar1 + 0x14;
+    } while (iVar2 != 8);
+    piVar3 = piVar3 + 1;
+    if (piVar3 == (int *)((long)param_3 + 0x450)) {
+      return;
+    }
+  } while( true );
+}
+
+
+
+INSTRUCTIONS:
+00109edc  stp x29,x30,[sp, #-0x30]!
+00109ee0  mov w1,#0x18
+00109ee4  mov w0,#0x7
+00109ee8  mov x29,sp
+00109eec  stp x19,x20,[sp, #0x10]
+00109ef0  mov x19,x2
+00109ef4  add x20,x19,#0x430
+00109ef8  str x21,[sp, #0x20]
+00109efc  add x21,x19,#0x450
+00109f00  mov w2,#0xd49
+00109f04  bl 0x00105c10
+00109f08  add x0,x19,#0x1b0
+00109f0c  mov w1,#0x0
+00109f10  ldr w2,[x0, #0x4c]
+00109f14  tbnz w2,#0x1f,0x00109f4c
+00109f18  ldr w2,[x0]
+00109f1c  ldr w3,[x20]
+00109f20  cmp w3,w2
+00109f24  b.ne 0x00109f4c
+00109f28  mov x0,x19
+00109f2c  bl 0x001055e0
+00109f30  add x20,x20,#0x4
+00109f34  cmp x20,x21
+00109f38  b.ne 0x00109f08
+00109f3c  ldp x19,x20,[sp, #0x10]
+00109f40  ldr x21,[sp, #0x20]
+00109f44  ldp x29,x30,[sp], #0x30
+00109f48  ret
+00109f4c  add w1,w1,#0x1
+00109f50  add x0,x0,#0x50
+00109f54  cmp w1,#0x8
+00109f58  b.ne 0x00109f10
+00109f5c  b 0x00109f30
+
+CALLS:
+00109f04 -> 00105c10  FUN_00105c10
+00109f2c -> 001055e0  MediaUnmountCmdSnd
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 00109edc
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010cdf0 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010db50 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 0010a074
+--------------------------------------------------
+NAME: jobActivateExit
+ENTRY: 0010a074
+BODY: [[0010a074, 0010a107]]
+SIGNATURE: undefined jobActivateExit(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobActivateExit(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobActivateExit(Fsm *param_1,int param_2,void *param_3)
+
+{
+  uint *puVar1;
+  int iVar2;
+  uint *puVar3;
+  
+  puVar3 = (uint *)((long)param_3 + 0x430);
+  FUN_00105c10(7,0x19,0xd93);
+  do {
+    puVar1 = (uint *)((long)param_3 + 0x1b0);
+    iVar2 = 0;
+    do {
+      if ((-1 < (int)puVar1[0x13]) && (*puVar3 == *puVar1)) {
+        if (*(int *)((long)param_3 + (long)iVar2 * 4 + 0xe4) == 1) {
+          MediaUnmountRelCmdSnd(param_3,iVar2,*puVar3);
+        }
+        break;
+      }
+      iVar2 = iVar2 + 1;
+      puVar1 = puVar1 + 0x14;
+    } while (iVar2 != 8);
+    puVar3 = puVar3 + 1;
+    if (puVar3 == (uint *)((long)param_3 + 0x450)) {
+      return;
+    }
+  } while( true );
+}
+
+
+
+INSTRUCTIONS:
+0010a074  stp x29,x30,[sp, #-0x30]!
+0010a078  mov w1,#0x19
+0010a07c  mov w0,#0x7
+0010a080  mov x29,sp
+0010a084  stp x19,x20,[sp, #0x10]
+0010a088  mov x19,x2
+0010a08c  add x20,x19,#0x430
+0010a090  str x21,[sp, #0x20]
+0010a094  add x21,x19,#0x450
+0010a098  mov w2,#0xd93
+0010a09c  bl 0x00105c10
+0010a0a0  add x0,x19,#0x1b0
+0010a0a4  mov w1,#0x0
+0010a0a8  ldr w2,[x0, #0x4c]
+0010a0ac  tbnz w2,#0x1f,0x0010a0f4
+0010a0b0  ldr w3,[x0]
+0010a0b4  ldr w2,[x20]
+0010a0b8  cmp w2,w3
+0010a0bc  b.ne 0x0010a0f4
+0010a0c0  add x0,x19,w1, SXTW  #0x2
+0010a0c4  ldr w0,[x0, #0xe4]
+0010a0c8  cmp w0,#0x1
+0010a0cc  b.ne 0x0010a0d8
+0010a0d0  mov x0,x19
+0010a0d4  bl 0x001057d0
+0010a0d8  add x20,x20,#0x4
+0010a0dc  cmp x20,x21
+0010a0e0  b.ne 0x0010a0a0
+0010a0e4  ldp x19,x20,[sp, #0x10]
+0010a0e8  ldr x21,[sp, #0x20]
+0010a0ec  ldp x29,x30,[sp], #0x30
+0010a0f0  ret
+0010a0f4  add w1,w1,#0x1
+0010a0f8  add x0,x0,#0x50
+0010a0fc  cmp w1,#0x8
+0010a100  b.ne 0x0010a0a8
+0010a104  b 0x0010a0d8
+
+CALLS:
+0010a09c -> 00105c10  FUN_00105c10
+0010a0d4 -> 001057d0  MediaUnmountRelCmdSnd
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010a074
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ce00 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010dbb4 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 3
+
+--------------------------------------------------
+TARGET ADDRESS: 0010a8b8
+--------------------------------------------------
+NAME: jobDeactivateEntry
+ENTRY: 0010a8b8
+BODY: [[0010a8b8, 0010a977] [0010a9a4, 0010a9b3]]
+SIGNATURE: undefined jobDeactivateEntry(Fsm * param_1, int param_2, void * param_3)
+
+DECOMPILE:
+
+/* MassStorageServer::jobDeactivateEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobDeactivateEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  ObjMsg *this;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,0x1a,0xdd7);
+  this = operator_new(0x10);
+                    /* try { // try from 0010a908 to 0010a90b has its CatchHandler @ 0010a978 */
+  MWF::ObjMsg::ObjMsg(this,0x3a00,0x1001005);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template((int)aPStack_18);
+                    /* try { // try from 0010a928 to 0010a92b has its CatchHandler @ 0010a990 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,this,0x1001005);
+  MWF::ObjMsg::~ObjMsg(this);
+  operator_delete(this,0x10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+INSTRUCTIONS:
+0010a8b8  stp x29,x30,[sp, #-0x50]!
+0010a8bc  mov x29,sp
+0010a8c0  stp x19,x20,[sp, #0x10]
+0010a8c4  adrp x20,0x11f000
+0010a8c8  ldr x0,[x20, #0xf88]
+0010a8cc  stp x21,x22,[sp, #0x20]
+0010a8d0  mov x22,x2
+0010a8d4  ldr x1,[x0]
+0010a8d8  str x1,[sp, #0x48]
+0010a8dc  mov x1,#0x0
+0010a8e0  mov w2,#0xdd7
+0010a8e4  mov w1,#0x1a
+0010a8e8  mov w0,#0x7
+0010a8ec  bl 0x00105c10
+0010a8f0  mov x0,#0x10
+0010a8f4  bl 0x00105650
+0010a8f8  mov w2,#0x1005
+0010a8fc  mov x19,x0
+0010a900  movk w2,#0x100, LSL #16
+0010a904  mov w1,#0x3a00
+0010a908  bl 0x00105330
+0010a90c  add x21,sp,#0x38
+0010a910  mov w1,#0x1
+0010a914  mov x0,x21
+0010a918  bl 0x00105430
+0010a91c  mov x2,x21
+0010a920  mov x0,x19
+0010a924  mov w1,#0x1001
+0010a928  bl 0x001059a0
+0010a92c  mov x0,x21
+0010a930  bl 0x001053d0
+0010a934  mov x1,x19
+0010a938  mov w2,#0x1005
+0010a93c  movk w2,#0x100, LSL #16
+0010a940  mov x0,x22
+0010a944  bl 0x00105730
+0010a948  mov x0,x19
+0010a94c  bl 0x00105810
+0010a950  mov x0,x19
+0010a954  mov x1,#0x10
+0010a958  bl 0x00105680
+0010a95c  ldr x20,[x20, #0xf88]
+0010a960  ldr x0,[sp, #0x48]
+0010a964  ldr x1,[x20]
+0010a968  subs x0,x0,x1
+0010a96c  mov x1,#0x0
+0010a970  b.eq 0x0010a9a4
+0010a974  bl 0x001053b0
+0010a9a4  ldp x19,x20,[sp, #0x10]
+0010a9a8  ldp x21,x22,[sp, #0x20]
+0010a9ac  ldp x29,x30,[sp], #0x50
+0010a9b0  ret
+
+CALLS:
+0010a8ec -> 00105c10  FUN_00105c10
+0010a8f4 -> 00105650  operator.new
+0010a908 -> 00105330  ObjMsg
+0010a918 -> 00105430  ParamStd_Template
+0010a928 -> 001059a0  AddParam
+0010a930 -> 001053d0  ~ParamStd_Template
+0010a944 -> 00105730  SndMsgToUpperSync
+0010a94c -> 00105810  ~ObjMsg
+0010a958 -> 00105680  operator.delete
+0010a974 -> 001053b0  __stack_chk_fail
+
+REFERENCES TO FUNCTION ENTRY:
+
+REFERENCES TO: 0010a8b8
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 0010ce40 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010dd90 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e3c1 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e3ca TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010e3d4 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 6
+
+PART 2 - FSM TABLE POINTER ARRAY
+
+POINTER ARRAY ADDRESS: 001203c0
+COUNT: 8
+[0] 001203c0 = 0x000000000011F8B0
+    TARGET: MEMORY ADDRESS
+[1] 001203c8 = 0x000000000011FB98
+    TARGET: MEMORY ADDRESS
+[2] 001203d0 = 0x000000000011F9E8
+    TARGET: MEMORY ADDRESS
+[3] 001203d8 = 0x000000000011F448
+    TARGET: MEMORY ADDRESS
+[4] 001203e0 = 0x000000000011F2F8
+    TARGET: MEMORY ADDRESS
+[5] 001203e8 = 0x000000000011F778
+    TARGET: MEMORY ADDRESS
+[6] 001203f0 = 0x000000000011F178
+    TARGET: MEMORY ADDRESS
+[7] 001203f8 = 0x000000000011F5F8
+    TARGET: MEMORY ADDRESS
+
+PART 3 - FSM STATE TABLES
+
+==================================================
+STATE TABLE INDEX: 0
+TABLE ADDRESS: 0011f8b0
+==================================================
+
+DWORD VIEW:
++0000 [0011f8b0] = 0xFFFFFFFF (4294967295)
++0004 [0011f8b4] = 0xFFFFFFFF (4294967295)
++0008 [0011f8b8] = 0x00000000 (0)
++000C [0011f8bc] = 0x00000000 (0)
++0010 [0011f8c0] = 0x00000000 (0)
++0014 [0011f8c4] = 0x00000000 (0)
++0018 [0011f8c8] = 0xFFFFFFFE (4294967294)
++001C [0011f8cc] = 0xFFFFFFFF (4294967295)
++0020 [0011f8d0] = 0x00000000 (0)
++0024 [0011f8d4] = 0x00000000 (0)
++0028 [0011f8d8] = 0x00000000 (0)
++002C [0011f8dc] = 0x00000000 (0)
++0030 [0011f8e0] = 0x00000000 (0)
++0034 [0011f8e4] = 0x00000001 (1)
++0038 [0011f8e8] = 0x00000000 (0)
++003C [0011f8ec] = 0x00000000 (0)
++0040 [0011f8f0] = 0x00000000 (0)
++0044 [0011f8f4] = 0x00000000 (0)
++0048 [0011f8f8] = 0x00000018 (24)
++004C [0011f8fc] = 0xFFFFFFFF (4294967295)
++0050 [0011f900] = 0x00000000 (0)
++0054 [0011f904] = 0x00000000 (0)
++0058 [0011f908] = 0x001063DC (1074140)
++005C [0011f90c] = 0x00000000 (0)
++0060 [0011f910] = 0x00000019 (25)
++0064 [0011f914] = 0xFFFFFFFF (4294967295)
++0068 [0011f918] = 0x00000000 (0)
++006C [0011f91c] = 0x00000000 (0)
++0070 [0011f920] = 0x00106410 (1074192)
++0074 [0011f924] = 0x00000000 (0)
++0078 [0011f928] = 0x00000007 (7)
++007C [0011f92c] = 0xFFFFFFFF (4294967295)
++0080 [0011f930] = 0x00000000 (0)
++0084 [0011f934] = 0x00000000 (0)
++0088 [0011f938] = 0x0010A3C8 (1090504)
++008C [0011f93c] = 0x00000000 (0)
++0090 [0011f940] = 0x00000008 (8)
++0094 [0011f944] = 0xFFFFFFFF (4294967295)
++0098 [0011f948] = 0x00000000 (0)
++009C [0011f94c] = 0x00000000 (0)
++00A0 [0011f950] = 0x001075C4 (1078724)
++00A4 [0011f954] = 0x00000000 (0)
++00A8 [0011f958] = 0x00000009 (9)
++00AC [0011f95c] = 0xFFFFFFFF (4294967295)
++00B0 [0011f960] = 0x00000000 (0)
++00B4 [0011f964] = 0x00000000 (0)
++00B8 [0011f968] = 0x00109D38 (1088824)
++00BC [0011f96c] = 0x00000000 (0)
++00C0 [0011f970] = 0x0000000A (10)
++00C4 [0011f974] = 0xFFFFFFFF (4294967295)
++00C8 [0011f978] = 0x00000000 (0)
++00CC [0011f97c] = 0x00000000 (0)
++00D0 [0011f980] = 0x0010746C (1078380)
++00D4 [0011f984] = 0x00000000 (0)
++00D8 [0011f988] = 0x0000000B (11)
++00DC [0011f98c] = 0xFFFFFFFF (4294967295)
++00E0 [0011f990] = 0x00000000 (0)
++00E4 [0011f994] = 0x00000000 (0)
++00E8 [0011f998] = 0x0010A594 (1090964)
++00EC [0011f99c] = 0x00000000 (0)
++00F0 [0011f9a0] = 0x0000000C (12)
++00F4 [0011f9a4] = 0xFFFFFFFF (4294967295)
++00F8 [0011f9a8] = 0x00000000 (0)
++00FC [0011f9ac] = 0x00000000 (0)
++0100 [0011f9b0] = 0x001076F0 (1079024)
++0104 [0011f9b4] = 0x00000000 (0)
++0108 [0011f9b8] = 0x0000001B (27)
++010C [0011f9bc] = 0xFFFFFFFF (4294967295)
++0110 [0011f9c0] = 0x00000000 (0)
++0114 [0011f9c4] = 0x00000000 (0)
++0118 [0011f9c8] = 0x00109AA4 (1088164)
++011C [0011f9cc] = 0x00000000 (0)
++0120 [0011f9d0] = 0xFFFFFFFD (4294967293)
++0124 [0011f9d4] = 0xFFFFFFFF (4294967295)
++0128 [0011f9d8] = 0x00000000 (0)
++012C [0011f9dc] = 0x00000000 (0)
++0130 [0011f9e0] = 0x00000000 (0)
++0134 [0011f9e4] = 0x00000000 (0)
++0138 [0011f9e8] = 0xFFFFFFFF (4294967295)
++013C [0011f9ec] = 0xFFFFFFFF (4294967295)
++0140 [0011f9f0] = 0x00000000 (0)
++0144 [0011f9f4] = 0x00000000 (0)
++0148 [0011f9f8] = 0x00000000 (0)
++014C [0011f9fc] = 0x00000000 (0)
++0150 [0011fa00] = 0xFFFFFFFE (4294967294)
++0154 [0011fa04] = 0xFFFFFFFF (4294967295)
++0158 [0011fa08] = 0x00000000 (0)
++015C [0011fa0c] = 0x00000000 (0)
++0160 [0011fa10] = 0x00000000 (0)
++0164 [0011fa14] = 0x00000000 (0)
++0168 [0011fa18] = 0x00000002 (2)
++016C [0011fa1c] = 0x00000003 (3)
++0170 [0011fa20] = 0x00107E1C (1080860)
++0174 [0011fa24] = 0x00000000 (0)
++0178 [0011fa28] = 0x00108F2C (1085228)
++017C [0011fa2c] = 0x00000000 (0)
+
+QWORD VIEW:
++0000 [0011f8b0] = 0xFFFFFFFFFFFFFFFF
++0008 [0011f8b8] = 0x0000000000000000
++0010 [0011f8c0] = 0x0000000000000000
++0018 [0011f8c8] = 0xFFFFFFFFFFFFFFFE
++0020 [0011f8d0] = 0x0000000000000000
++0028 [0011f8d8] = 0x0000000000000000
++0030 [0011f8e0] = 0x0000000100000000
++0038 [0011f8e8] = 0x0000000000000000
++0040 [0011f8f0] = 0x0000000000000000
++0048 [0011f8f8] = 0xFFFFFFFF00000018
++0050 [0011f900] = 0x0000000000000000
++0058 [0011f908] = 0x00000000001063DC
++0060 [0011f910] = 0xFFFFFFFF00000019
++0068 [0011f918] = 0x0000000000000000
++0070 [0011f920] = 0x0000000000106410
++0078 [0011f928] = 0xFFFFFFFF00000007
++0080 [0011f930] = 0x0000000000000000
++0088 [0011f938] = 0x000000000010A3C8
++0090 [0011f940] = 0xFFFFFFFF00000008
++0098 [0011f948] = 0x0000000000000000
++00A0 [0011f950] = 0x00000000001075C4
++00A8 [0011f958] = 0xFFFFFFFF00000009
++00B0 [0011f960] = 0x0000000000000000
++00B8 [0011f968] = 0x0000000000109D38
++00C0 [0011f970] = 0xFFFFFFFF0000000A
++00C8 [0011f978] = 0x0000000000000000
++00D0 [0011f980] = 0x000000000010746C
++00D8 [0011f988] = 0xFFFFFFFF0000000B
++00E0 [0011f990] = 0x0000000000000000
++00E8 [0011f998] = 0x000000000010A594
++00F0 [0011f9a0] = 0xFFFFFFFF0000000C
++00F8 [0011f9a8] = 0x0000000000000000
++0100 [0011f9b0] = 0x00000000001076F0
++0108 [0011f9b8] = 0xFFFFFFFF0000001B
++0110 [0011f9c0] = 0x0000000000000000
++0118 [0011f9c8] = 0x0000000000109AA4
++0120 [0011f9d0] = 0xFFFFFFFFFFFFFFFD
++0128 [0011f9d8] = 0x0000000000000000
++0130 [0011f9e0] = 0x0000000000000000
++0138 [0011f9e8] = 0xFFFFFFFFFFFFFFFF
++0140 [0011f9f0] = 0x0000000000000000
++0148 [0011f9f8] = 0x0000000000000000
++0150 [0011fa00] = 0xFFFFFFFFFFFFFFFE
++0158 [0011fa08] = 0x0000000000000000
++0160 [0011fa10] = 0x0000000000000000
++0168 [0011fa18] = 0x0000000300000002
++0170 [0011fa20] = 0x0000000000107E1C
++0178 [0011fa28] = 0x0000000000108F2C
+
+32-BIT POINTER CANDIDATES:
++0058 [0011f908] -> 001063dc FUNCTION: jobVbusOnEvt
++0070 [0011f920] -> 00106410 FUNCTION: jobVbusOffEvt
++0088 [0011f938] -> 0010a3c8 FUNCTION: jobMediaMountEvt
++00A0 [0011f950] -> 001075c4 FUNCTION: jobMediaUnmountEvt
++00B8 [0011f968] -> 00109d38 FUNCTION: jobFileSystemMountEvt
++00D0 [0011f980] -> 0010746c FUNCTION: jobFileSystemUnmountEvt
++00E8 [0011f998] -> 0010a594 FUNCTION: jobInsertMediaEvt
++0100 [0011f9b0] -> 001076f0 FUNCTION: jobPullOutMediaEvt
++0118 [0011f9c8] -> 00109aa4 FUNCTION: jobUnavailableEvt
++0170 [0011fa20] -> 00107e1c FUNCTION: GuardStartFuncConnect
++0178 [0011fa28] -> 00108f2c FUNCTION: jobStartFuncCmd
+
+==================================================
+STATE TABLE INDEX: 1
+TABLE ADDRESS: 0011fb98
+==================================================
+
+DWORD VIEW:
++0000 [0011fb98] = 0xFFFFFFFF (4294967295)
++0004 [0011fb9c] = 0xFFFFFFFF (4294967295)
++0008 [0011fba0] = 0x00000000 (0)
++000C [0011fba4] = 0x00000000 (0)
++0010 [0011fba8] = 0x00000000 (0)
++0014 [0011fbac] = 0x00000000 (0)
++0018 [0011fbb0] = 0xFFFFFFFE (4294967294)
++001C [0011fbb4] = 0xFFFFFFFF (4294967295)
++0020 [0011fbb8] = 0x00000000 (0)
++0024 [0011fbbc] = 0x00000000 (0)
++0028 [0011fbc0] = 0x00000000 (0)
++002C [0011fbc4] = 0x00000000 (0)
++0030 [0011fbc8] = 0x00000000 (0)
++0034 [0011fbcc] = 0xFFFFFFFF (4294967295)
++0038 [0011fbd0] = 0x00000000 (0)
++003C [0011fbd4] = 0x00000000 (0)
++0040 [0011fbd8] = 0x00000000 (0)
++0044 [0011fbdc] = 0x00000000 (0)
++0048 [0011fbe0] = 0x00000001 (1)
++004C [0011fbe4] = 0x00000002 (2)
++0050 [0011fbe8] = 0x00000000 (0)
++0054 [0011fbec] = 0x00000000 (0)
++0058 [0011fbf0] = 0x00000000 (0)
++005C [0011fbf4] = 0x00000000 (0)
++0060 [0011fbf8] = 0x00000002 (2)
++0064 [0011fbfc] = 0xFFFFFFFF (4294967295)
++0068 [0011fc00] = 0x00000000 (0)
++006C [0011fc04] = 0x00000000 (0)
++0070 [0011fc08] = 0x001094F4 (1086708)
++0074 [0011fc0c] = 0x00000000 (0)
++0078 [0011fc10] = 0x00000003 (3)
++007C [0011fc14] = 0xFFFFFFFF (4294967295)
++0080 [0011fc18] = 0x00000000 (0)
++0084 [0011fc1c] = 0x00000000 (0)
++0088 [0011fc20] = 0x00109610 (1086992)
++008C [0011fc24] = 0x00000000 (0)
++0090 [0011fc28] = 0x00000007 (7)
++0094 [0011fc2c] = 0xFFFFFFFF (4294967295)
++0098 [0011fc30] = 0x00000000 (0)
++009C [0011fc34] = 0x00000000 (0)
++00A0 [0011fc38] = 0x0010A3C8 (1090504)
++00A4 [0011fc3c] = 0x00000000 (0)
++00A8 [0011fc40] = 0x00000008 (8)
++00AC [0011fc44] = 0xFFFFFFFF (4294967295)
++00B0 [0011fc48] = 0x00000000 (0)
++00B4 [0011fc4c] = 0x00000000 (0)
++00B8 [0011fc50] = 0x001075C4 (1078724)
++00BC [0011fc54] = 0x00000000 (0)
++00C0 [0011fc58] = 0x00000009 (9)
++00C4 [0011fc5c] = 0xFFFFFFFF (4294967295)
++00C8 [0011fc60] = 0x00000000 (0)
++00CC [0011fc64] = 0x00000000 (0)
++00D0 [0011fc68] = 0x00109D38 (1088824)
++00D4 [0011fc6c] = 0x00000000 (0)
++00D8 [0011fc70] = 0x0000000A (10)
++00DC [0011fc74] = 0xFFFFFFFF (4294967295)
++00E0 [0011fc78] = 0x00000000 (0)
++00E4 [0011fc7c] = 0x00000000 (0)
++00E8 [0011fc80] = 0x0010746C (1078380)
++00EC [0011fc84] = 0x00000000 (0)
++00F0 [0011fc88] = 0x0000000B (11)
++00F4 [0011fc8c] = 0xFFFFFFFF (4294967295)
++00F8 [0011fc90] = 0x00000000 (0)
++00FC [0011fc94] = 0x00000000 (0)
++0100 [0011fc98] = 0x0010A594 (1090964)
++0104 [0011fc9c] = 0x00000000 (0)
++0108 [0011fca0] = 0x0000000C (12)
++010C [0011fca4] = 0xFFFFFFFF (4294967295)
++0110 [0011fca8] = 0x00000000 (0)
++0114 [0011fcac] = 0x00000000 (0)
++0118 [0011fcb0] = 0x001076F0 (1079024)
++011C [0011fcb4] = 0x00000000 (0)
++0120 [0011fcb8] = 0x00000010 (16)
++0124 [0011fcbc] = 0x00000001 (1)
++0128 [0011fcc0] = 0x00000000 (0)
++012C [0011fcc4] = 0x00000000 (0)
++0130 [0011fcc8] = 0x001098DC (1087708)
++0134 [0011fccc] = 0x00000000 (0)
++0138 [0011fcd0] = 0x00000018 (24)
++013C [0011fcd4] = 0xFFFFFFFF (4294967295)
++0140 [0011fcd8] = 0x00000000 (0)
++0144 [0011fcdc] = 0x00000000 (0)
++0148 [0011fce0] = 0x001063DC (1074140)
++014C [0011fce4] = 0x00000000 (0)
++0150 [0011fce8] = 0x00000019 (25)
++0154 [0011fcec] = 0xFFFFFFFF (4294967295)
++0158 [0011fcf0] = 0x00000000 (0)
++015C [0011fcf4] = 0x00000000 (0)
++0160 [0011fcf8] = 0x00106410 (1074192)
++0164 [0011fcfc] = 0x00000000 (0)
++0168 [0011fd00] = 0x0000001B (27)
++016C [0011fd04] = 0xFFFFFFFF (4294967295)
++0170 [0011fd08] = 0x00000000 (0)
++0174 [0011fd0c] = 0x00000000 (0)
++0178 [0011fd10] = 0x00109AA4 (1088164)
++017C [0011fd14] = 0x00000000 (0)
+
+QWORD VIEW:
++0000 [0011fb98] = 0xFFFFFFFFFFFFFFFF
++0008 [0011fba0] = 0x0000000000000000
++0010 [0011fba8] = 0x0000000000000000
++0018 [0011fbb0] = 0xFFFFFFFFFFFFFFFE
++0020 [0011fbb8] = 0x0000000000000000
++0028 [0011fbc0] = 0x0000000000000000
++0030 [0011fbc8] = 0xFFFFFFFF00000000
++0038 [0011fbd0] = 0x0000000000000000
++0040 [0011fbd8] = 0x0000000000000000
++0048 [0011fbe0] = 0x0000000200000001
++0050 [0011fbe8] = 0x0000000000000000
++0058 [0011fbf0] = 0x0000000000000000
++0060 [0011fbf8] = 0xFFFFFFFF00000002
++0068 [0011fc00] = 0x0000000000000000
++0070 [0011fc08] = 0x00000000001094F4
++0078 [0011fc10] = 0xFFFFFFFF00000003
++0080 [0011fc18] = 0x0000000000000000
++0088 [0011fc20] = 0x0000000000109610
++0090 [0011fc28] = 0xFFFFFFFF00000007
++0098 [0011fc30] = 0x0000000000000000
++00A0 [0011fc38] = 0x000000000010A3C8
++00A8 [0011fc40] = 0xFFFFFFFF00000008
++00B0 [0011fc48] = 0x0000000000000000
++00B8 [0011fc50] = 0x00000000001075C4
++00C0 [0011fc58] = 0xFFFFFFFF00000009
++00C8 [0011fc60] = 0x0000000000000000
++00D0 [0011fc68] = 0x0000000000109D38
++00D8 [0011fc70] = 0xFFFFFFFF0000000A
++00E0 [0011fc78] = 0x0000000000000000
++00E8 [0011fc80] = 0x000000000010746C
++00F0 [0011fc88] = 0xFFFFFFFF0000000B
++00F8 [0011fc90] = 0x0000000000000000
++0100 [0011fc98] = 0x000000000010A594
++0108 [0011fca0] = 0xFFFFFFFF0000000C
++0110 [0011fca8] = 0x0000000000000000
++0118 [0011fcb0] = 0x00000000001076F0
++0120 [0011fcb8] = 0x0000000100000010
++0128 [0011fcc0] = 0x0000000000000000
++0130 [0011fcc8] = 0x00000000001098DC
++0138 [0011fcd0] = 0xFFFFFFFF00000018
++0140 [0011fcd8] = 0x0000000000000000
++0148 [0011fce0] = 0x00000000001063DC
++0150 [0011fce8] = 0xFFFFFFFF00000019
++0158 [0011fcf0] = 0x0000000000000000
++0160 [0011fcf8] = 0x0000000000106410
++0168 [0011fd00] = 0xFFFFFFFF0000001B
++0170 [0011fd08] = 0x0000000000000000
++0178 [0011fd10] = 0x0000000000109AA4
+
+32-BIT POINTER CANDIDATES:
++0070 [0011fc08] -> 001094f4 FUNCTION: jobStartFuncCmp_Err
++0088 [0011fc20] -> 00109610 FUNCTION: jobStopFuncCmp_Err
++00A0 [0011fc38] -> 0010a3c8 FUNCTION: jobMediaMountEvt
++00B8 [0011fc50] -> 001075c4 FUNCTION: jobMediaUnmountEvt
++00D0 [0011fc68] -> 00109d38 FUNCTION: jobFileSystemMountEvt
++00E8 [0011fc80] -> 0010746c FUNCTION: jobFileSystemUnmountEvt
++0100 [0011fc98] -> 0010a594 FUNCTION: jobInsertMediaEvt
++0118 [0011fcb0] -> 001076f0 FUNCTION: jobPullOutMediaEvt
++0130 [0011fcc8] -> 001098dc FUNCTION: jobStopFuncCmp
++0148 [0011fce0] -> 001063dc FUNCTION: jobVbusOnEvt
++0160 [0011fcf8] -> 00106410 FUNCTION: jobVbusOffEvt
++0178 [0011fd10] -> 00109aa4 FUNCTION: jobUnavailableEvt
+
+==================================================
+STATE TABLE INDEX: 2
+TABLE ADDRESS: 0011f9e8
+==================================================
+
+DWORD VIEW:
++0000 [0011f9e8] = 0xFFFFFFFF (4294967295)
++0004 [0011f9ec] = 0xFFFFFFFF (4294967295)
++0008 [0011f9f0] = 0x00000000 (0)
++000C [0011f9f4] = 0x00000000 (0)
++0010 [0011f9f8] = 0x00000000 (0)
++0014 [0011f9fc] = 0x00000000 (0)
++0018 [0011fa00] = 0xFFFFFFFE (4294967294)
++001C [0011fa04] = 0xFFFFFFFF (4294967295)
++0020 [0011fa08] = 0x00000000 (0)
++0024 [0011fa0c] = 0x00000000 (0)
++0028 [0011fa10] = 0x00000000 (0)
++002C [0011fa14] = 0x00000000 (0)
++0030 [0011fa18] = 0x00000002 (2)
++0034 [0011fa1c] = 0x00000003 (3)
++0038 [0011fa20] = 0x00107E1C (1080860)
++003C [0011fa24] = 0x00000000 (0)
++0040 [0011fa28] = 0x00108F2C (1085228)
++0044 [0011fa2c] = 0x00000000 (0)
++0048 [0011fa30] = 0x00000002 (2)
++004C [0011fa34] = 0x00000004 (4)
++0050 [0011fa38] = 0x00107E84 (1080964)
++0054 [0011fa3c] = 0x00000000 (0)
++0058 [0011fa40] = 0x00108F2C (1085228)
++005C [0011fa44] = 0x00000000 (0)
++0060 [0011fa48] = 0x00000003 (3)
++0064 [0011fa4c] = 0xFFFFFFFF (4294967295)
++0068 [0011fa50] = 0x00000000 (0)
++006C [0011fa54] = 0x00000000 (0)
++0070 [0011fa58] = 0x00109610 (1086992)
++0074 [0011fa5c] = 0x00000000 (0)
++0078 [0011fa60] = 0x00000014 (20)
++007C [0011fa64] = 0x00000003 (3)
++0080 [0011fa68] = 0x00000000 (0)
++0084 [0011fa6c] = 0x00000000 (0)
++0088 [0011fa70] = 0x00000000 (0)
++008C [0011fa74] = 0x00000000 (0)
++0090 [0011fa78] = 0x00000007 (7)
++0094 [0011fa7c] = 0xFFFFFFFF (4294967295)
++0098 [0011fa80] = 0x00000000 (0)
++009C [0011fa84] = 0x00000000 (0)
++00A0 [0011fa88] = 0x0010A3C8 (1090504)
++00A4 [0011fa8c] = 0x00000000 (0)
++00A8 [0011fa90] = 0x00000008 (8)
++00AC [0011fa94] = 0xFFFFFFFF (4294967295)
++00B0 [0011fa98] = 0x00000000 (0)
++00B4 [0011fa9c] = 0x00000000 (0)
++00B8 [0011faa0] = 0x001075C4 (1078724)
++00BC [0011faa4] = 0x00000000 (0)
++00C0 [0011faa8] = 0x00000009 (9)
++00C4 [0011faac] = 0xFFFFFFFF (4294967295)
++00C8 [0011fab0] = 0x00000000 (0)
++00CC [0011fab4] = 0x00000000 (0)
++00D0 [0011fab8] = 0x00109D38 (1088824)
++00D4 [0011fabc] = 0x00000000 (0)
++00D8 [0011fac0] = 0x0000000A (10)
++00DC [0011fac4] = 0xFFFFFFFF (4294967295)
++00E0 [0011fac8] = 0x00000000 (0)
++00E4 [0011facc] = 0x00000000 (0)
++00E8 [0011fad0] = 0x0010746C (1078380)
++00EC [0011fad4] = 0x00000000 (0)
++00F0 [0011fad8] = 0x0000000B (11)
++00F4 [0011fadc] = 0xFFFFFFFF (4294967295)
++00F8 [0011fae0] = 0x00000000 (0)
++00FC [0011fae4] = 0x00000000 (0)
++0100 [0011fae8] = 0x0010A594 (1090964)
++0104 [0011faec] = 0x00000000 (0)
++0108 [0011faf0] = 0x0000000C (12)
++010C [0011faf4] = 0xFFFFFFFF (4294967295)
++0110 [0011faf8] = 0x00000000 (0)
++0114 [0011fafc] = 0x00000000 (0)
++0118 [0011fb00] = 0x001076F0 (1079024)
++011C [0011fb04] = 0x00000000 (0)
++0120 [0011fb08] = 0x00000010 (16)
++0124 [0011fb0c] = 0x00000001 (1)
++0128 [0011fb10] = 0x00000000 (0)
++012C [0011fb14] = 0x00000000 (0)
++0130 [0011fb18] = 0x001098DC (1087708)
++0134 [0011fb1c] = 0x00000000 (0)
++0138 [0011fb20] = 0x00000018 (24)
++013C [0011fb24] = 0xFFFFFFFF (4294967295)
++0140 [0011fb28] = 0x00000000 (0)
++0144 [0011fb2c] = 0x00000000 (0)
++0148 [0011fb30] = 0x001063DC (1074140)
++014C [0011fb34] = 0x00000000 (0)
++0150 [0011fb38] = 0x00000019 (25)
++0154 [0011fb3c] = 0xFFFFFFFF (4294967295)
++0158 [0011fb40] = 0x00000000 (0)
++015C [0011fb44] = 0x00000000 (0)
++0160 [0011fb48] = 0x00106410 (1074192)
++0164 [0011fb4c] = 0x00000000 (0)
++0168 [0011fb50] = 0x0000001B (27)
++016C [0011fb54] = 0xFFFFFFFF (4294967295)
++0170 [0011fb58] = 0x00000000 (0)
++0174 [0011fb5c] = 0x00000000 (0)
++0178 [0011fb60] = 0x00109AA4 (1088164)
++017C [0011fb64] = 0x00000000 (0)
+
+QWORD VIEW:
++0000 [0011f9e8] = 0xFFFFFFFFFFFFFFFF
++0008 [0011f9f0] = 0x0000000000000000
++0010 [0011f9f8] = 0x0000000000000000
++0018 [0011fa00] = 0xFFFFFFFFFFFFFFFE
++0020 [0011fa08] = 0x0000000000000000
++0028 [0011fa10] = 0x0000000000000000
++0030 [0011fa18] = 0x0000000300000002
++0038 [0011fa20] = 0x0000000000107E1C
++0040 [0011fa28] = 0x0000000000108F2C
++0048 [0011fa30] = 0x0000000400000002
++0050 [0011fa38] = 0x0000000000107E84
++0058 [0011fa40] = 0x0000000000108F2C
++0060 [0011fa48] = 0xFFFFFFFF00000003
++0068 [0011fa50] = 0x0000000000000000
++0070 [0011fa58] = 0x0000000000109610
++0078 [0011fa60] = 0x0000000300000014
++0080 [0011fa68] = 0x0000000000000000
++0088 [0011fa70] = 0x0000000000000000
++0090 [0011fa78] = 0xFFFFFFFF00000007
++0098 [0011fa80] = 0x0000000000000000
++00A0 [0011fa88] = 0x000000000010A3C8
++00A8 [0011fa90] = 0xFFFFFFFF00000008
++00B0 [0011fa98] = 0x0000000000000000
++00B8 [0011faa0] = 0x00000000001075C4
++00C0 [0011faa8] = 0xFFFFFFFF00000009
++00C8 [0011fab0] = 0x0000000000000000
++00D0 [0011fab8] = 0x0000000000109D38
++00D8 [0011fac0] = 0xFFFFFFFF0000000A
++00E0 [0011fac8] = 0x0000000000000000
++00E8 [0011fad0] = 0x000000000010746C
++00F0 [0011fad8] = 0xFFFFFFFF0000000B
++00F8 [0011fae0] = 0x0000000000000000
++0100 [0011fae8] = 0x000000000010A594
++0108 [0011faf0] = 0xFFFFFFFF0000000C
++0110 [0011faf8] = 0x0000000000000000
++0118 [0011fb00] = 0x00000000001076F0
++0120 [0011fb08] = 0x0000000100000010
++0128 [0011fb10] = 0x0000000000000000
++0130 [0011fb18] = 0x00000000001098DC
++0138 [0011fb20] = 0xFFFFFFFF00000018
++0140 [0011fb28] = 0x0000000000000000
++0148 [0011fb30] = 0x00000000001063DC
++0150 [0011fb38] = 0xFFFFFFFF00000019
++0158 [0011fb40] = 0x0000000000000000
++0160 [0011fb48] = 0x0000000000106410
++0168 [0011fb50] = 0xFFFFFFFF0000001B
++0170 [0011fb58] = 0x0000000000000000
++0178 [0011fb60] = 0x0000000000109AA4
+
+32-BIT POINTER CANDIDATES:
++0038 [0011fa20] -> 00107e1c FUNCTION: GuardStartFuncConnect
++0040 [0011fa28] -> 00108f2c FUNCTION: jobStartFuncCmd
++0050 [0011fa38] -> 00107e84 FUNCTION: GuardStartFuncUnlink
++0058 [0011fa40] -> 00108f2c FUNCTION: jobStartFuncCmd
++0070 [0011fa58] -> 00109610 FUNCTION: jobStopFuncCmp_Err
++00A0 [0011fa88] -> 0010a3c8 FUNCTION: jobMediaMountEvt
++00B8 [0011faa0] -> 001075c4 FUNCTION: jobMediaUnmountEvt
++00D0 [0011fab8] -> 00109d38 FUNCTION: jobFileSystemMountEvt
++00E8 [0011fad0] -> 0010746c FUNCTION: jobFileSystemUnmountEvt
++0100 [0011fae8] -> 0010a594 FUNCTION: jobInsertMediaEvt
++0118 [0011fb00] -> 001076f0 FUNCTION: jobPullOutMediaEvt
++0130 [0011fb18] -> 001098dc FUNCTION: jobStopFuncCmp
++0148 [0011fb30] -> 001063dc FUNCTION: jobVbusOnEvt
++0160 [0011fb48] -> 00106410 FUNCTION: jobVbusOffEvt
++0178 [0011fb60] -> 00109aa4 FUNCTION: jobUnavailableEvt
+
+==================================================
+STATE TABLE INDEX: 3
+TABLE ADDRESS: 0011f448
+==================================================
+
+DWORD VIEW:
++0000 [0011f448] = 0xFFFFFFFF (4294967295)
++0004 [0011f44c] = 0xFFFFFFFF (4294967295)
++0008 [0011f450] = 0x00000000 (0)
++000C [0011f454] = 0x00000000 (0)
++0010 [0011f458] = 0x0010AC1C (1092636)
++0014 [0011f45c] = 0x00000000 (0)
++0018 [0011f460] = 0xFFFFFFFE (4294967294)
++001C [0011f464] = 0xFFFFFFFF (4294967295)
++0020 [0011f468] = 0x00000000 (0)
++0024 [0011f46c] = 0x00000000 (0)
++0028 [0011f470] = 0x00000000 (0)
++002C [0011f474] = 0x00000000 (0)
++0030 [0011f478] = 0x0000000F (15)
++0034 [0011f47c] = 0xFFFFFFFF (4294967295)
++0038 [0011f480] = 0x00000000 (0)
++003C [0011f484] = 0x00000000 (0)
++0040 [0011f488] = 0x0010936C (1086316)
++0044 [0011f48c] = 0x00000000 (0)
++0048 [0011f490] = 0x0000000D (13)
++004C [0011f494] = 0x00000006 (6)
++0050 [0011f498] = 0x00000000 (0)
++0054 [0011f49c] = 0x00000000 (0)
++0058 [0011f4a0] = 0x00109E18 (1089048)
++005C [0011f4a4] = 0x00000000 (0)
++0060 [0011f4a8] = 0x0000000E (14)
++0064 [0011f4ac] = 0x00000001 (1)
++0068 [0011f4b0] = 0x00107E94 (1080980)
++006C [0011f4b4] = 0x00000000 (0)
++0070 [0011f4b8] = 0x0010992C (1087788)
++0074 [0011f4bc] = 0x00000000 (0)
++0078 [0011f4c0] = 0x00000007 (7)
++007C [0011f4c4] = 0xFFFFFFFF (4294967295)
++0080 [0011f4c8] = 0x00000000 (0)
++0084 [0011f4cc] = 0x00000000 (0)
++0088 [0011f4d0] = 0x0010A3C8 (1090504)
++008C [0011f4d4] = 0x00000000 (0)
++0090 [0011f4d8] = 0x00000008 (8)
++0094 [0011f4dc] = 0xFFFFFFFF (4294967295)
++0098 [0011f4e0] = 0x00000000 (0)
++009C [0011f4e4] = 0x00000000 (0)
++00A0 [0011f4e8] = 0x001075C4 (1078724)
++00A4 [0011f4ec] = 0x00000000 (0)
++00A8 [0011f4f0] = 0x00000009 (9)
++00AC [0011f4f4] = 0xFFFFFFFF (4294967295)
++00B0 [0011f4f8] = 0x00000000 (0)
++00B4 [0011f4fc] = 0x00000000 (0)
++00B8 [0011f500] = 0x00109D38 (1088824)
++00BC [0011f504] = 0x00000000 (0)
++00C0 [0011f508] = 0x0000000A (10)
++00C4 [0011f50c] = 0xFFFFFFFF (4294967295)
++00C8 [0011f510] = 0x00000000 (0)
++00CC [0011f514] = 0x00000000 (0)
++00D0 [0011f518] = 0x0010746C (1078380)
++00D4 [0011f51c] = 0x00000000 (0)
++00D8 [0011f520] = 0x0000000B (11)
++00DC [0011f524] = 0xFFFFFFFF (4294967295)
++00E0 [0011f528] = 0x00000000 (0)
++00E4 [0011f52c] = 0x00000000 (0)
++00E8 [0011f530] = 0x0010A594 (1090964)
++00EC [0011f534] = 0x00000000 (0)
++00F0 [0011f538] = 0x0000000C (12)
++00F4 [0011f53c] = 0xFFFFFFFF (4294967295)
++00F8 [0011f540] = 0x00000000 (0)
++00FC [0011f544] = 0x00000000 (0)
++0100 [0011f548] = 0x001076F0 (1079024)
++0104 [0011f54c] = 0x00000000 (0)
++0108 [0011f550] = 0x00000003 (3)
++010C [0011f554] = 0xFFFFFFFF (4294967295)
++0110 [0011f558] = 0x00000000 (0)
++0114 [0011f55c] = 0x00000000 (0)
++0118 [0011f560] = 0x0010AAF4 (1092340)
++011C [0011f564] = 0x00000000 (0)
++0120 [0011f568] = 0x00000010 (16)
++0124 [0011f56c] = 0x00000001 (1)
++0128 [0011f570] = 0x00107EE8 (1081064)
++012C [0011f574] = 0x00000000 (0)
++0130 [0011f578] = 0x001098DC (1087708)
++0134 [0011f57c] = 0x00000000 (0)
++0138 [0011f580] = 0x00000014 (20)
++013C [0011f584] = 0xFFFFFFFF (4294967295)
++0140 [0011f588] = 0x00000000 (0)
++0144 [0011f58c] = 0x00000000 (0)
++0148 [0011f590] = 0x00000000 (0)
++014C [0011f594] = 0x00000000 (0)
++0150 [0011f598] = 0x00000015 (21)
++0154 [0011f59c] = 0x00000002 (2)
++0158 [0011f5a0] = 0x00000000 (0)
++015C [0011f5a4] = 0x00000000 (0)
++0160 [0011f5a8] = 0x00000000 (0)
++0164 [0011f5ac] = 0x00000000 (0)
++0168 [0011f5b0] = 0x00000019 (25)
++016C [0011f5b4] = 0x00000004 (4)
++0170 [0011f5b8] = 0x00000000 (0)
++0174 [0011f5bc] = 0x00000000 (0)
++0178 [0011f5c0] = 0x00106410 (1074192)
++017C [0011f5c4] = 0x00000000 (0)
+
+QWORD VIEW:
++0000 [0011f448] = 0xFFFFFFFFFFFFFFFF
++0008 [0011f450] = 0x0000000000000000
++0010 [0011f458] = 0x000000000010AC1C
++0018 [0011f460] = 0xFFFFFFFFFFFFFFFE
++0020 [0011f468] = 0x0000000000000000
++0028 [0011f470] = 0x0000000000000000
++0030 [0011f478] = 0xFFFFFFFF0000000F
++0038 [0011f480] = 0x0000000000000000
++0040 [0011f488] = 0x000000000010936C
++0048 [0011f490] = 0x000000060000000D
++0050 [0011f498] = 0x0000000000000000
++0058 [0011f4a0] = 0x0000000000109E18
++0060 [0011f4a8] = 0x000000010000000E
++0068 [0011f4b0] = 0x0000000000107E94
++0070 [0011f4b8] = 0x000000000010992C
++0078 [0011f4c0] = 0xFFFFFFFF00000007
++0080 [0011f4c8] = 0x0000000000000000
++0088 [0011f4d0] = 0x000000000010A3C8
++0090 [0011f4d8] = 0xFFFFFFFF00000008
++0098 [0011f4e0] = 0x0000000000000000
++00A0 [0011f4e8] = 0x00000000001075C4
++00A8 [0011f4f0] = 0xFFFFFFFF00000009
++00B0 [0011f4f8] = 0x0000000000000000
++00B8 [0011f500] = 0x0000000000109D38
++00C0 [0011f508] = 0xFFFFFFFF0000000A
++00C8 [0011f510] = 0x0000000000000000
++00D0 [0011f518] = 0x000000000010746C
++00D8 [0011f520] = 0xFFFFFFFF0000000B
++00E0 [0011f528] = 0x0000000000000000
++00E8 [0011f530] = 0x000000000010A594
++00F0 [0011f538] = 0xFFFFFFFF0000000C
++00F8 [0011f540] = 0x0000000000000000
++0100 [0011f548] = 0x00000000001076F0
++0108 [0011f550] = 0xFFFFFFFF00000003
++0110 [0011f558] = 0x0000000000000000
++0118 [0011f560] = 0x000000000010AAF4
++0120 [0011f568] = 0x0000000100000010
++0128 [0011f570] = 0x0000000000107EE8
++0130 [0011f578] = 0x00000000001098DC
++0138 [0011f580] = 0xFFFFFFFF00000014
++0140 [0011f588] = 0x0000000000000000
++0148 [0011f590] = 0x0000000000000000
++0150 [0011f598] = 0x0000000200000015
++0158 [0011f5a0] = 0x0000000000000000
++0160 [0011f5a8] = 0x0000000000000000
++0168 [0011f5b0] = 0x0000000400000019
++0170 [0011f5b8] = 0x0000000000000000
++0178 [0011f5c0] = 0x0000000000106410
+
+32-BIT POINTER CANDIDATES:
++0010 [0011f458] -> 0010ac1c FUNCTION: jobConnectingEntry
++0040 [0011f488] -> 0010936c FUNCTION: jobStartFuncCmp
++0058 [0011f4a0] -> 00109e18 FUNCTION: jobMassStorageIN
++0068 [0011f4b0] -> 00107e94 FUNCTION: GuardStartWaitSetFunc_MassOut
++0070 [0011f4b8] -> 0010992c FUNCTION: jobMassStorageOUT
++0088 [0011f4d0] -> 0010a3c8 FUNCTION: jobMediaMountEvt
++00A0 [0011f4e8] -> 001075c4 FUNCTION: jobMediaUnmountEvt
++00B8 [0011f500] -> 00109d38 FUNCTION: jobFileSystemMountEvt
++00D0 [0011f518] -> 0010746c FUNCTION: jobFileSystemUnmountEvt
++00E8 [0011f530] -> 0010a594 FUNCTION: jobInsertMediaEvt
++0100 [0011f548] -> 001076f0 FUNCTION: jobPullOutMediaEvt
++0118 [0011f560] -> 0010aaf4 FUNCTION: jobStopFuncCmd
++0128 [0011f570] -> 00107ee8 FUNCTION: GuardStartWaitSetFunc_CompStop
++0130 [0011f578] -> 001098dc FUNCTION: jobStopFuncCmp
++0178 [0011f5c0] -> 00106410 FUNCTION: jobVbusOffEvt
+
+==================================================
+STATE TABLE INDEX: 4
+TABLE ADDRESS: 0011f2f8
+==================================================
+
+DWORD VIEW:
++0000 [0011f2f8] = 0xFFFFFFFF (4294967295)
++0004 [0011f2fc] = 0xFFFFFFFF (4294967295)
++0008 [0011f300] = 0x00000000 (0)
++000C [0011f304] = 0x00000000 (0)
++0010 [0011f308] = 0x0010A7BC (1091516)
++0014 [0011f30c] = 0x00000000 (0)
++0018 [0011f310] = 0xFFFFFFFE (4294967294)
++001C [0011f314] = 0xFFFFFFFF (4294967295)
++0020 [0011f318] = 0x00000000 (0)
++0024 [0011f31c] = 0x00000000 (0)
++0028 [0011f320] = 0x00000000 (0)
++002C [0011f324] = 0x00000000 (0)
++0030 [0011f328] = 0x0000000E (14)
++0034 [0011f32c] = 0x00000001 (1)
++0038 [0011f330] = 0x00107E94 (1080980)
++003C [0011f334] = 0x00000000 (0)
++0040 [0011f338] = 0x0010992C (1087788)
++0044 [0011f33c] = 0x00000000 (0)
++0048 [0011f340] = 0x00000007 (7)
++004C [0011f344] = 0xFFFFFFFF (4294967295)
++0050 [0011f348] = 0x00000000 (0)
++0054 [0011f34c] = 0x00000000 (0)
++0058 [0011f350] = 0x0010A3C8 (1090504)
++005C [0011f354] = 0x00000000 (0)
++0060 [0011f358] = 0x00000008 (8)
++0064 [0011f35c] = 0xFFFFFFFF (4294967295)
++0068 [0011f360] = 0x00000000 (0)
++006C [0011f364] = 0x00000000 (0)
++0070 [0011f368] = 0x001075C4 (1078724)
++0074 [0011f36c] = 0x00000000 (0)
++0078 [0011f370] = 0x00000009 (9)
++007C [0011f374] = 0xFFFFFFFF (4294967295)
++0080 [0011f378] = 0x00000000 (0)
++0084 [0011f37c] = 0x00000000 (0)
++0088 [0011f380] = 0x00109D38 (1088824)
++008C [0011f384] = 0x00000000 (0)
++0090 [0011f388] = 0x0000000A (10)
++0094 [0011f38c] = 0xFFFFFFFF (4294967295)
++0098 [0011f390] = 0x00000000 (0)
++009C [0011f394] = 0x00000000 (0)
++00A0 [0011f398] = 0x0010746C (1078380)
++00A4 [0011f39c] = 0x00000000 (0)
++00A8 [0011f3a0] = 0x0000000B (11)
++00AC [0011f3a4] = 0xFFFFFFFF (4294967295)
++00B0 [0011f3a8] = 0x00000000 (0)
++00B4 [0011f3ac] = 0x00000000 (0)
++00B8 [0011f3b0] = 0x0010A594 (1090964)
++00BC [0011f3b4] = 0x00000000 (0)
++00C0 [0011f3b8] = 0x0000000C (12)
++00C4 [0011f3bc] = 0xFFFFFFFF (4294967295)
++00C8 [0011f3c0] = 0x00000000 (0)
++00CC [0011f3c4] = 0x00000000 (0)
++00D0 [0011f3c8] = 0x001076F0 (1079024)
++00D4 [0011f3cc] = 0x00000000 (0)
++00D8 [0011f3d0] = 0x00000003 (3)
++00DC [0011f3d4] = 0xFFFFFFFF (4294967295)
++00E0 [0011f3d8] = 0x00000000 (0)
++00E4 [0011f3dc] = 0x00000000 (0)
++00E8 [0011f3e0] = 0x0010AAF4 (1092340)
++00EC [0011f3e4] = 0x00000000 (0)
++00F0 [0011f3e8] = 0x00000010 (16)
++00F4 [0011f3ec] = 0x00000001 (1)
++00F8 [0011f3f0] = 0x00107EE8 (1081064)
++00FC [0011f3f4] = 0x00000000 (0)
++0100 [0011f3f8] = 0x001098DC (1087708)
++0104 [0011f3fc] = 0x00000000 (0)
++0108 [0011f400] = 0x00000018 (24)
++010C [0011f404] = 0x00000003 (3)
++0110 [0011f408] = 0x00000000 (0)
++0114 [0011f40c] = 0x00000000 (0)
++0118 [0011f410] = 0x001063DC (1074140)
++011C [0011f414] = 0x00000000 (0)
++0120 [0011f418] = 0x0000001B (27)
++0124 [0011f41c] = 0xFFFFFFFF (4294967295)
++0128 [0011f420] = 0x00000000 (0)
++012C [0011f424] = 0x00000000 (0)
++0130 [0011f428] = 0x00109AA4 (1088164)
++0134 [0011f42c] = 0x00000000 (0)
++0138 [0011f430] = 0xFFFFFFFD (4294967293)
++013C [0011f434] = 0xFFFFFFFF (4294967295)
++0140 [0011f438] = 0x00000000 (0)
++0144 [0011f43c] = 0x00000000 (0)
++0148 [0011f440] = 0x00000000 (0)
++014C [0011f444] = 0x00000000 (0)
++0150 [0011f448] = 0xFFFFFFFF (4294967295)
++0154 [0011f44c] = 0xFFFFFFFF (4294967295)
++0158 [0011f450] = 0x00000000 (0)
++015C [0011f454] = 0x00000000 (0)
++0160 [0011f458] = 0x0010AC1C (1092636)
++0164 [0011f45c] = 0x00000000 (0)
++0168 [0011f460] = 0xFFFFFFFE (4294967294)
++016C [0011f464] = 0xFFFFFFFF (4294967295)
++0170 [0011f468] = 0x00000000 (0)
++0174 [0011f46c] = 0x00000000 (0)
++0178 [0011f470] = 0x00000000 (0)
++017C [0011f474] = 0x00000000 (0)
+
+QWORD VIEW:
++0000 [0011f2f8] = 0xFFFFFFFFFFFFFFFF
++0008 [0011f300] = 0x0000000000000000
++0010 [0011f308] = 0x000000000010A7BC
++0018 [0011f310] = 0xFFFFFFFFFFFFFFFE
++0020 [0011f318] = 0x0000000000000000
++0028 [0011f320] = 0x0000000000000000
++0030 [0011f328] = 0x000000010000000E
++0038 [0011f330] = 0x0000000000107E94
++0040 [0011f338] = 0x000000000010992C
++0048 [0011f340] = 0xFFFFFFFF00000007
++0050 [0011f348] = 0x0000000000000000
++0058 [0011f350] = 0x000000000010A3C8
++0060 [0011f358] = 0xFFFFFFFF00000008
++0068 [0011f360] = 0x0000000000000000
++0070 [0011f368] = 0x00000000001075C4
++0078 [0011f370] = 0xFFFFFFFF00000009
++0080 [0011f378] = 0x0000000000000000
++0088 [0011f380] = 0x0000000000109D38
++0090 [0011f388] = 0xFFFFFFFF0000000A
++0098 [0011f390] = 0x0000000000000000
++00A0 [0011f398] = 0x000000000010746C
++00A8 [0011f3a0] = 0xFFFFFFFF0000000B
++00B0 [0011f3a8] = 0x0000000000000000
++00B8 [0011f3b0] = 0x000000000010A594
++00C0 [0011f3b8] = 0xFFFFFFFF0000000C
++00C8 [0011f3c0] = 0x0000000000000000
++00D0 [0011f3c8] = 0x00000000001076F0
++00D8 [0011f3d0] = 0xFFFFFFFF00000003
++00E0 [0011f3d8] = 0x0000000000000000
++00E8 [0011f3e0] = 0x000000000010AAF4
++00F0 [0011f3e8] = 0x0000000100000010
++00F8 [0011f3f0] = 0x0000000000107EE8
++0100 [0011f3f8] = 0x00000000001098DC
++0108 [0011f400] = 0x0000000300000018
++0110 [0011f408] = 0x0000000000000000
++0118 [0011f410] = 0x00000000001063DC
++0120 [0011f418] = 0xFFFFFFFF0000001B
++0128 [0011f420] = 0x0000000000000000
++0130 [0011f428] = 0x0000000000109AA4
++0138 [0011f430] = 0xFFFFFFFFFFFFFFFD
++0140 [0011f438] = 0x0000000000000000
++0148 [0011f440] = 0x0000000000000000
++0150 [0011f448] = 0xFFFFFFFFFFFFFFFF
++0158 [0011f450] = 0x0000000000000000
++0160 [0011f458] = 0x000000000010AC1C
++0168 [0011f460] = 0xFFFFFFFFFFFFFFFE
++0170 [0011f468] = 0x0000000000000000
++0178 [0011f470] = 0x0000000000000000
+
+32-BIT POINTER CANDIDATES:
++0010 [0011f308] -> 0010a7bc FUNCTION: jobUnlinkedEntry
++0038 [0011f330] -> 00107e94 FUNCTION: GuardStartWaitSetFunc_MassOut
++0040 [0011f338] -> 0010992c FUNCTION: jobMassStorageOUT
++0058 [0011f350] -> 0010a3c8 FUNCTION: jobMediaMountEvt
++0070 [0011f368] -> 001075c4 FUNCTION: jobMediaUnmountEvt
++0088 [0011f380] -> 00109d38 FUNCTION: jobFileSystemMountEvt
++00A0 [0011f398] -> 0010746c FUNCTION: jobFileSystemUnmountEvt
++00B8 [0011f3b0] -> 0010a594 FUNCTION: jobInsertMediaEvt
++00D0 [0011f3c8] -> 001076f0 FUNCTION: jobPullOutMediaEvt
++00E8 [0011f3e0] -> 0010aaf4 FUNCTION: jobStopFuncCmd
++00F8 [0011f3f0] -> 00107ee8 FUNCTION: GuardStartWaitSetFunc_CompStop
++0100 [0011f3f8] -> 001098dc FUNCTION: jobStopFuncCmp
++0118 [0011f410] -> 001063dc FUNCTION: jobVbusOnEvt
++0130 [0011f428] -> 00109aa4 FUNCTION: jobUnavailableEvt
++0160 [0011f458] -> 0010ac1c FUNCTION: jobConnectingEntry
+
+==================================================
+STATE TABLE INDEX: 5
+TABLE ADDRESS: 0011f778
+==================================================
+
+DWORD VIEW:
++0000 [0011f778] = 0xFFFFFFFF (4294967295)
++0004 [0011f77c] = 0xFFFFFFFF (4294967295)
++0008 [0011f780] = 0x00000000 (0)
++000C [0011f784] = 0x00000000 (0)
++0010 [0011f788] = 0x00106728 (1074984)
++0014 [0011f78c] = 0x00000000 (0)
++0018 [0011f790] = 0xFFFFFFFE (4294967294)
++001C [0011f794] = 0xFFFFFFFF (4294967295)
++0020 [0011f798] = 0x00000000 (0)
++0024 [0011f79c] = 0x00000000 (0)
++0028 [0011f7a0] = 0x00000000 (0)
++002C [0011f7a4] = 0x00000000 (0)
++0030 [0011f7a8] = 0x00000007 (7)
++0034 [0011f7ac] = 0xFFFFFFFF (4294967295)
++0038 [0011f7b0] = 0x00000000 (0)
++003C [0011f7b4] = 0x00000000 (0)
++0040 [0011f7b8] = 0x0010A3C8 (1090504)
++0044 [0011f7bc] = 0x00000000 (0)
++0048 [0011f7c0] = 0x00000008 (8)
++004C [0011f7c4] = 0xFFFFFFFF (4294967295)
++0050 [0011f7c8] = 0x00000000 (0)
++0054 [0011f7cc] = 0x00000000 (0)
++0058 [0011f7d0] = 0x001075C4 (1078724)
++005C [0011f7d4] = 0x00000000 (0)
++0060 [0011f7d8] = 0x00000009 (9)
++0064 [0011f7dc] = 0xFFFFFFFF (4294967295)
++0068 [0011f7e0] = 0x00000000 (0)
++006C [0011f7e4] = 0x00000000 (0)
++0070 [0011f7e8] = 0x00109D38 (1088824)
++0074 [0011f7ec] = 0x00000000 (0)
++0078 [0011f7f0] = 0x0000000A (10)
++007C [0011f7f4] = 0xFFFFFFFF (4294967295)
++0080 [0011f7f8] = 0x00000000 (0)
++0084 [0011f7fc] = 0x00000000 (0)
++0088 [0011f800] = 0x0010746C (1078380)
++008C [0011f804] = 0x00000000 (0)
++0090 [0011f808] = 0x0000000B (11)
++0094 [0011f80c] = 0xFFFFFFFF (4294967295)
++0098 [0011f810] = 0x00000000 (0)
++009C [0011f814] = 0x00000000 (0)
++00A0 [0011f818] = 0x0010A594 (1090964)
++00A4 [0011f81c] = 0x00000000 (0)
++00A8 [0011f820] = 0x0000000C (12)
++00AC [0011f824] = 0xFFFFFFFF (4294967295)
++00B0 [0011f828] = 0x00000000 (0)
++00B4 [0011f82c] = 0x00000000 (0)
++00B8 [0011f830] = 0x001076F0 (1079024)
++00BC [0011f834] = 0x00000000 (0)
++00C0 [0011f838] = 0x00000003 (3)
++00C4 [0011f83c] = 0xFFFFFFFF (4294967295)
++00C8 [0011f840] = 0x00000000 (0)
++00CC [0011f844] = 0x00000000 (0)
++00D0 [0011f848] = 0x0010AAF4 (1092340)
++00D4 [0011f84c] = 0x00000000 (0)
++00D8 [0011f850] = 0x00000010 (16)
++00DC [0011f854] = 0x00000001 (1)
++00E0 [0011f858] = 0x00000000 (0)
++00E4 [0011f85c] = 0x00000000 (0)
++00E8 [0011f860] = 0x001098DC (1087708)
++00EC [0011f864] = 0x00000000 (0)
++00F0 [0011f868] = 0x00000019 (25)
++00F4 [0011f86c] = 0x00000004 (4)
++00F8 [0011f870] = 0x00000000 (0)
++00FC [0011f874] = 0x00000000 (0)
++0100 [0011f878] = 0x00106410 (1074192)
++0104 [0011f87c] = 0x00000000 (0)
++0108 [0011f880] = 0x0000001B (27)
++010C [0011f884] = 0xFFFFFFFF (4294967295)
++0110 [0011f888] = 0x00000000 (0)
++0114 [0011f88c] = 0x00000000 (0)
++0118 [0011f890] = 0x00109AA4 (1088164)
++011C [0011f894] = 0x00000000 (0)
++0120 [0011f898] = 0xFFFFFFFD (4294967293)
++0124 [0011f89c] = 0xFFFFFFFF (4294967295)
++0128 [0011f8a0] = 0x00000000 (0)
++012C [0011f8a4] = 0x00000000 (0)
++0130 [0011f8a8] = 0x00000000 (0)
++0134 [0011f8ac] = 0x00000000 (0)
++0138 [0011f8b0] = 0xFFFFFFFF (4294967295)
++013C [0011f8b4] = 0xFFFFFFFF (4294967295)
++0140 [0011f8b8] = 0x00000000 (0)
++0144 [0011f8bc] = 0x00000000 (0)
++0148 [0011f8c0] = 0x00000000 (0)
++014C [0011f8c4] = 0x00000000 (0)
++0150 [0011f8c8] = 0xFFFFFFFE (4294967294)
++0154 [0011f8cc] = 0xFFFFFFFF (4294967295)
++0158 [0011f8d0] = 0x00000000 (0)
++015C [0011f8d4] = 0x00000000 (0)
++0160 [0011f8d8] = 0x00000000 (0)
++0164 [0011f8dc] = 0x00000000 (0)
++0168 [0011f8e0] = 0x00000000 (0)
++016C [0011f8e4] = 0x00000001 (1)
++0170 [0011f8e8] = 0x00000000 (0)
++0174 [0011f8ec] = 0x00000000 (0)
++0178 [0011f8f0] = 0x00000000 (0)
++017C [0011f8f4] = 0x00000000 (0)
+
+QWORD VIEW:
++0000 [0011f778] = 0xFFFFFFFFFFFFFFFF
++0008 [0011f780] = 0x0000000000000000
++0010 [0011f788] = 0x0000000000106728
++0018 [0011f790] = 0xFFFFFFFFFFFFFFFE
++0020 [0011f798] = 0x0000000000000000
++0028 [0011f7a0] = 0x0000000000000000
++0030 [0011f7a8] = 0xFFFFFFFF00000007
++0038 [0011f7b0] = 0x0000000000000000
++0040 [0011f7b8] = 0x000000000010A3C8
++0048 [0011f7c0] = 0xFFFFFFFF00000008
++0050 [0011f7c8] = 0x0000000000000000
++0058 [0011f7d0] = 0x00000000001075C4
++0060 [0011f7d8] = 0xFFFFFFFF00000009
++0068 [0011f7e0] = 0x0000000000000000
++0070 [0011f7e8] = 0x0000000000109D38
++0078 [0011f7f0] = 0xFFFFFFFF0000000A
++0080 [0011f7f8] = 0x0000000000000000
++0088 [0011f800] = 0x000000000010746C
++0090 [0011f808] = 0xFFFFFFFF0000000B
++0098 [0011f810] = 0x0000000000000000
++00A0 [0011f818] = 0x000000000010A594
++00A8 [0011f820] = 0xFFFFFFFF0000000C
++00B0 [0011f828] = 0x0000000000000000
++00B8 [0011f830] = 0x00000000001076F0
++00C0 [0011f838] = 0xFFFFFFFF00000003
++00C8 [0011f840] = 0x0000000000000000
++00D0 [0011f848] = 0x000000000010AAF4
++00D8 [0011f850] = 0x0000000100000010
++00E0 [0011f858] = 0x0000000000000000
++00E8 [0011f860] = 0x00000000001098DC
++00F0 [0011f868] = 0x0000000400000019
++00F8 [0011f870] = 0x0000000000000000
++0100 [0011f878] = 0x0000000000106410
++0108 [0011f880] = 0xFFFFFFFF0000001B
++0110 [0011f888] = 0x0000000000000000
++0118 [0011f890] = 0x0000000000109AA4
++0120 [0011f898] = 0xFFFFFFFFFFFFFFFD
++0128 [0011f8a0] = 0x0000000000000000
++0130 [0011f8a8] = 0x0000000000000000
++0138 [0011f8b0] = 0xFFFFFFFFFFFFFFFF
++0140 [0011f8b8] = 0x0000000000000000
++0148 [0011f8c0] = 0x0000000000000000
++0150 [0011f8c8] = 0xFFFFFFFFFFFFFFFE
++0158 [0011f8d0] = 0x0000000000000000
++0160 [0011f8d8] = 0x0000000000000000
++0168 [0011f8e0] = 0x0000000100000000
++0170 [0011f8e8] = 0x0000000000000000
++0178 [0011f8f0] = 0x0000000000000000
+
+32-BIT POINTER CANDIDATES:
++0010 [0011f788] -> 00106728 FUNCTION: jobReconnectingEntry
++0040 [0011f7b8] -> 0010a3c8 FUNCTION: jobMediaMountEvt
++0058 [0011f7d0] -> 001075c4 FUNCTION: jobMediaUnmountEvt
++0070 [0011f7e8] -> 00109d38 FUNCTION: jobFileSystemMountEvt
++0088 [0011f800] -> 0010746c FUNCTION: jobFileSystemUnmountEvt
++00A0 [0011f818] -> 0010a594 FUNCTION: jobInsertMediaEvt
++00B8 [0011f830] -> 001076f0 FUNCTION: jobPullOutMediaEvt
++00D0 [0011f848] -> 0010aaf4 FUNCTION: jobStopFuncCmd
++00E8 [0011f860] -> 001098dc FUNCTION: jobStopFuncCmp
++0100 [0011f878] -> 00106410 FUNCTION: jobVbusOffEvt
++0118 [0011f890] -> 00109aa4 FUNCTION: jobUnavailableEvt
+
+==================================================
+STATE TABLE INDEX: 6
+TABLE ADDRESS: 0011f178
+==================================================
+
+DWORD VIEW:
++0000 [0011f178] = 0xFFFFFFFF (4294967295)
++0004 [0011f17c] = 0xFFFFFFFF (4294967295)
++0008 [0011f180] = 0x00000000 (0)
++000C [0011f184] = 0x00000000 (0)
++0010 [0011f188] = 0x00109EDC (1089244)
++0014 [0011f18c] = 0x00000000 (0)
++0018 [0011f190] = 0xFFFFFFFE (4294967294)
++001C [0011f194] = 0xFFFFFFFF (4294967295)
++0020 [0011f198] = 0x00000000 (0)
++0024 [0011f19c] = 0x00000000 (0)
++0028 [0011f1a0] = 0x0010A074 (1089652)
++002C [0011f1a4] = 0x00000000 (0)
++0030 [0011f1a8] = 0x00000007 (7)
++0034 [0011f1ac] = 0xFFFFFFFF (4294967295)
++0038 [0011f1b0] = 0x00000000 (0)
++003C [0011f1b4] = 0x00000000 (0)
++0040 [0011f1b8] = 0x0010A3C8 (1090504)
++0044 [0011f1bc] = 0x00000000 (0)
++0048 [0011f1c0] = 0x00000008 (8)
++004C [0011f1c4] = 0xFFFFFFFF (4294967295)
++0050 [0011f1c8] = 0x00000000 (0)
++0054 [0011f1cc] = 0x00000000 (0)
++0058 [0011f1d0] = 0x001075C4 (1078724)
++005C [0011f1d4] = 0x00000000 (0)
++0060 [0011f1d8] = 0x00000009 (9)
++0064 [0011f1dc] = 0xFFFFFFFF (4294967295)
++0068 [0011f1e0] = 0x00000000 (0)
++006C [0011f1e4] = 0x00000000 (0)
++0070 [0011f1e8] = 0x00109D38 (1088824)
++0074 [0011f1ec] = 0x00000000 (0)
++0078 [0011f1f0] = 0x0000000A (10)
++007C [0011f1f4] = 0xFFFFFFFF (4294967295)
++0080 [0011f1f8] = 0x00000000 (0)
++0084 [0011f1fc] = 0x00000000 (0)
++0088 [0011f200] = 0x0010746C (1078380)
++008C [0011f204] = 0x00000000 (0)
++0090 [0011f208] = 0x0000000B (11)
++0094 [0011f20c] = 0xFFFFFFFF (4294967295)
++0098 [0011f210] = 0x00000000 (0)
++009C [0011f214] = 0x00000000 (0)
++00A0 [0011f218] = 0x0010A594 (1090964)
++00A4 [0011f21c] = 0x00000000 (0)
++00A8 [0011f220] = 0x0000000C (12)
++00AC [0011f224] = 0xFFFFFFFF (4294967295)
++00B0 [0011f228] = 0x00000000 (0)
++00B4 [0011f22c] = 0x00000000 (0)
++00B8 [0011f230] = 0x001076F0 (1079024)
++00BC [0011f234] = 0x00000000 (0)
++00C0 [0011f238] = 0x00000003 (3)
++00C4 [0011f23c] = 0xFFFFFFFF (4294967295)
++00C8 [0011f240] = 0x00000000 (0)
++00CC [0011f244] = 0x00000000 (0)
++00D0 [0011f248] = 0x0010AAF4 (1092340)
++00D4 [0011f24c] = 0x00000000 (0)
++00D8 [0011f250] = 0x00000010 (16)
++00DC [0011f254] = 0x00000001 (1)
++00E0 [0011f258] = 0x00107EE8 (1081064)
++00E4 [0011f25c] = 0x00000000 (0)
++00E8 [0011f260] = 0x001098DC (1087708)
++00EC [0011f264] = 0x00000000 (0)
++00F0 [0011f268] = 0x00000014 (20)
++00F4 [0011f26c] = 0xFFFFFFFF (4294967295)
++00F8 [0011f270] = 0x00000000 (0)
++00FC [0011f274] = 0x00000000 (0)
++0100 [0011f278] = 0x00000000 (0)
++0104 [0011f27c] = 0x00000000 (0)
++0108 [0011f280] = 0x00000019 (25)
++010C [0011f284] = 0x00000004 (4)
++0110 [0011f288] = 0x00000000 (0)
++0114 [0011f28c] = 0x00000000 (0)
++0118 [0011f290] = 0x00106410 (1074192)
++011C [0011f294] = 0x00000000 (0)
++0120 [0011f298] = 0x0000000E (14)
++0124 [0011f29c] = 0x00000007 (7)
++0128 [0011f2a0] = 0x00000000 (0)
++012C [0011f2a4] = 0x00000000 (0)
++0130 [0011f2a8] = 0x0010992C (1087788)
++0134 [0011f2ac] = 0x00000000 (0)
++0138 [0011f2b0] = 0x00000005 (5)
++013C [0011f2b4] = 0xFFFFFFFF (4294967295)
++0140 [0011f2b8] = 0x00000000 (0)
++0144 [0011f2bc] = 0x00000000 (0)
++0148 [0011f2c0] = 0x00107890 (1079440)
++014C [0011f2c4] = 0x00000000 (0)
++0150 [0011f2c8] = 0x0000001B (27)
++0154 [0011f2cc] = 0xFFFFFFFF (4294967295)
++0158 [0011f2d0] = 0x00000000 (0)
++015C [0011f2d4] = 0x00000000 (0)
++0160 [0011f2d8] = 0x00109AA4 (1088164)
++0164 [0011f2dc] = 0x00000000 (0)
++0168 [0011f2e0] = 0xFFFFFFFD (4294967293)
++016C [0011f2e4] = 0xFFFFFFFF (4294967295)
++0170 [0011f2e8] = 0x00000000 (0)
++0174 [0011f2ec] = 0x00000000 (0)
++0178 [0011f2f0] = 0x00000000 (0)
++017C [0011f2f4] = 0x00000000 (0)
+
+QWORD VIEW:
++0000 [0011f178] = 0xFFFFFFFFFFFFFFFF
++0008 [0011f180] = 0x0000000000000000
++0010 [0011f188] = 0x0000000000109EDC
++0018 [0011f190] = 0xFFFFFFFFFFFFFFFE
++0020 [0011f198] = 0x0000000000000000
++0028 [0011f1a0] = 0x000000000010A074
++0030 [0011f1a8] = 0xFFFFFFFF00000007
++0038 [0011f1b0] = 0x0000000000000000
++0040 [0011f1b8] = 0x000000000010A3C8
++0048 [0011f1c0] = 0xFFFFFFFF00000008
++0050 [0011f1c8] = 0x0000000000000000
++0058 [0011f1d0] = 0x00000000001075C4
++0060 [0011f1d8] = 0xFFFFFFFF00000009
++0068 [0011f1e0] = 0x0000000000000000
++0070 [0011f1e8] = 0x0000000000109D38
++0078 [0011f1f0] = 0xFFFFFFFF0000000A
++0080 [0011f1f8] = 0x0000000000000000
++0088 [0011f200] = 0x000000000010746C
++0090 [0011f208] = 0xFFFFFFFF0000000B
++0098 [0011f210] = 0x0000000000000000
++00A0 [0011f218] = 0x000000000010A594
++00A8 [0011f220] = 0xFFFFFFFF0000000C
++00B0 [0011f228] = 0x0000000000000000
++00B8 [0011f230] = 0x00000000001076F0
++00C0 [0011f238] = 0xFFFFFFFF00000003
++00C8 [0011f240] = 0x0000000000000000
++00D0 [0011f248] = 0x000000000010AAF4
++00D8 [0011f250] = 0x0000000100000010
++00E0 [0011f258] = 0x0000000000107EE8
++00E8 [0011f260] = 0x00000000001098DC
++00F0 [0011f268] = 0xFFFFFFFF00000014
++00F8 [0011f270] = 0x0000000000000000
++0100 [0011f278] = 0x0000000000000000
++0108 [0011f280] = 0x0000000400000019
++0110 [0011f288] = 0x0000000000000000
++0118 [0011f290] = 0x0000000000106410
++0120 [0011f298] = 0x000000070000000E
++0128 [0011f2a0] = 0x0000000000000000
++0130 [0011f2a8] = 0x000000000010992C
++0138 [0011f2b0] = 0xFFFFFFFF00000005
++0140 [0011f2b8] = 0x0000000000000000
++0148 [0011f2c0] = 0x0000000000107890
++0150 [0011f2c8] = 0xFFFFFFFF0000001B
++0158 [0011f2d0] = 0x0000000000000000
++0160 [0011f2d8] = 0x0000000000109AA4
++0168 [0011f2e0] = 0xFFFFFFFFFFFFFFFD
++0170 [0011f2e8] = 0x0000000000000000
++0178 [0011f2f0] = 0x0000000000000000
+
+32-BIT POINTER CANDIDATES:
++0010 [0011f188] -> 00109edc FUNCTION: jobActivateEntry
++0028 [0011f1a0] -> 0010a074 FUNCTION: jobActivateExit
++0040 [0011f1b8] -> 0010a3c8 FUNCTION: jobMediaMountEvt
++0058 [0011f1d0] -> 001075c4 FUNCTION: jobMediaUnmountEvt
++0070 [0011f1e8] -> 00109d38 FUNCTION: jobFileSystemMountEvt
++0088 [0011f200] -> 0010746c FUNCTION: jobFileSystemUnmountEvt
++00A0 [0011f218] -> 0010a594 FUNCTION: jobInsertMediaEvt
++00B8 [0011f230] -> 001076f0 FUNCTION: jobPullOutMediaEvt
++00D0 [0011f248] -> 0010aaf4 FUNCTION: jobStopFuncCmd
++00E0 [0011f258] -> 00107ee8 FUNCTION: GuardStartWaitSetFunc_CompStop
++00E8 [0011f260] -> 001098dc FUNCTION: jobStopFuncCmp
++0118 [0011f290] -> 00106410 FUNCTION: jobVbusOffEvt
++0130 [0011f2a8] -> 0010992c FUNCTION: jobMassStorageOUT
++0148 [0011f2c0] -> 00107890 FUNCTION: jobMediaUnmountCmp
++0160 [0011f2d8] -> 00109aa4 FUNCTION: jobUnavailableEvt
+
+==================================================
+STATE TABLE INDEX: 7
+TABLE ADDRESS: 0011f5f8
+==================================================
+
+DWORD VIEW:
++0000 [0011f5f8] = 0xFFFFFFFF (4294967295)
++0004 [0011f5fc] = 0xFFFFFFFF (4294967295)
++0008 [0011f600] = 0x00000000 (0)
++000C [0011f604] = 0x00000000 (0)
++0010 [0011f608] = 0x0010A8B8 (1091768)
++0014 [0011f60c] = 0x00000000 (0)
++0018 [0011f610] = 0xFFFFFFFE (4294967294)
++001C [0011f614] = 0xFFFFFFFF (4294967295)
++0020 [0011f618] = 0x00000000 (0)
++0024 [0011f61c] = 0x00000000 (0)
++0028 [0011f620] = 0x00000000 (0)
++002C [0011f624] = 0x00000000 (0)
++0030 [0011f628] = 0x0000000D (13)
++0034 [0011f62c] = 0x00000006 (6)
++0038 [0011f630] = 0x00000000 (0)
++003C [0011f634] = 0x00000000 (0)
++0040 [0011f638] = 0x00109E18 (1089048)
++0044 [0011f63c] = 0x00000000 (0)
++0048 [0011f640] = 0x0000000E (14)
++004C [0011f644] = 0x00000001 (1)
++0050 [0011f648] = 0x00107E94 (1080980)
++0054 [0011f64c] = 0x00000000 (0)
++0058 [0011f650] = 0x0010992C (1087788)
++005C [0011f654] = 0x00000000 (0)
++0060 [0011f658] = 0x00000007 (7)
++0064 [0011f65c] = 0xFFFFFFFF (4294967295)
++0068 [0011f660] = 0x00000000 (0)
++006C [0011f664] = 0x00000000 (0)
++0070 [0011f668] = 0x0010A3C8 (1090504)
++0074 [0011f66c] = 0x00000000 (0)
++0078 [0011f670] = 0x00000008 (8)
++007C [0011f674] = 0xFFFFFFFF (4294967295)
++0080 [0011f678] = 0x00000000 (0)
++0084 [0011f67c] = 0x00000000 (0)
++0088 [0011f680] = 0x001075C4 (1078724)
++008C [0011f684] = 0x00000000 (0)
++0090 [0011f688] = 0x00000009 (9)
++0094 [0011f68c] = 0xFFFFFFFF (4294967295)
++0098 [0011f690] = 0x00000000 (0)
++009C [0011f694] = 0x00000000 (0)
++00A0 [0011f698] = 0x00109D38 (1088824)
++00A4 [0011f69c] = 0x00000000 (0)
++00A8 [0011f6a0] = 0x0000000A (10)
++00AC [0011f6a4] = 0xFFFFFFFF (4294967295)
++00B0 [0011f6a8] = 0x00000000 (0)
++00B4 [0011f6ac] = 0x00000000 (0)
++00B8 [0011f6b0] = 0x0010746C (1078380)
++00BC [0011f6b4] = 0x00000000 (0)
++00C0 [0011f6b8] = 0x0000000B (11)
++00C4 [0011f6bc] = 0xFFFFFFFF (4294967295)
++00C8 [0011f6c0] = 0x00000000 (0)
++00CC [0011f6c4] = 0x00000000 (0)
++00D0 [0011f6c8] = 0x0010A594 (1090964)
++00D4 [0011f6cc] = 0x00000000 (0)
++00D8 [0011f6d0] = 0x0000000C (12)
++00DC [0011f6d4] = 0xFFFFFFFF (4294967295)
++00E0 [0011f6d8] = 0x00000000 (0)
++00E4 [0011f6dc] = 0x00000000 (0)
++00E8 [0011f6e0] = 0x001076F0 (1079024)
++00EC [0011f6e4] = 0x00000000 (0)
++00F0 [0011f6e8] = 0x00000003 (3)
++00F4 [0011f6ec] = 0xFFFFFFFF (4294967295)
++00F8 [0011f6f0] = 0x00000000 (0)
++00FC [0011f6f4] = 0x00000000 (0)
++0100 [0011f6f8] = 0x0010AAF4 (1092340)
++0104 [0011f6fc] = 0x00000000 (0)
++0108 [0011f700] = 0x00000010 (16)
++010C [0011f704] = 0x00000001 (1)
++0110 [0011f708] = 0x00107EE8 (1081064)
++0114 [0011f70c] = 0x00000000 (0)
++0118 [0011f710] = 0x001098DC (1087708)
++011C [0011f714] = 0x00000000 (0)
++0120 [0011f718] = 0x00000014 (20)
++0124 [0011f71c] = 0xFFFFFFFF (4294967295)
++0128 [0011f720] = 0x00000000 (0)
++012C [0011f724] = 0x00000000 (0)
++0130 [0011f728] = 0x00000000 (0)
++0134 [0011f72c] = 0x00000000 (0)
++0138 [0011f730] = 0x00000019 (25)
++013C [0011f734] = 0x00000004 (4)
++0140 [0011f738] = 0x00000000 (0)
++0144 [0011f73c] = 0x00000000 (0)
++0148 [0011f740] = 0x00106410 (1074192)
++014C [0011f744] = 0x00000000 (0)
++0150 [0011f748] = 0x0000001B (27)
++0154 [0011f74c] = 0xFFFFFFFF (4294967295)
++0158 [0011f750] = 0x00000000 (0)
++015C [0011f754] = 0x00000000 (0)
++0160 [0011f758] = 0x00109AA4 (1088164)
++0164 [0011f75c] = 0x00000000 (0)
++0168 [0011f760] = 0xFFFFFFFD (4294967293)
++016C [0011f764] = 0xFFFFFFFF (4294967295)
++0170 [0011f768] = 0x00000000 (0)
++0174 [0011f76c] = 0x00000000 (0)
++0178 [0011f770] = 0x00000000 (0)
++017C [0011f774] = 0x00000000 (0)
+
+QWORD VIEW:
++0000 [0011f5f8] = 0xFFFFFFFFFFFFFFFF
++0008 [0011f600] = 0x0000000000000000
++0010 [0011f608] = 0x000000000010A8B8
++0018 [0011f610] = 0xFFFFFFFFFFFFFFFE
++0020 [0011f618] = 0x0000000000000000
++0028 [0011f620] = 0x0000000000000000
++0030 [0011f628] = 0x000000060000000D
++0038 [0011f630] = 0x0000000000000000
++0040 [0011f638] = 0x0000000000109E18
++0048 [0011f640] = 0x000000010000000E
++0050 [0011f648] = 0x0000000000107E94
++0058 [0011f650] = 0x000000000010992C
++0060 [0011f658] = 0xFFFFFFFF00000007
++0068 [0011f660] = 0x0000000000000000
++0070 [0011f668] = 0x000000000010A3C8
++0078 [0011f670] = 0xFFFFFFFF00000008
++0080 [0011f678] = 0x0000000000000000
++0088 [0011f680] = 0x00000000001075C4
++0090 [0011f688] = 0xFFFFFFFF00000009
++0098 [0011f690] = 0x0000000000000000
++00A0 [0011f698] = 0x0000000000109D38
++00A8 [0011f6a0] = 0xFFFFFFFF0000000A
++00B0 [0011f6a8] = 0x0000000000000000
++00B8 [0011f6b0] = 0x000000000010746C
++00C0 [0011f6b8] = 0xFFFFFFFF0000000B
++00C8 [0011f6c0] = 0x0000000000000000
++00D0 [0011f6c8] = 0x000000000010A594
++00D8 [0011f6d0] = 0xFFFFFFFF0000000C
++00E0 [0011f6d8] = 0x0000000000000000
++00E8 [0011f6e0] = 0x00000000001076F0
++00F0 [0011f6e8] = 0xFFFFFFFF00000003
++00F8 [0011f6f0] = 0x0000000000000000
++0100 [0011f6f8] = 0x000000000010AAF4
++0108 [0011f700] = 0x0000000100000010
++0110 [0011f708] = 0x0000000000107EE8
++0118 [0011f710] = 0x00000000001098DC
++0120 [0011f718] = 0xFFFFFFFF00000014
++0128 [0011f720] = 0x0000000000000000
++0130 [0011f728] = 0x0000000000000000
++0138 [0011f730] = 0x0000000400000019
++0140 [0011f738] = 0x0000000000000000
++0148 [0011f740] = 0x0000000000106410
++0150 [0011f748] = 0xFFFFFFFF0000001B
++0158 [0011f750] = 0x0000000000000000
++0160 [0011f758] = 0x0000000000109AA4
++0168 [0011f760] = 0xFFFFFFFFFFFFFFFD
++0170 [0011f768] = 0x0000000000000000
++0178 [0011f770] = 0x0000000000000000
+
+32-BIT POINTER CANDIDATES:
++0010 [0011f608] -> 0010a8b8 FUNCTION: jobDeactivateEntry
++0040 [0011f638] -> 00109e18 FUNCTION: jobMassStorageIN
++0050 [0011f648] -> 00107e94 FUNCTION: GuardStartWaitSetFunc_MassOut
++0058 [0011f650] -> 0010992c FUNCTION: jobMassStorageOUT
++0070 [0011f668] -> 0010a3c8 FUNCTION: jobMediaMountEvt
++0088 [0011f680] -> 001075c4 FUNCTION: jobMediaUnmountEvt
++00A0 [0011f698] -> 00109d38 FUNCTION: jobFileSystemMountEvt
++00B8 [0011f6b0] -> 0010746c FUNCTION: jobFileSystemUnmountEvt
++00D0 [0011f6c8] -> 0010a594 FUNCTION: jobInsertMediaEvt
++00E8 [0011f6e0] -> 001076f0 FUNCTION: jobPullOutMediaEvt
++0100 [0011f6f8] -> 0010aaf4 FUNCTION: jobStopFuncCmd
++0110 [0011f708] -> 00107ee8 FUNCTION: GuardStartWaitSetFunc_CompStop
++0118 [0011f710] -> 001098dc FUNCTION: jobStopFuncCmp
++0148 [0011f740] -> 00106410 FUNCTION: jobVbusOffEvt
++0160 [0011f758] -> 00109aa4 FUNCTION: jobUnavailableEvt
+
+PART 4 - CROSS REFERENCES TO FSM ENGINE
+
+REFERENCES TO: 00105620
+FROM: 00106030 TYPE: UNCONDITIONAL_CALL CALLER: DispatchEvent
+REFERENCE COUNT: 1
+
+REFERENCES TO: 001054b0
+FROM: 0010614c TYPE: UNCONDITIONAL_CALL CALLER: ThreadMain
+REFERENCE COUNT: 1
+
+REFERENCES TO: 00105ffc
+FROM: Entry Point TYPE: EXTERNAL CALLER: NO_FUNCTION
+FROM: 001200a8 TYPE: DATA CALLER: NO_FUNCTION
+FROM: 0010541c TYPE: COMPUTED_CALL CALLER: DispatchEvent
+FROM: 0010cbd0 TYPE: INDIRECTION CALLER: NO_FUNCTION
+FROM: 0010d0a8 TYPE: DATA CALLER: NO_FUNCTION
+REFERENCE COUNT: 5
+
+AUDIT FINISHED
