@@ -1,0 +1,3687 @@
+USBG FINAL RETURN STATE REACHABILITY AUDIT
+PROGRAM: usbg_storage.ko
+LANGUAGE: AARCH64:LE:64:v8A
+IMAGE BASE: 00100000
+TABLE BASE: 0x0010D590
+
+VALID TABLE INDEX RANGE: 0x00 - 0x18
+SLOT FORMULA: STATE_TABLE + state * 8
+RECORD FORMAT: DWORD MESSAGE + QWORD HANDLER
+
+IMPORTANT LIMITATION:
+Return constants are extracted heuristically.
+A constant written to W0 is not automatically
+proof that every path returns that constant.
+Unknown and conditional paths are reported separately.
+
+
+
+##################################################
+1. VALID STATE TABLE ARRAY
+##################################################
+
+--------------------------------------
+STATE: 0x00000000
+SLOT: 0x0010D590
+TABLE POINTER: 0x0010BF60
+MSG=0x00000001 HANDLER=0x00102998 RECORD=0010bf60
+TERMINATOR AT 0010bf70
+RECORD COUNT: 1
+--------------------------------------
+STATE: 0x00000001
+SLOT: 0x0010D598
+TABLE POINTER: 0x0010BF40
+MSG=0x00000006 HANDLER=0x001029A0 RECORD=0010bf40
+TERMINATOR AT 0010bf50
+RECORD COUNT: 1
+--------------------------------------
+STATE: 0x00000002
+SLOT: 0x0010D5A0
+TABLE POINTER: 0x0010BF00
+MSG=0x00000002 HANDLER=0x00102D24 RECORD=0010bf00
+MSG=0x00000003 HANDLER=0x00102D90 RECORD=0010bf10
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010bf20
+TERMINATOR AT 0010bf30
+RECORD COUNT: 3
+--------------------------------------
+STATE: 0x00000003
+SLOT: 0x0010D5A8
+TABLE POINTER: 0x0010BEC0
+MSG=0x00000007 HANDLER=0x001033B4 RECORD=0010bec0
+MSG=0x00000004 HANDLER=0x00102CD4 RECORD=0010bed0
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010bee0
+TERMINATOR AT 0010bef0
+RECORD COUNT: 3
+--------------------------------------
+STATE: 0x00000004
+SLOT: 0x0010D5B0
+TABLE POINTER: 0x0010BE70
+MSG=0x00000002 HANDLER=0x001029B8 RECORD=0010be70
+MSG=0x00000003 HANDLER=0x001029D0 RECORD=0010be80
+MSG=0x00000007 HANDLER=0x00102AC4 RECORD=0010be90
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010bea0
+TERMINATOR AT 0010beb0
+RECORD COUNT: 4
+--------------------------------------
+STATE: 0x00000005
+SLOT: 0x0010D5B8
+TABLE POINTER: 0x0010BE30
+MSG=0x00000007 HANDLER=0x00102A8C RECORD=0010be30
+MSG=0x00000004 HANDLER=0x001039B8 RECORD=0010be40
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010be50
+TERMINATOR AT 0010be60
+RECORD COUNT: 3
+--------------------------------------
+STATE: 0x00000006
+SLOT: 0x0010D5C0
+TABLE POINTER: 0x0010BDD0
+MSG=0x00000002 HANDLER=0x001029C0 RECORD=0010bdd0
+MSG=0x00000003 HANDLER=0x001029D8 RECORD=0010bde0
+MSG=0x00000008 HANDLER=0x00102D0C RECORD=0010bdf0
+MSG=0x0000000C HANDLER=0x00102A30 RECORD=0010be00
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010be10
+TERMINATOR AT 0010be20
+RECORD COUNT: 5
+--------------------------------------
+STATE: 0x00000007
+SLOT: 0x0010D5C8
+TABLE POINTER: 0x0010BD70
+MSG=0x00000002 HANDLER=0x001029C8 RECORD=0010bd70
+MSG=0x00000003 HANDLER=0x001029E0 RECORD=0010bd80
+MSG=0x00000008 HANDLER=0x00102D0C RECORD=0010bd90
+MSG=0x0000000C HANDLER=0x001039F4 RECORD=0010bda0
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010bdb0
+TERMINATOR AT 0010bdc0
+RECORD COUNT: 5
+--------------------------------------
+STATE: 0x00000008
+SLOT: 0x0010D5D0
+TABLE POINTER: 0x0010BD20
+MSG=0x00000004 HANDLER=0x00102CBC RECORD=0010bd20
+MSG=0x00000008 HANDLER=0x00102D6C RECORD=0010bd30
+MSG=0x0000000C HANDLER=0x00103A18 RECORD=0010bd40
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010bd50
+TERMINATOR AT 0010bd60
+RECORD COUNT: 4
+--------------------------------------
+STATE: 0x00000009
+SLOT: 0x0010D5D8
+TABLE POINTER: 0x0010BCD0
+MSG=0x00000004 HANDLER=0x00102CA0 RECORD=0010bcd0
+MSG=0x00000008 HANDLER=0x001039D0 RECORD=0010bce0
+MSG=0x0000000C HANDLER=0x00103A3C RECORD=0010bcf0
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010bd00
+TERMINATOR AT 0010bd10
+RECORD COUNT: 4
+--------------------------------------
+STATE: 0x0000000A
+SLOT: 0x0010D5E0
+TABLE POINTER: 0x0010BCA0
+MSG=0x00000007 HANDLER=0x00102A54 RECORD=0010bca0
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010bcb0
+TERMINATOR AT 0010bcc0
+RECORD COUNT: 2
+--------------------------------------
+STATE: 0x0000000B
+SLOT: 0x0010D5E8
+TABLE POINTER: 0x0010BC60
+MSG=0x00000008 HANDLER=0x00102D24 RECORD=0010bc60
+MSG=0x0000000C HANDLER=0x00103A60 RECORD=0010bc70
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010bc80
+TERMINATOR AT 0010bc90
+RECORD COUNT: 3
+--------------------------------------
+STATE: 0x0000000C
+SLOT: 0x0010D5F0
+TABLE POINTER: 0x0010BC20
+MSG=0x00000008 HANDLER=0x00102D24 RECORD=0010bc20
+MSG=0x0000000C HANDLER=0x00103A60 RECORD=0010bc30
+MSG=0x00000009 HANDLER=0x00102C08 RECORD=0010bc40
+TERMINATOR AT 0010bc50
+RECORD COUNT: 3
+--------------------------------------
+STATE: 0x0000000D
+SLOT: 0x0010D5F8
+TABLE POINTER: 0x0010BBB0
+MSG=0x00000004 HANDLER=0x00102C50 RECORD=0010bbb0
+MSG=0x0000000A HANDLER=0x00103B5C RECORD=0010bbc0
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010bbd0
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010bbe0
+MSG=0x00000011 HANDLER=0x001029E8 RECORD=0010bbf0
+MSG=0x00000015 HANDLER=0x00102AFC RECORD=0010bc00
+TERMINATOR AT 0010bc10
+RECORD COUNT: 6
+--------------------------------------
+STATE: 0x0000000E
+SLOT: 0x0010D600
+TABLE POINTER: 0x0010BB50
+MSG=0x00000004 HANDLER=0x00102C50 RECORD=0010bb50
+MSG=0x0000000B HANDLER=0x001033B4 RECORD=0010bb60
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010bb70
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010bb80
+MSG=0x00000011 HANDLER=0x001029E8 RECORD=0010bb90
+TERMINATOR AT 0010bba0
+RECORD COUNT: 5
+--------------------------------------
+STATE: 0x0000000F
+SLOT: 0x0010D608
+TABLE POINTER: 0x0010BAF0
+MSG=0x00000004 HANDLER=0x00102C78 RECORD=0010baf0
+MSG=0x0000000C HANDLER=0x00103944 RECORD=0010bb00
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010bb10
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010bb20
+MSG=0x00000011 HANDLER=0x001029E8 RECORD=0010bb30
+TERMINATOR AT 0010bb40
+RECORD COUNT: 5
+--------------------------------------
+STATE: 0x00000010
+SLOT: 0x0010D610
+TABLE POINTER: 0x0010BA90
+MSG=0x00000004 HANDLER=0x00102C78 RECORD=0010ba90
+MSG=0x0000000C HANDLER=0x00104044 RECORD=0010baa0
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010bab0
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010bac0
+MSG=0x00000011 HANDLER=0x001029E8 RECORD=0010bad0
+TERMINATOR AT 0010bae0
+RECORD COUNT: 5
+--------------------------------------
+STATE: 0x00000011
+SLOT: 0x0010D618
+TABLE POINTER: 0x0010BA20
+MSG=0x00000004 HANDLER=0x00102C50 RECORD=0010ba20
+MSG=0x0000000D HANDLER=0x00103974 RECORD=0010ba30
+MSG=0x0000000E HANDLER=0x00102CEC RECORD=0010ba40
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010ba50
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010ba60
+MSG=0x00000011 HANDLER=0x001029E8 RECORD=0010ba70
+TERMINATOR AT 0010ba80
+RECORD COUNT: 6
+--------------------------------------
+STATE: 0x00000012
+SLOT: 0x0010D620
+TABLE POINTER: 0x0010B9C0
+MSG=0x00000004 HANDLER=0x00102C50 RECORD=0010b9c0
+MSG=0x00000013 HANDLER=0x00103700 RECORD=0010b9d0
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010b9e0
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010b9f0
+MSG=0x00000011 HANDLER=0x001029E8 RECORD=0010ba00
+TERMINATOR AT 0010ba10
+RECORD COUNT: 5
+--------------------------------------
+STATE: 0x00000013
+SLOT: 0x0010D628
+TABLE POINTER: 0x0010B960
+MSG=0x00000004 HANDLER=0x00102C50 RECORD=0010b960
+MSG=0x00000013 HANDLER=0x0010356C RECORD=0010b970
+MSG=0x00000014 HANDLER=0x0010356C RECORD=0010b980
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010b990
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010b9a0
+TERMINATOR AT 0010b9b0
+RECORD COUNT: 5
+--------------------------------------
+STATE: 0x00000014
+SLOT: 0x0010D630
+TABLE POINTER: 0x0010B8F0
+MSG=0x00000004 HANDLER=0x00102C50 RECORD=0010b8f0
+MSG=0x0000000F HANDLER=0x001038CC RECORD=0010b900
+MSG=0x00000010 HANDLER=0x001037D0 RECORD=0010b910
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010b920
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010b930
+MSG=0x00000011 HANDLER=0x001029E8 RECORD=0010b940
+TERMINATOR AT 0010b950
+RECORD COUNT: 6
+--------------------------------------
+STATE: 0x00000015
+SLOT: 0x0010D638
+TABLE POINTER: 0x0010B890
+MSG=0x00000004 HANDLER=0x00102C78 RECORD=0010b890
+MSG=0x0000000C HANDLER=0x0010434C RECORD=0010b8a0
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010b8b0
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010b8c0
+MSG=0x00000011 HANDLER=0x001029E8 RECORD=0010b8d0
+TERMINATOR AT 0010b8e0
+RECORD COUNT: 5
+--------------------------------------
+STATE: 0x00000016
+SLOT: 0x0010D640
+TABLE POINTER: 0x0010B840
+MSG=0x00000004 HANDLER=0x00102C50 RECORD=0010b840
+MSG=0x00000005 HANDLER=0x00102C2C RECORD=0010b850
+MSG=0x00000009 HANDLER=0x001035D4 RECORD=0010b860
+MSG=0x00000012 HANDLER=0x001033B4 RECORD=0010b870
+TERMINATOR AT 0010b880
+RECORD COUNT: 4
+--------------------------------------
+STATE: 0x00000017
+SLOT: 0x0010D648
+TABLE POINTER: 0x0010C048
+MSG=0x00000002 HANDLER=0x001059E8 RECORD=0010c048
+MSG=0x00000004 HANDLER=0x0010589C RECORD=0010c058
+MSG=0x00000001 HANDLER=0x00104EC0 RECORD=0010c068
+TERMINATOR AT 0010c078
+RECORD COUNT: 3
+--------------------------------------
+STATE: 0x00000018
+SLOT: 0x0010D650
+TABLE POINTER: 0x0010BFF8
+MSG=0x00000003 HANDLER=0x0010593C RECORD=0010bff8
+MSG=0x00000004 HANDLER=0x0010589C RECORD=0010c008
+MSG=0x00000005 HANDLER=0x00104F48 RECORD=0010c018
+MSG=0x00000006 HANDLER=0x00104ED8 RECORD=0010c028
+TERMINATOR AT 0010c038
+RECORD COUNT: 4
+
+
+##################################################
+2. HANDLER COLLECTION
+##################################################
+
+UNIQUE HANDLER COUNT: 49
+HANDLER=0x00102998 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x001029A0 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x00102D24 FUNCTION=FUN_00102d24 ENTRY=00102d24
+HANDLER=0x00102D90 FUNCTION=FUN_00102d90 ENTRY=00102d90
+HANDLER=0x00102C08 FUNCTION=FUN_00102c08 ENTRY=00102c08
+HANDLER=0x001033B4 FUNCTION=FUN_001033b4 ENTRY=001033b4
+HANDLER=0x00102CD4 FUNCTION=FUN_00102cd4 ENTRY=00102cd4
+HANDLER=0x001029B8 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x001029D0 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x00102AC4 FUNCTION=FUN_00102ac4 ENTRY=00102ac4
+HANDLER=0x00102A8C FUNCTION=FUN_00102a8c ENTRY=00102a8c
+HANDLER=0x001039B8 FUNCTION=FUN_001039b8 ENTRY=001039b8
+HANDLER=0x001029C0 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x001029D8 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x00102D0C FUNCTION=FUN_00102d0c ENTRY=00102d0c
+HANDLER=0x00102A30 FUNCTION=FUN_00102a30 ENTRY=00102a30
+HANDLER=0x001029C8 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x001029E0 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x001039F4 FUNCTION=FUN_001039f4 ENTRY=001039f4
+HANDLER=0x00102CBC FUNCTION=FUN_00102cbc ENTRY=00102cbc
+HANDLER=0x00102D6C FUNCTION=FUN_00102d6c ENTRY=00102d6c
+HANDLER=0x00103A18 FUNCTION=FUN_00103a18 ENTRY=00103a18
+HANDLER=0x00102CA0 FUNCTION=FUN_00102ca0 ENTRY=00102ca0
+HANDLER=0x001039D0 FUNCTION=FUN_001039d0 ENTRY=001039d0
+HANDLER=0x00103A3C FUNCTION=FUN_00103a3c ENTRY=00103a3c
+HANDLER=0x00102A54 FUNCTION=FUN_00102a54 ENTRY=00102a54
+HANDLER=0x00103A60 FUNCTION=FUN_00103a60 ENTRY=00103a60
+HANDLER=0x00102C50 FUNCTION=FUN_00102c50 ENTRY=00102c50
+HANDLER=0x00103B5C FUNCTION=FUN_00103b5c ENTRY=00103b5c
+HANDLER=0x00102C2C FUNCTION=FUN_00102c2c ENTRY=00102c2c
+HANDLER=0x001035D4 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x001029E8 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x00102AFC FUNCTION=FUN_00102afc ENTRY=00102afc
+HANDLER=0x00102C78 FUNCTION=FUN_00102c78 ENTRY=00102c78
+HANDLER=0x00103944 FUNCTION=FUN_00103944 ENTRY=00103944
+HANDLER=0x00104044 FUNCTION=FUN_00104044 ENTRY=00104044
+HANDLER=0x00103974 FUNCTION=FUN_00103974 ENTRY=00103974
+HANDLER=0x00102CEC FUNCTION=FUN_00102cec ENTRY=00102cec
+HANDLER=0x00103700 FUNCTION=FUN_00103700 ENTRY=00103700
+HANDLER=0x0010356C FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x001038CC FUNCTION=FUN_001038cc ENTRY=001038cc
+HANDLER=0x001037D0 FUNCTION=FUN_001037d0 ENTRY=001037d0
+HANDLER=0x0010434C FUNCTION=FUN_0010434c ENTRY=0010434c
+HANDLER=0x001059E8 FUNCTION=FUN_001059e8 ENTRY=001059e8
+HANDLER=0x0010589C FUNCTION=FUN_0010589c ENTRY=0010589c
+HANDLER=0x00104EC0 FUNCTION=UNKNOWN ENTRY=NONE
+HANDLER=0x0010593C FUNCTION=FUN_0010593c ENTRY=0010593c
+HANDLER=0x00104F48 FUNCTION=FUN_00104f48 ENTRY=00104f48
+HANDLER=0x00104ED8 FUNCTION=FUN_00104ed8 ENTRY=00104ed8
+
+
+##################################################
+3. HANDLER RETURN ANALYSIS
+##################################################
+
+
+======================================
+HANDLER: 0x00102998
+FUNCTION: UNKNOWN
+======================================
+mov w0,#0x2
+ret
+  RET CONTEXT:
+    mov w0,#0x2
+    ret
+CANDIDATE W0 VALUES:
+  0x00000002
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102998: 0
+
+======================================
+HANDLER: 0x001029A0
+FUNCTION: UNKNOWN
+======================================
+adrp x1,0x10d000
+mov w2,#0x1
+mov w0,#0x0
+ldr x1,[x1, #0x9e0]
+str w2,[x1, #0x70]
+ret
+  RET CONTEXT:
+    adrp x1,0x10d000
+    mov w2,#0x1
+    mov w0,#0x0
+    ldr x1,[x1, #0x9e0]
+    str w2,[x1, #0x70]
+    ret
+CANDIDATE W0 VALUES:
+  0x00000000
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001029a0: 0
+
+======================================
+HANDLER: 0x00102D24
+FUNCTION: FUN_00102d24
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+ldr w0,[x0]
+cmp w0,#0x8
+b.eq 0x00102d50
+adrp x0,0x102000
+add x0,x0,#0xf5c
+bl 0x00105c24
+mov w0,#0x1
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    cmp w0,#0x8
+    b.eq 0x00102d50
+    adrp x0,0x102000
+    add x0,x0,#0xf5c
+    bl 0x00105c24
+    mov w0,#0x1
+    ldp x29,x30,[sp], #0x10
+    ret
+bl 0x001028e8
+adrp x0,0x102000
+add x0,x0,#0xf5c
+bl 0x00105c24
+mov w0,#0x1
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    ret
+    bl 0x001028e8
+    adrp x0,0x102000
+    add x0,x0,#0xf5c
+    bl 0x00105c24
+    mov w0,#0x1
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000001
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102d24: 0
+
+======================================
+HANDLER: 0x00102D90
+FUNCTION: FUN_00102d90
+======================================
+stp x29,x30,[sp, #-0x10]!
+adrp x0,0x102000
+add x0,x0,#0xfb0
+mov x29,sp
+bl 0x00106b2c
+mov w0,#0x3
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    stp x29,x30,[sp, #-0x10]!
+    adrp x0,0x102000
+    add x0,x0,#0xfb0
+    mov x29,sp
+    bl 0x00106b2c
+    mov w0,#0x3
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000003
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102d90: 0
+
+======================================
+HANDLER: 0x00102C08
+FUNCTION: FUN_00102c08
+======================================
+mov x1,x0
+WARNING: NO RET FOUND IN ANALYZED RANGE
+CANDIDATE W0 VALUES:
+  NONE IDENTIFIED
+RETURN ANALYSIS: INCOMPLETE / UNKNOWN PATHS POSSIBLE
+REFERENCES TO 00102c08: 0
+
+======================================
+HANDLER: 0x001033B4
+FUNCTION: FUN_001033b4
+======================================
+stp x29,x30,[sp, #-0x40]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+adrp x19,0x10d000
+add x20,x19,#0x9e0
+stp x21,x22,[sp, #0x20]
+ldr w2,[x0]
+ldr x1,[x20, #0x8]
+cmp w2,#0x7
+b.ne 0x001033e4
+ldrb w0,[x0, #0x8]
+strb w0,[x1, #0x68]
+ldrb w0,[x1, #0x3d]
+mov w21,#0xff
+cbnz w0,0x001034a4
+ldr x0,[x19, #0x9e0]
+ldrb w22,[x1, #0x68]
+add x0,x0,#0x30
+cmp w22,#0x1
+b.eq 0x00103518
+str x23,[sp, #0x30]
+bl 0x0010e188
+ldr x0,[x20, #0x8]
+ldr x23,[x0, #0x20]
+cbz x23,0x001034b8
+ldr x3,[x23]
+mov x1,#0x1f
+ldr x2,[x0, #0x8]
+mov x0,x23
+ldr x3,[x3]
+ldr x22,[x3]
+str xzr,[x2]
+str wzr,[x2, #0x8]
+strb wzr,[x2, #0xc]
+str x2,[x22]
+bl 0x0010e130
+str w0,[x22, #0x8]
+ldrb w2,[x22, #0x2a]
+adrp x1,0x103000
+ldr x3,[x20, #0x8]
+add x1,x1,#0x384
+and w2,w2,#0xfffffff1
+str xzr,[x22, #0x10]
+strb w2,[x22, #0x2a]
+str x1,[x22, #0x30]
+ldrb w0,[x3, #0x3c]
+cbnz w0,0x001034f0
+ldr w0,[x3, #0x68]
+tst w0,#0xffff00
+b.ne 0x001034f0
+mov x1,x22
+mov x0,x23
+mov w2,#0xa20
+bl 0x0010e1e0
+cbnz w0,0x00103558
+ldr x0,[x19, #0x9e0]
+mov w21,#0xd
+add x0,x0,#0x30
+bl 0x0010e180
+ldr x23,[sp, #0x30]
+mov w0,w21
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x29,x30,[sp], #0x40
+ret
+  RET CONTEXT:
+    add x0,x0,#0x30
+    bl 0x0010e180
+    ldr x23,[sp, #0x30]
+    mov w0,w21
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x29,x30,[sp], #0x40
+    ret
+ldr x0,[x19, #0x9e0]
+mov w21,#0x7
+add x0,x0,#0x30
+bl 0x0010e180
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,w21
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldr x23,[sp, #0x30]
+ldp x29,x30,[sp], #0x40
+ret
+  RET CONTEXT:
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,w21
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldr x23,[sp, #0x30]
+    ldp x29,x30,[sp], #0x40
+    ret
+ldr x0,[x19, #0x9e0]
+mov w21,#0xff
+add x0,x0,#0x30
+bl 0x0010e180
+mov w0,w21
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldr x23,[sp, #0x30]
+ldp x29,x30,[sp], #0x40
+ret
+  RET CONTEXT:
+    add x0,x0,#0x30
+    bl 0x0010e180
+    mov w0,w21
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldr x23,[sp, #0x30]
+    ldp x29,x30,[sp], #0x40
+    ret
+bl 0x0010e188
+mov w21,#0xd
+adrp x0,0x10e000
+adrp x2,0x102000
+ldr x1,[x20, #0x8]
+add x2,x2,#0xdfc
+ldr x3,[x0, #0x190]
+add x0,x1,#0x40
+strb w22,[x1, #0x3d]
+add x3,x3,#0x64
+stp x3,x2,[x1, #0x50]
+bl 0x0010e110
+ldr x0,[x19, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+b 0x001034a4
+ldr x0,[x19, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+ldr x23,[sp, #0x30]
+b 0x001034a4
+CANDIDATE W0 VALUES:
+  NONE IDENTIFIED
+RETURN ANALYSIS: INCOMPLETE / UNKNOWN PATHS POSSIBLE
+REFERENCES TO 001033b4: 0
+
+======================================
+HANDLER: 0x00102CD4
+FUNCTION: FUN_00102cd4
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x00106b0c
+mov w0,#0x4
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    stp x29,x30,[sp, #-0x10]!
+    mov x29,sp
+    bl 0x00106b0c
+    mov w0,#0x4
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000004
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102cd4: 0
+
+======================================
+HANDLER: 0x001029B8
+FUNCTION: UNKNOWN
+======================================
+mov w0,#0xa
+ret
+  RET CONTEXT:
+    mov w0,#0xa
+    ret
+CANDIDATE W0 VALUES:
+  0x0000000A
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001029b8: 0
+
+======================================
+HANDLER: 0x001029D0
+FUNCTION: UNKNOWN
+======================================
+mov w0,#0x5
+ret
+  RET CONTEXT:
+    mov w0,#0x5
+    ret
+CANDIDATE W0 VALUES:
+  0x00000005
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001029d0: 0
+
+======================================
+HANDLER: 0x00102AC4
+FUNCTION: FUN_00102ac4
+======================================
+stp x29,x30,[sp, #-0x10]!
+adrp x1,0x10d000
+mov x29,sp
+ldr x1,[x1, #0x9e8]
+ldrb w0,[x0, #0x8]
+strb w0,[x1, #0x68]
+bl 0x00102850
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0x7
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    bl 0x00102850
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0x7
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000007
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102ac4: 0
+
+======================================
+HANDLER: 0x00102A8C
+FUNCTION: FUN_00102a8c
+======================================
+stp x29,x30,[sp, #-0x10]!
+adrp x1,0x10d000
+mov x29,sp
+ldr x1,[x1, #0x9e8]
+ldrb w0,[x0, #0x8]
+strb w0,[x1, #0x68]
+bl 0x00102850
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0x9
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    bl 0x00102850
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0x9
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000009
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102a8c: 0
+
+======================================
+HANDLER: 0x001039B8
+FUNCTION: FUN_001039b8
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x00106b0c
+mov w0,#0x4
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    stp x29,x30,[sp, #-0x10]!
+    mov x29,sp
+    bl 0x00106b0c
+    mov w0,#0x4
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000004
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001039b8: 0
+
+======================================
+HANDLER: 0x001029C0
+FUNCTION: UNKNOWN
+======================================
+mov w0,#0xb
+ret
+  RET CONTEXT:
+    mov w0,#0xb
+    ret
+CANDIDATE W0 VALUES:
+  0x0000000B
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001029c0: 0
+
+======================================
+HANDLER: 0x001029D8
+FUNCTION: UNKNOWN
+======================================
+mov w0,#0x8
+ret
+  RET CONTEXT:
+    mov w0,#0x8
+    ret
+CANDIDATE W0 VALUES:
+  0x00000008
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001029d8: 0
+
+======================================
+HANDLER: 0x00102D0C
+FUNCTION: FUN_00102d0c
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x001028e8
+mov w0,#0x2
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    stp x29,x30,[sp, #-0x10]!
+    mov x29,sp
+    bl 0x001028e8
+    mov w0,#0x2
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000002
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102d0c: 0
+
+======================================
+HANDLER: 0x00102A30
+FUNCTION: FUN_00102a30
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0xff
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    mov x29,sp
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0xff
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102a30: 0
+
+======================================
+HANDLER: 0x001029C8
+FUNCTION: UNKNOWN
+======================================
+mov w0,#0xc
+ret
+  RET CONTEXT:
+    mov w0,#0xc
+    ret
+CANDIDATE W0 VALUES:
+  0x0000000C
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001029c8: 0
+
+======================================
+HANDLER: 0x001029E0
+FUNCTION: UNKNOWN
+======================================
+mov w0,#0x9
+ret
+  RET CONTEXT:
+    mov w0,#0x9
+    ret
+CANDIDATE W0 VALUES:
+  0x00000009
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001029e0: 0
+
+======================================
+HANDLER: 0x001039F4
+FUNCTION: FUN_001039f4
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0xff
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    mov x29,sp
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0xff
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001039f4: 0
+
+======================================
+HANDLER: 0x00102CBC
+FUNCTION: FUN_00102cbc
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x00106b0c
+mov w0,#0x6
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    stp x29,x30,[sp, #-0x10]!
+    mov x29,sp
+    bl 0x00106b0c
+    mov w0,#0x6
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000006
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102cbc: 0
+
+======================================
+HANDLER: 0x00102D6C
+FUNCTION: FUN_00102d6c
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x001028e8
+adrp x0,0x102000
+add x0,x0,#0xfb0
+bl 0x00106b2c
+mov w0,#0x3
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    mov x29,sp
+    bl 0x001028e8
+    adrp x0,0x102000
+    add x0,x0,#0xfb0
+    bl 0x00106b2c
+    mov w0,#0x3
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000003
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102d6c: 0
+
+======================================
+HANDLER: 0x00103A18
+FUNCTION: FUN_00103a18
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0xff
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    mov x29,sp
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0xff
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00103a18: 0
+
+======================================
+HANDLER: 0x00102CA0
+FUNCTION: FUN_00102ca0
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x001029f0
+bl 0x00106b0c
+mov w0,#0x7
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    stp x29,x30,[sp, #-0x10]!
+    mov x29,sp
+    bl 0x001029f0
+    bl 0x00106b0c
+    mov w0,#0x7
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000007
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102ca0: 0
+
+======================================
+HANDLER: 0x001039D0
+FUNCTION: FUN_001039d0
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x001028e8
+adrp x0,0x102000
+add x0,x0,#0xfb0
+bl 0x00106b2c
+mov w0,#0x3
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    mov x29,sp
+    bl 0x001028e8
+    adrp x0,0x102000
+    add x0,x0,#0xfb0
+    bl 0x00106b2c
+    mov w0,#0x3
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000003
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001039d0: 0
+
+======================================
+HANDLER: 0x00103A3C
+FUNCTION: FUN_00103a3c
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0xff
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    mov x29,sp
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0xff
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00103a3c: 0
+
+======================================
+HANDLER: 0x00102A54
+FUNCTION: FUN_00102a54
+======================================
+stp x29,x30,[sp, #-0x10]!
+adrp x1,0x10d000
+mov x29,sp
+ldr x1,[x1, #0x9e8]
+ldrb w0,[x0, #0x8]
+strb w0,[x1, #0x68]
+bl 0x00102850
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0xc
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    bl 0x00102850
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0xc
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x0000000C
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102a54: 0
+
+======================================
+HANDLER: 0x00103A60
+FUNCTION: FUN_00103a60
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0xff
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    mov x29,sp
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0xff
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00103a60: 0
+
+======================================
+HANDLER: 0x00102C50
+FUNCTION: FUN_00102c50
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x00106b0c
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0x7
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    bl 0x00106b0c
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0x7
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000007
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102c50: 0
+
+======================================
+HANDLER: 0x00103B5C
+FUNCTION: FUN_00103b5c
+======================================
+stp x29,x30,[sp, #-0x40]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+ldr w1,[x0, #0x10]
+cmp w1,#0x1f
+b.ne 0x00103c74
+ldr x19,[x0, #0x8]
+mov w0,#0x5355
+movk w0,#0x4342, LSL #16
+ldr w1,[x19]
+cmp w1,w0
+b.ne 0x00103c74
+adrp x20,0x10d000
+stp x21,x22,[sp, #0x20]
+add x21,x20,#0x9e0
+ldrb w2,[x19, #0xd]
+ldr x0,[x21, #0x8]
+ldr w1,[x0]
+cmp w2,w1
+b.gt 0x00103c70
+ldrb w1,[x19, #0xe]
+sub w1,w1,#0x1
+and w1,w1,#0xff
+cmp w1,#0xf
+b.hi 0x00103c70
+ldr x1,[x0, #0x10]
+mov w2,#0x3
+ldr w3,[x19, #0x4]
+str w3,[x1, #0x4]
+ldr w3,[x19, #0x8]
+str w3,[x1, #0x8]
+strb w2,[x1, #0xc]
+ldr w1,[x19, #0x8]
+cbz w1,0x00103c8c
+ldr x2,[x0, #0x30]
+mov w1,#0x2
+ldrb w3,[x19, #0xc]
+cmp w3,#0x0
+csinc w1,w1,wzr,eq
+str w1,[x2, #0x1c]
+ldr x2,[x0, #0x30]
+add x1,x19,#0xf
+ldrb w3,[x19, #0xd]
+strb w3,[x2, #0x19]
+ldr x2,[x0, #0x30]
+ldr w3,[x19, #0x8]
+str w3,[x2]
+ldr x2,[x0, #0x30]
+str x19,[x2, #0x8]
+ldr x2,[x0, #0x30]
+str x1,[x2, #0x10]
+ldr x1,[x0, #0x30]
+ldrb w2,[x19, #0xe]
+strb w2,[x1, #0x18]
+ldr x1,[x0, #0x30]
+ldr w2,[x19, #0x8]
+str w2,[x0, #0x38]
+ldr w0,[x1, #0x1c]
+cmp w0,#0x1
+b.eq 0x00103d88
+cmp w0,#0x2
+b.eq 0x00103cb0
+mov w19,#0xff
+cbz w0,0x00103c98
+mov w0,w19
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x29,x30,[sp], #0x40
+ret
+  RET CONTEXT:
+    b.eq 0x00103cb0
+    mov w19,#0xff
+    cbz w0,0x00103c98
+    mov w0,w19
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x29,x30,[sp], #0x40
+    ret
+ldp x21,x22,[sp, #0x20]
+bl 0x00103a84
+mov w19,w0
+mov w0,w19
+ldp x19,x20,[sp, #0x10]
+ldp x29,x30,[sp], #0x40
+ret
+  RET CONTEXT:
+    ret
+    ldp x21,x22,[sp, #0x20]
+    bl 0x00103a84
+    mov w19,w0
+    mov w0,w19
+    ldp x19,x20,[sp, #0x10]
+    ldp x29,x30,[sp], #0x40
+    ret
+ldr x1,[x0, #0x30]
+str wzr,[x1, #0x1c]
+b 0x00103bfc
+adrp x0,0x102000
+mov w19,#0xf
+add x0,x0,#0xef4
+bl 0x00106e18
+ldp x21,x22,[sp, #0x20]
+b 0x00103c7c
+ldr x0,[x20, #0x9e0]
+str x23,[sp, #0x30]
+add x0,x0,#0x30
+bl 0x0010e188
+ldr x0,[x21, #0x8]
+ldr x23,[x0, #0x20]
+cbz x23,0x00103dd4
+ldr x1,[x23]
+mov w22,#0x10000
+ldr x0,[x0, #0x30]
+ldr x2,[x1]
+ldr w1,[x0]
+ldrb w0,[x19, #0xd]
+ldr x19,[x2]
+cmp w1,w22
+csel w22,w1,w22,ls
+bl 0x00106a48
+str x0,[x19]
+mov x1,x22
+mov x0,x23
+bl 0x0010e130
+str w0,[x19, #0x8]
+ldr x1,[x19]
+cbz x1,0x00103dbc
+mov x2,#0x8000000000
+add x3,x1,x2
+orr x0,xzr,#0x3fffffffff
+cmp x3,x0
+b.hi 0x00103dc4
+adrp x0,0x10e000
+ldr x0,[x0, #0x120]
+add x0,x0,x2
+add x0,x1,x0
+str x0,[x19, #0x10]
+mov x0,x1
+bl 0x0010e038
+cmp w0,#0x11
+b.eq 0x00103e00
+ldrb w0,[x19, #0x2a]
+adrp x1,0x103000
+ldr x2,[x21, #0x8]
+and w0,w0,#0xfffffff1
+add x1,x1,#0x130
+strb w0,[x19, #0x2a]
+str x1,[x19, #0x30]
+ldrb w0,[x2, #0x3c]
+cbz w0,0x00103da0
+mov w19,#0xff
+ldr x0,[x20, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+ldp x21,x22,[sp, #0x20]
+ldr x23,[sp, #0x30]
+b 0x00103c7c
+adrp x0,0x102000
+mov w19,#0x10
+add x0,x0,#0xef4
+bl 0x00106e18
+ldp x21,x22,[sp, #0x20]
+b 0x00103c7c
+mov x1,x19
+mov x0,x23
+mov w2,#0xa20
+mov w19,#0x14
+bl 0x0010e1e0
+cbz w0,0x00103d70
+b 0x00103d6c
+str xzr,[x19, #0x10]
+b 0x00103d48
+adrp x0,0x10e000
+ldr x0,[x0, #0x118]
+sub x0,x1,x0
+b 0x00103d34
+ldr x0,[x20, #0x9e0]
+mov w19,#0x7
+add x0,x0,#0x30
+bl 0x0010e180
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+ldp x21,x22,[sp, #0x20]
+ldr x23,[sp, #0x30]
+b 0x00103c7c
+ldr x0,[x19]
+ldr w1,[x19, #0x8]
+cmp x0,#0x0
+ccmp x1,#0x0,#0x4,ne
+b.eq 0x00103e20
+mov w2,#0x2
+bl 0x0010e0c0
+b 0x00103d48
+adrp x2,0x10e000
+ldr w2,[x2, #0x148]
+cbz w2,0x00103d48
+adrp x2,0x10b000
+add x2,x2,#0x7c8
+mov x4,x1
+mov x3,x0
+add x1,x2,#0x28
+adrp x0,0x10c000
+mov w2,#0x2d
+add x0,x0,#0xa10
+bl 0x0010e098
+b 0x00103d48
+CANDIDATE W0 VALUES:
+  0x00005355
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00103b5c: 0
+
+======================================
+HANDLER: 0x00102C2C
+FUNCTION: FUN_00102c2c
+======================================
+stp x29,x30,[sp, #-0x10]!
+adrp x2,0x102000
+add x1,x0,#0x10
+mov x29,sp
+add x0,x2,#0xe94
+bl 0x00106be4
+mov w0,#0xff
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    adrp x2,0x102000
+    add x1,x0,#0x10
+    mov x29,sp
+    add x0,x2,#0xe94
+    bl 0x00106be4
+    mov w0,#0xff
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102c2c: 0
+
+======================================
+HANDLER: 0x001035D4
+FUNCTION: UNKNOWN
+======================================
+stp x29,x30,[sp, #-0x30]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+mov x19,x0
+adrp x20,0x10d000
+str x21,[sp, #0x20]
+add x21,x20,#0x9e0
+ldr w0,[x0, #0x4]
+ldr w1,[x19, #0xc]
+bl 0x00102750
+ldr x1,[x21, #0x8]
+ldrb w2,[x19, #0x8]
+ldr x0,[x20, #0x9e0]
+strb w2,[x1, #0x68]
+add x0,x0,#0x30
+bl 0x0010e188
+ldr x0,[x21, #0x8]
+ldrb w1,[x0, #0x3d]
+cmp w1,#0x1
+b.eq 0x00103644
+ldr x0,[x20, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+mov w0,#0xff
+ldp x19,x20,[sp, #0x10]
+ldr x21,[sp, #0x20]
+ldp x29,x30,[sp], #0x30
+ret
+  RET CONTEXT:
+    ldr x0,[x20, #0x9e0]
+    add x0,x0,#0x30
+    bl 0x0010e180
+    mov w0,#0xff
+    ldp x19,x20,[sp, #0x10]
+    ldr x21,[sp, #0x20]
+    ldp x29,x30,[sp], #0x30
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001035d4: 0
+
+======================================
+HANDLER: 0x001029E8
+FUNCTION: UNKNOWN
+======================================
+mov w0,#0x13
+ret
+  RET CONTEXT:
+    mov w0,#0x13
+    ret
+CANDIDATE W0 VALUES:
+  0x00000013
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001029e8: 0
+
+======================================
+HANDLER: 0x00102AFC
+FUNCTION: FUN_00102afc
+======================================
+stp x29,x30,[sp, #-0x30]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+adrp x19,0x10d000
+ldr x0,[x19, #0x9e0]
+stp x21,x22,[sp, #0x20]
+add x22,x19,#0x9e0
+add x0,x0,#0x30
+bl 0x0010e188
+ldr x0,[x22, #0x8]
+ldr x21,[x0, #0x20]
+cbz x21,0x00102bd8
+ldr x3,[x21]
+mov x1,#0x1f
+ldr x2,[x0, #0x8]
+mov x0,x21
+ldr x3,[x3]
+ldr x20,[x3]
+str xzr,[x2]
+str wzr,[x2, #0x8]
+strb wzr,[x2, #0xc]
+str x2,[x20]
+bl 0x0010e130
+str w0,[x20, #0x8]
+ldrb w2,[x20, #0x2a]
+adrp x1,0x103000
+ldr x3,[x22, #0x8]
+add x1,x1,#0x384
+and w2,w2,#0xfffffff1
+str xzr,[x20, #0x10]
+strb w2,[x20, #0x2a]
+str x1,[x20, #0x30]
+ldrb w0,[x3, #0x3c]
+cbz w0,0x00102ba4
+ldr x0,[x19, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+mov w0,#0xff
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x29,x30,[sp], #0x30
+ret
+  RET CONTEXT:
+    ldr x0,[x19, #0x9e0]
+    add x0,x0,#0x30
+    bl 0x0010e180
+    mov w0,#0xff
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x29,x30,[sp], #0x30
+    ret
+ldr w0,[x3, #0x68]
+tst w0,#0xffff00
+b.ne 0x00102b84
+mov x0,x21
+mov x1,x20
+mov w2,#0xa20
+bl 0x0010e1e0
+cbnz w0,0x00102b84
+ldr x0,[x19, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+mov w0,#0xd
+b 0x00102b94
+ldr x0,[x19, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0x7
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x29,x30,[sp], #0x30
+ret
+  RET CONTEXT:
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0x7
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x29,x30,[sp], #0x30
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+  0x0000000D
+  0x00000007
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102afc: 1
+  FROM=00103664 TYPE=UNCONDITIONAL_CALL
+
+======================================
+HANDLER: 0x00102C78
+FUNCTION: FUN_00102c78
+======================================
+stp x29,x30,[sp, #-0x10]!
+mov x29,sp
+bl 0x00106b0c
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0x6
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    bl 0x00106b0c
+    bl 0x001029f0
+    adrp x0,0x103000
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0x6
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000006
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102c78: 0
+
+======================================
+HANDLER: 0x00103944
+FUNCTION: FUN_00103944
+======================================
+stp x29,x30,[sp, #-0x10]!
+adrp x2,0x10d000
+mov x29,sp
+ldr x2,[x2, #0x9e8]
+ldr w3,[x0, #0x8]
+ldr x2,[x2, #0x10]
+str w3,[x2, #0x8]
+ldrb w1,[x0, #0xc]
+strb w1,[x2, #0xc]
+bl 0x00103700
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    ldr w3,[x0, #0x8]
+    ldr x2,[x2, #0x10]
+    str w3,[x2, #0x8]
+    ldrb w1,[x0, #0xc]
+    strb w1,[x2, #0xc]
+    bl 0x00103700
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  NONE IDENTIFIED
+RETURN ANALYSIS: INCOMPLETE / UNKNOWN PATHS POSSIBLE
+REFERENCES TO 00103944: 0
+
+======================================
+HANDLER: 0x00104044
+FUNCTION: FUN_00104044
+======================================
+stp x29,x30,[sp, #-0x50]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+adrp x20,0x10d000
+mov x19,x0
+ldr x1,[x20, #0x9e0]
+stp x23,x24,[sp, #0x30]
+add x24,x20,#0x9e0
+add x0,x1,#0x30
+stp x21,x22,[sp, #0x20]
+bl 0x0010e188
+ldr x0,[x24, #0x8]
+ldp x22,x23,[x0, #0x10]
+cbz x23,0x0010423c
+ldr x1,[x23]
+ldrb w0,[x19, #0xc]
+ldr x1,[x1]
+cmp w0,#0x1
+ldr x21,[x1]
+b.eq 0x001040a4
+cmp w0,#0x3
+b.eq 0x00104150
+cbz w0,0x001040d4
+mov w0,#0x2
+strb w0,[x22, #0xc]
+ldr w1,[x19, #0x8]
+ldr x0,[x20, #0x9e0]
+str w1,[x22, #0x8]
+add x0,x0,#0x30
+bl 0x0010e180
+bl 0x0010325c
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x23,x24,[sp, #0x30]
+ldp x29,x30,[sp], #0x50
+ret
+  RET CONTEXT:
+    add x0,x0,#0x30
+    bl 0x0010e180
+    bl 0x0010325c
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x23,x24,[sp, #0x30]
+    ldp x29,x30,[sp], #0x50
+    ret
+str x25,[sp, #0x40]
+strb wzr,[x22, #0xc]
+ldr x0,[x19, #0x10]
+str x0,[x21]
+ldr w1,[x19, #0x8]
+ldr w25,[x22, #0x8]
+sub w25,w25,w1
+str w25,[x21, #0x8]
+cbz x0,0x001041e8
+mov x2,#0x8000000000
+add x3,x0,x2
+orr x1,xzr,#0x3fffffffff
+cmp x3,x1
+b.hi 0x00104270
+adrp x1,0x10e000
+ldr x1,[x1, #0x120]
+add x1,x1,x2
+add x1,x0,x1
+str x1,[x21, #0x10]
+bl 0x0010e038
+cmp w0,#0x11
+b.eq 0x001042c4
+ldrb w0,[x21, #0x2a]
+adrp x1,0x103000
+add x1,x1,#0xf28
+str x1,[x21, #0x30]
+and w0,w0,#0xfffffff1
+strb w0,[x21, #0x2a]
+cbnz w25,0x001041f0
+ldr x25,[sp, #0x40]
+b 0x001040a8
+str x25,[sp, #0x40]
+mov w1,#0x80000
+ldr x0,[x19, #0x10]
+str x0,[x21]
+ldr w25,[x22, #0x8]
+cmp w25,w1
+csel w1,w25,w1,ls
+str w1,[x21, #0x8]
+cbz x0,0x001041e0
+mov x2,#0x8000000000
+add x3,x0,x2
+orr x1,xzr,#0x3fffffffff
+cmp x3,x1
+b.hi 0x00104280
+adrp x1,0x10e000
+ldr x1,[x1, #0x120]
+add x1,x1,x2
+add x1,x0,x1
+str x1,[x21, #0x10]
+bl 0x0010e038
+cmp w0,#0x11
+b.eq 0x001042a4
+ldrb w0,[x21, #0x2a]
+adrp x1,0x104000
+add x1,x1,#0x20
+str x1,[x21, #0x30]
+and w0,w0,#0xfffffff1
+strb w0,[x21, #0x2a]
+cbnz w25,0x001041f0
+ldr w1,[x19, #0x8]
+ldr x0,[x20, #0x9e0]
+str w1,[x22, #0x8]
+add x0,x0,#0x30
+bl 0x0010e180
+ldr x25,[sp, #0x40]
+b 0x001040bc
+str xzr,[x21, #0x10]
+b 0x001041a8
+str xzr,[x21, #0x10]
+b 0x0010412c
+ldr x0,[x24, #0x8]
+ldrb w0,[x0, #0x3c]
+cbz w0,0x00104290
+ldr w1,[x19, #0x8]
+ldr x0,[x20, #0x9e0]
+str w1,[x22, #0x8]
+add x0,x0,#0x30
+bl 0x0010e180
+ldrb w0,[x19, #0xc]
+cbz w0,0x00104220
+cmp w0,#0x3
+b.ne 0x001041d8
+mov w0,#0x11
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x23,x24,[sp, #0x30]
+ldr x25,[sp, #0x40]
+ldp x29,x30,[sp], #0x50
+ret
+  RET CONTEXT:
+    b.ne 0x001041d8
+    mov w0,#0x11
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x23,x24,[sp, #0x30]
+    ldr x25,[sp, #0x40]
+    ldp x29,x30,[sp], #0x50
+    ret
+ldr x0,[x20, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+mov w0,#0x7
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x23,x24,[sp, #0x30]
+ldp x29,x30,[sp], #0x50
+ret
+  RET CONTEXT:
+    add x0,x0,#0xc
+    bl 0x00106b88
+    mov w0,#0x7
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x23,x24,[sp, #0x30]
+    ldp x29,x30,[sp], #0x50
+    ret
+adrp x1,0x10e000
+ldr x1,[x1, #0x118]
+sub x1,x0,x1
+b 0x0010411c
+adrp x1,0x10e000
+ldr x1,[x1, #0x118]
+sub x1,x0,x1
+b 0x00104198
+mov x1,x21
+mov x0,x23
+mov w2,#0xa20
+bl 0x0010e1e0
+b 0x001041fc
+ldr x0,[x21]
+ldr w1,[x21, #0x8]
+cmp x0,#0x0
+ccmp x1,#0x0,#0x4,ne
+b.eq 0x001042e4
+mov w2,#0x1
+bl 0x0010e0c0
+b 0x001041a8
+ldr x0,[x21]
+ldr w1,[x21, #0x8]
+cmp x0,#0x0
+ccmp x1,#0x0,#0x4,ne
+b.eq 0x00104318
+mov w2,#0x1
+bl 0x0010e0c0
+b 0x0010412c
+adrp x2,0x10e000
+ldr w2,[x2, #0x148]
+cbz w2,0x001041a8
+adrp x2,0x10b000
+add x2,x2,#0x7c8
+mov x4,x1
+mov x3,x0
+add x1,x2,#0x28
+adrp x0,0x10c000
+mov w2,#0x2d
+add x0,x0,#0xa10
+bl 0x0010e098
+b 0x001041a8
+adrp x2,0x10e000
+ldr w2,[x2, #0x148]
+cbz w2,0x0010412c
+adrp x2,0x10b000
+add x2,x2,#0x7c8
+mov x4,x1
+mov x3,x0
+add x1,x2,#0x28
+adrp x0,0x10c000
+mov w2,#0x2d
+add x0,x0,#0xa10
+bl 0x0010e098
+b 0x0010412c
+CANDIDATE W0 VALUES:
+  0x00000002
+  0x00000011
+  0x00000007
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00104044: 0
+
+======================================
+HANDLER: 0x00103974
+FUNCTION: FUN_00103974
+======================================
+stp x29,x30,[sp, #-0x20]!
+adrp x1,0x10d000
+mov x29,sp
+ldr x1,[x1, #0x9e8]
+ldr x1,[x1, #0x10]
+ldr w1,[x1, #0x8]
+cbnz w1,0x0010399c
+bl 0x00103700
+ldp x29,x30,[sp], #0x20
+ret
+  RET CONTEXT:
+    mov x29,sp
+    ldr x1,[x1, #0x9e8]
+    ldr x1,[x1, #0x10]
+    ldr w1,[x1, #0x8]
+    cbnz w1,0x0010399c
+    bl 0x00103700
+    ldp x29,x30,[sp], #0x20
+    ret
+mov w0,#0x3
+bl 0x0010e208
+bl 0x0010325c
+str w0,[sp, #0x1c]
+mov w0,w0
+ldp x29,x30,[sp], #0x20
+ret
+  RET CONTEXT:
+    ret
+    mov w0,#0x3
+    bl 0x0010e208
+    bl 0x0010325c
+    str w0,[sp, #0x1c]
+    mov w0,w0
+    ldp x29,x30,[sp], #0x20
+    ret
+CANDIDATE W0 VALUES:
+  0x00000003
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00103974: 0
+
+======================================
+HANDLER: 0x00102CEC
+FUNCTION: FUN_00102cec
+======================================
+stp x29,x30,[sp, #-0x10]!
+adrp x0,0x102000
+add x0,x0,#0xef4
+mov x29,sp
+bl 0x00106e88
+mov w0,#0x10
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    stp x29,x30,[sp, #-0x10]!
+    adrp x0,0x102000
+    add x0,x0,#0xef4
+    mov x29,sp
+    bl 0x00106e88
+    mov w0,#0x10
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000010
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00102cec: 0
+
+======================================
+HANDLER: 0x00103700
+FUNCTION: FUN_00103700
+======================================
+stp x29,x30,[sp, #-0x20]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+adrp x19,0x10d000
+add x20,x19,#0x9e0
+ldr x0,[x19, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e188
+ldr x2,[x20, #0x8]
+ldr x0,[x2, #0x18]
+cbz x0,0x001037ac
+ldr x1,[x0]
+mov w4,#0x5355
+ldr x5,[x2, #0x10]
+movk w4,#0x5342, LSL #16
+ldr x1,[x1]
+mov w6,#0xd
+adrp x3,0x103000
+add x3,x3,#0x6dc
+ldr x1,[x1]
+str w4,[x5]
+ldrb w4,[x1, #0x2a]
+str x5,[x1]
+and w4,w4,#0xfffffff1
+str w6,[x1, #0x8]
+str xzr,[x1, #0x10]
+strb w4,[x1, #0x2a]
+str x3,[x1, #0x30]
+ldrb w2,[x2, #0x3c]
+cbz w2,0x00103798
+mov w20,#0xff
+ldr x0,[x19, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+mov w0,w20
+ldp x19,x20,[sp, #0x10]
+ldp x29,x30,[sp], #0x20
+ret
+  RET CONTEXT:
+    mov w20,#0xff
+    ldr x0,[x19, #0x9e0]
+    add x0,x0,#0x30
+    bl 0x0010e180
+    mov w0,w20
+    ldp x19,x20,[sp, #0x10]
+    ldp x29,x30,[sp], #0x20
+    ret
+mov w2,#0xa20
+mov w20,#0xe
+bl 0x0010e1e0
+cbz w0,0x0010377c
+b 0x00103778
+ldr x0,[x19, #0x9e0]
+mov w20,#0x7
+add x0,x0,#0x30
+bl 0x0010e180
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+b 0x00103788
+CANDIDATE W0 VALUES:
+  NONE IDENTIFIED
+RETURN ANALYSIS: INCOMPLETE / UNKNOWN PATHS POSSIBLE
+REFERENCES TO 00103700: 6
+  FROM=0010391c TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_001038cc
+  FROM=00103968 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00103944
+  FROM=00103990 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00103974
+  FROM=00103828 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_001037d0
+  FROM=00103878 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_001037d0
+  FROM=0010446c TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_0010434c
+
+======================================
+HANDLER: 0x0010356C
+FUNCTION: UNKNOWN
+======================================
+WARNING: NO RET FOUND IN ANALYZED RANGE
+CANDIDATE W0 VALUES:
+  NONE IDENTIFIED
+RETURN ANALYSIS: INCOMPLETE / UNKNOWN PATHS POSSIBLE
+REFERENCES TO 0010356c: 0
+
+======================================
+HANDLER: 0x001038CC
+FUNCTION: FUN_001038cc
+======================================
+stp x29,x30,[sp, #-0x10]!
+adrp x3,0x10d000
+mov w8,#0x10000
+mov x29,sp
+ldr x3,[x3, #0x9e8]
+ldr w5,[x0, #0x10]
+ldr x7,[x3, #0x10]
+ldr w6,[x3, #0x38]
+ldr w1,[x7, #0x8]
+sub w4,w6,w5
+cmp w1,w8
+csel w1,w1,w8,ls
+cmp w6,w5
+csel w4,w4,wzr,cs
+str w4,[x3, #0x38]
+ldr w2,[x0, #0x10]
+cmp w2,w1
+b.eq 0x00103928
+mov w1,#0x2
+strb w1,[x7, #0xc]
+bl 0x00103700
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    ldr w2,[x0, #0x10]
+    cmp w2,w1
+    b.eq 0x00103928
+    mov w1,#0x2
+    strb w1,[x7, #0xc]
+    bl 0x00103700
+    ldp x29,x30,[sp], #0x10
+    ret
+ldr x1,[x3, #0x30]
+adrp x0,0x102000
+add x0,x0,#0xef4
+bl 0x00106e18
+mov w0,#0x15
+ldp x29,x30,[sp], #0x10
+ret
+  RET CONTEXT:
+    ret
+    ldr x1,[x3, #0x30]
+    adrp x0,0x102000
+    add x0,x0,#0xef4
+    bl 0x00106e18
+    mov w0,#0x15
+    ldp x29,x30,[sp], #0x10
+    ret
+CANDIDATE W0 VALUES:
+  0x00000015
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001038cc: 0
+
+======================================
+HANDLER: 0x001037D0
+FUNCTION: FUN_001037d0
+======================================
+stp x29,x30,[sp, #-0x20]!
+adrp x2,0x10d000
+mov w7,#0x10000
+mov x29,sp
+ldr x2,[x2, #0x9e8]
+stp x19,x20,[sp, #0x10]
+ldr w5,[x0, #0x10]
+ldp x8,x19,[x2, #0x8]
+ldr w6,[x2, #0x38]
+sub w4,w6,w5
+ldr w1,[x19, #0x8]
+cmp w1,w7
+csel w1,w1,w7,ls
+cmp w6,w5
+csel w4,w4,wzr,cs
+str w4,[x2, #0x38]
+ldrb w20,[x19, #0xc]
+ldr w2,[x0, #0x10]
+cmp w20,#0x3
+b.eq 0x00103868
+cmp w2,w1
+b.eq 0x00103838
+bl 0x00103700
+ldp x19,x20,[sp, #0x10]
+ldp x29,x30,[sp], #0x20
+ret
+  RET CONTEXT:
+    cmp w20,#0x3
+    b.eq 0x00103868
+    cmp w2,w1
+    b.eq 0x00103838
+    bl 0x00103700
+    ldp x19,x20,[sp, #0x10]
+    ldp x29,x30,[sp], #0x20
+    ret
+cbnz w20,0x00103888
+ldrb w0,[x8, #0xd]
+bl 0x00106a48
+mov x3,x0
+ldr w1,[x19, #0x8]
+mov w0,#0x0
+mov w2,w20
+bl 0x00102ef4
+mov w0,#0x15
+ldp x19,x20,[sp, #0x10]
+ldp x29,x30,[sp], #0x20
+ret
+  RET CONTEXT:
+    ldr w1,[x19, #0x8]
+    mov w0,#0x0
+    mov w2,w20
+    bl 0x00102ef4
+    mov w0,#0x15
+    ldp x19,x20,[sp, #0x10]
+    ldp x29,x30,[sp], #0x20
+    ret
+cmp w2,w1
+b.eq 0x001038b8
+mov w1,#0x2
+strb w1,[x19, #0xc]
+bl 0x00103700
+ldp x19,x20,[sp, #0x10]
+ldp x29,x30,[sp], #0x20
+ret
+  RET CONTEXT:
+    cmp w2,w1
+    b.eq 0x001038b8
+    mov w1,#0x2
+    strb w1,[x19, #0xc]
+    bl 0x00103700
+    ldp x19,x20,[sp, #0x10]
+    ldp x29,x30,[sp], #0x20
+    ret
+cmp w20,#0x1
+mov w0,#0x2
+csel w20,w20,w0,eq
+ldrb w0,[x8, #0xd]
+bl 0x00106a48
+mov x3,x0
+ldr w1,[x19, #0x8]
+mov w0,#0x0
+mov w2,w20
+bl 0x00102ef4
+mov w0,#0x15
+b 0x0010385c
+adrp x0,0x102000
+add x0,x0,#0xef4
+bl 0x00106e88
+mov w0,#0x15
+b 0x0010382c
+CANDIDATE W0 VALUES:
+  0x00000000
+  0x00000015
+  0x00000002
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001037d0: 0
+
+======================================
+HANDLER: 0x0010434C
+FUNCTION: FUN_0010434c
+======================================
+stp x29,x30,[sp, #-0x40]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+mov x19,x0
+stp x21,x22,[sp, #0x20]
+adrp x21,0x10d000
+add x20,x21,#0x9e0
+ldr w1,[x0, #0x8]
+ldr x2,[x20, #0x8]
+ldr x0,[x2, #0x10]
+str w1,[x0, #0x8]
+ldrb w1,[x19, #0xc]
+cmp w1,#0x3
+b.eq 0x001044c8
+ldrb w3,[x0, #0xc]
+cmp w3,#0x3
+b.eq 0x00104488
+ldr w0,[x2, #0x38]
+cbz w0,0x00104468
+ldr x0,[x21, #0x9e0]
+str x23,[sp, #0x30]
+add x0,x0,#0x30
+bl 0x0010e188
+ldr x1,[x20, #0x8]
+ldr x23,[x1, #0x20]
+cbz x23,0x001045a0
+ldr x2,[x23]
+mov w3,#0x10000
+ldr x0,[x19, #0x10]
+ldr x2,[x2]
+ldr x22,[x2]
+str x0,[x22]
+ldr w2,[x1, #0x38]
+cmp w2,w3
+csel w2,w2,w3,ls
+str w2,[x22, #0x8]
+cbz x0,0x00104598
+mov x2,#0x8000000000
+add x3,x0,x2
+orr x1,xzr,#0x3fffffffff
+cmp x3,x1
+b.hi 0x001045c4
+adrp x1,0x10e000
+ldr x1,[x1, #0x120]
+add x1,x1,x2
+add x1,x0,x1
+str x1,[x22, #0x10]
+bl 0x0010e038
+cmp w0,#0x11
+b.eq 0x001045e8
+ldr x1,[x20, #0x8]
+adrp x2,0x103000
+ldrb w0,[x22, #0x2a]
+add x2,x2,#0xb0
+str x2,[x22, #0x30]
+and w0,w0,#0xfffffff1
+strb w0,[x22, #0x2a]
+ldrb w0,[x1, #0x3c]
+cbz w0,0x00104574
+mov w22,#0xff
+ldr x0,[x21, #0x9e0]
+add x0,x0,#0x30
+bl 0x0010e180
+ldrb w0,[x19, #0xc]
+cmp w0,#0x3
+b.eq 0x00104614
+ldr x0,[x20, #0x8]
+ldr x23,[sp, #0x30]
+ldr w0,[x0, #0x38]
+cbnz w0,0x00104474
+nop
+mov x0,x19
+bl 0x00103700
+mov w22,w0
+mov w0,w22
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x29,x30,[sp], #0x40
+ret
+  RET CONTEXT:
+    mov x0,x19
+    bl 0x00103700
+    mov w22,w0
+    mov w0,w22
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x29,x30,[sp], #0x40
+    ret
+cbz w1,0x00104590
+cmp w1,#0x1
+mov w3,#0x2
+csel w1,w1,w3,eq
+strb w1,[x0, #0xc]
+ldr w0,[x2, #0x38]
+cbnz w0,0x00104398
+ldrb w0,[x19, #0xc]
+mov w22,#0xff
+cmp w0,#0x3
+b.ne 0x00104468
+mov w0,w22
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x29,x30,[sp], #0x40
+ret
+  RET CONTEXT:
+    mov w22,#0xff
+    cmp w0,#0x3
+    b.ne 0x00104468
+    mov w0,w22
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x29,x30,[sp], #0x40
+    ret
+ldr x0,[x21, #0x9e0]
+str x23,[sp, #0x30]
+add x0,x0,#0x30
+bl 0x0010e188
+ldr x0,[x20, #0x8]
+ldr x23,[x0, #0x20]
+cbz x23,0x001045a0
+ldr x3,[x23]
+mov w4,#0x10000
+ldr w1,[x19, #0x8]
+mov x0,x23
+ldr x2,[x19, #0x10]
+cmp w1,w4
+ldr x3,[x3]
+csel w1,w1,w4,ls
+ldr x22,[x3]
+str x2,[x22]
+bl 0x0010e130
+str w0,[x22, #0x8]
+ldr x1,[x22]
+cbz x1,0x0010460c
+mov x2,#0x8000000000
+add x3,x1,x2
+orr x0,xzr,#0x3fffffffff
+cmp x3,x0
+b.ls 0x001045d4
+adrp x0,0x10e000
+ldr x0,[x0, #0x118]
+sub x0,x1,x0
+str x0,[x22, #0x10]
+mov x0,x1
+bl 0x0010e038
+cmp w0,#0x11
+b.eq 0x0010461c
+ldrb w0,[x22, #0x2a]
+adrp x1,0x103000
+ldr x2,[x20, #0x8]
+and w0,w0,#0xfffffff1
+add x1,x1,#0xb0
+strb w0,[x22, #0x2a]
+str x1,[x22, #0x30]
+ldrb w0,[x2, #0x3c]
+cbnz w0,0x00104438
+mov x1,x22
+mov x0,x23
+mov w2,#0xa20
+mov w22,#0x14
+bl 0x0010e1e0
+cbz w0,0x0010443c
+b 0x00104438
+strb wzr,[x0, #0xc]
+b 0x0010449c
+str xzr,[x22, #0x10]
+b 0x00104418
+ldr x0,[x21, #0x9e0]
+mov w22,#0x7
+add x0,x0,#0x30
+bl 0x0010e180
+bl 0x001029f0
+adrp x0,0x103000
+add x0,x0,#0xc
+bl 0x00106b88
+b 0x00104448
+adrp x1,0x10e000
+ldr x1,[x1, #0x118]
+sub x1,x0,x1
+b 0x00104404
+adrp x0,0x10e000
+ldr x0,[x0, #0x120]
+add x0,x0,x2
+add x0,x1,x0
+b 0x0010453c
+ldr x0,[x22]
+ldr w1,[x22, #0x8]
+cmp x0,#0x0
+ccmp x1,#0x0,#0x4,ne
+b.eq 0x0010463c
+mov w2,#0x2
+bl 0x0010e0c0
+ldr x1,[x20, #0x8]
+b 0x00104418
+str xzr,[x22, #0x10]
+b 0x00104550
+ldr x23,[sp, #0x30]
+b 0x00104474
+ldr x0,[x22]
+ldr w1,[x22, #0x8]
+cmp x0,#0x0
+ccmp x1,#0x0,#0x4,ne
+b.eq 0x00104670
+mov w2,#0x2
+bl 0x0010e0c0
+b 0x00104550
+adrp x2,0x10e000
+ldr w2,[x2, #0x148]
+cbz w2,0x00104414
+adrp x2,0x10b000
+add x2,x2,#0x7c8
+mov x4,x1
+mov x3,x0
+add x1,x2,#0x28
+adrp x0,0x10c000
+mov w2,#0x2d
+add x0,x0,#0xa10
+bl 0x0010e098
+b 0x00104414
+adrp x2,0x10e000
+ldr w2,[x2, #0x148]
+cbz w2,0x00104550
+adrp x2,0x10b000
+add x2,x2,#0x7c8
+mov x4,x1
+mov x3,x0
+add x1,x2,#0x28
+adrp x0,0x10c000
+mov w2,#0x2d
+add x0,x0,#0xa10
+bl 0x0010e098
+b 0x00104550
+CANDIDATE W0 VALUES:
+  NONE IDENTIFIED
+RETURN ANALYSIS: INCOMPLETE / UNKNOWN PATHS POSSIBLE
+REFERENCES TO 0010434c: 0
+
+======================================
+HANDLER: 0x001059E8
+FUNCTION: FUN_001059e8
+======================================
+stp x29,x30,[sp, #-0xc0]!
+mov x29,sp
+stp x23,x24,[sp, #0x30]
+adrp x23,0x10d000
+add x23,x23,#0x9f8
+stp x19,x20,[sp, #0x10]
+mov w20,#0x0
+stp x21,x22,[sp, #0x20]
+mrs x21,sp_el0
+mov x22,x0
+ldr x2,[x21, #0x448]
+str x2,[sp, #0xb8]
+mov x2,#0x0
+stp xzr,xzr,[sp, #0x40]
+stp xzr,xzr,[sp, #0x50]
+stp xzr,xzr,[sp, #0x60]
+stp xzr,xzr,[sp, #0x70]
+stp xzr,xzr,[sp, #0x80]
+stp xzr,xzr,[sp, #0x90]
+stp xzr,xzr,[sp, #0xa0]
+str xzr,[sp, #0xb0]
+ldr x1,[x23, #0x8]
+b 0x00105a74
+ldr x2,[x23, #0x8]
+mov w1,#0x0
+add x2,x2,x24
+ldr x0,[x2, #0x8]
+add x0,x0,#0x68
+bl 0x00108ae8
+ldr x1,[x23, #0x8]
+add w2,w20,#0x1
+and w20,w2,#0xff
+ldr w0,[x1]
+cmp w0,w2, UXTB 
+b.cc 0x00105aac
+sbfiz x24,x20,#0x3,#0x20
+add x0,sp,#0x40
+add x1,x1,x24
+ldr x1,[x1, #0x8]
+ldr x1,[x1, #0x28]
+ldr w1,[x1, #0x8]
+cmp w1,#0x4
+cset w1,eq
+stp w20,w1,[sp, #0x40]
+bl 0x0010503c
+mov w19,w0
+cbz w0,0x00105a44
+ldr x1,[x23, #0x8]
+ldr w0,[x1]
+mov w2,#0x0
+b 0x00105ac4
+add w3,w2,#0x1
+and w2,w3,#0xff
+cmp w0,w3, UXTB 
+b.cc 0x00105b14
+add x3,x1,w2, SXTW  #0x3
+ldr x3,[x3, #0x8]
+ldr w3,[x3, #0x4c]
+cbnz w3,0x00105ab4
+mov w1,#0x1
+ldr x2,[x22, #0x8]
+mov w0,w19
+add x21,x21,#0x448
+blr x2
+ldr x0,[sp, #0xb8]
+ldr x1,[x21]
+subs x0,x0,x1
+mov x1,#0x0
+b.ne 0x00105b1c
+mov w0,#0x1
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x23,x24,[sp, #0x30]
+ldp x29,x30,[sp], #0xc0
+ret
+  RET CONTEXT:
+    mov x1,#0x0
+    b.ne 0x00105b1c
+    mov w0,#0x1
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x23,x24,[sp, #0x30]
+    ldp x29,x30,[sp], #0xc0
+    ret
+mov w1,#0x0
+b 0x00105ad8
+bl 0x0010e0b0
+CANDIDATE W0 VALUES:
+  0x00000001
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 001059e8: 0
+
+======================================
+HANDLER: 0x0010589C
+FUNCTION: FUN_0010589c
+======================================
+stp x29,x30,[sp, #-0x20]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+adrp x20,0x10d000
+add x20,x20,#0x9f8
+ldrsw x1,[x0, #0x10]
+mov x19,x0
+mov w0,#0x0
+ldr x4,[x20, #0x8]
+add x1,x4,x1, LSL #0x3
+ldr x1,[x1, #0x8]
+ldr x1,[x1, #0x28]
+ldr w1,[x1, #0x8]
+cmp w1,#0x4
+b.eq 0x001058e4
+add x0,x19,#0x10
+bl 0x0010503c
+ldr x4,[x20, #0x8]
+mov w1,#0x0
+ldr w5,[x4]
+b 0x001058f4
+b.cc 0x00105934
+add x3,x4,w1, SXTW  #0x3
+add w2,w1,#0x1
+and w1,w2,#0xff
+cmp w5,w2, UXTB 
+ldr x2,[x3, #0x8]
+ldr w2,[x2, #0x4c]
+cbnz w2,0x001058f0
+mov w1,#0x1
+ldr x3,[x19, #0x8]
+cbz x3,0x00105924
+ldr w2,[x19, #0x10]
+blr x3
+mov w0,#0xff
+ldp x19,x20,[sp, #0x10]
+ldp x29,x30,[sp], #0x20
+ret
+  RET CONTEXT:
+    ldr x3,[x19, #0x8]
+    cbz x3,0x00105924
+    ldr w2,[x19, #0x10]
+    blr x3
+    mov w0,#0xff
+    ldp x19,x20,[sp, #0x10]
+    ldp x29,x30,[sp], #0x20
+    ret
+mov w1,#0x0
+b 0x00105914
+CANDIDATE W0 VALUES:
+  0x00000000
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 0010589c: 0
+
+======================================
+HANDLER: 0x00104EC0
+FUNCTION: UNKNOWN
+======================================
+adrp x1,0x10d000
+mov w2,#0x1
+mov w0,#0xff
+ldr x1,[x1, #0x9f8]
+str w2,[x1, #0x70]
+ret
+  RET CONTEXT:
+    adrp x1,0x10d000
+    mov w2,#0x1
+    mov w0,#0xff
+    ldr x1,[x1, #0x9f8]
+    str w2,[x1, #0x70]
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00104ec0: 0
+
+======================================
+HANDLER: 0x0010593C
+FUNCTION: FUN_0010593c
+======================================
+stp x29,x30,[sp, #-0xb0]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+adrp x20,0x10d000
+add x20,x20,#0x9f8
+stp x21,x22,[sp, #0x20]
+mrs x21,sp_el0
+mov x22,x0
+ldr x1,[x21, #0x448]
+str x1,[sp, #0xa8]
+mov x1,#0x0
+mov w19,#0x0
+str wzr,[sp, #0x34]
+stp xzr,xzr,[sp, #0x38]
+stp xzr,xzr,[sp, #0x48]
+stp xzr,xzr,[sp, #0x58]
+stp xzr,xzr,[sp, #0x68]
+stp xzr,xzr,[sp, #0x78]
+stp xzr,xzr,[sp, #0x88]
+stp xzr,xzr,[sp, #0x98]
+nop
+add x0,sp,#0x30
+str w19,[sp, #0x30]
+bl 0x0010503c
+ldr x1,[x20, #0x8]
+add w19,w19,#0x1
+ldr w1,[x1]
+cmp w1,w19
+b.cs 0x00105990
+ldr x1,[x22, #0x8]
+add x21,x21,#0x448
+blr x1
+ldr x0,[sp, #0xa8]
+ldr x1,[x21]
+subs x0,x0,x1
+mov x1,#0x0
+b.ne 0x001059e4
+mov w0,#0x0
+ldp x19,x20,[sp, #0x10]
+ldp x21,x22,[sp, #0x20]
+ldp x29,x30,[sp], #0xb0
+ret
+  RET CONTEXT:
+    subs x0,x0,x1
+    mov x1,#0x0
+    b.ne 0x001059e4
+    mov w0,#0x0
+    ldp x19,x20,[sp, #0x10]
+    ldp x21,x22,[sp, #0x20]
+    ldp x29,x30,[sp], #0xb0
+    ret
+bl 0x0010e0b0
+CANDIDATE W0 VALUES:
+  0x00000000
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 0010593c: 0
+
+======================================
+HANDLER: 0x00104F48
+FUNCTION: FUN_00104f48
+======================================
+stp x29,x30,[sp, #-0x20]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+mov x19,x0
+adrp x20,0x10d000
+add x20,x20,#0x9f8
+ldr x0,[x0, #0x18]
+ldr x1,[x20, #0x8]
+ldrb w0,[x0, #0xd]
+ldr x2,[x1, #0x48]
+add x0,x1,x0, LSL #0x3
+ldr x0,[x0, #0x8]
+str x0,[x2]
+ldr x0,[x1, #0x48]
+ldr x2,[x19, #0x18]
+str x2,[x0, #0x8]
+ldr x0,[x1, #0x48]
+ldr x2,[x19, #0x20]
+str x2,[x0, #0x10]
+ldr x0,[x1, #0x48]
+ldrb w2,[x19, #0x28]
+str w2,[x0, #0x18]
+ldr x0,[x1, #0x48]
+ldr w2,[x19, #0x2c]
+str w2,[x0, #0x1c]
+ldr x0,[x1, #0x48]
+ldr w2,[x19, #0x10]
+str w2,[x0, #0x20]
+ldr x0,[x1, #0x48]
+ldr x2,[x0]
+ldr x2,[x2, #0x8]
+str x2,[x0, #0x28]
+ldr x0,[x1, #0x48]
+strb wzr,[x0, #0x30]
+ldr x0,[x1, #0x48]
+str wzr,[x0, #0x34]
+ldr x0,[x1, #0x48]
+str xzr,[x0, #0x38]
+ldr x0,[x1, #0x48]
+str xzr,[x0, #0x40]
+ldr x0,[x1, #0x48]
+bl 0x00109f54
+ldr x1,[x20, #0x8]
+ldr x5,[x19, #0x8]
+ldr x4,[x1, #0x48]
+ldr w6,[x4, #0x20]
+ldrb w2,[x4, #0x30]
+ldr x3,[x4, #0x28]
+ldr w1,[x4, #0x34]
+sub w1,w6,w1
+blr x5
+ldr x0,[x20, #0x8]
+ldr x0,[x0, #0x48]
+ldr x1,[x0, #0x38]
+cbz x1,0x0010502c
+ldr x0,[x0, #0x40]
+blr x1
+mov w0,#0xff
+ldp x19,x20,[sp, #0x10]
+ldp x29,x30,[sp], #0x20
+ret
+  RET CONTEXT:
+    ldr x1,[x0, #0x38]
+    cbz x1,0x0010502c
+    ldr x0,[x0, #0x40]
+    blr x1
+    mov w0,#0xff
+    ldp x19,x20,[sp, #0x10]
+    ldp x29,x30,[sp], #0x20
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00104f48: 0
+
+======================================
+HANDLER: 0x00104ED8
+FUNCTION: FUN_00104ed8
+======================================
+stp x29,x30,[sp, #-0x20]!
+mov x29,sp
+stp x19,x20,[sp, #0x10]
+adrp x19,0x10d000
+add x19,x19,#0x9f8
+mov x20,x0
+ldr x0,[x19, #0x8]
+ldr x0,[x0, #0x48]
+bl 0x001071c0
+ldr x1,[x19, #0x8]
+ldr x5,[x20, #0x8]
+ldr x4,[x1, #0x48]
+ldr w6,[x4, #0x20]
+ldrb w2,[x4, #0x30]
+ldr x3,[x4, #0x28]
+ldr w1,[x4, #0x34]
+sub w1,w6,w1
+blr x5
+ldr x0,[x19, #0x8]
+ldr x0,[x0, #0x48]
+ldr x1,[x0, #0x38]
+cbz x1,0x00104f38
+ldr x0,[x0, #0x40]
+blr x1
+mov w0,#0xff
+ldp x19,x20,[sp, #0x10]
+ldp x29,x30,[sp], #0x20
+ret
+  RET CONTEXT:
+    ldr x1,[x0, #0x38]
+    cbz x1,0x00104f38
+    ldr x0,[x0, #0x40]
+    blr x1
+    mov w0,#0xff
+    ldp x19,x20,[sp, #0x10]
+    ldp x29,x30,[sp], #0x20
+    ret
+CANDIDATE W0 VALUES:
+  0x000000FF
+RETURN ANALYSIS: CANDIDATE CONSTANTS FOUND
+REFERENCES TO 00104ed8: 0
+
+
+##################################################
+4. STATE REACHABILITY FROM STATE 0
+##################################################
+
+INITIAL STATE: 0x00
+
+--------------------------------------
+PROCESS STATE: 0x00000000
+MSG=0x00000001 HANDLER=0x00102998
+  CANDIDATE TRANSITION: 0x00000000 -> 0x00000002
+  NEW REACHABLE STATE: 0x00000002
+
+--------------------------------------
+PROCESS STATE: 0x00000002
+MSG=0x00000002 HANDLER=0x00102D24
+  CANDIDATE TRANSITION: 0x00000002 -> 0x00000001
+  NEW REACHABLE STATE: 0x00000001
+MSG=0x00000003 HANDLER=0x00102D90
+  CANDIDATE TRANSITION: 0x00000002 -> 0x00000003
+  NEW REACHABLE STATE: 0x00000003
+MSG=0x00000009 HANDLER=0x00102C08
+  RETURN UNKNOWN
+
+--------------------------------------
+PROCESS STATE: 0x00000001
+MSG=0x00000006 HANDLER=0x001029A0
+  CANDIDATE TRANSITION: 0x00000001 -> 0x00000000
+
+--------------------------------------
+PROCESS STATE: 0x00000003
+MSG=0x00000007 HANDLER=0x001033B4
+  RETURN UNKNOWN
+MSG=0x00000004 HANDLER=0x00102CD4
+  CANDIDATE TRANSITION: 0x00000003 -> 0x00000004
+  NEW REACHABLE STATE: 0x00000004
+MSG=0x00000009 HANDLER=0x00102C08
+  RETURN UNKNOWN
+
+--------------------------------------
+PROCESS STATE: 0x00000004
+MSG=0x00000002 HANDLER=0x001029B8
+  CANDIDATE TRANSITION: 0x00000004 -> 0x0000000A
+  NEW REACHABLE STATE: 0x0000000A
+MSG=0x00000003 HANDLER=0x001029D0
+  CANDIDATE TRANSITION: 0x00000004 -> 0x00000005
+  NEW REACHABLE STATE: 0x00000005
+MSG=0x00000007 HANDLER=0x00102AC4
+  CANDIDATE TRANSITION: 0x00000004 -> 0x00000007
+  NEW REACHABLE STATE: 0x00000007
+MSG=0x00000009 HANDLER=0x00102C08
+  RETURN UNKNOWN
+
+--------------------------------------
+PROCESS STATE: 0x0000000A
+MSG=0x00000007 HANDLER=0x00102A54
+  CANDIDATE TRANSITION: 0x0000000A -> 0x0000000C
+  NEW REACHABLE STATE: 0x0000000C
+MSG=0x00000009 HANDLER=0x00102C08
+  RETURN UNKNOWN
+
+--------------------------------------
+PROCESS STATE: 0x00000005
+MSG=0x00000007 HANDLER=0x00102A8C
+  CANDIDATE TRANSITION: 0x00000005 -> 0x00000009
+  NEW REACHABLE STATE: 0x00000009
+MSG=0x00000004 HANDLER=0x001039B8
+  CANDIDATE TRANSITION: 0x00000005 -> 0x00000004
+MSG=0x00000009 HANDLER=0x00102C08
+  RETURN UNKNOWN
+
+--------------------------------------
+PROCESS STATE: 0x00000007
+MSG=0x00000002 HANDLER=0x001029C8
+  CANDIDATE TRANSITION: 0x00000007 -> 0x0000000C
+MSG=0x00000003 HANDLER=0x001029E0
+  CANDIDATE TRANSITION: 0x00000007 -> 0x00000009
+MSG=0x00000008 HANDLER=0x00102D0C
+  CANDIDATE TRANSITION: 0x00000007 -> 0x00000002
+MSG=0x0000000C HANDLER=0x001039F4
+  CANDIDATE: 0xFF (STAY IN CURRENT STATE)
+MSG=0x00000009 HANDLER=0x00102C08
+  RETURN UNKNOWN
+
+--------------------------------------
+PROCESS STATE: 0x0000000C
+MSG=0x00000008 HANDLER=0x00102D24
+  CANDIDATE TRANSITION: 0x0000000C -> 0x00000001
+MSG=0x0000000C HANDLER=0x00103A60
+  CANDIDATE: 0xFF (STAY IN CURRENT STATE)
+MSG=0x00000009 HANDLER=0x00102C08
+  RETURN UNKNOWN
+
+--------------------------------------
+PROCESS STATE: 0x00000009
+MSG=0x00000004 HANDLER=0x00102CA0
+  CANDIDATE TRANSITION: 0x00000009 -> 0x00000007
+MSG=0x00000008 HANDLER=0x001039D0
+  CANDIDATE TRANSITION: 0x00000009 -> 0x00000003
+MSG=0x0000000C HANDLER=0x00103A3C
+  CANDIDATE: 0xFF (STAY IN CURRENT STATE)
+MSG=0x00000009 HANDLER=0x00102C08
+  RETURN UNKNOWN
+
+REACHABILITY COMPLETE
+REACHABLE STATES:
+  0x00000000
+  0x00000001
+  0x00000002
+  0x00000003
+  0x00000004
+  0x00000005
+  0x00000007
+  0x00000009
+  0x0000000A
+  0x0000000C
+
+
+##################################################
+5. TRANSITIONS OUTSIDE VALID TABLE RANGE
+##################################################
+
+
+NOTE:
+These are candidate transitions from static analysis.
+Dynamic return values and branch conditions require
+manual confirmation in the disassembly.
+
+
+##################################################
+6. STORAGE_EXECFUNC CALL SITES
+##################################################
+
+storage_execFunc: 00102688
+CALL/XREF FROM Entry Point TYPE=EXTERNAL
+CALL/XREF FROM 00105bcc TYPE=UNCONDITIONAL_CALL
+CALLER: FUN_00105b70 ENTRY=00105b70
+FUNCTION: FUN_00105b70
+ENTRY: 00105b70
+  stp x29,x30,[sp, #-0xc0]!
+  adrp x1,0x10d000
+  mov x29,sp
+  stp x19,x20,[sp, #0x10]
+  add x19,x1,#0x9f8
+  mov w20,#0x0
+  stp x21,x22,[sp, #0x20]
+  mrs x22,sp_el0
+  adrp x21,0x10d000
+  add x21,x21,#0x648
+  ldr x3,[x22, #0x448]
+  str x3,[sp, #0xb8]
+  mov x3,#0x0
+  str x0,[x1, #0x9f8]
+  ldr x0,[x19, #0x10]
+  add x1,sp,#0x30
+  bl 0x00100208
+  cmp w0,#0x0
+  cbz w0,0x00105ba8
+  b.lt 0x00105c1c
+  mov w1,w20
+  mov x2,x21
+  add x0,sp,#0x30
+  bl 0x00102688
+  ldr x1,[x19]
+  mov w20,w0
+  ldr w0,[x1, #0x70]
+  cbz w0,0x00105ba8
+  ldr x1,[sp, #0x38]
+  mov w0,#0x0
+  blr x1
+  add x22,x22,#0x448
+  ldr x0,[sp, #0xb8]
+  ldr x1,[x22]
+  subs x0,x0,x1
+  mov x1,#0x0
+  b.ne 0x00105c18
+  mov w0,#0x0
+  ldp x19,x20,[sp, #0x10]
+  ldp x21,x22,[sp, #0x20]
+  ldp x29,x30,[sp], #0xc0
+  ret
+  bl 0x0010e0b0
+  bl 0x0010b668
+  b 0x00105bec
+CALL/XREF FROM 0010320c TYPE=UNCONDITIONAL_CALL
+CALLER: FUN_001031b0 ENTRY=001031b0
+FUNCTION: FUN_001031b0
+ENTRY: 001031b0
+  stp x29,x30,[sp, #-0xc0]!
+  adrp x1,0x10d000
+  mov x29,sp
+  stp x19,x20,[sp, #0x10]
+  add x19,x1,#0x9e0
+  mov w20,#0x0
+  stp x21,x22,[sp, #0x20]
+  mrs x22,sp_el0
+  adrp x21,0x10d000
+  add x21,x21,#0x590
+  ldr x3,[x22, #0x448]
+  str x3,[sp, #0xb8]
+  mov x3,#0x0
+  str x0,[x1, #0x9e0]
+  ldr x0,[x19, #0x10]
+  add x1,sp,#0x30
+  bl 0x00100208
+  cmp w0,#0x0
+  cbz w0,0x001031e8
+  b.lt 0x00103254
+  mov w1,w20
+  mov x2,x21
+  add x0,sp,#0x30
+  bl 0x00102688
+  ldr x1,[x19]
+  mov w20,w0
+  ldr w0,[x1, #0x70]
+  cbz w0,0x001031e8
+  bl 0x001026ec
+  add x22,x22,#0x448
+  ldr x0,[sp, #0xb8]
+  ldr x1,[x22]
+  subs x0,x0,x1
+  mov x1,#0x0
+  b.ne 0x00103250
+  mov w0,#0x0
+  ldp x19,x20,[sp, #0x10]
+  ldp x21,x22,[sp, #0x20]
+  ldp x29,x30,[sp], #0xc0
+  ret
+  bl 0x0010e0b0
+  bl 0x0010b634
+  b 0x00103224
+
+DISPATCH FUNCTION BODY:
+FUNCTION: storage_execFunc
+ENTRY: 00102688
+  stp x29,x30,[sp, #-0x20]!
+  mov x29,sp
+  str x19,[sp, #0x10]
+  mov w19,w1
+  ldr w4,[x0]
+  ldr x3,[x2, w19, UXTW #0x3]
+  ldr w2,[x3]
+  b 0x001026b0
+  ldr w2,[x3, #0x10]!
+  cbz w2,0x001026d4
+  cmp w4,w2
+  b.ne 0x001026a8
+  ldr x1,[x3, #0x8]
+  blr x1
+  cmp w0,#0xff
+  csel w0,w0,w19,ne
+  ldr x19,[sp, #0x10]
+  ldp x29,x30,[sp], #0x20
+  ret
+  mov w0,w19
+  cmp w0,#0xff
+  csel w0,w0,w19,ne
+  ldr x19,[sp, #0x10]
+  ldp x29,x30,[sp], #0x20
+  ret
+
+
+##################################################
+7. SPECIAL HANDLERS
+##################################################
+
+
+======================================
+SPECIAL ADDRESS: 0x001029E8
+======================================
+  mov w0,#0x13
+  ret
+REFERENCES TO 001029e8: 0
+
+======================================
+SPECIAL ADDRESS: 0x001029F0
+======================================
+FUNCTION: FUN_001029f0
+ENTRY: 001029f0
+  stp x29,x30,[sp, #-0x20]!
+  mov x29,sp
+  stp x19,x20,[sp, #0x10]
+  adrp x19,0x10d000
+  add x20,x19,#0x9e0
+  ldr x0,[x19, #0x9e0]
+  add x0,x0,#0x30
+  bl 0x0010e188
+  ldr x1,[x20, #0x8]
+  ldr x0,[x19, #0x9e0]
+  strb wzr,[x1, #0x3c]
+  add x0,x0,#0x30
+  bl 0x0010e180
+  ldp x19,x20,[sp, #0x10]
+  ldp x29,x30,[sp], #0x20
+  ret
+REFERENCES TO 001029f0: 19
+  FROM=00102a38 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00102a30
+  FROM=00102a70 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00102a54
+  FROM=00102aa8 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00102a8c
+  FROM=00102ae0 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00102ac4
+  FROM=00102be4 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00102afc
+  FROM=00102c5c TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00102c50
+  FROM=00102c84 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00102c78
+  FROM=00102ca8 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00102ca0
+  FROM=001034c8 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_001033b4
+  FROM=001037bc TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00103700
+  FROM=001032d4 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_0010325c
+  FROM=001039fc TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_001039f4
+  FROM=00103a20 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00103a18
+  FROM=00103a44 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00103a3c
+  FROM=00103a68 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00103a60
+  FROM=00103af0 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00103a84
+  FROM=00103de4 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00103b5c
+  FROM=00104248 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_00104044
+  FROM=001045b0 TYPE=UNCONDITIONAL_CALL
+  CALLER=FUN_0010434c
+
+======================================
+SPECIAL ADDRESS: 0x0010356C
+======================================
+NO INSTRUCTION AT 0010356c
+REFERENCES TO 0010356c: 0
+
+======================================
+SPECIAL ADDRESS: 0x001035D4
+======================================
+  stp x29,x30,[sp, #-0x30]!
+  mov x29,sp
+  stp x19,x20,[sp, #0x10]
+  mov x19,x0
+  adrp x20,0x10d000
+  str x21,[sp, #0x20]
+  add x21,x20,#0x9e0
+  ldr w0,[x0, #0x4]
+  ldr w1,[x19, #0xc]
+  bl 0x00102750
+  ldr x1,[x21, #0x8]
+  ldrb w2,[x19, #0x8]
+  ldr x0,[x20, #0x9e0]
+  strb w2,[x1, #0x68]
+  add x0,x0,#0x30
+  bl 0x0010e188
+  ldr x0,[x21, #0x8]
+  ldrb w1,[x0, #0x3d]
+  cmp w1,#0x1
+  b.eq 0x00103644
+  ldr x0,[x20, #0x9e0]
+  add x0,x0,#0x30
+  bl 0x0010e180
+  mov w0,#0xff
+  ldp x19,x20,[sp, #0x10]
+  ldr x21,[sp, #0x20]
+  ldp x29,x30,[sp], #0x30
+  ret
+REFERENCES TO 001035d4: 0
+
+======================================
+SPECIAL ADDRESS: 0x00104044
+======================================
+FUNCTION: FUN_00104044
+ENTRY: 00104044
+  stp x29,x30,[sp, #-0x50]!
+  mov x29,sp
+  stp x19,x20,[sp, #0x10]
+  adrp x20,0x10d000
+  mov x19,x0
+  ldr x1,[x20, #0x9e0]
+  stp x23,x24,[sp, #0x30]
+  add x24,x20,#0x9e0
+  add x0,x1,#0x30
+  stp x21,x22,[sp, #0x20]
+  bl 0x0010e188
+  ldr x0,[x24, #0x8]
+  ldp x22,x23,[x0, #0x10]
+  cbz x23,0x0010423c
+  ldr x1,[x23]
+  ldrb w0,[x19, #0xc]
+  ldr x1,[x1]
+  cmp w0,#0x1
+  ldr x21,[x1]
+  b.eq 0x001040a4
+  cmp w0,#0x3
+  b.eq 0x00104150
+  cbz w0,0x001040d4
+  mov w0,#0x2
+  strb w0,[x22, #0xc]
+  ldr w1,[x19, #0x8]
+  ldr x0,[x20, #0x9e0]
+  str w1,[x22, #0x8]
+  add x0,x0,#0x30
+  bl 0x0010e180
+  bl 0x0010325c
+  ldp x19,x20,[sp, #0x10]
+  ldp x21,x22,[sp, #0x20]
+  ldp x23,x24,[sp, #0x30]
+  ldp x29,x30,[sp], #0x50
+  ret
+  str x25,[sp, #0x40]
+  strb wzr,[x22, #0xc]
+  ldr x0,[x19, #0x10]
+  str x0,[x21]
+  ldr w1,[x19, #0x8]
+  ldr w25,[x22, #0x8]
+  sub w25,w25,w1
+  str w25,[x21, #0x8]
+  cbz x0,0x001041e8
+  mov x2,#0x8000000000
+  add x3,x0,x2
+  orr x1,xzr,#0x3fffffffff
+  cmp x3,x1
+  b.hi 0x00104270
+  adrp x1,0x10e000
+  ldr x1,[x1, #0x120]
+  add x1,x1,x2
+  add x1,x0,x1
+  str x1,[x21, #0x10]
+  bl 0x0010e038
+  cmp w0,#0x11
+  b.eq 0x001042c4
+  ldrb w0,[x21, #0x2a]
+  adrp x1,0x103000
+  add x1,x1,#0xf28
+  str x1,[x21, #0x30]
+  and w0,w0,#0xfffffff1
+  strb w0,[x21, #0x2a]
+  cbnz w25,0x001041f0
+  ldr x25,[sp, #0x40]
+  b 0x001040a8
+  str x25,[sp, #0x40]
+  mov w1,#0x80000
+  ldr x0,[x19, #0x10]
+  str x0,[x21]
+  ldr w25,[x22, #0x8]
+  cmp w25,w1
+  csel w1,w25,w1,ls
+  str w1,[x21, #0x8]
+  cbz x0,0x001041e0
+  mov x2,#0x8000000000
+  add x3,x0,x2
+  orr x1,xzr,#0x3fffffffff
+  cmp x3,x1
+  b.hi 0x00104280
+  adrp x1,0x10e000
+  ldr x1,[x1, #0x120]
+  add x1,x1,x2
+  add x1,x0,x1
+  str x1,[x21, #0x10]
+  bl 0x0010e038
+  cmp w0,#0x11
+  b.eq 0x001042a4
+  ldrb w0,[x21, #0x2a]
+  adrp x1,0x104000
+  add x1,x1,#0x20
+  str x1,[x21, #0x30]
+  and w0,w0,#0xfffffff1
+  strb w0,[x21, #0x2a]
+  cbnz w25,0x001041f0
+  ldr w1,[x19, #0x8]
+  ldr x0,[x20, #0x9e0]
+  str w1,[x22, #0x8]
+  add x0,x0,#0x30
+  bl 0x0010e180
+  ldr x25,[sp, #0x40]
+  b 0x001040bc
+  str xzr,[x21, #0x10]
+  b 0x001041a8
+  str xzr,[x21, #0x10]
+  b 0x0010412c
+  ldr x0,[x24, #0x8]
+  ldrb w0,[x0, #0x3c]
+  cbz w0,0x00104290
+  ldr w1,[x19, #0x8]
+  ldr x0,[x20, #0x9e0]
+  str w1,[x22, #0x8]
+  add x0,x0,#0x30
+  bl 0x0010e180
+  ldrb w0,[x19, #0xc]
+  cbz w0,0x00104220
+  cmp w0,#0x3
+  b.ne 0x001041d8
+  mov w0,#0x11
+  ldp x19,x20,[sp, #0x10]
+  ldp x21,x22,[sp, #0x20]
+  ldp x23,x24,[sp, #0x30]
+  ldr x25,[sp, #0x40]
+  ldp x29,x30,[sp], #0x50
+  ret
+  ldr x0,[x20, #0x9e0]
+  add x0,x0,#0x30
+  bl 0x0010e180
+  bl 0x001029f0
+  adrp x0,0x103000
+  add x0,x0,#0xc
+  bl 0x00106b88
+  mov w0,#0x7
+  ldp x19,x20,[sp, #0x10]
+  ldp x21,x22,[sp, #0x20]
+  ldp x23,x24,[sp, #0x30]
+  ldp x29,x30,[sp], #0x50
+  ret
+  adrp x1,0x10e000
+  ldr x1,[x1, #0x118]
+  sub x1,x0,x1
+  b 0x0010411c
+  adrp x1,0x10e000
+  ldr x1,[x1, #0x118]
+  sub x1,x0,x1
+  b 0x00104198
+  mov x1,x21
+  mov x0,x23
+  mov w2,#0xa20
+  bl 0x0010e1e0
+  b 0x001041fc
+  ldr x0,[x21]
+  ldr w1,[x21, #0x8]
+  cmp x0,#0x0
+  ccmp x1,#0x0,#0x4,ne
+  b.eq 0x001042e4
+  mov w2,#0x1
+  bl 0x0010e0c0
+  b 0x001041a8
+  ldr x0,[x21]
+  ldr w1,[x21, #0x8]
+  cmp x0,#0x0
+  ccmp x1,#0x0,#0x4,ne
+  b.eq 0x00104318
+  mov w2,#0x1
+  bl 0x0010e0c0
+  b 0x0010412c
+  adrp x2,0x10e000
+  ldr w2,[x2, #0x148]
+  cbz w2,0x001041a8
+  adrp x2,0x10b000
+  add x2,x2,#0x7c8
+  mov x4,x1
+  mov x3,x0
+  add x1,x2,#0x28
+  adrp x0,0x10c000
+  mov w2,#0x2d
+  add x0,x0,#0xa10
+  bl 0x0010e098
+  b 0x001041a8
+  adrp x2,0x10e000
+  ldr w2,[x2, #0x148]
+  cbz w2,0x0010412c
+  adrp x2,0x10b000
+  add x2,x2,#0x7c8
+  mov x4,x1
+  mov x3,x0
+  add x1,x2,#0x28
+  adrp x0,0x10c000
+  mov w2,#0x2d
+  add x0,x0,#0xa10
+  bl 0x0010e098
+  b 0x0010412c
+REFERENCES TO 00104044: 0
+
+======================================
+SPECIAL ADDRESS: 0x0010434C
+======================================
+FUNCTION: FUN_0010434c
+ENTRY: 0010434c
+  stp x29,x30,[sp, #-0x40]!
+  mov x29,sp
+  stp x19,x20,[sp, #0x10]
+  mov x19,x0
+  stp x21,x22,[sp, #0x20]
+  adrp x21,0x10d000
+  add x20,x21,#0x9e0
+  ldr w1,[x0, #0x8]
+  ldr x2,[x20, #0x8]
+  ldr x0,[x2, #0x10]
+  str w1,[x0, #0x8]
+  ldrb w1,[x19, #0xc]
+  cmp w1,#0x3
+  b.eq 0x001044c8
+  ldrb w3,[x0, #0xc]
+  cmp w3,#0x3
+  b.eq 0x00104488
+  ldr w0,[x2, #0x38]
+  cbz w0,0x00104468
+  ldr x0,[x21, #0x9e0]
+  str x23,[sp, #0x30]
+  add x0,x0,#0x30
+  bl 0x0010e188
+  ldr x1,[x20, #0x8]
+  ldr x23,[x1, #0x20]
+  cbz x23,0x001045a0
+  ldr x2,[x23]
+  mov w3,#0x10000
+  ldr x0,[x19, #0x10]
+  ldr x2,[x2]
+  ldr x22,[x2]
+  str x0,[x22]
+  ldr w2,[x1, #0x38]
+  cmp w2,w3
+  csel w2,w2,w3,ls
+  str w2,[x22, #0x8]
+  cbz x0,0x00104598
+  mov x2,#0x8000000000
+  add x3,x0,x2
+  orr x1,xzr,#0x3fffffffff
+  cmp x3,x1
+  b.hi 0x001045c4
+  adrp x1,0x10e000
+  ldr x1,[x1, #0x120]
+  add x1,x1,x2
+  add x1,x0,x1
+  str x1,[x22, #0x10]
+  bl 0x0010e038
+  cmp w0,#0x11
+  b.eq 0x001045e8
+  ldr x1,[x20, #0x8]
+  adrp x2,0x103000
+  ldrb w0,[x22, #0x2a]
+  add x2,x2,#0xb0
+  str x2,[x22, #0x30]
+  and w0,w0,#0xfffffff1
+  strb w0,[x22, #0x2a]
+  ldrb w0,[x1, #0x3c]
+  cbz w0,0x00104574
+  mov w22,#0xff
+  ldr x0,[x21, #0x9e0]
+  add x0,x0,#0x30
+  bl 0x0010e180
+  ldrb w0,[x19, #0xc]
+  cmp w0,#0x3
+  b.eq 0x00104614
+  ldr x0,[x20, #0x8]
+  ldr x23,[sp, #0x30]
+  ldr w0,[x0, #0x38]
+  cbnz w0,0x00104474
+  nop
+  mov x0,x19
+  bl 0x00103700
+  mov w22,w0
+  mov w0,w22
+  ldp x19,x20,[sp, #0x10]
+  ldp x21,x22,[sp, #0x20]
+  ldp x29,x30,[sp], #0x40
+  ret
+  cbz w1,0x00104590
+  cmp w1,#0x1
+  mov w3,#0x2
+  csel w1,w1,w3,eq
+  strb w1,[x0, #0xc]
+  ldr w0,[x2, #0x38]
+  cbnz w0,0x00104398
+  ldrb w0,[x19, #0xc]
+  mov w22,#0xff
+  cmp w0,#0x3
+  b.ne 0x00104468
+  mov w0,w22
+  ldp x19,x20,[sp, #0x10]
+  ldp x21,x22,[sp, #0x20]
+  ldp x29,x30,[sp], #0x40
+  ret
+  ldr x0,[x21, #0x9e0]
+  str x23,[sp, #0x30]
+  add x0,x0,#0x30
+  bl 0x0010e188
+  ldr x0,[x20, #0x8]
+  ldr x23,[x0, #0x20]
+  cbz x23,0x001045a0
+  ldr x3,[x23]
+  mov w4,#0x10000
+  ldr w1,[x19, #0x8]
+  mov x0,x23
+  ldr x2,[x19, #0x10]
+  cmp w1,w4
+  ldr x3,[x3]
+  csel w1,w1,w4,ls
+  ldr x22,[x3]
+  str x2,[x22]
+  bl 0x0010e130
+  str w0,[x22, #0x8]
+  ldr x1,[x22]
+  cbz x1,0x0010460c
+  mov x2,#0x8000000000
+  add x3,x1,x2
+  orr x0,xzr,#0x3fffffffff
+  cmp x3,x0
+  b.ls 0x001045d4
+  adrp x0,0x10e000
+  ldr x0,[x0, #0x118]
+  sub x0,x1,x0
+  str x0,[x22, #0x10]
+  mov x0,x1
+  bl 0x0010e038
+  cmp w0,#0x11
+  b.eq 0x0010461c
+  ldrb w0,[x22, #0x2a]
+  adrp x1,0x103000
+  ldr x2,[x20, #0x8]
+  and w0,w0,#0xfffffff1
+  add x1,x1,#0xb0
+  strb w0,[x22, #0x2a]
+  str x1,[x22, #0x30]
+  ldrb w0,[x2, #0x3c]
+  cbnz w0,0x00104438
+  mov x1,x22
+  mov x0,x23
+  mov w2,#0xa20
+  mov w22,#0x14
+  bl 0x0010e1e0
+  cbz w0,0x0010443c
+  b 0x00104438
+  strb wzr,[x0, #0xc]
+  b 0x0010449c
+  str xzr,[x22, #0x10]
+  b 0x00104418
+  ldr x0,[x21, #0x9e0]
+  mov w22,#0x7
+  add x0,x0,#0x30
+  bl 0x0010e180
+  bl 0x001029f0
+  adrp x0,0x103000
+  add x0,x0,#0xc
+  bl 0x00106b88
+  b 0x00104448
+  adrp x1,0x10e000
+  ldr x1,[x1, #0x118]
+  sub x1,x0,x1
+  b 0x00104404
+  adrp x0,0x10e000
+  ldr x0,[x0, #0x120]
+  add x0,x0,x2
+  add x0,x1,x0
+  b 0x0010453c
+  ldr x0,[x22]
+  ldr w1,[x22, #0x8]
+  cmp x0,#0x0
+  ccmp x1,#0x0,#0x4,ne
+  b.eq 0x0010463c
+  mov w2,#0x2
+  bl 0x0010e0c0
+  ldr x1,[x20, #0x8]
+  b 0x00104418
+  str xzr,[x22, #0x10]
+  b 0x00104550
+  ldr x23,[sp, #0x30]
+  b 0x00104474
+  ldr x0,[x22]
+  ldr w1,[x22, #0x8]
+  cmp x0,#0x0
+  ccmp x1,#0x0,#0x4,ne
+  b.eq 0x00104670
+  mov w2,#0x2
+  bl 0x0010e0c0
+  b 0x00104550
+  adrp x2,0x10e000
+  ldr w2,[x2, #0x148]
+  cbz w2,0x00104414
+  adrp x2,0x10b000
+  add x2,x2,#0x7c8
+  mov x4,x1
+  mov x3,x0
+  add x1,x2,#0x28
+  adrp x0,0x10c000
+  mov w2,#0x2d
+  add x0,x0,#0xa10
+  bl 0x0010e098
+  b 0x00104414
+  adrp x2,0x10e000
+  ldr w2,[x2, #0x148]
+  cbz w2,0x00104550
+  adrp x2,0x10b000
+  add x2,x2,#0x7c8
+  mov x4,x1
+  mov x3,x0
+  add x1,x2,#0x28
+  adrp x0,0x10c000
+  mov w2,#0x2d
+  add x0,x0,#0xa10
+  bl 0x0010e098
+  b 0x00104550
+REFERENCES TO 0010434c: 0
+
+======================================
+SPECIAL ADDRESS: 0x001059E8
+======================================
+FUNCTION: FUN_001059e8
+ENTRY: 001059e8
+  stp x29,x30,[sp, #-0xc0]!
+  mov x29,sp
+  stp x23,x24,[sp, #0x30]
+  adrp x23,0x10d000
+  add x23,x23,#0x9f8
+  stp x19,x20,[sp, #0x10]
+  mov w20,#0x0
+  stp x21,x22,[sp, #0x20]
+  mrs x21,sp_el0
+  mov x22,x0
+  ldr x2,[x21, #0x448]
+  str x2,[sp, #0xb8]
+  mov x2,#0x0
+  stp xzr,xzr,[sp, #0x40]
+  stp xzr,xzr,[sp, #0x50]
+  stp xzr,xzr,[sp, #0x60]
+  stp xzr,xzr,[sp, #0x70]
+  stp xzr,xzr,[sp, #0x80]
+  stp xzr,xzr,[sp, #0x90]
+  stp xzr,xzr,[sp, #0xa0]
+  str xzr,[sp, #0xb0]
+  ldr x1,[x23, #0x8]
+  b 0x00105a74
+  ldr x2,[x23, #0x8]
+  mov w1,#0x0
+  add x2,x2,x24
+  ldr x0,[x2, #0x8]
+  add x0,x0,#0x68
+  bl 0x00108ae8
+  ldr x1,[x23, #0x8]
+  add w2,w20,#0x1
+  and w20,w2,#0xff
+  ldr w0,[x1]
+  cmp w0,w2, UXTB 
+  b.cc 0x00105aac
+  sbfiz x24,x20,#0x3,#0x20
+  add x0,sp,#0x40
+  add x1,x1,x24
+  ldr x1,[x1, #0x8]
+  ldr x1,[x1, #0x28]
+  ldr w1,[x1, #0x8]
+  cmp w1,#0x4
+  cset w1,eq
+  stp w20,w1,[sp, #0x40]
+  bl 0x0010503c
+  mov w19,w0
+  cbz w0,0x00105a44
+  ldr x1,[x23, #0x8]
+  ldr w0,[x1]
+  mov w2,#0x0
+  b 0x00105ac4
+  add w3,w2,#0x1
+  and w2,w3,#0xff
+  cmp w0,w3, UXTB 
+  b.cc 0x00105b14
+  add x3,x1,w2, SXTW  #0x3
+  ldr x3,[x3, #0x8]
+  ldr w3,[x3, #0x4c]
+  cbnz w3,0x00105ab4
+  mov w1,#0x1
+  ldr x2,[x22, #0x8]
+  mov w0,w19
+  add x21,x21,#0x448
+  blr x2
+  ldr x0,[sp, #0xb8]
+  ldr x1,[x21]
+  subs x0,x0,x1
+  mov x1,#0x0
+  b.ne 0x00105b1c
+  mov w0,#0x1
+  ldp x19,x20,[sp, #0x10]
+  ldp x21,x22,[sp, #0x20]
+  ldp x23,x24,[sp, #0x30]
+  ldp x29,x30,[sp], #0xc0
+  ret
+  mov w1,#0x0
+  b 0x00105ad8
+  bl 0x0010e0b0
+REFERENCES TO 001059e8: 0
+
+======================================
+SPECIAL ADDRESS: 0x0010589C
+======================================
+FUNCTION: FUN_0010589c
+ENTRY: 0010589c
+  stp x29,x30,[sp, #-0x20]!
+  mov x29,sp
+  stp x19,x20,[sp, #0x10]
+  adrp x20,0x10d000
+  add x20,x20,#0x9f8
+  ldrsw x1,[x0, #0x10]
+  mov x19,x0
+  mov w0,#0x0
+  ldr x4,[x20, #0x8]
+  add x1,x4,x1, LSL #0x3
+  ldr x1,[x1, #0x8]
+  ldr x1,[x1, #0x28]
+  ldr w1,[x1, #0x8]
+  cmp w1,#0x4
+  b.eq 0x001058e4
+  add x0,x19,#0x10
+  bl 0x0010503c
+  ldr x4,[x20, #0x8]
+  mov w1,#0x0
+  ldr w5,[x4]
+  b 0x001058f4
+  b.cc 0x00105934
+  add x3,x4,w1, SXTW  #0x3
+  add w2,w1,#0x1
+  and w1,w2,#0xff
+  cmp w5,w2, UXTB 
+  ldr x2,[x3, #0x8]
+  ldr w2,[x2, #0x4c]
+  cbnz w2,0x001058f0
+  mov w1,#0x1
+  ldr x3,[x19, #0x8]
+  cbz x3,0x00105924
+  ldr w2,[x19, #0x10]
+  blr x3
+  mov w0,#0xff
+  ldp x19,x20,[sp, #0x10]
+  ldp x29,x30,[sp], #0x20
+  ret
+  mov w1,#0x0
+  b 0x00105914
+REFERENCES TO 0010589c: 0
+
+
+##################################################
+8. FINAL SUMMARY
+##################################################
+
+PROGRAM: usbg_storage.ko
+VALID TABLE RANGE: 0x00 - 0x18
+TABLES READ: 25
+TOTAL RECORDS: 100
+UNIQUE HANDLERS: 49
+HANDLERS WITHOUT FUNCTION: 12
+REACHABLE STATES: 10
+PROCESSED STATES: 10
+CANDIDATE TRANSITIONS: 17
+UNKNOWN RETURN CASES: 9
+
+REACHABLE STATE LIST:
+  0x00000000
+  0x00000001
+  0x00000002
+  0x00000003
+  0x00000004
+  0x00000005
+  0x00000007
+  0x00000009
+  0x0000000A
+  0x0000000C
+
+INTERPRETATION:
+1. Candidate return values are not proof of reachability.
+2. Branch conditions must be checked in each handler.
+3. 0xFF is treated as stay-in-current-state.
+4. Values above 0x18 require investigation.
+5. Unknown returns are not assumed safe.
+6. Other storage_execFunc callers may use a different
+   initial state and must be analyzed separately.
