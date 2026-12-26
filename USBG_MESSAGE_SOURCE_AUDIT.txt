@@ -1,0 +1,2163 @@
+
+
+==================================================
+SONY USBG MESSAGE SOURCE AUDIT
+==================================================
+PROGRAM: usbg_storage.ko
+IMAGE BASE: 00100000
+LANGUAGE: AARCH64:LE:64:v8A
+THREAD ENTRY: 00105b70
+ALLOC THREAD REF: 00106ff0
+QUEUE GLOBAL: 0010da08
+CONTEXT GLOBAL: 0010d9f8
+RCV_MBF ADDRESS: 00100208
+TOTAL FUNCTIONS: 274
+
+
+==================================================
+1. THREAD CREATION
+==================================================
+ALLOC FUNCTION: storage_drvcnt_allocThread
+ENTRY: 00106f24
+
+
+==================================================
+FUNCTION: storage_drvcnt_allocThread
+==================================================
+ENTRY: 00106f24
+SIZE: 420
+SIGNATURE: undefined storage_drvcnt_allocThread(void)
+00106f24 | FD 7B BD A9 | stp x29,x30,[sp, #-0x30]!
+    REF WRITE -> Stack[-0x30]
+00106f28 | 41 01 80 52 | mov w1,#0xa
+00106f2c | 80 11 80 52 | mov w0,#0x8c
+00106f30 | FD 03 00 91 | mov x29,sp
+00106f34 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+    REF WRITE -> Stack[-0x20]
+00106f38 | 34 00 00 F0 | adrp x20,0x10d000
+00106f3c | F5 5B 02 A9 | stp x21,x22,[sp, #0x20]
+    REF WRITE -> Stack[-0x10]
+00106f40 | 95 E2 27 91 | add x21,x20,#0x9f8
+00106f44 | 45 E4 FF 97 | bl 0x00100058
+    REF UNCONDITIONAL_CALL -> 00100058
+00106f48 | A0 0A 00 F9 | str x0,[x21, #0x10]
+    REF WRITE -> 0010da08
+00106f4c | C0 0A 00 B4 | cbz x0,0x001070a4
+    REF CONDITIONAL_JUMP -> 001070a4
+00106f50 | 40 00 00 90 | adrp x0,0x10e000
+00106f54 | 02 0F 80 D2 | mov x2,#0x78
+00106f58 | 01 44 81 52 | mov w1,#0xa20
+00106f5c | 00 2C 41 F9 | ldr x0,[x0, #0x258]
+    REF READ -> 0010e258
+00106f60 | 48 1C 00 94 | bl 0x0010e080
+    REF UNCONDITIONAL_CALL -> 0010e080
+00106f64 | F3 03 00 AA | mov x19,x0
+00106f68 | 02 44 81 52 | mov w2,#0xa20
+00106f6c | 01 0F 80 D2 | mov x1,#0x78
+00106f70 | 3A 1C 00 94 | bl 0x0010e058
+    REF UNCONDITIONAL_CALL -> 0010e058
+00106f74 | 93 FE 04 F9 | str x19,[x20, #0x9f8]
+    REF WRITE -> 0010d9f8
+00106f78 | F3 06 00 B4 | cbz x19,0x00107054
+    REF CONDITIONAL_JUMP -> 00107054
+00106f7c | 7F 7E 00 A9 | stp xzr,xzr,[x19]
+00106f80 | B6 42 01 91 | add x22,x21,#0x50
+00106f84 | E0 03 13 AA | mov x0,x19
+00106f88 | 7F 7E 01 A9 | stp xzr,xzr,[x19, #0x10]
+00106f8c | E2 03 16 AA | mov x2,x22
+00106f90 | 21 00 00 D0 | adrp x1,0x10c000
+00106f94 | 7F 7E 02 A9 | stp xzr,xzr,[x19, #0x20]
+00106f98 | 21 C0 3B 91 | add x1,x1,#0xef0
+    REF PARAM -> 0010cef0
+00106f9c | 7F 7E 03 A9 | stp xzr,xzr,[x19, #0x30]
+00106fa0 | 7F 7E 04 A9 | stp xzr,xzr,[x19, #0x40]
+00106fa4 | 7F 7E 05 A9 | stp xzr,xzr,[x19, #0x50]
+00106fa8 | 7F 7E 06 A9 | stp xzr,xzr,[x19, #0x60]
+00106fac | 7F 3A 00 F9 | str xzr,[x19, #0x70]
+00106fb0 | 72 1C 00 94 | bl 0x0010e178
+    REF UNCONDITIONAL_CALL -> 0010e178
+00106fb4 | 80 FE 44 F9 | ldr x0,[x20, #0x9f8]
+    REF READ -> 0010d9f8
+00106fb8 | 00 C0 00 91 | add x0,x0,#0x30
+00106fbc | 1B 1C 00 94 | bl 0x0010e028
+    REF UNCONDITIONAL_CALL -> 0010e028
+00106fc0 | 83 FE 44 F9 | ldr x3,[x20, #0x9f8]
+    REF READ -> 0010d9f8
+00106fc4 | E2 03 16 AA | mov x2,x22
+00106fc8 | A0 82 00 91 | add x0,x21,#0x20
+    REF PARAM -> 0010da18
+00106fcc | 21 00 00 D0 | adrp x1,0x10c000
+00106fd0 | 21 A0 3A 91 | add x1,x1,#0xea8
+    REF PARAM -> 0010cea8
+00106fd4 | BF 1A 00 B9 | str wzr,[x21, #0x18]
+    REF WRITE -> 0010da10
+00106fd8 | 7F 70 00 B9 | str wzr,[x3, #0x70]
+00106fdc | 67 1C 00 94 | bl 0x0010e178
+    REF UNCONDITIONAL_CALL -> 0010e178
+00106fe0 | 81 FE 44 F9 | ldr x1,[x20, #0x9f8]
+    REF READ -> 0010d9f8
+00106fe4 | 23 00 00 D0 | adrp x3,0x10c000
+00106fe8 | E0 FF FF F0 | adrp x0,0x105000
+00106fec | 63 20 3C 91 | add x3,x3,#0xf08
+    REF PARAM -> 0010cf08
+00106ff0 | 00 C0 2D 91 | add x0,x0,#0xb70
+    REF PARAM -> 00105b70
+00106ff4 | 02 00 80 12 | mov w2,#0xffffffff
+00106ff8 | 68 1C 00 94 | bl 0x0010e198
+    REF UNCONDITIONAL_CALL -> 0010e198
+00106ffc | F3 03 00 AA | mov x19,x0
+00107000 | 1F 04 40 B1 | cmn x0,#0x1, LSL #12
+00107004 | E8 00 00 54 | b.hi 0x00107020
+    REF CONDITIONAL_JUMP -> 00107020
+00107008 | 22 1C 00 94 | bl 0x0010e090
+    REF UNCONDITIONAL_CALL -> 0010e090
+0010700c | 00 00 80 52 | mov w0,#0x0
+00107010 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+    REF READ -> Stack[-0x20]
+00107014 | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]
+    REF READ -> Stack[-0x10]
+00107018 | FD 7B C3 A8 | ldp x29,x30,[sp], #0x30
+    REF DATA -> Stack[-0x30]
+0010701c | C0 03 5F D6 | ret
+00107020 | B1 FF FF 97 | bl 0x00106ee4
+    REF UNCONDITIONAL_CALL -> 00106ee4
+00107024 | 23 00 00 90 | adrp x3,0x10b000
+00107028 | 63 00 3E 91 | add x3,x3,#0xf80
+0010702c | E4 03 13 AA | mov x4,x19
+00107030 | 63 60 01 91 | add x3,x3,#0x58
+    REF PARAM -> 0010bfd8
+00107034 | 21 00 00 B0 | adrp x1,0x10c000
+00107038 | 20 00 00 B0 | adrp x0,0x10c000
+0010703c | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+00107040 | 00 80 3C 91 | add x0,x0,#0xf20
+    REF PARAM -> 0010cf20
+00107044 | 62 BB 80 52 | mov w2,#0x5db
+00107048 | 14 1C 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+0010704c | 20 00 80 52 | mov w0,#0x1
+00107050 | F0 FF FF 17 | b 0x00107010
+    REF UNCONDITIONAL_JUMP -> 00107010
+00107054 | A0 0A 40 F9 | ldr x0,[x21, #0x10]
+    REF READ -> 0010da08
+00107058 | 2C E4 FF 97 | bl 0x00100108
+    REF UNCONDITIONAL_CALL -> 00100108
+0010705c | BF 0A 00 F9 | str xzr,[x21, #0x10]
+    REF WRITE -> 0010da08
+00107060 | 23 00 00 90 | adrp x3,0x10b000
+00107064 | 63 00 3E 91 | add x3,x3,#0xf80
+00107068 | 21 00 00 B0 | adrp x1,0x10c000
+0010706c | 20 00 00 B0 | adrp x0,0x10c000
+00107070 | 63 60 01 91 | add x3,x3,#0x58
+    REF PARAM -> 0010bfd8
+00107074 | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+00107078 | 00 E0 3A 91 | add x0,x0,#0xeb8
+    REF PARAM -> 0010ceb8
+0010707c | C2 B8 80 52 | mov w2,#0x5c6
+00107080 | 06 1C 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+00107084 | BF 1A 00 B9 | str wzr,[x21, #0x18]
+    REF WRITE -> 0010da10
+00107088 | A0 82 00 91 | add x0,x21,#0x20
+    REF PARAM -> 0010da18
+0010708c | A2 42 01 91 | add x2,x21,#0x50
+00107090 | 21 00 00 B0 | adrp x1,0x10c000
+00107094 | 21 A0 3A 91 | add x1,x1,#0xea8
+    REF PARAM -> 0010cea8
+00107098 | 38 1C 00 94 | bl 0x0010e178
+    REF UNCONDITIONAL_CALL -> 0010e178
+0010709c | 20 00 80 52 | mov w0,#0x1
+001070a0 | DC FF FF 17 | b 0x00107010
+    REF UNCONDITIONAL_JUMP -> 00107010
+001070a4 | 23 00 00 90 | adrp x3,0x10b000
+001070a8 | 63 00 3E 91 | add x3,x3,#0xf80
+001070ac | 21 00 00 B0 | adrp x1,0x10c000
+001070b0 | 20 00 00 B0 | adrp x0,0x10c000
+001070b4 | 63 60 01 91 | add x3,x3,#0x58
+    REF PARAM -> 0010bfd8
+001070b8 | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+001070bc | 00 00 3A 91 | add x0,x0,#0xe80
+    REF PARAM -> 0010ce80
+001070c0 | A2 B7 80 52 | mov w2,#0x5bd
+001070c4 | EF FF FF 17 | b 0x00107080
+    REF UNCONDITIONAL_JUMP -> 00107080
+
+
+==================================================
+DECOMPILATION: storage_drvcnt_allocThread
+==================================================
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 storage_drvcnt_allocThread(void)
+
+{
+  undefined8 *puVar1;
+  ulong uVar2;
+  char *pcVar3;
+  undefined8 uVar4;
+  
+  DAT_0010da08 = cre_mbf(0x8c,10);
+  if (DAT_0010da08 == 0) {
+    pcVar3 = "ERR [%s:L%d]%s() :: cre_mbf() error\n";
+    uVar4 = 0x5bd;
+  }
+  else {
+    puVar1 = (undefined8 *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x78);
+    kmalloc_add_trace(puVar1,0x78,0xa20);
+    DAT_0010d9f8 = puVar1;
+    if (puVar1 != (undefined8 *)0x0) {
+      *puVar1 = 0;
+      puVar1[1] = 0;
+      puVar1[2] = 0;
+      puVar1[3] = 0;
+      puVar1[4] = 0;
+      puVar1[5] = 0;
+      puVar1[6] = 0;
+      puVar1[7] = 0;
+      puVar1[8] = 0;
+      puVar1[9] = 0;
+      puVar1[10] = 0;
+      puVar1[0xb] = 0;
+      puVar1[0xc] = 0;
+      puVar1[0xd] = 0;
+      puVar1[0xe] = 0;
+      __init_waitqueue_head(puVar1,"&pStorageDrvCnt->wqh",0x10da48);
+      rt_mutex_base_init(DAT_0010d9f8 + 6);
+      DAT_0010da10 = 0;
+      *(undefined4 *)(DAT_0010d9f8 + 0xe) = 0;
+      __init_waitqueue_head(&DAT_0010da18,"&access_q",0x10da48);
+      uVar2 = kthread_create_on_node(FUN_00105b70,DAT_0010d9f8,0xffffffff,"drvcnt_threadFunc");
+      if (uVar2 < 0xfffffffffffff001) {
+        wake_up_process();
+        return 0;
+      }
+      storage_drvcnt_freeThread();
+      _printk("ERR [%s:L%d]%s() :: kthread_run() error (%p)\n","usbg_storage",0x5db,
+              "storage_drvcnt_allocThread",uVar2);
+      return 1;
+    }
+    del_mbf(DAT_0010da08);
+    pcVar3 = "ERR [%s:L%d]%s() :: kmalloc(pStorageDrvCnt) error\n";
+    uVar4 = 0x5c6;
+  }
+  DAT_0010da08 = 0;
+  _printk(pcVar3,"usbg_storage",uVar4,"storage_drvcnt_allocThread");
+  DAT_0010da10 = 0;
+  __init_waitqueue_head(&DAT_0010da18,"&access_q",0x10da48);
+  return 1;
+}
+
+
+
+
+==================================================
+THREAD ENTRY REFERENCES
+==================================================
+00106ff0 | PARAM | storage_drvcnt_allocThread | TO 00105b70
+REFERENCE COUNT: 1
+
+
+==================================================
+ALLOC THREAD CALLSITE
+==================================================
+BEFORE | 00106fb0 | 72 1C 00 94 | bl 0x0010e178
+BEFORE | 00106fb4 | 80 FE 44 F9 | ldr x0,[x20, #0x9f8]
+BEFORE | 00106fb8 | 00 C0 00 91 | add x0,x0,#0x30
+BEFORE | 00106fbc | 1B 1C 00 94 | bl 0x0010e028
+BEFORE | 00106fc0 | 83 FE 44 F9 | ldr x3,[x20, #0x9f8]
+BEFORE | 00106fc4 | E2 03 16 AA | mov x2,x22
+BEFORE | 00106fc8 | A0 82 00 91 | add x0,x21,#0x20
+BEFORE | 00106fcc | 21 00 00 D0 | adrp x1,0x10c000
+BEFORE | 00106fd0 | 21 A0 3A 91 | add x1,x1,#0xea8
+BEFORE | 00106fd4 | BF 1A 00 B9 | str wzr,[x21, #0x18]
+BEFORE | 00106fd8 | 7F 70 00 B9 | str wzr,[x3, #0x70]
+BEFORE | 00106fdc | 67 1C 00 94 | bl 0x0010e178
+BEFORE | 00106fe0 | 81 FE 44 F9 | ldr x1,[x20, #0x9f8]
+BEFORE | 00106fe4 | 23 00 00 D0 | adrp x3,0x10c000
+BEFORE | 00106fe8 | E0 FF FF F0 | adrp x0,0x105000
+BEFORE | 00106fec | 63 20 3C 91 | add x3,x3,#0xf08
+TARGET | 00106ff0 | 00 C0 2D 91 | add x0,x0,#0xb70
+AFTER | 00106ff4 | 02 00 80 12 | mov w2,#0xffffffff
+AFTER | 00106ff8 | 68 1C 00 94 | bl 0x0010e198
+AFTER | 00106ffc | F3 03 00 AA | mov x19,x0
+AFTER | 00107000 | 1F 04 40 B1 | cmn x0,#0x1, LSL #12
+AFTER | 00107004 | E8 00 00 54 | b.hi 0x00107020
+AFTER | 00107008 | 22 1C 00 94 | bl 0x0010e090
+AFTER | 0010700c | 00 00 80 52 | mov w0,#0x0
+AFTER | 00107010 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+AFTER | 00107014 | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]
+AFTER | 00107018 | FD 7B C3 A8 | ldp x29,x30,[sp], #0x30
+AFTER | 0010701c | C0 03 5F D6 | ret
+AFTER | 00107020 | B1 FF FF 97 | bl 0x00106ee4
+
+
+==================================================
+ALLOC FUNCTION CALLERS
+==================================================
+FUN_001012f8 @ 001012f8 -> 00101b34
+CALLER COUNT: 1
+
+
+==================================================
+2. QUEUE GLOBAL REFERENCES
+==================================================
+00106f48 | WRITE | storage_drvcnt_allocThread | TO 0010da08
+00107054 | READ | storage_drvcnt_allocThread | TO 0010da08
+0010705c | WRITE | storage_drvcnt_allocThread | TO 0010da08
+00105b34 | READ | FUN_00105b20 | TO 0010da08
+00105ba8 | READ | FUN_00105b70 | TO 0010da08
+00106f08 | READ | storage_drvcnt_freeThread | TO 0010da08
+00106f14 | WRITE | storage_drvcnt_freeThread | TO 0010da08
+REFERENCE COUNT: 7
+
+
+==================================================
+FUNCTIONS ACCESSING QUEUE
+==================================================
+
+QUEUE OWNER: storage_drvcnt_allocThread
+ENTRY: 00106f24
+QUEUE | 00106f48 | A0 0A 00 F9 | str x0,[x21, #0x10]
+QUEUE | 00107054 | A0 0A 40 F9 | ldr x0,[x21, #0x10]
+QUEUE | 0010705c | BF 0A 00 F9 | str xzr,[x21, #0x10]
+
+QUEUE OWNER: FUN_00105b20
+ENTRY: 00105b20
+QUEUE | 00105b34 | 60 04 45 F9 | ldr x0,[x3, #0xa08]
+
+QUEUE OWNER: FUN_00105b70
+ENTRY: 00105b70
+QUEUE | 00105ba8 | 60 0A 40 F9 | ldr x0,[x19, #0x10]
+QUEUE | 00105be8 | 20 00 3F D6 | blr x1
+
+QUEUE OWNER: storage_drvcnt_freeThread
+ENTRY: 00106ee4
+QUEUE | 00106f08 | 60 0A 40 F9 | ldr x0,[x19, #0x10]
+QUEUE | 00106f14 | 7F 0A 00 F9 | str xzr,[x19, #0x10]
+
+
+==================================================
+3. CONTEXT GLOBAL REFERENCES
+==================================================
+00106f74 | WRITE | storage_drvcnt_allocThread | TO 0010d9f8
+00106fb4 | READ | storage_drvcnt_allocThread | TO 0010d9f8
+00106fc0 | READ | storage_drvcnt_allocThread | TO 0010d9f8
+00106fe0 | READ | storage_drvcnt_allocThread | TO 0010d9f8
+00104cc8 | PARAM | storage_maincnt_allocThread | TO 0010d9f8
+00105ba4 | WRITE | FUN_00105b70 | TO 0010d9f8
+00105bd0 | READ | FUN_00105b70 | TO 0010d9f8
+00106c9c | READ | storage_drvcnt_checkMediaAccess | TO 0010d9f8
+00106ce4 | READ | storage_drvcnt_checkMediaAccess | TO 0010d9f8
+00106dc8 | PARAM | storage_drvcnt_setMediaAccess | TO 0010d9f8
+00106dec | READ | storage_drvcnt_setMediaAccess | TO 0010d9f8
+00106df8 | READ | storage_drvcnt_setMediaAccess | TO 0010d9f8
+00104ecc | READ | <NO FUNCTION> | TO 0010d9f8
+00106ef4 | READ | storage_drvcnt_freeThread | TO 0010d9f8
+00106f00 | WRITE | storage_drvcnt_freeThread | TO 0010d9f8
+REFERENCE COUNT: 15
+
+
+==================================================
+FUNCTIONS ACCESSING CONTEXT
+==================================================
+
+CONTEXT OWNER: storage_drvcnt_allocThread
+ENTRY: 00106f24
+CONTEXT | 00106f74 | 93 FE 04 F9 | str x19,[x20, #0x9f8]
+CONTEXT | 00106fb4 | 80 FE 44 F9 | ldr x0,[x20, #0x9f8]
+CONTEXT | 00106fc0 | 83 FE 44 F9 | ldr x3,[x20, #0x9f8]
+CONTEXT | 00106fe0 | 81 FE 44 F9 | ldr x1,[x20, #0x9f8]
+
+CONTEXT OWNER: storage_maincnt_allocThread
+ENTRY: 00104c6c
+CONTEXT | 00104cc8 | A2 62 00 91 | add x2,x21,#0x18
+
+CONTEXT OWNER: FUN_00105b70
+ENTRY: 00105b70
+CONTEXT | 00105ba4 | 20 FC 04 F9 | str x0,[x1, #0x9f8]
+CONTEXT | 00105bd0 | 61 02 40 F9 | ldr x1,[x19]
+CONTEXT | 00105be8 | 20 00 3F D6 | blr x1
+
+CONTEXT OWNER: storage_drvcnt_checkMediaAccess
+ENTRY: 00106c88
+CONTEXT | 00106c9c | 81 FE 44 F9 | ldr x1,[x20, #0x9f8]
+CONTEXT | 00106ce4 | 80 FE 44 F9 | ldr x0,[x20, #0x9f8]
+
+CONTEXT OWNER: storage_drvcnt_setMediaAccess
+ENTRY: 00106db4
+CONTEXT | 00106dc8 | A4 E2 27 91 | add x4,x21,#0x9f8
+CONTEXT | 00106dec | A0 FE 44 F9 | ldr x0,[x21, #0x9f8]
+CONTEXT | 00106df8 | A0 FE 44 F9 | ldr x0,[x21, #0x9f8]
+
+CONTEXT OWNER: storage_drvcnt_freeThread
+ENTRY: 00106ee4
+CONTEXT | 00106ef4 | 60 FE 44 F9 | ldr x0,[x19, #0x9f8]
+CONTEXT | 00106f00 | 7F FE 04 F9 | str xzr,[x19, #0x9f8]
+
+
+==================================================
+4. RECEIVE FUNCTION
+==================================================
+FUNCTION: rcv_mbf
+ENTRY: 00100208
+
+
+==================================================
+FUNCTION: rcv_mbf
+==================================================
+ENTRY: 00100208
+SIZE: 324
+SIGNATURE: undefined rcv_mbf(void)
+00100208 | FD 7B BA A9 | stp x29,x30,[sp, #-0x60]!
+    REF WRITE -> Stack[-0x60]
+0010020c | FD 03 00 91 | mov x29,sp
+00100210 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+    REF WRITE -> Stack[-0x50]
+00100214 | 14 41 38 D5 | mrs x20,sp_el0
+00100218 | F3 03 00 AA | mov x19,x0
+0010021c | F5 5B 02 A9 | stp x21,x22,[sp, #0x20]
+    REF WRITE -> Stack[-0x40]
+00100220 | F5 03 01 AA | mov x21,x1
+00100224 | 00 28 40 B9 | ldr w0,[x0, #0x28]
+00100228 | 82 26 42 F9 | ldr x2,[x20, #0x448]
+0010022c | E2 2F 00 F9 | str x2,[sp, #0x58]
+    REF WRITE -> Stack[-0x8]
+00100230 | 02 00 80 D2 | mov x2,#0x0
+00100234 | 60 05 00 34 | cbz w0,0x001002e0
+    REF CONDITIONAL_JUMP -> 001002e0
+00100238 | 76 82 01 91 | add x22,x19,#0x60
+0010023c | E0 03 16 AA | mov x0,x22
+00100240 | D2 37 00 94 | bl 0x0010e188
+    REF UNCONDITIONAL_CALL -> 0010e188
+00100244 | F3 07 00 B4 | cbz x19,0x00100340
+    REF CONDITIONAL_JUMP -> 00100340
+00100248 | 62 82 40 29 | ldp w2,w0,[x19, #0x4]
+0010024c | 61 0E 40 F9 | ldr x1,[x19, #0x18]
+00100250 | 1F 00 02 6B | cmp w0,w2
+00100254 | 2A 07 00 54 | b.ge 0x00100338
+    REF CONDITIONAL_JUMP -> 00100338
+00100258 | E0 03 15 AA | mov x0,x21
+0010025c | 35 44 40 B8 | ldr w21,[x1], #0x4
+00100260 | A2 7E 40 93 | sxtw x2,w21
+00100264 | 79 37 00 94 | bl 0x0010e048
+    REF UNCONDITIONAL_CALL -> 0010e048
+00100268 | 63 06 41 A9 | ldp x3,x1,[x19, #0x10]
+0010026c | 62 02 40 B9 | ldr w2,[x19]
+00100270 | 60 06 80 B9 | ldrsw x0,[x19, #0x4]
+00100274 | 21 C0 22 8B | add x1,x1,w2, SXTW 
+00100278 | 61 0E 00 F9 | str x1,[x19, #0x18]
+0010027c | 60 00 00 8B | add x0,x3,x0
+00100280 | 3F 00 00 EB | cmp x1,x0
+00100284 | 82 02 00 54 | b.cs 0x001002d4
+    REF CONDITIONAL_JUMP -> 001002d4
+00100288 | 60 0A 40 B9 | ldr w0,[x19, #0x8]
+0010028c | 00 00 02 0B | add w0,w0,w2
+00100290 | 60 0A 00 B9 | str w0,[x19, #0x8]
+00100294 | 62 12 40 F9 | ldr x2,[x19, #0x20]
+00100298 | 5F 00 01 EB | cmp x2,x1
+0010029c | 40 04 00 54 | b.eq 0x00100324
+    REF CONDITIONAL_JUMP -> 00100324
+001002a0 | E0 03 16 AA | mov x0,x22
+001002a4 | 94 22 11 91 | add x20,x20,#0x448
+001002a8 | B6 37 00 94 | bl 0x0010e180
+    REF UNCONDITIONAL_CALL -> 0010e180
+001002ac | E0 2F 40 F9 | ldr x0,[sp, #0x58]
+    REF READ -> Stack[-0x8]
+001002b0 | 81 02 40 F9 | ldr x1,[x20]
+001002b4 | 00 00 01 EB | subs x0,x0,x1
+001002b8 | 01 00 80 D2 | mov x1,#0x0
+001002bc | 61 04 00 54 | b.ne 0x00100348
+    REF CONDITIONAL_JUMP -> 00100348
+001002c0 | E0 03 15 2A | mov w0,w21
+001002c4 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+    REF READ -> Stack[-0x50]
+001002c8 | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]
+    REF READ -> Stack[-0x40]
+001002cc | FD 7B C6 A8 | ldp x29,x30,[sp], #0x60
+    REF DATA -> Stack[-0x60]
+001002d0 | C0 03 5F D6 | ret
+001002d4 | E1 03 03 AA | mov x1,x3
+001002d8 | 63 0E 00 F9 | str x3,[x19, #0x18]
+001002dc | EB FF FF 17 | b 0x00100288
+    REF UNCONDITIONAL_JUMP -> 00100288
+001002e0 | 76 C2 00 91 | add x22,x19,#0x30
+001002e4 | E0 C3 00 91 | add x0,sp,#0x30
+001002e8 | 01 00 80 52 | mov w1,#0x0
+001002ec | 85 37 00 94 | bl 0x0010e100
+    REF UNCONDITIONAL_CALL -> 0010e100
+001002f0 | 03 00 00 14 | b 0x001002fc
+    REF UNCONDITIONAL_JUMP -> 001002fc
+001002f4 | 20 FA FF B5 | cbnz x0,0x00100238
+    REF CONDITIONAL_JUMP -> 00100238
+001002f8 | 6C 37 00 94 | bl 0x0010e0a8
+    REF UNCONDITIONAL_CALL -> 0010e0a8
+001002fc | 22 00 80 52 | mov w2,#0x1
+00100300 | E1 C3 00 91 | add x1,sp,#0x30
+00100304 | E0 03 16 AA | mov x0,x22
+00100308 | 58 37 00 94 | bl 0x0010e068
+    REF UNCONDITIONAL_CALL -> 0010e068
+0010030c | 62 2A 40 B9 | ldr w2,[x19, #0x28]
+00100310 | 22 FF FF 34 | cbz w2,0x001002f4
+    REF CONDITIONAL_JUMP -> 001002f4
+00100314 | E1 C3 00 91 | add x1,sp,#0x30
+00100318 | E0 03 16 AA | mov x0,x22
+0010031c | 45 37 00 94 | bl 0x0010e030
+    REF UNCONDITIONAL_CALL -> 0010e030
+00100320 | C6 FF FF 17 | b 0x00100238
+    REF UNCONDITIONAL_JUMP -> 00100238
+00100324 | 61 06 40 B9 | ldr w1,[x19, #0x4]
+00100328 | 1F 00 01 6B | cmp w0,w1
+0010032c | A1 FB FF 54 | b.ne 0x001002a0
+    REF CONDITIONAL_JUMP -> 001002a0
+00100330 | 7F 2A 00 B9 | str wzr,[x19, #0x28]
+00100334 | DB FF FF 17 | b 0x001002a0
+    REF UNCONDITIONAL_JUMP -> 001002a0
+00100338 | 15 00 80 12 | mov w21,#0xffffffff
+0010033c | D6 FF FF 17 | b 0x00100294
+    REF UNCONDITIONAL_JUMP -> 00100294
+00100340 | 15 00 80 12 | mov w21,#0xffffffff
+00100344 | D7 FF FF 17 | b 0x001002a0
+    REF UNCONDITIONAL_JUMP -> 001002a0
+00100348 | 5A 37 00 94 | bl 0x0010e0b0
+    REF UNCONDITIONAL_CALL -> 0010e0b0
+
+
+==================================================
+DECOMPILATION: rcv_mbf
+==================================================
+
+int rcv_mbf(int *param_1,void *param_2)
+
+{
+  int *piVar1;
+  long lVar2;
+  int iVar3;
+  long lVar4;
+  int *piVar5;
+  int iVar6;
+  undefined1 auStack_30 [40];
+  long local_8;
+  
+  lVar2 = sp_el0;
+  local_8 = *(long *)(lVar2 + 0x448);
+  if (param_1[10] == 0) {
+    init_wait_entry(auStack_30,0,0);
+    while( true ) {
+      lVar4 = prepare_to_wait_event(param_1 + 0xc,auStack_30,1);
+      if (param_1[10] != 0) break;
+      if (lVar4 != 0) goto LAB_00100238;
+      schedule();
+    }
+    finish_wait(param_1 + 0xc,auStack_30);
+  }
+LAB_00100238:
+  rt_spin_lock(param_1 + 0x18);
+  if (param_1 == (int *)0x0) {
+    iVar6 = -1;
+  }
+  else {
+    iVar3 = param_1[2];
+    piVar5 = *(int **)(param_1 + 6);
+    if (iVar3 < param_1[1]) {
+      iVar6 = *piVar5;
+      memcpy(param_2,piVar5 + 1,(long)iVar6);
+      piVar1 = *(int **)(param_1 + 4);
+      piVar5 = (int *)(*(long *)(param_1 + 6) + (long)*param_1);
+      *(int **)(param_1 + 6) = piVar5;
+      if ((int *)((long)piVar1 + (long)param_1[1]) <= piVar5) {
+        *(int **)(param_1 + 6) = piVar1;
+        piVar5 = piVar1;
+      }
+      iVar3 = param_1[2] + *param_1;
+      param_1[2] = iVar3;
+    }
+    else {
+      iVar6 = -1;
+    }
+    if ((*(int **)(param_1 + 8) == piVar5) && (iVar3 == param_1[1])) {
+      param_1[10] = 0;
+    }
+  }
+  rt_spin_unlock(param_1 + 0x18);
+  lVar2 = local_8 - *(long *)(lVar2 + 0x448);
+  if (lVar2 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar2,0);
+  }
+  return iVar6;
+}
+
+
+
+
+==================================================
+RCV_MBF CALLERS
+==================================================
+FUN_00105b70 @ 00105b70 -> 00105bb0
+FUN_001031b0 @ 001031b0 -> 001031f0
+CALLER COUNT: 2
+
+
+==================================================
+ALL REFERENCES TO RECEIVE ADDRESS
+==================================================
+Entry Point | EXTERNAL | <NO FUNCTION> | TO 00100208
+00105bb0 | UNCONDITIONAL_CALL | FUN_00105b70 | TO 00100208
+001031f0 | UNCONDITIONAL_CALL | FUN_001031b0 | TO 00100208
+REFERENCE COUNT: 3
+
+
+==================================================
+FUNCTIONS REFERENCING RECEIVE ADDRESS
+==================================================
+RECEIVE OWNER: FUN_00105b70
+RCV_MBF | 00105bb0 | 96 E9 FF 97 | bl 0x00100208
+RCV_MBF | 00105be8 | 20 00 3F D6 | blr x1
+RECEIVE OWNER: FUN_001031b0
+RCV_MBF | 001031f0 | 06 F4 FF 97 | bl 0x00100208
+
+
+==================================================
+5. MESSAGE BUFFER WRITERS
+==================================================
+Search criteria:
+- References to queue global
+- Calls to receive function
+- Stack buffer stores
+- BLR / BR indirect operations
+- Stores from x0-x7 into stack or memory
+
+
+==================================================
+MESSAGE CANDIDATE: FUN_001031b0
+==================================================
+
+
+==================================================
+FUNCTION: FUN_001031b0
+==================================================
+ENTRY: 001031b0
+SIZE: 172
+SIGNATURE: undefined FUN_001031b0(void)
+
+
+==================================================
+DECOMPILATION: FUN_001031b0
+==================================================
+
+undefined8 FUN_001031b0(long param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_90 [136];
+  long local_8;
+  
+  uVar3 = 0;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  DAT_0010d9e0 = param_1;
+  while( true ) {
+    do {
+      iVar2 = rcv_mbf(DAT_0010d9f0,auStack_90);
+    } while (iVar2 == 0);
+    if (iVar2 < 0) break;
+    uVar3 = storage_execFunc(auStack_90,uVar3,&PTR_DAT_0010d590);
+    if (*(int *)(DAT_0010d9e0 + 0x70) != 0) {
+      storage_exec_remove();
+LAB_00103224:
+      lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+      if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail(lVar1,0);
+      }
+      return 0;
+    }
+  }
+  FUN_0010b634();
+  goto LAB_00103224;
+}
+
+
+
+
+==================================================
+MESSAGE CANDIDATE: storage_maincnt_allocThread
+==================================================
+
+
+==================================================
+FUNCTION: storage_maincnt_allocThread
+==================================================
+ENTRY: 00104c6c
+SIZE: 384
+SIGNATURE: undefined storage_maincnt_allocThread(void)
+
+
+==================================================
+DECOMPILATION: storage_maincnt_allocThread
+==================================================
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 storage_maincnt_allocThread(void)
+
+{
+  undefined8 *puVar1;
+  ulong uVar2;
+  undefined8 uVar3;
+  
+  DAT_0010d9f0 = cre_mbf(0x8c,10);
+  if (DAT_0010d9f0 == 0) {
+    _printk("ERR [%s:L%d]%s() :: cre_mbf() error\n","usbg_storage",0xb1d,
+            "storage_maincnt_allocThread");
+    uVar3 = 1;
+  }
+  else {
+    puVar1 = (undefined8 *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x78);
+    kmalloc_add_trace(puVar1,0x78,0xa20);
+    DAT_0010d9e0 = puVar1;
+    if (puVar1 == (undefined8 *)0x0) {
+      del_mbf(DAT_0010d9f0);
+      DAT_0010d9f0 = 0;
+      _printk("ERR [%s:L%d]%s() :: kmalloc(pStorageMainCnt) error\n","usbg_storage",0xb26,
+              "storage_maincnt_allocThread");
+      uVar3 = 1;
+    }
+    else {
+      *puVar1 = 0;
+      puVar1[1] = 0;
+      puVar1[2] = 0;
+      puVar1[3] = 0;
+      puVar1[4] = 0;
+      puVar1[5] = 0;
+      puVar1[6] = 0;
+      puVar1[7] = 0;
+      puVar1[8] = 0;
+      puVar1[9] = 0;
+      puVar1[10] = 0;
+      puVar1[0xb] = 0;
+      puVar1[0xc] = 0;
+      puVar1[0xd] = 0;
+      puVar1[0xe] = 0;
+      __init_waitqueue_head(puVar1,"&pStorageMainCnt->wqh",&DAT_0010d9f8);
+      rt_mutex_base_init(DAT_0010d9e0 + 6);
+      rt_mutex_base_init(DAT_0010d9e0 + 10);
+      puVar1 = DAT_0010d9e0;
+      *(undefined4 *)(DAT_0010d9e0 + 0xe) = 0;
+      uVar2 = kthread_create_on_node(FUN_001031b0,puVar1,0xffffffff,"maincnt_threadFunc");
+      if (uVar2 < 0xfffffffffffff001) {
+        wake_up_process();
+        uVar3 = 0;
+      }
+      else {
+        storage_maincnt_freeThread();
+        _printk("ERR [%s:L%d]%s() :: kthread_run() error (%p)\n","usbg_storage",0xb38,
+                "storage_maincnt_allocThread",uVar2);
+        uVar3 = 1;
+      }
+    }
+  }
+  return uVar3;
+}
+
+
+
+
+==================================================
+MESSAGE CANDIDATE: FUN_00105b20
+==================================================
+
+
+==================================================
+FUNCTION: FUN_00105b20
+==================================================
+ENTRY: 00105b20
+SIZE: 80
+SIGNATURE: undefined FUN_00105b20(void)
+
+
+==================================================
+DECOMPILATION: FUN_00105b20
+==================================================
+
+void FUN_00105b20(undefined8 param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = snd_mbf(DAT_0010da08,param_1,param_2);
+  if (iVar1 != 0) {
+    _printk("ERR [%s:L%d]%s() :: snd_mbf()\n","usbg_storage",0x60c,"drvcnt_sendMsg");
+  }
+  return;
+}
+
+
+
+
+==================================================
+MESSAGE CANDIDATE: FUN_00105b70
+==================================================
+
+
+==================================================
+FUNCTION: FUN_00105b70
+==================================================
+ENTRY: 00105b70
+SIZE: 180
+SIGNATURE: undefined FUN_00105b70(void)
+
+
+==================================================
+DECOMPILATION: FUN_00105b70
+==================================================
+
+undefined8 FUN_00105b70(long param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_90 [8];
+  code *local_88;
+  long local_8;
+  
+  uVar3 = 0;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  DAT_0010d9f8 = param_1;
+  while( true ) {
+    do {
+      iVar2 = rcv_mbf(DAT_0010da08,auStack_90);
+    } while (iVar2 == 0);
+    if (iVar2 < 0) break;
+    uVar3 = storage_execFunc(auStack_90,uVar3,&PTR_DAT_0010d648);
+    if (*(int *)(DAT_0010d9f8 + 0x70) != 0) {
+      (*local_88)(0);
+LAB_00105bec:
+      lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+      if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail(lVar1,0);
+      }
+      return 0;
+    }
+  }
+  FUN_0010b668();
+  goto LAB_00105bec;
+}
+
+
+
+
+==================================================
+MESSAGE CANDIDATE: storage_drvcnt_checkMediaAccess
+==================================================
+
+
+==================================================
+FUNCTION: storage_drvcnt_checkMediaAccess
+==================================================
+ENTRY: 00106c88
+SIZE: 124
+SIGNATURE: undefined storage_drvcnt_checkMediaAccess(void)
+
+
+==================================================
+DECOMPILATION: storage_drvcnt_checkMediaAccess
+==================================================
+
+void storage_drvcnt_checkMediaAccess(undefined1 *param_1)
+
+{
+  byte bVar1;
+  uint *puVar2;
+  uint uVar3;
+  long lVar4;
+  long lVar5;
+  uint uVar6;
+  
+  rt_spin_lock(DAT_0010d9f8 + 0x30);
+  puVar2 = DAT_0010da00;
+  lVar4 = 0;
+  uVar6 = 0;
+  do {
+    lVar5 = *(long *)(puVar2 + lVar4 * 2 + 2);
+    bVar1 = *(byte *)(lVar5 + 0xe8);
+    *(undefined1 *)(lVar5 + 0xe8) = 0;
+    lVar5 = DAT_0010d9f8;
+    uVar3 = (uint)lVar4;
+    lVar4 = lVar4 + 1;
+    uVar6 = uVar6 | (uint)bVar1 << (ulong)(uVar3 & 0x1f);
+  } while ((uint)lVar4 <= *puVar2);
+  *param_1 = (char)uVar6;
+  rt_spin_unlock(lVar5 + 0x30);
+  return;
+}
+
+
+
+
+==================================================
+MESSAGE CANDIDATE: storage_drvcnt_setMediaAccess
+==================================================
+
+
+==================================================
+FUNCTION: storage_drvcnt_setMediaAccess
+==================================================
+ENTRY: 00106db4
+SIZE: 100
+SIGNATURE: undefined storage_drvcnt_setMediaAccess(void)
+
+
+==================================================
+DECOMPILATION: storage_drvcnt_setMediaAccess
+==================================================
+
+void storage_drvcnt_setMediaAccess(long param_1)
+
+{
+  long lVar1;
+  
+  DAT_0010da10 = 1;
+  __wake_up(&DAT_0010da18,1,1,0);
+  rt_spin_lock(DAT_0010d9f8 + 0x30);
+  lVar1 = DAT_0010d9f8;
+  *(undefined1 *)(param_1 + 0xe8) = 1;
+  rt_spin_unlock(lVar1 + 0x30);
+  return;
+}
+
+
+
+
+==================================================
+MESSAGE CANDIDATE: storage_drvcnt_freeThread
+==================================================
+
+
+==================================================
+FUNCTION: storage_drvcnt_freeThread
+==================================================
+ENTRY: 00106ee4
+SIZE: 64
+SIGNATURE: undefined storage_drvcnt_freeThread(void)
+
+
+==================================================
+DECOMPILATION: storage_drvcnt_freeThread
+==================================================
+
+void storage_drvcnt_freeThread(void)
+
+{
+  if (DAT_0010d9f8 != 0) {
+    kfree();
+    DAT_0010d9f8 = 0;
+  }
+  if (DAT_0010da08 != 0) {
+    del_mbf();
+    DAT_0010da08 = 0;
+  }
+  return;
+}
+
+
+
+
+==================================================
+MESSAGE CANDIDATE: storage_drvcnt_allocThread
+==================================================
+
+
+==================================================
+FUNCTION: storage_drvcnt_allocThread
+==================================================
+ENTRY: 00106f24
+SIZE: 420
+SIGNATURE: undefined storage_drvcnt_allocThread(void)
+
+
+==================================================
+6. RODATA CALLBACK TABLE
+==================================================
+0010bff8 | VALUE=0x3 | NO FUNCTION
+0010c000 | VALUE=0x10593c | NO FUNCTION
+0010c008 | VALUE=0x4 | NO FUNCTION
+0010c010 | VALUE=0x10589c | FUN_0010589c @ 0010589c
+    CALLBACK FUNCTION: FUN_0010589c @ 0010589c
+0010c018 | VALUE=0x5 | NO FUNCTION
+0010c020 | VALUE=0x104f48 | FUN_00104f48 @ 00104f48
+    CALLBACK FUNCTION: FUN_00104f48 @ 00104f48
+0010c028 | VALUE=0x6 | NO FUNCTION
+0010c030 | VALUE=0x104ed8 | FUN_00104ed8 @ 00104ed8
+    CALLBACK FUNCTION: FUN_00104ed8 @ 00104ed8
+0010c038 | VALUE=0x0 | NO FUNCTION
+0010c040 | VALUE=0x0 | NO FUNCTION
+0010c048 | VALUE=0x2 | NO FUNCTION
+0010c050 | VALUE=0x1059e8 | NO FUNCTION
+0010c058 | VALUE=0x4 | NO FUNCTION
+0010c060 | VALUE=0x10589c | FUN_0010589c @ 0010589c
+    CALLBACK FUNCTION: FUN_0010589c @ 0010589c
+0010c068 | VALUE=0x1 | NO FUNCTION
+0010c070 | VALUE=0x104ec0 | NO FUNCTION
+0010c078 | VALUE=0x0 | NO FUNCTION
+
+
+==================================================
+7. POTENTIAL MESSAGE SENDERS
+==================================================
+
+
+==================================================
+POTENTIAL SENDER: snd_mbf
+==================================================
+ENTRY: 0010013c
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: snd_mbf
+==================================================
+ENTRY: 0010013c
+SIZE: 204
+SIGNATURE: undefined snd_mbf(void)
+0010013c | FD 7B BD A9 | stp x29,x30,[sp, #-0x30]!
+    REF WRITE -> Stack[-0x30]
+00100140 | FD 03 00 91 | mov x29,sp
+00100144 | F5 5B 02 A9 | stp x21,x22,[sp, #0x20]
+    REF WRITE -> Stack[-0x10]
+00100148 | 16 80 01 91 | add x22,x0,#0x60
+0010014c | F5 03 01 AA | mov x21,x1
+00100150 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+    REF WRITE -> Stack[-0x20]
+00100154 | F3 03 00 AA | mov x19,x0
+00100158 | F4 03 02 2A | mov w20,w2
+0010015c | E0 03 16 AA | mov x0,x22
+00100160 | 0A 38 00 94 | bl 0x0010e188
+    REF UNCONDITIONAL_CALL -> 0010e188
+00100164 | F3 04 00 B4 | cbz x19,0x00100200
+    REF CONDITIONAL_JUMP -> 00100200
+00100168 | 61 02 40 B9 | ldr w1,[x19]
+0010016c | 60 0A 40 B9 | ldr w0,[x19, #0x8]
+00100170 | 1F 00 01 6B | cmp w0,w1
+00100174 | 2B 04 00 54 | b.lt 0x001001f8
+    REF CONDITIONAL_JUMP -> 001001f8
+00100178 | 63 12 40 F9 | ldr x3,[x19, #0x20]
+0010017c | 00 00 01 4B | sub w0,w0,w1
+00100180 | 60 0A 00 B9 | str w0,[x19, #0x8]
+00100184 | E1 03 15 AA | mov x1,x21
+00100188 | 82 7E 40 93 | sxtw x2,w20
+0010018c | 15 00 80 52 | mov w21,#0x0
+00100190 | 74 00 00 B9 | str w20,[x3]
+00100194 | 60 12 40 F9 | ldr x0,[x19, #0x20]
+00100198 | 00 10 00 91 | add x0,x0,#0x4
+0010019c | AB 37 00 94 | bl 0x0010e048
+    REF UNCONDITIONAL_CALL -> 0010e048
+001001a0 | 63 06 40 69 | ldpsw x3,x1,[x19]
+001001a4 | 62 0A 40 F9 | ldr x2,[x19, #0x10]
+001001a8 | 60 12 40 F9 | ldr x0,[x19, #0x20]
+001001ac | 41 00 01 8B | add x1,x2,x1
+001001b0 | 00 00 03 8B | add x0,x0,x3
+001001b4 | 1F 00 01 EB | cmp x0,x1
+001001b8 | 00 30 82 9A | csel x0,x0,x2,cc
+001001bc | 60 12 00 F9 | str x0,[x19, #0x20]
+001001c0 | 20 00 80 52 | mov w0,#0x1
+001001c4 | 60 2A 00 B9 | str w0,[x19, #0x28]
+001001c8 | E0 03 16 AA | mov x0,x22
+001001cc | ED 37 00 94 | bl 0x0010e180
+    REF UNCONDITIONAL_CALL -> 0010e180
+001001d0 | 60 C2 00 91 | add x0,x19,#0x30
+001001d4 | 22 00 80 52 | mov w2,#0x1
+001001d8 | 03 00 80 D2 | mov x3,#0x0
+001001dc | E1 03 02 2A | mov w1,w2
+001001e0 | A6 37 00 94 | bl 0x0010e078
+    REF UNCONDITIONAL_CALL -> 0010e078
+001001e4 | E0 03 15 2A | mov w0,w21
+001001e8 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+    REF READ -> Stack[-0x20]
+001001ec | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]
+    REF READ -> Stack[-0x10]
+001001f0 | FD 7B C3 A8 | ldp x29,x30,[sp], #0x30
+    REF DATA -> Stack[-0x30]
+001001f4 | C0 03 5F D6 | ret
+001001f8 | 15 00 80 12 | mov w21,#0xffffffff
+001001fc | F1 FF FF 17 | b 0x001001c0
+    REF UNCONDITIONAL_JUMP -> 001001c0
+00100200 | 15 00 80 12 | mov w21,#0xffffffff
+00100204 | F1 FF FF 17 | b 0x001001c8
+    REF UNCONDITIONAL_JUMP -> 001001c8
+
+
+==================================================
+DECOMPILATION: snd_mbf
+==================================================
+
+undefined8 snd_mbf(int *param_1,void *param_2,int param_3)
+
+{
+  ulong uVar1;
+  undefined8 uVar2;
+  
+  rt_spin_lock(param_1 + 0x18);
+  if (param_1 == (int *)0x0) {
+    uVar2 = 0xffffffff;
+  }
+  else {
+    if (param_1[2] < *param_1) {
+      uVar2 = 0xffffffff;
+    }
+    else {
+      param_1[2] = param_1[2] - *param_1;
+      uVar2 = 0;
+      **(int **)(param_1 + 8) = param_3;
+      memcpy((void *)(*(long *)(param_1 + 8) + 4),param_2,(long)param_3);
+      uVar1 = *(long *)(param_1 + 8) + (long)*param_1;
+      if (*(ulong *)(param_1 + 4) + (long)param_1[1] <=
+          (ulong)(*(long *)(param_1 + 8) + (long)*param_1)) {
+        uVar1 = *(ulong *)(param_1 + 4);
+      }
+      *(ulong *)(param_1 + 8) = uVar1;
+    }
+    param_1[10] = 1;
+  }
+  rt_spin_unlock(param_1 + 0x18);
+  __wake_up(param_1 + 0xc,1,1,0);
+  return uVar2;
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: storage_dequeue_ep
+==================================================
+ENTRY: 00102978
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: storage_dequeue_ep
+==================================================
+ENTRY: 00102978
+SIZE: 32
+SIGNATURE: undefined storage_dequeue_ep(void)
+00102978 | FD 7B BF A9 | stp x29,x30,[sp, #-0x10]!
+    REF WRITE -> Stack[-0x10]
+0010297c | FD 03 00 91 | mov x29,sp
+00102980 | 01 00 40 F9 | ldr x1,[x0]
+00102984 | 21 00 40 F9 | ldr x1,[x1]
+00102988 | 21 00 40 F9 | ldr x1,[x1]
+0010298c | D1 2D 00 94 | bl 0x0010e0d0
+    REF UNCONDITIONAL_CALL -> 0010e0d0
+00102990 | FD 7B C1 A8 | ldp x29,x30,[sp], #0x10
+    REF DATA -> Stack[-0x10]
+00102994 | C0 03 5F D6 | ret
+
+
+==================================================
+DECOMPILATION: storage_dequeue_ep
+==================================================
+
+void storage_dequeue_ep(undefined8 *param_1)
+
+{
+  usb_ep_dequeue(param_1,**(undefined8 **)*param_1);
+  return;
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: storage_maincnt_reqStart
+==================================================
+ENTRY: 00104958
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: storage_maincnt_reqStart
+==================================================
+ENTRY: 00104958
+SIZE: 100
+SIGNATURE: undefined storage_maincnt_reqStart(void)
+00104958 | FD 7B B5 A9 | stp x29,x30,[sp, #-0xb0]!
+    REF WRITE -> Stack[-0xb0]
+0010495c | 40 00 00 B0 | adrp x0,0x10d000
+00104960 | 63 00 80 52 | mov w3,#0x3
+00104964 | FD 03 00 91 | mov x29,sp
+00104968 | 02 F4 44 F9 | ldr x2,[x0, #0x9e8]
+    REF READ -> 0010d9e8
+0010496c | F3 0B 00 F9 | str x19,[sp, #0x10]
+    REF WRITE -> Stack[-0xa0]
+00104970 | 13 41 38 D5 | mrs x19,sp_el0
+00104974 | 01 03 80 52 | mov w1,#0x18
+00104978 | 60 26 42 F9 | ldr x0,[x19, #0x448]
+0010497c | E0 57 00 F9 | str x0,[sp, #0xa8]
+    REF WRITE -> Stack[-0x8]
+00104980 | 00 00 80 D2 | mov x0,#0x0
+00104984 | E3 23 00 B9 | str w3,[sp, #0x20]
+    REF WRITE -> Stack[-0x90]
+00104988 | 5F F0 00 39 | strb wzr,[x2, #0x3c]
+0010498c | E0 83 00 91 | add x0,sp,#0x20
+00104990 | 5F 90 06 78 | sturh wzr,[x2, #0x69]
+00104994 | 07 F9 FF 97 | bl 0x00102db0
+    REF UNCONDITIONAL_CALL -> 00102db0
+00104998 | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+    REF READ -> Stack[-0x8]
+0010499c | 61 26 42 F9 | ldr x1,[x19, #0x448]
+001049a0 | 00 00 01 EB | subs x0,x0,x1
+001049a4 | 01 00 80 D2 | mov x1,#0x0
+001049a8 | 81 00 00 54 | b.ne 0x001049b8
+    REF CONDITIONAL_JUMP -> 001049b8
+001049ac | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+    REF READ -> Stack[-0xa0]
+001049b0 | FD 7B CB A8 | ldp x29,x30,[sp], #0xb0
+    REF DATA -> Stack[-0xb0]
+001049b4 | C0 03 5F D6 | ret
+001049b8 | BE 25 00 94 | bl 0x0010e0b0
+    REF UNCONDITIONAL_CALL -> 0010e0b0
+
+
+==================================================
+DECOMPILATION: storage_maincnt_reqStart
+==================================================
+
+void storage_maincnt_reqStart(void)
+
+{
+  long lVar1;
+  long lVar2;
+  undefined4 local_90 [34];
+  long local_8;
+  
+  lVar2 = DAT_0010d9e8;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_90[0] = 3;
+  *(undefined1 *)(DAT_0010d9e8 + 0x3c) = 0;
+  *(undefined2 *)(lVar2 + 0x69) = 0;
+  FUN_00102db0(local_90,0x18);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: storage_maincnt_reqStop
+==================================================
+ENTRY: 001049bc
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: storage_maincnt_reqStop
+==================================================
+ENTRY: 001049bc
+SIZE: 100
+SIGNATURE: undefined storage_maincnt_reqStop(void)
+001049bc | FD 7B B5 A9 | stp x29,x30,[sp, #-0xb0]!
+    REF WRITE -> Stack[-0xb0]
+001049c0 | 40 00 00 B0 | adrp x0,0x10d000
+001049c4 | 23 00 80 52 | mov w3,#0x1
+001049c8 | FD 03 00 91 | mov x29,sp
+001049cc | 02 F4 44 F9 | ldr x2,[x0, #0x9e8]
+    REF READ -> 0010d9e8
+001049d0 | F3 0B 00 F9 | str x19,[sp, #0x10]
+    REF WRITE -> Stack[-0xa0]
+001049d4 | 13 41 38 D5 | mrs x19,sp_el0
+001049d8 | 84 00 80 52 | mov w4,#0x4
+001049dc | 60 26 42 F9 | ldr x0,[x19, #0x448]
+001049e0 | E0 57 00 F9 | str x0,[sp, #0xa8]
+    REF WRITE -> Stack[-0x8]
+001049e4 | 00 00 80 D2 | mov x0,#0x0
+001049e8 | 01 03 80 52 | mov w1,#0x18
+001049ec | 43 F0 00 39 | strb w3,[x2, #0x3c]
+001049f0 | E0 83 00 91 | add x0,sp,#0x20
+001049f4 | E4 23 00 B9 | str w4,[sp, #0x20]
+    REF WRITE -> Stack[-0x90]
+001049f8 | EE F8 FF 97 | bl 0x00102db0
+    REF UNCONDITIONAL_CALL -> 00102db0
+001049fc | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+    REF READ -> Stack[-0x8]
+00104a00 | 61 26 42 F9 | ldr x1,[x19, #0x448]
+00104a04 | 00 00 01 EB | subs x0,x0,x1
+00104a08 | 01 00 80 D2 | mov x1,#0x0
+00104a0c | 81 00 00 54 | b.ne 0x00104a1c
+    REF CONDITIONAL_JUMP -> 00104a1c
+00104a10 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+    REF READ -> Stack[-0xa0]
+00104a14 | FD 7B CB A8 | ldp x29,x30,[sp], #0xb0
+    REF DATA -> Stack[-0xb0]
+00104a18 | C0 03 5F D6 | ret
+00104a1c | A5 25 00 94 | bl 0x0010e0b0
+    REF UNCONDITIONAL_CALL -> 0010e0b0
+
+
+==================================================
+DECOMPILATION: storage_maincnt_reqStop
+==================================================
+
+void storage_maincnt_reqStop(void)
+
+{
+  long lVar1;
+  undefined4 local_90 [34];
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  *(undefined1 *)(DAT_0010d9e8 + 0x3c) = 1;
+  local_90[0] = 4;
+  FUN_00102db0(local_90,0x18);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: FUN_00105b20
+==================================================
+ENTRY: 00105b20
+NAME MATCH: false
+QUEUE REFERENCE: true
+
+
+==================================================
+FUNCTION: FUN_00105b20
+==================================================
+ENTRY: 00105b20
+SIZE: 80
+SIGNATURE: undefined FUN_00105b20(void)
+00105b20 | FD 7B BF A9 | stp x29,x30,[sp, #-0x10]!
+    REF WRITE -> Stack[-0x10]
+00105b24 | 43 00 00 90 | adrp x3,0x10d000
+    REF PARAM -> 0010d000
+00105b28 | E2 03 01 2A | mov w2,w1
+00105b2c | FD 03 00 91 | mov x29,sp
+00105b30 | E1 03 00 AA | mov x1,x0
+00105b34 | 60 04 45 F9 | ldr x0,[x3, #0xa08]
+    REF READ -> 0010da08
+00105b38 | 81 E9 FF 97 | bl 0x0010013c
+    REF UNCONDITIONAL_CALL -> 0010013c
+00105b3c | 60 00 00 35 | cbnz w0,0x00105b48
+    REF CONDITIONAL_JUMP -> 00105b48
+00105b40 | FD 7B C1 A8 | ldp x29,x30,[sp], #0x10
+    REF DATA -> Stack[-0x10]
+00105b44 | C0 03 5F D6 | ret
+00105b48 | 23 00 00 D0 | adrp x3,0x10b000
+00105b4c | 63 00 3E 91 | add x3,x3,#0xf80
+00105b50 | 63 40 00 91 | add x3,x3,#0x10
+    REF PARAM -> 0010bf90
+00105b54 | 21 00 00 F0 | adrp x1,0x10c000
+00105b58 | 20 00 00 F0 | adrp x0,0x10c000
+00105b5c | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+00105b60 | 82 C1 80 52 | mov w2,#0x60c
+00105b64 | 00 00 31 91 | add x0,x0,#0xc40
+    REF PARAM -> 0010cc40
+00105b68 | 4C 21 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+00105b6c | F5 FF FF 17 | b 0x00105b40
+    REF UNCONDITIONAL_JUMP -> 00105b40
+
+
+==================================================
+POTENTIAL SENDER: FUN_00105b70
+==================================================
+ENTRY: 00105b70
+NAME MATCH: false
+QUEUE REFERENCE: true
+
+
+==================================================
+FUNCTION: FUN_00105b70
+==================================================
+ENTRY: 00105b70
+SIZE: 180
+SIGNATURE: undefined FUN_00105b70(void)
+00105b70 | FD 7B B4 A9 | stp x29,x30,[sp, #-0xc0]!
+    REF WRITE -> Stack[-0xc0]
+00105b74 | 41 00 00 90 | adrp x1,0x10d000
+00105b78 | FD 03 00 91 | mov x29,sp
+00105b7c | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+    REF WRITE -> Stack[-0xb0]
+00105b80 | 33 E0 27 91 | add x19,x1,#0x9f8
+00105b84 | 14 00 80 52 | mov w20,#0x0
+00105b88 | F5 5B 02 A9 | stp x21,x22,[sp, #0x20]
+    REF WRITE -> Stack[-0xa0]
+00105b8c | 16 41 38 D5 | mrs x22,sp_el0
+00105b90 | 55 00 00 90 | adrp x21,0x10d000
+00105b94 | B5 22 19 91 | add x21,x21,#0x648
+00105b98 | C3 26 42 F9 | ldr x3,[x22, #0x448]
+00105b9c | E3 5F 00 F9 | str x3,[sp, #0xb8]
+    REF WRITE -> Stack[-0x8]
+00105ba0 | 03 00 80 D2 | mov x3,#0x0
+00105ba4 | 20 FC 04 F9 | str x0,[x1, #0x9f8]
+    REF WRITE -> 0010d9f8
+00105ba8 | 60 0A 40 F9 | ldr x0,[x19, #0x10]
+    REF READ -> 0010da08
+00105bac | E1 C3 00 91 | add x1,sp,#0x30
+00105bb0 | 96 E9 FF 97 | bl 0x00100208
+    REF UNCONDITIONAL_CALL -> 00100208
+00105bb4 | 1F 00 00 71 | cmp w0,#0x0
+00105bb8 | 80 FF FF 34 | cbz w0,0x00105ba8
+    REF CONDITIONAL_JUMP -> 00105ba8
+00105bbc | 0B 03 00 54 | b.lt 0x00105c1c
+    REF CONDITIONAL_JUMP -> 00105c1c
+00105bc0 | E1 03 14 2A | mov w1,w20
+00105bc4 | E2 03 15 AA | mov x2,x21
+    REF PARAM -> 0010d648
+00105bc8 | E0 C3 00 91 | add x0,sp,#0x30
+00105bcc | AF F2 FF 97 | bl 0x00102688
+    REF UNCONDITIONAL_CALL -> 00102688
+00105bd0 | 61 02 40 F9 | ldr x1,[x19]
+    REF READ -> 0010d9f8
+00105bd4 | F4 03 00 2A | mov w20,w0
+00105bd8 | 20 70 40 B9 | ldr w0,[x1, #0x70]
+00105bdc | 60 FE FF 34 | cbz w0,0x00105ba8
+    REF CONDITIONAL_JUMP -> 00105ba8
+00105be0 | E1 1F 40 F9 | ldr x1,[sp, #0x38]
+    REF READ -> Stack[-0x88]
+00105be4 | 00 00 80 52 | mov w0,#0x0
+00105be8 | 20 00 3F D6 | blr x1 <INDIRECT CALL>
+00105bec | D6 22 11 91 | add x22,x22,#0x448
+00105bf0 | E0 5F 40 F9 | ldr x0,[sp, #0xb8]
+    REF READ -> Stack[-0x8]
+00105bf4 | C1 02 40 F9 | ldr x1,[x22]
+00105bf8 | 00 00 01 EB | subs x0,x0,x1
+00105bfc | 01 00 80 D2 | mov x1,#0x0
+00105c00 | C1 00 00 54 | b.ne 0x00105c18
+    REF CONDITIONAL_JUMP -> 00105c18
+00105c04 | 00 00 80 52 | mov w0,#0x0
+00105c08 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+    REF READ -> Stack[-0xb0]
+00105c0c | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]
+    REF READ -> Stack[-0xa0]
+00105c10 | FD 7B CC A8 | ldp x29,x30,[sp], #0xc0
+    REF DATA -> Stack[-0xc0]
+00105c14 | C0 03 5F D6 | ret
+00105c18 | 26 21 00 94 | bl 0x0010e0b0
+    REF UNCONDITIONAL_CALL -> 0010e0b0
+00105c1c | 93 16 00 94 | bl 0x0010b668
+    REF UNCONDITIONAL_CALL -> 0010b668
+00105c20 | F3 FF FF 17 | b 0x00105bec
+    REF UNCONDITIONAL_JUMP -> 00105bec
+
+
+==================================================
+POTENTIAL SENDER: storage_drvcnt_reqStopThread
+==================================================
+ENTRY: 00105c24
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: storage_drvcnt_reqStopThread
+==================================================
+ENTRY: 00105c24
+SIZE: 92
+SIGNATURE: undefined storage_drvcnt_reqStopThread(void)
+00105c24 | FD 7B B5 A9 | stp x29,x30,[sp, #-0xb0]!
+    REF WRITE -> Stack[-0xb0]
+00105c28 | E2 03 00 AA | mov x2,x0
+00105c2c | 23 00 80 52 | mov w3,#0x1
+00105c30 | FD 03 00 91 | mov x29,sp
+00105c34 | F3 0B 00 F9 | str x19,[sp, #0x10]
+    REF WRITE -> Stack[-0xa0]
+00105c38 | 13 41 38 D5 | mrs x19,sp_el0
+00105c3c | 01 03 80 52 | mov w1,#0x18
+00105c40 | 60 26 42 F9 | ldr x0,[x19, #0x448]
+00105c44 | E0 57 00 F9 | str x0,[sp, #0xa8]
+    REF WRITE -> Stack[-0x8]
+00105c48 | 00 00 80 D2 | mov x0,#0x0
+00105c4c | E3 23 00 B9 | str w3,[sp, #0x20]
+    REF WRITE -> Stack[-0x90]
+00105c50 | E0 83 00 91 | add x0,sp,#0x20
+00105c54 | E2 17 00 F9 | str x2,[sp, #0x28]
+    REF WRITE -> Stack[-0x88]
+00105c58 | B2 FF FF 97 | bl 0x00105b20
+    REF UNCONDITIONAL_CALL -> 00105b20
+00105c5c | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+    REF READ -> Stack[-0x8]
+00105c60 | 61 26 42 F9 | ldr x1,[x19, #0x448]
+00105c64 | 00 00 01 EB | subs x0,x0,x1
+00105c68 | 01 00 80 D2 | mov x1,#0x0
+00105c6c | 81 00 00 54 | b.ne 0x00105c7c
+    REF CONDITIONAL_JUMP -> 00105c7c
+00105c70 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+    REF READ -> Stack[-0xa0]
+00105c74 | FD 7B CB A8 | ldp x29,x30,[sp], #0xb0
+    REF DATA -> Stack[-0xb0]
+00105c78 | C0 03 5F D6 | ret
+00105c7c | 0D 21 00 94 | bl 0x0010e0b0
+    REF UNCONDITIONAL_CALL -> 0010e0b0
+
+
+==================================================
+DECOMPILATION: storage_drvcnt_reqStopThread
+==================================================
+
+void storage_drvcnt_reqStopThread(undefined8 param_1)
+
+{
+  long lVar1;
+  undefined4 local_90 [2];
+  undefined8 local_88;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_90[0] = 1;
+  local_88 = param_1;
+  FUN_00105b20(local_90,0x18);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: storage_drvcnt_sndCmdPacket
+==================================================
+ENTRY: 00106e18
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: storage_drvcnt_sndCmdPacket
+==================================================
+ENTRY: 00106e18
+SIZE: 112
+SIGNATURE: undefined storage_drvcnt_sndCmdPacket(void)
+00106e18 | FD 7B B5 A9 | stp x29,x30,[sp, #-0xb0]!
+    REF WRITE -> Stack[-0xb0]
+00106e1c | E2 03 01 AA | mov x2,x1
+00106e20 | E6 03 00 AA | mov x6,x0
+00106e24 | FD 03 00 91 | mov x29,sp
+00106e28 | F3 0B 00 F9 | str x19,[sp, #0x10]
+    REF WRITE -> Stack[-0xa0]
+00106e2c | 13 41 38 D5 | mrs x19,sp_el0
+00106e30 | A7 00 80 52 | mov w7,#0x5
+00106e34 | 01 06 80 52 | mov w1,#0x30
+00106e38 | 44 14 40 A9 | ldp x4,x5,[x2]
+00106e3c | 60 26 42 F9 | ldr x0,[x19, #0x448]
+00106e40 | E0 57 00 F9 | str x0,[sp, #0xa8]
+    REF WRITE -> Stack[-0x8]
+00106e44 | 00 00 80 D2 | mov x0,#0x0
+00106e48 | 42 0C 41 A9 | ldp x2,x3,[x2, #0x10]
+00106e4c | E0 83 00 91 | add x0,sp,#0x20
+00106e50 | E7 23 00 B9 | str w7,[sp, #0x20]
+    REF WRITE -> Stack[-0x90]
+00106e54 | E6 17 00 F9 | str x6,[sp, #0x28]
+    REF WRITE -> Stack[-0x88]
+00106e58 | E4 17 03 A9 | stp x4,x5,[sp, #0x30]
+    REF WRITE -> Stack[-0x80]
+00106e5c | E2 0F 04 A9 | stp x2,x3,[sp, #0x40]
+    REF WRITE -> Stack[-0x70]
+00106e60 | 30 FB FF 97 | bl 0x00105b20
+    REF UNCONDITIONAL_CALL -> 00105b20
+00106e64 | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+    REF READ -> Stack[-0x8]
+00106e68 | 61 26 42 F9 | ldr x1,[x19, #0x448]
+00106e6c | 00 00 01 EB | subs x0,x0,x1
+00106e70 | 01 00 80 D2 | mov x1,#0x0
+00106e74 | 81 00 00 54 | b.ne 0x00106e84
+    REF CONDITIONAL_JUMP -> 00106e84
+00106e78 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+    REF READ -> Stack[-0xa0]
+00106e7c | FD 7B CB A8 | ldp x29,x30,[sp], #0xb0
+    REF DATA -> Stack[-0xb0]
+00106e80 | C0 03 5F D6 | ret
+00106e84 | 8B 1C 00 94 | bl 0x0010e0b0
+    REF UNCONDITIONAL_CALL -> 0010e0b0
+
+
+==================================================
+DECOMPILATION: storage_drvcnt_sndCmdPacket
+==================================================
+
+void storage_drvcnt_sndCmdPacket(undefined8 param_1,undefined8 *param_2)
+
+{
+  long lVar1;
+  undefined4 local_90 [2];
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined8 uStack_78;
+  undefined8 local_70;
+  undefined8 uStack_68;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_80 = *param_2;
+  uStack_78 = param_2[1];
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_70 = param_2[2];
+  uStack_68 = param_2[3];
+  local_90[0] = 5;
+  local_88 = param_1;
+  FUN_00105b20(local_90,0x30);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: storage_drvcnt_sndCmdContinue
+==================================================
+ENTRY: 00106e88
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: storage_drvcnt_sndCmdContinue
+==================================================
+ENTRY: 00106e88
+SIZE: 92
+SIGNATURE: undefined storage_drvcnt_sndCmdContinue(void)
+00106e88 | FD 7B B5 A9 | stp x29,x30,[sp, #-0xb0]!
+    REF WRITE -> Stack[-0xb0]
+00106e8c | E2 03 00 AA | mov x2,x0
+00106e90 | C3 00 80 52 | mov w3,#0x6
+00106e94 | FD 03 00 91 | mov x29,sp
+00106e98 | F3 0B 00 F9 | str x19,[sp, #0x10]
+    REF WRITE -> Stack[-0xa0]
+00106e9c | 13 41 38 D5 | mrs x19,sp_el0
+00106ea0 | 01 02 80 52 | mov w1,#0x10
+00106ea4 | 60 26 42 F9 | ldr x0,[x19, #0x448]
+00106ea8 | E0 57 00 F9 | str x0,[sp, #0xa8]
+    REF WRITE -> Stack[-0x8]
+00106eac | 00 00 80 D2 | mov x0,#0x0
+00106eb0 | E3 23 00 B9 | str w3,[sp, #0x20]
+    REF WRITE -> Stack[-0x90]
+00106eb4 | E0 83 00 91 | add x0,sp,#0x20
+00106eb8 | E2 17 00 F9 | str x2,[sp, #0x28]
+    REF WRITE -> Stack[-0x88]
+00106ebc | 19 FB FF 97 | bl 0x00105b20
+    REF UNCONDITIONAL_CALL -> 00105b20
+00106ec0 | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+    REF READ -> Stack[-0x8]
+00106ec4 | 61 26 42 F9 | ldr x1,[x19, #0x448]
+00106ec8 | 00 00 01 EB | subs x0,x0,x1
+00106ecc | 01 00 80 D2 | mov x1,#0x0
+00106ed0 | 81 00 00 54 | b.ne 0x00106ee0
+    REF CONDITIONAL_JUMP -> 00106ee0
+00106ed4 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+    REF READ -> Stack[-0xa0]
+00106ed8 | FD 7B CB A8 | ldp x29,x30,[sp], #0xb0
+    REF DATA -> Stack[-0xb0]
+00106edc | C0 03 5F D6 | ret
+00106ee0 | 74 1C 00 94 | bl 0x0010e0b0
+    REF UNCONDITIONAL_CALL -> 0010e0b0
+
+
+==================================================
+DECOMPILATION: storage_drvcnt_sndCmdContinue
+==================================================
+
+void storage_drvcnt_sndCmdContinue(undefined8 param_1)
+
+{
+  long lVar1;
+  undefined4 local_90 [2];
+  undefined8 local_88;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_90[0] = 6;
+  local_88 = param_1;
+  FUN_00105b20(local_90,0x10);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: storage_drvcnt_freeThread
+==================================================
+ENTRY: 00106ee4
+NAME MATCH: false
+QUEUE REFERENCE: true
+
+
+==================================================
+FUNCTION: storage_drvcnt_freeThread
+==================================================
+ENTRY: 00106ee4
+SIZE: 64
+SIGNATURE: undefined storage_drvcnt_freeThread(void)
+00106ee4 | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!
+    REF WRITE -> Stack[-0x20]
+00106ee8 | FD 03 00 91 | mov x29,sp
+00106eec | F3 0B 00 F9 | str x19,[sp, #0x10]
+    REF WRITE -> Stack[-0x10]
+00106ef0 | 33 00 00 F0 | adrp x19,0x10d000
+00106ef4 | 60 FE 44 F9 | ldr x0,[x19, #0x9f8]
+    REF READ -> 0010d9f8
+00106ef8 | 60 00 00 B4 | cbz x0,0x00106f04
+    REF CONDITIONAL_JUMP -> 00106f04
+00106efc | 55 1C 00 94 | bl 0x0010e050
+    REF UNCONDITIONAL_CALL -> 0010e050
+00106f00 | 7F FE 04 F9 | str xzr,[x19, #0x9f8]
+    REF WRITE -> 0010d9f8
+00106f04 | 73 E2 27 91 | add x19,x19,#0x9f8
+00106f08 | 60 0A 40 F9 | ldr x0,[x19, #0x10]
+    REF READ -> 0010da08
+00106f0c | 60 00 00 B4 | cbz x0,0x00106f18
+    REF CONDITIONAL_JUMP -> 00106f18
+00106f10 | 7E E4 FF 97 | bl 0x00100108
+    REF UNCONDITIONAL_CALL -> 00100108
+00106f14 | 7F 0A 00 F9 | str xzr,[x19, #0x10]
+    REF WRITE -> 0010da08
+00106f18 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+    REF READ -> Stack[-0x10]
+00106f1c | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+    REF DATA -> Stack[-0x20]
+00106f20 | C0 03 5F D6 | ret
+
+
+==================================================
+POTENTIAL SENDER: storage_drvcnt_allocThread
+==================================================
+ENTRY: 00106f24
+NAME MATCH: false
+QUEUE REFERENCE: true
+
+
+==================================================
+FUNCTION: storage_drvcnt_allocThread
+==================================================
+ENTRY: 00106f24
+SIZE: 420
+SIGNATURE: undefined storage_drvcnt_allocThread(void)
+00106f24 | FD 7B BD A9 | stp x29,x30,[sp, #-0x30]!
+    REF WRITE -> Stack[-0x30]
+00106f28 | 41 01 80 52 | mov w1,#0xa
+00106f2c | 80 11 80 52 | mov w0,#0x8c
+00106f30 | FD 03 00 91 | mov x29,sp
+00106f34 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+    REF WRITE -> Stack[-0x20]
+00106f38 | 34 00 00 F0 | adrp x20,0x10d000
+00106f3c | F5 5B 02 A9 | stp x21,x22,[sp, #0x20]
+    REF WRITE -> Stack[-0x10]
+00106f40 | 95 E2 27 91 | add x21,x20,#0x9f8
+00106f44 | 45 E4 FF 97 | bl 0x00100058
+    REF UNCONDITIONAL_CALL -> 00100058
+00106f48 | A0 0A 00 F9 | str x0,[x21, #0x10]
+    REF WRITE -> 0010da08
+00106f4c | C0 0A 00 B4 | cbz x0,0x001070a4
+    REF CONDITIONAL_JUMP -> 001070a4
+00106f50 | 40 00 00 90 | adrp x0,0x10e000
+00106f54 | 02 0F 80 D2 | mov x2,#0x78
+00106f58 | 01 44 81 52 | mov w1,#0xa20
+00106f5c | 00 2C 41 F9 | ldr x0,[x0, #0x258]
+    REF READ -> 0010e258
+00106f60 | 48 1C 00 94 | bl 0x0010e080
+    REF UNCONDITIONAL_CALL -> 0010e080
+00106f64 | F3 03 00 AA | mov x19,x0
+00106f68 | 02 44 81 52 | mov w2,#0xa20
+00106f6c | 01 0F 80 D2 | mov x1,#0x78
+00106f70 | 3A 1C 00 94 | bl 0x0010e058
+    REF UNCONDITIONAL_CALL -> 0010e058
+00106f74 | 93 FE 04 F9 | str x19,[x20, #0x9f8]
+    REF WRITE -> 0010d9f8
+00106f78 | F3 06 00 B4 | cbz x19,0x00107054
+    REF CONDITIONAL_JUMP -> 00107054
+00106f7c | 7F 7E 00 A9 | stp xzr,xzr,[x19]
+00106f80 | B6 42 01 91 | add x22,x21,#0x50
+00106f84 | E0 03 13 AA | mov x0,x19
+00106f88 | 7F 7E 01 A9 | stp xzr,xzr,[x19, #0x10]
+00106f8c | E2 03 16 AA | mov x2,x22
+00106f90 | 21 00 00 D0 | adrp x1,0x10c000
+00106f94 | 7F 7E 02 A9 | stp xzr,xzr,[x19, #0x20]
+00106f98 | 21 C0 3B 91 | add x1,x1,#0xef0
+    REF PARAM -> 0010cef0
+00106f9c | 7F 7E 03 A9 | stp xzr,xzr,[x19, #0x30]
+00106fa0 | 7F 7E 04 A9 | stp xzr,xzr,[x19, #0x40]
+00106fa4 | 7F 7E 05 A9 | stp xzr,xzr,[x19, #0x50]
+00106fa8 | 7F 7E 06 A9 | stp xzr,xzr,[x19, #0x60]
+00106fac | 7F 3A 00 F9 | str xzr,[x19, #0x70]
+00106fb0 | 72 1C 00 94 | bl 0x0010e178
+    REF UNCONDITIONAL_CALL -> 0010e178
+00106fb4 | 80 FE 44 F9 | ldr x0,[x20, #0x9f8]
+    REF READ -> 0010d9f8
+00106fb8 | 00 C0 00 91 | add x0,x0,#0x30
+00106fbc | 1B 1C 00 94 | bl 0x0010e028
+    REF UNCONDITIONAL_CALL -> 0010e028
+00106fc0 | 83 FE 44 F9 | ldr x3,[x20, #0x9f8]
+    REF READ -> 0010d9f8
+00106fc4 | E2 03 16 AA | mov x2,x22
+00106fc8 | A0 82 00 91 | add x0,x21,#0x20
+    REF PARAM -> 0010da18
+00106fcc | 21 00 00 D0 | adrp x1,0x10c000
+00106fd0 | 21 A0 3A 91 | add x1,x1,#0xea8
+    REF PARAM -> 0010cea8
+00106fd4 | BF 1A 00 B9 | str wzr,[x21, #0x18]
+    REF WRITE -> 0010da10
+00106fd8 | 7F 70 00 B9 | str wzr,[x3, #0x70]
+00106fdc | 67 1C 00 94 | bl 0x0010e178
+    REF UNCONDITIONAL_CALL -> 0010e178
+00106fe0 | 81 FE 44 F9 | ldr x1,[x20, #0x9f8]
+    REF READ -> 0010d9f8
+00106fe4 | 23 00 00 D0 | adrp x3,0x10c000
+00106fe8 | E0 FF FF F0 | adrp x0,0x105000
+00106fec | 63 20 3C 91 | add x3,x3,#0xf08
+    REF PARAM -> 0010cf08
+00106ff0 | 00 C0 2D 91 | add x0,x0,#0xb70
+    REF PARAM -> 00105b70
+00106ff4 | 02 00 80 12 | mov w2,#0xffffffff
+00106ff8 | 68 1C 00 94 | bl 0x0010e198
+    REF UNCONDITIONAL_CALL -> 0010e198
+00106ffc | F3 03 00 AA | mov x19,x0
+00107000 | 1F 04 40 B1 | cmn x0,#0x1, LSL #12
+00107004 | E8 00 00 54 | b.hi 0x00107020
+    REF CONDITIONAL_JUMP -> 00107020
+00107008 | 22 1C 00 94 | bl 0x0010e090
+    REF UNCONDITIONAL_CALL -> 0010e090
+0010700c | 00 00 80 52 | mov w0,#0x0
+00107010 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+    REF READ -> Stack[-0x20]
+00107014 | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]
+    REF READ -> Stack[-0x10]
+00107018 | FD 7B C3 A8 | ldp x29,x30,[sp], #0x30
+    REF DATA -> Stack[-0x30]
+0010701c | C0 03 5F D6 | ret
+00107020 | B1 FF FF 97 | bl 0x00106ee4
+    REF UNCONDITIONAL_CALL -> 00106ee4
+00107024 | 23 00 00 90 | adrp x3,0x10b000
+00107028 | 63 00 3E 91 | add x3,x3,#0xf80
+0010702c | E4 03 13 AA | mov x4,x19
+00107030 | 63 60 01 91 | add x3,x3,#0x58
+    REF PARAM -> 0010bfd8
+00107034 | 21 00 00 B0 | adrp x1,0x10c000
+00107038 | 20 00 00 B0 | adrp x0,0x10c000
+0010703c | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+00107040 | 00 80 3C 91 | add x0,x0,#0xf20
+    REF PARAM -> 0010cf20
+00107044 | 62 BB 80 52 | mov w2,#0x5db
+00107048 | 14 1C 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+0010704c | 20 00 80 52 | mov w0,#0x1
+00107050 | F0 FF FF 17 | b 0x00107010
+    REF UNCONDITIONAL_JUMP -> 00107010
+00107054 | A0 0A 40 F9 | ldr x0,[x21, #0x10]
+    REF READ -> 0010da08
+00107058 | 2C E4 FF 97 | bl 0x00100108
+    REF UNCONDITIONAL_CALL -> 00100108
+0010705c | BF 0A 00 F9 | str xzr,[x21, #0x10]
+    REF WRITE -> 0010da08
+00107060 | 23 00 00 90 | adrp x3,0x10b000
+00107064 | 63 00 3E 91 | add x3,x3,#0xf80
+00107068 | 21 00 00 B0 | adrp x1,0x10c000
+0010706c | 20 00 00 B0 | adrp x0,0x10c000
+00107070 | 63 60 01 91 | add x3,x3,#0x58
+    REF PARAM -> 0010bfd8
+00107074 | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+00107078 | 00 E0 3A 91 | add x0,x0,#0xeb8
+    REF PARAM -> 0010ceb8
+0010707c | C2 B8 80 52 | mov w2,#0x5c6
+00107080 | 06 1C 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+00107084 | BF 1A 00 B9 | str wzr,[x21, #0x18]
+    REF WRITE -> 0010da10
+00107088 | A0 82 00 91 | add x0,x21,#0x20
+    REF PARAM -> 0010da18
+0010708c | A2 42 01 91 | add x2,x21,#0x50
+00107090 | 21 00 00 B0 | adrp x1,0x10c000
+00107094 | 21 A0 3A 91 | add x1,x1,#0xea8
+    REF PARAM -> 0010cea8
+00107098 | 38 1C 00 94 | bl 0x0010e178
+    REF UNCONDITIONAL_CALL -> 0010e178
+0010709c | 20 00 80 52 | mov w0,#0x1
+001070a0 | DC FF FF 17 | b 0x00107010
+    REF UNCONDITIONAL_JUMP -> 00107010
+001070a4 | 23 00 00 90 | adrp x3,0x10b000
+001070a8 | 63 00 3E 91 | add x3,x3,#0xf80
+001070ac | 21 00 00 B0 | adrp x1,0x10c000
+001070b0 | 20 00 00 B0 | adrp x0,0x10c000
+001070b4 | 63 60 01 91 | add x3,x3,#0x58
+    REF PARAM -> 0010bfd8
+001070b8 | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+001070bc | 00 00 3A 91 | add x0,x0,#0xe80
+    REF PARAM -> 0010ce80
+001070c0 | A2 B7 80 52 | mov w2,#0x5bd
+001070c4 | EF FF FF 17 | b 0x00107080
+    REF UNCONDITIONAL_JUMP -> 00107080
+
+
+==================================================
+POTENTIAL SENDER: __init_swait_queue_head
+==================================================
+ENTRY: 0010e020
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: __init_swait_queue_head
+==================================================
+ENTRY: 0010e020
+SIZE: 1
+SIGNATURE: undefined __init_swait_queue_head(void)
+
+
+==================================================
+DECOMPILATION: __init_swait_queue_head
+==================================================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void __init_swait_queue_head(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: usb_ep_dequeue
+==================================================
+ENTRY: 0010e0d0
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: usb_ep_dequeue
+==================================================
+ENTRY: 0010e0d0
+SIZE: 1
+SIGNATURE: undefined usb_ep_dequeue(void)
+
+
+==================================================
+DECOMPILATION: usb_ep_dequeue
+==================================================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void usb_ep_dequeue(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: usb_event_add_queue
+==================================================
+ENTRY: 0010e138
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: usb_event_add_queue
+==================================================
+ENTRY: 0010e138
+SIZE: 1
+SIGNATURE: undefined usb_event_add_queue(void)
+
+
+==================================================
+DECOMPILATION: usb_event_add_queue
+==================================================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void usb_event_add_queue(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: __init_waitqueue_head
+==================================================
+ENTRY: 0010e178
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: __init_waitqueue_head
+==================================================
+ENTRY: 0010e178
+SIZE: 1
+SIGNATURE: undefined __init_waitqueue_head(void)
+
+
+==================================================
+DECOMPILATION: __init_waitqueue_head
+==================================================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void __init_waitqueue_head(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+
+==================================================
+POTENTIAL SENDER: usb_ep_queue
+==================================================
+ENTRY: 0010e1e0
+NAME MATCH: true
+QUEUE REFERENCE: false
+
+
+==================================================
+FUNCTION: usb_ep_queue
+==================================================
+ENTRY: 0010e1e0
+SIZE: 1
+SIGNATURE: undefined usb_ep_queue(void)
+
+
+==================================================
+DECOMPILATION: usb_ep_queue
+==================================================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void usb_ep_queue(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+
+==================================================
+IMPORTS WITH MESSAGE-RELATED NAMES
+==================================================
+__init_swait_queue_head | EXTERNAL:00000005 | Function
+prepare_to_wait_event | EXTERNAL:0000000c | Function
+usb_ep_dequeue | EXTERNAL:00000015 | Function
+usb_event_add_queue | EXTERNAL:00000019 | Function
+__init_waitqueue_head | EXTERNAL:0000001e | Function
+usb_ep_queue | EXTERNAL:00000036 | Function
+cre_mbf | 00100058 | Function
+del_mbf | 00100108 | Function
+snd_mbf | 0010013c | Function
+rcv_mbf | 00100208 | Function
+storage_dequeue_ep | 00102978 | Function
+error_ep_request_put_message | 00104c28 | Function
+preventAllow_std | 001097a4 | Function
+s_&pMbf->wqh_0010c0c8 | 0010c0c8 | Label
+s_ERR_[%s:L%d]%s()_::_snd_mbf()_er_0010c9c0 | 0010c9c0 | Label
+s_ERR_[%s:L%d]%s()_::_rcv_mbf()_er_0010c9e8 | 0010c9e8 | Label
+s_ERR_[%s:L%d]%s()_::_cre_mbf()_er_0010cab8 | 0010cab8 | Label
+s_ERR_[%s:L%d]%s()_::_snd_mbf()_0010cc40 | 0010cc40 | Label
+s_ERR_[%s:L%d]%s()_::_rcv_mbf()_0010cc60 | 0010cc60 | Label
+s_ERR_[%s:L%d]%s()_::_cre_mbf()_er_0010ce80 | 0010ce80 | Label
+__init_swait_queue_head | 0010e020 | Function
+prepare_to_wait_event | 0010e068 | Function
+usb_ep_dequeue | 0010e0d0 | Function
+usb_event_add_queue | 0010e138 | Function
+__init_waitqueue_head | 0010e178 | Function
+usb_ep_queue | 0010e1e0 | Function
+
+
+==================================================
+FINAL SUMMARY
+==================================================
+TOTAL FUNCTIONS: 274
+REFERENCE COUNT: 26
+MESSAGE CANDIDATES: 8
+
+CANDIDATE FUNCTION ENTRIES:
+00106f24
+00105b20
+00105b70
+00106ee4
+00104c6c
+00106c88
+00106db4
+0010013c
+00102978
+00104958
+001049bc
+00105c24
+00106e18
+00106e88
+0010e020
+0010e0d0
+0010e138
+0010e178
+0010e1e0
+
+IMPORTANT ADDRESSES:
+THREAD ENTRY: 00105b70
+QUEUE GLOBAL: 0010da08
+CONTEXT GLOBAL: 0010d9f8
+RCV_MBF: 00100208
+
+NOTE:
+Static references do not prove runtime message contents.
+A callback is confirmed only when its data flow is established.
