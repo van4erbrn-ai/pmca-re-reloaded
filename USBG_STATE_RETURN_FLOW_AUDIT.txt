@@ -1,0 +1,2465 @@
+USBG STATE RETURN FLOW AUDIT
+PROGRAM: usbg_storage.ko
+LANGUAGE: AARCH64:LE:64:v8A
+IMAGE BASE: 00100000
+
+TABLE INDEX FORMULA:
+slot = 0x0010D590 + state * 8
+
+##################################################
+ACTIVE STATE TABLES
+##################################################
+
+STATE 0x00000000
+SLOT 0x0010D590
+TABLE 0x0010BF60
+RECORD[0] ADDR=0x0010BF60 MSG=0x00000001 HANDLER=0x00102998
+RECORD[1] ADDR=0x0010BF70 MSG=0x00000000 HANDLER=0x00000000
+TABLE TERMINATOR.
+
+STATE 0x00000008
+SLOT 0x0010D5D0
+TABLE 0x0010BD20
+RECORD[0] ADDR=0x0010BD20 MSG=0x00000004 HANDLER=0x00102CBC
+RECORD[1] ADDR=0x0010BD30 MSG=0x00000008 HANDLER=0x00102D6C
+RECORD[2] ADDR=0x0010BD40 MSG=0x0000000C HANDLER=0x00103A18
+RECORD[3] ADDR=0x0010BD50 MSG=0x00000009 HANDLER=0x00102C08
+RECORD[4] ADDR=0x0010BD60 MSG=0x00000000 HANDLER=0x00000000
+TABLE TERMINATOR.
+
+STATE 0x00000010
+SLOT 0x0010D610
+TABLE 0x0010BA90
+RECORD[0] ADDR=0x0010BA90 MSG=0x00000004 HANDLER=0x00102C78
+RECORD[1] ADDR=0x0010BAA0 MSG=0x0000000C HANDLER=0x00104044
+RECORD[2] ADDR=0x0010BAB0 MSG=0x00000005 HANDLER=0x00102C2C
+RECORD[3] ADDR=0x0010BAC0 MSG=0x00000009 HANDLER=0x001035D4
+RECORD[4] ADDR=0x0010BAD0 MSG=0x00000011 HANDLER=0x001029E8
+RECORD[5] ADDR=0x0010BAE0 MSG=0x00000000 HANDLER=0x00000000
+TABLE TERMINATOR.
+
+STATE 0x00000018
+SLOT 0x0010D650
+TABLE 0x0010BFF8
+RECORD[0] ADDR=0x0010BFF8 MSG=0x00000003 HANDLER=0x0010593C
+RECORD[1] ADDR=0x0010C008 MSG=0x00000004 HANDLER=0x0010589C
+RECORD[2] ADDR=0x0010C018 MSG=0x00000005 HANDLER=0x00104F48
+RECORD[3] ADDR=0x0010C028 MSG=0x00000006 HANDLER=0x00104ED8
+RECORD[4] ADDR=0x0010C038 MSG=0x00000000 HANDLER=0x00000000
+TABLE TERMINATOR.
+
+UNIQUE HANDLER COUNT: 14
+
+##################################################
+ALL UNIQUE HANDLERS
+##################################################
+
+HANDLER ADDRESS: 0x00102998
+
+UNDEFINED FUNCTION AT 00102998
+LINEAR DISASSEMBLY FROM 00102998
+  00102998: mov w0,#0x2
+  0010299c: ret
+  001029a0: adrp x1,0x10d000
+  001029a4: mov w2,#0x1
+  001029a8: mov w0,#0x0
+  001029ac: ldr x1,[x1, #0x9e0]
+  001029b0: str w2,[x1, #0x70]
+  001029b4: ret
+  001029b8: mov w0,#0xa
+  001029bc: ret
+  001029c0: mov w0,#0xb
+  001029c4: ret
+  001029c8: mov w0,#0xc
+  001029cc: ret
+  001029d0: mov w0,#0x5
+  001029d4: ret
+  001029d8: mov w0,#0x8
+  001029dc: ret
+  001029e0: mov w0,#0x9
+  001029e4: ret
+  001029e8: mov w0,#0x13
+  001029ec: ret
+  001029f0: stp x29,x30,[sp, #-0x20]!
+  001029f4: mov x29,sp
+  001029f8: stp x19,x20,[sp, #0x10]
+  001029fc: adrp x19,0x10d000
+  00102a00: add x20,x19,#0x9e0
+  00102a04: ldr x0,[x19, #0x9e0]
+  00102a08: add x0,x0,#0x30
+  00102a0c: bl 0x0010e188
+  00102a10: ldr x1,[x20, #0x8]
+  00102a14: ldr x0,[x19, #0x9e0]
+  00102a18: strb wzr,[x1, #0x3c]
+  00102a1c: add x0,x0,#0x30
+  00102a20: bl 0x0010e180
+  00102a24: ldp x19,x20,[sp, #0x10]
+  00102a28: ldp x29,x30,[sp], #0x20
+  00102a2c: ret
+  00102a30: stp x29,x30,[sp, #-0x10]!
+  00102a34: mov x29,sp
+  00102a38: bl 0x001029f0
+  00102a3c: adrp x0,0x103000
+  00102a40: add x0,x0,#0xc
+  00102a44: bl 0x00106b88
+  00102a48: mov w0,#0xff
+  00102a4c: ldp x29,x30,[sp], #0x10
+  00102a50: ret
+  00102a54: stp x29,x30,[sp, #-0x10]!
+  00102a58: adrp x1,0x10d000
+  00102a5c: mov x29,sp
+  00102a60: ldr x1,[x1, #0x9e8]
+  00102a64: ldrb w0,[x0, #0x8]
+  00102a68: strb w0,[x1, #0x68]
+  00102a6c: bl 0x00102850
+  00102a70: bl 0x001029f0
+  00102a74: adrp x0,0x103000
+  00102a78: add x0,x0,#0xc
+  00102a7c: bl 0x00106b88
+  00102a80: mov w0,#0xc
+  00102a84: ldp x29,x30,[sp], #0x10
+  00102a88: ret
+  00102a8c: stp x29,x30,[sp, #-0x10]!
+  00102a90: adrp x1,0x10d000
+  00102a94: mov x29,sp
+  00102a98: ldr x1,[x1, #0x9e8]
+  00102a9c: ldrb w0,[x0, #0x8]
+  00102aa0: strb w0,[x1, #0x68]
+  00102aa4: bl 0x00102850
+  00102aa8: bl 0x001029f0
+  00102aac: adrp x0,0x103000
+  00102ab0: add x0,x0,#0xc
+  00102ab4: bl 0x00106b88
+  00102ab8: mov w0,#0x9
+  00102abc: ldp x29,x30,[sp], #0x10
+  00102ac0: ret
+  00102ac4: stp x29,x30,[sp, #-0x10]!
+  00102ac8: adrp x1,0x10d000
+  00102acc: mov x29,sp
+  00102ad0: ldr x1,[x1, #0x9e8]
+  00102ad4: ldrb w0,[x0, #0x8]
+  00102ad8: strb w0,[x1, #0x68]
+  00102adc: bl 0x00102850
+  00102ae0: bl 0x001029f0
+  00102ae4: adrp x0,0x103000
+  00102ae8: add x0,x0,#0xc
+  00102aec: bl 0x00106b88
+  00102af0: mov w0,#0x7
+  00102af4: ldp x29,x30,[sp], #0x10
+  00102af8: ret
+  00102afc: stp x29,x30,[sp, #-0x30]!
+  00102b00: mov x29,sp
+  00102b04: stp x19,x20,[sp, #0x10]
+  00102b08: adrp x19,0x10d000
+  00102b0c: ldr x0,[x19, #0x9e0]
+  00102b10: stp x21,x22,[sp, #0x20]
+  00102b14: add x22,x19,#0x9e0
+  00102b18: add x0,x0,#0x30
+  00102b1c: bl 0x0010e188
+  00102b20: ldr x0,[x22, #0x8]
+  00102b24: ldr x21,[x0, #0x20]
+
+HANDLER ADDRESS: 0x00102CBC
+
+==================================================
+FUNCTION: FUN_00102cbc
+ENTRY: 00102cbc
+BODY: [[00102cbc, 00102cd3]]
+==================================================
+00102cbc: stp x29,x30,[sp, #-0x10]!
+00102cc0: mov x29,sp
+00102cc4: bl 0x00106b0c
+00102cc8: mov w0,#0x6
+00102ccc: ldp x29,x30,[sp], #0x10
+00102cd0: ret
+
+RETURN INSTRUCTIONS:
+  00102cd0: ret
+
+REFERENCES TO 00102cbc
+REFERENCE COUNT: 0
+
+HANDLER ADDRESS: 0x00102D6C
+
+==================================================
+FUNCTION: FUN_00102d6c
+ENTRY: 00102d6c
+BODY: [[00102d6c, 00102d8f]]
+==================================================
+00102d6c: stp x29,x30,[sp, #-0x10]!
+00102d70: mov x29,sp
+00102d74: bl 0x001028e8
+00102d78: adrp x0,0x102000
+00102d7c: add x0,x0,#0xfb0
+00102d80: bl 0x00106b2c
+00102d84: mov w0,#0x3
+00102d88: ldp x29,x30,[sp], #0x10
+00102d8c: ret
+
+RETURN INSTRUCTIONS:
+  00102d8c: ret
+
+REFERENCES TO 00102d6c
+REFERENCE COUNT: 0
+
+HANDLER ADDRESS: 0x00103A18
+
+==================================================
+FUNCTION: FUN_00103a18
+ENTRY: 00103a18
+BODY: [[00103a18, 00103a3b]]
+==================================================
+00103a18: stp x29,x30,[sp, #-0x10]!
+00103a1c: mov x29,sp
+00103a20: bl 0x001029f0
+00103a24: adrp x0,0x103000
+00103a28: add x0,x0,#0xc
+00103a2c: bl 0x00106b88
+00103a30: mov w0,#0xff
+00103a34: ldp x29,x30,[sp], #0x10
+00103a38: ret
+
+RETURN INSTRUCTIONS:
+  00103a38: ret
+
+REFERENCES TO 00103a18
+REFERENCE COUNT: 0
+
+HANDLER ADDRESS: 0x00102C08
+
+==================================================
+FUNCTION: FUN_00102c08
+ENTRY: 00102c08
+BODY: [[00102c08, 00102c0b]]
+==================================================
+00102c08: mov x1,x0
+
+RETURN INSTRUCTIONS:
+  No RET found in function body.
+
+REFERENCES TO 00102c08
+REFERENCE COUNT: 0
+
+HANDLER ADDRESS: 0x00102C78
+
+==================================================
+FUNCTION: FUN_00102c78
+ENTRY: 00102c78
+BODY: [[00102c78, 00102c9f]]
+==================================================
+00102c78: stp x29,x30,[sp, #-0x10]!
+00102c7c: mov x29,sp
+00102c80: bl 0x00106b0c
+00102c84: bl 0x001029f0
+00102c88: adrp x0,0x103000
+00102c8c: add x0,x0,#0xc
+00102c90: bl 0x00106b88
+00102c94: mov w0,#0x6
+00102c98: ldp x29,x30,[sp], #0x10
+00102c9c: ret
+
+RETURN INSTRUCTIONS:
+  00102c9c: ret
+
+REFERENCES TO 00102c78
+REFERENCE COUNT: 0
+
+HANDLER ADDRESS: 0x00104044
+
+==================================================
+FUNCTION: FUN_00104044
+ENTRY: 00104044
+BODY: [[00104044, 0010434b]]
+==================================================
+00104044: stp x29,x30,[sp, #-0x50]!
+00104048: mov x29,sp
+0010404c: stp x19,x20,[sp, #0x10]
+00104050: adrp x20,0x10d000
+00104054: mov x19,x0
+00104058: ldr x1,[x20, #0x9e0]
+0010405c: stp x23,x24,[sp, #0x30]
+00104060: add x24,x20,#0x9e0
+00104064: add x0,x1,#0x30
+00104068: stp x21,x22,[sp, #0x20]
+0010406c: bl 0x0010e188
+00104070: ldr x0,[x24, #0x8]
+00104074: ldp x22,x23,[x0, #0x10]
+00104078: cbz x23,0x0010423c
+0010407c: ldr x1,[x23]
+00104080: ldrb w0,[x19, #0xc]
+00104084: ldr x1,[x1]
+00104088: cmp w0,#0x1
+0010408c: ldr x21,[x1]
+00104090: b.eq 0x001040a4
+00104094: cmp w0,#0x3
+00104098: b.eq 0x00104150
+0010409c: cbz w0,0x001040d4
+001040a0: mov w0,#0x2
+001040a4: strb w0,[x22, #0xc]
+001040a8: ldr w1,[x19, #0x8]
+001040ac: ldr x0,[x20, #0x9e0]
+001040b0: str w1,[x22, #0x8]
+001040b4: add x0,x0,#0x30
+001040b8: bl 0x0010e180
+001040bc: bl 0x0010325c
+001040c0: ldp x19,x20,[sp, #0x10]
+001040c4: ldp x21,x22,[sp, #0x20]
+001040c8: ldp x23,x24,[sp, #0x30]
+001040cc: ldp x29,x30,[sp], #0x50
+001040d0: ret
+001040d4: str x25,[sp, #0x40]
+001040d8: strb wzr,[x22, #0xc]
+001040dc: ldr x0,[x19, #0x10]
+001040e0: str x0,[x21]
+001040e4: ldr w1,[x19, #0x8]
+001040e8: ldr w25,[x22, #0x8]
+001040ec: sub w25,w25,w1
+001040f0: str w25,[x21, #0x8]
+001040f4: cbz x0,0x001041e8
+001040f8: mov x2,#0x8000000000
+001040fc: add x3,x0,x2
+00104100: orr x1,xzr,#0x3fffffffff
+00104104: cmp x3,x1
+00104108: b.hi 0x00104270
+0010410c: adrp x1,0x10e000
+00104110: ldr x1,[x1, #0x120]
+00104114: add x1,x1,x2
+00104118: add x1,x0,x1
+0010411c: str x1,[x21, #0x10]
+00104120: bl 0x0010e038
+00104124: cmp w0,#0x11
+00104128: b.eq 0x001042c4
+0010412c: ldrb w0,[x21, #0x2a]
+00104130: adrp x1,0x103000
+00104134: add x1,x1,#0xf28
+00104138: str x1,[x21, #0x30]
+0010413c: and w0,w0,#0xfffffff1
+00104140: strb w0,[x21, #0x2a]
+00104144: cbnz w25,0x001041f0
+00104148: ldr x25,[sp, #0x40]
+0010414c: b 0x001040a8
+00104150: str x25,[sp, #0x40]
+00104154: mov w1,#0x80000
+00104158: ldr x0,[x19, #0x10]
+0010415c: str x0,[x21]
+00104160: ldr w25,[x22, #0x8]
+00104164: cmp w25,w1
+00104168: csel w1,w25,w1,ls
+0010416c: str w1,[x21, #0x8]
+00104170: cbz x0,0x001041e0
+00104174: mov x2,#0x8000000000
+00104178: add x3,x0,x2
+0010417c: orr x1,xzr,#0x3fffffffff
+00104180: cmp x3,x1
+00104184: b.hi 0x00104280
+00104188: adrp x1,0x10e000
+0010418c: ldr x1,[x1, #0x120]
+00104190: add x1,x1,x2
+00104194: add x1,x0,x1
+00104198: str x1,[x21, #0x10]
+0010419c: bl 0x0010e038
+001041a0: cmp w0,#0x11
+001041a4: b.eq 0x001042a4
+001041a8: ldrb w0,[x21, #0x2a]
+001041ac: adrp x1,0x104000
+001041b0: add x1,x1,#0x20
+001041b4: str x1,[x21, #0x30]
+001041b8: and w0,w0,#0xfffffff1
+001041bc: strb w0,[x21, #0x2a]
+001041c0: cbnz w25,0x001041f0
+001041c4: ldr w1,[x19, #0x8]
+001041c8: ldr x0,[x20, #0x9e0]
+001041cc: str w1,[x22, #0x8]
+001041d0: add x0,x0,#0x30
+TRUNCATED after 100 instructions.
+
+RETURN INSTRUCTIONS:
+  001040d0: ret
+  00104238: ret
+  0010426c: ret
+
+REFERENCES TO 00104044
+REFERENCE COUNT: 0
+
+HANDLER ADDRESS: 0x00102C2C
+
+==================================================
+FUNCTION: FUN_00102c2c
+ENTRY: 00102c2c
+BODY: [[00102c2c, 00102c4f]]
+==================================================
+00102c2c: stp x29,x30,[sp, #-0x10]!
+00102c30: adrp x2,0x102000
+00102c34: add x1,x0,#0x10
+00102c38: mov x29,sp
+00102c3c: add x0,x2,#0xe94
+00102c40: bl 0x00106be4
+00102c44: mov w0,#0xff
+00102c48: ldp x29,x30,[sp], #0x10
+00102c4c: ret
+
+RETURN INSTRUCTIONS:
+  00102c4c: ret
+
+REFERENCES TO 00102c2c
+REFERENCE COUNT: 0
+
+HANDLER ADDRESS: 0x001035D4
+
+UNDEFINED FUNCTION AT 001035d4
+LINEAR DISASSEMBLY FROM 001035d4
+  001035d4: stp x29,x30,[sp, #-0x30]!
+  001035d8: mov x29,sp
+  001035dc: stp x19,x20,[sp, #0x10]
+  001035e0: mov x19,x0
+  001035e4: adrp x20,0x10d000
+  001035e8: str x21,[sp, #0x20]
+  001035ec: add x21,x20,#0x9e0
+  001035f0: ldr w0,[x0, #0x4]
+  001035f4: ldr w1,[x19, #0xc]
+  001035f8: bl 0x00102750
+  001035fc: ldr x1,[x21, #0x8]
+  00103600: ldrb w2,[x19, #0x8]
+  00103604: ldr x0,[x20, #0x9e0]
+  00103608: strb w2,[x1, #0x68]
+  0010360c: add x0,x0,#0x30
+  00103610: bl 0x0010e188
+  00103614: ldr x0,[x21, #0x8]
+  00103618: ldrb w1,[x0, #0x3d]
+  0010361c: cmp w1,#0x1
+  00103620: b.eq 0x00103644
+  00103624: ldr x0,[x20, #0x9e0]
+  00103628: add x0,x0,#0x30
+  0010362c: bl 0x0010e180
+  00103630: mov w0,#0xff
+  00103634: ldp x19,x20,[sp, #0x10]
+  00103638: ldr x21,[sp, #0x20]
+  0010363c: ldp x29,x30,[sp], #0x30
+  00103640: ret
+  00103644: add x0,x0,#0x40
+  00103648: bl 0x0010e1f8
+  0010364c: ldr x1,[x21, #0x8]
+  00103650: ldr x0,[x20, #0x9e0]
+  00103654: strb wzr,[x1, #0x3d]
+  00103658: add x0,x0,#0x30
+  0010365c: bl 0x0010e180
+  00103660: mov x0,x19
+  00103664: bl 0x00102afc
+  00103668: ldp x19,x20,[sp, #0x10]
+  0010366c: ldr x21,[sp, #0x20]
+  00103670: ldp x29,x30,[sp], #0x30
+  00103674: ret
+  00103678: stp x29,x30,[sp, #-0xb0]!
+  0010367c: mov x2,x0
+  00103680: mov x4,#0xb
+  00103684: mov x29,sp
+  00103688: str x19,[sp, #0x10]
+  0010368c: mrs x19,sp_el0
+  00103690: mov w1,#0x18
+  00103694: ldr x3,[x2]
+  00103698: ldr x0,[x19, #0x448]
+  0010369c: str x0,[sp, #0xa8]
+  001036a0: mov x0,#0x0
+  001036a4: ldr w2,[x2, #0x58]
+  001036a8: add x0,sp,#0x20
+  001036ac: stp x4,x3,[sp, #0x20]
+  001036b0: str w2,[sp, #0x30]
+  001036b4: bl 0x00102db0
+  001036b8: ldr x0,[sp, #0xa8]
+  001036bc: ldr x1,[x19, #0x448]
+  001036c0: subs x0,x0,x1
+  001036c4: mov x1,#0x0
+  001036c8: b.ne 0x001036d8
+  001036cc: ldr x19,[sp, #0x10]
+  001036d0: ldp x29,x30,[sp], #0xb0
+  001036d4: ret
+  001036d8: bl 0x0010e0b0
+  001036dc: ldr w0,[x1, #0x54]
+  001036e0: cbz w0,0x001036e8
+  001036e4: ret
+  001036e8: stp x29,x30,[sp, #-0x10]!
+  001036ec: mov x0,x1
+  001036f0: mov x29,sp
+  001036f4: bl 0x00103678
+  001036f8: ldp x29,x30,[sp], #0x10
+  001036fc: ret
+  00103700: stp x29,x30,[sp, #-0x20]!
+  00103704: mov x29,sp
+  00103708: stp x19,x20,[sp, #0x10]
+  0010370c: adrp x19,0x10d000
+  00103710: add x20,x19,#0x9e0
+  00103714: ldr x0,[x19, #0x9e0]
+  00103718: add x0,x0,#0x30
+  0010371c: bl 0x0010e188
+  00103720: ldr x2,[x20, #0x8]
+  00103724: ldr x0,[x2, #0x18]
+  00103728: cbz x0,0x001037ac
+  0010372c: ldr x1,[x0]
+  00103730: mov w4,#0x5355
+  00103734: ldr x5,[x2, #0x10]
+  00103738: movk w4,#0x5342, LSL #16
+  0010373c: ldr x1,[x1]
+  00103740: mov w6,#0xd
+  00103744: adrp x3,0x103000
+  00103748: add x3,x3,#0x6dc
+  0010374c: ldr x1,[x1]
+  00103750: str w4,[x5]
+  00103754: ldrb w4,[x1, #0x2a]
+  00103758: str x5,[x1]
+  0010375c: and w4,w4,#0xfffffff1
+  00103760: str w6,[x1, #0x8]
+
+HANDLER ADDRESS: 0x001029E8
+
+UNDEFINED FUNCTION AT 001029e8
+LINEAR DISASSEMBLY FROM 001029e8
+  001029e8: mov w0,#0x13
+  001029ec: ret
+  001029f0: stp x29,x30,[sp, #-0x20]!
+  001029f4: mov x29,sp
+  001029f8: stp x19,x20,[sp, #0x10]
+  001029fc: adrp x19,0x10d000
+  00102a00: add x20,x19,#0x9e0
+  00102a04: ldr x0,[x19, #0x9e0]
+  00102a08: add x0,x0,#0x30
+  00102a0c: bl 0x0010e188
+  00102a10: ldr x1,[x20, #0x8]
+  00102a14: ldr x0,[x19, #0x9e0]
+  00102a18: strb wzr,[x1, #0x3c]
+  00102a1c: add x0,x0,#0x30
+  00102a20: bl 0x0010e180
+  00102a24: ldp x19,x20,[sp, #0x10]
+  00102a28: ldp x29,x30,[sp], #0x20
+  00102a2c: ret
+  00102a30: stp x29,x30,[sp, #-0x10]!
+  00102a34: mov x29,sp
+  00102a38: bl 0x001029f0
+  00102a3c: adrp x0,0x103000
+  00102a40: add x0,x0,#0xc
+  00102a44: bl 0x00106b88
+  00102a48: mov w0,#0xff
+  00102a4c: ldp x29,x30,[sp], #0x10
+  00102a50: ret
+  00102a54: stp x29,x30,[sp, #-0x10]!
+  00102a58: adrp x1,0x10d000
+  00102a5c: mov x29,sp
+  00102a60: ldr x1,[x1, #0x9e8]
+  00102a64: ldrb w0,[x0, #0x8]
+  00102a68: strb w0,[x1, #0x68]
+  00102a6c: bl 0x00102850
+  00102a70: bl 0x001029f0
+  00102a74: adrp x0,0x103000
+  00102a78: add x0,x0,#0xc
+  00102a7c: bl 0x00106b88
+  00102a80: mov w0,#0xc
+  00102a84: ldp x29,x30,[sp], #0x10
+  00102a88: ret
+  00102a8c: stp x29,x30,[sp, #-0x10]!
+  00102a90: adrp x1,0x10d000
+  00102a94: mov x29,sp
+  00102a98: ldr x1,[x1, #0x9e8]
+  00102a9c: ldrb w0,[x0, #0x8]
+  00102aa0: strb w0,[x1, #0x68]
+  00102aa4: bl 0x00102850
+  00102aa8: bl 0x001029f0
+  00102aac: adrp x0,0x103000
+  00102ab0: add x0,x0,#0xc
+  00102ab4: bl 0x00106b88
+  00102ab8: mov w0,#0x9
+  00102abc: ldp x29,x30,[sp], #0x10
+  00102ac0: ret
+  00102ac4: stp x29,x30,[sp, #-0x10]!
+  00102ac8: adrp x1,0x10d000
+  00102acc: mov x29,sp
+  00102ad0: ldr x1,[x1, #0x9e8]
+  00102ad4: ldrb w0,[x0, #0x8]
+  00102ad8: strb w0,[x1, #0x68]
+  00102adc: bl 0x00102850
+  00102ae0: bl 0x001029f0
+  00102ae4: adrp x0,0x103000
+  00102ae8: add x0,x0,#0xc
+  00102aec: bl 0x00106b88
+  00102af0: mov w0,#0x7
+  00102af4: ldp x29,x30,[sp], #0x10
+  00102af8: ret
+  00102afc: stp x29,x30,[sp, #-0x30]!
+  00102b00: mov x29,sp
+  00102b04: stp x19,x20,[sp, #0x10]
+  00102b08: adrp x19,0x10d000
+  00102b0c: ldr x0,[x19, #0x9e0]
+  00102b10: stp x21,x22,[sp, #0x20]
+  00102b14: add x22,x19,#0x9e0
+  00102b18: add x0,x0,#0x30
+  00102b1c: bl 0x0010e188
+  00102b20: ldr x0,[x22, #0x8]
+  00102b24: ldr x21,[x0, #0x20]
+  00102b28: cbz x21,0x00102bd8
+  00102b2c: ldr x3,[x21]
+  00102b30: mov x1,#0x1f
+  00102b34: ldr x2,[x0, #0x8]
+  00102b38: mov x0,x21
+  00102b3c: ldr x3,[x3]
+  00102b40: ldr x20,[x3]
+  00102b44: str xzr,[x2]
+  00102b48: str wzr,[x2, #0x8]
+  00102b4c: strb wzr,[x2, #0xc]
+  00102b50: str x2,[x20]
+  00102b54: bl 0x0010e130
+  00102b58: str w0,[x20, #0x8]
+  00102b5c: ldrb w2,[x20, #0x2a]
+  00102b60: adrp x1,0x103000
+  00102b64: ldr x3,[x22, #0x8]
+  00102b68: add x1,x1,#0x384
+  00102b6c: and w2,w2,#0xfffffff1
+  00102b70: str xzr,[x20, #0x10]
+  00102b74: strb w2,[x20, #0x2a]
+
+HANDLER ADDRESS: 0x0010593C
+
+UNDEFINED FUNCTION AT 0010593c
+LINEAR DISASSEMBLY FROM 0010593c
+  0010593c: stp x29,x30,[sp, #-0xb0]!
+  00105940: mov x29,sp
+  00105944: stp x19,x20,[sp, #0x10]
+  00105948: adrp x20,0x10d000
+  0010594c: add x20,x20,#0x9f8
+  00105950: stp x21,x22,[sp, #0x20]
+  00105954: mrs x21,sp_el0
+  00105958: mov x22,x0
+  0010595c: ldr x1,[x21, #0x448]
+  00105960: str x1,[sp, #0xa8]
+  00105964: mov x1,#0x0
+  00105968: mov w19,#0x0
+  0010596c: str wzr,[sp, #0x34]
+  00105970: stp xzr,xzr,[sp, #0x38]
+  00105974: stp xzr,xzr,[sp, #0x48]
+  00105978: stp xzr,xzr,[sp, #0x58]
+  0010597c: stp xzr,xzr,[sp, #0x68]
+  00105980: stp xzr,xzr,[sp, #0x78]
+  00105984: stp xzr,xzr,[sp, #0x88]
+  00105988: stp xzr,xzr,[sp, #0x98]
+  0010598c: nop
+  00105990: add x0,sp,#0x30
+  00105994: str w19,[sp, #0x30]
+  00105998: bl 0x0010503c
+  0010599c: ldr x1,[x20, #0x8]
+  001059a0: add w19,w19,#0x1
+  001059a4: ldr w1,[x1]
+  001059a8: cmp w1,w19
+  001059ac: b.cs 0x00105990
+  001059b0: ldr x1,[x22, #0x8]
+  001059b4: add x21,x21,#0x448
+  001059b8: blr x1
+  001059bc: ldr x0,[sp, #0xa8]
+  001059c0: ldr x1,[x21]
+  001059c4: subs x0,x0,x1
+  001059c8: mov x1,#0x0
+  001059cc: b.ne 0x001059e4
+  001059d0: mov w0,#0x0
+  001059d4: ldp x19,x20,[sp, #0x10]
+  001059d8: ldp x21,x22,[sp, #0x20]
+  001059dc: ldp x29,x30,[sp], #0xb0
+  001059e0: ret
+  001059e4: bl 0x0010e0b0
+  001059e8: stp x29,x30,[sp, #-0xc0]!
+  001059ec: mov x29,sp
+  001059f0: stp x23,x24,[sp, #0x30]
+  001059f4: adrp x23,0x10d000
+  001059f8: add x23,x23,#0x9f8
+  001059fc: stp x19,x20,[sp, #0x10]
+  00105a00: mov w20,#0x0
+  00105a04: stp x21,x22,[sp, #0x20]
+  00105a08: mrs x21,sp_el0
+  00105a0c: mov x22,x0
+  00105a10: ldr x2,[x21, #0x448]
+  00105a14: str x2,[sp, #0xb8]
+  00105a18: mov x2,#0x0
+  00105a1c: stp xzr,xzr,[sp, #0x40]
+  00105a20: stp xzr,xzr,[sp, #0x50]
+  00105a24: stp xzr,xzr,[sp, #0x60]
+  00105a28: stp xzr,xzr,[sp, #0x70]
+  00105a2c: stp xzr,xzr,[sp, #0x80]
+  00105a30: stp xzr,xzr,[sp, #0x90]
+  00105a34: stp xzr,xzr,[sp, #0xa0]
+  00105a38: str xzr,[sp, #0xb0]
+  00105a3c: ldr x1,[x23, #0x8]
+  00105a40: b 0x00105a74
+  00105a44: ldr x2,[x23, #0x8]
+  00105a48: mov w1,#0x0
+  00105a4c: add x2,x2,x24
+  00105a50: ldr x0,[x2, #0x8]
+  00105a54: add x0,x0,#0x68
+  00105a58: bl 0x00108ae8
+  00105a5c: ldr x1,[x23, #0x8]
+  00105a60: add w2,w20,#0x1
+  00105a64: and w20,w2,#0xff
+  00105a68: ldr w0,[x1]
+  00105a6c: cmp w0,w2, UXTB 
+  00105a70: b.cc 0x00105aac
+  00105a74: sbfiz x24,x20,#0x3,#0x20
+  00105a78: add x0,sp,#0x40
+  00105a7c: add x1,x1,x24
+  00105a80: ldr x1,[x1, #0x8]
+  00105a84: ldr x1,[x1, #0x28]
+  00105a88: ldr w1,[x1, #0x8]
+  00105a8c: cmp w1,#0x4
+  00105a90: cset w1,eq
+  00105a94: stp w20,w1,[sp, #0x40]
+  00105a98: bl 0x0010503c
+  00105a9c: mov w19,w0
+  00105aa0: cbz w0,0x00105a44
+  00105aa4: ldr x1,[x23, #0x8]
+  00105aa8: ldr w0,[x1]
+  00105aac: mov w2,#0x0
+  00105ab0: b 0x00105ac4
+  00105ab4: add w3,w2,#0x1
+  00105ab8: and w2,w3,#0xff
+  00105abc: cmp w0,w3, UXTB 
+  00105ac0: b.cc 0x00105b14
+  00105ac4: add x3,x1,w2, SXTW  #0x3
+  00105ac8: ldr x3,[x3, #0x8]
+
+HANDLER ADDRESS: 0x0010589C
+
+==================================================
+FUNCTION: FUN_0010589c
+ENTRY: 0010589c
+BODY: [[0010589c, 0010593b]]
+==================================================
+0010589c: stp x29,x30,[sp, #-0x20]!
+001058a0: mov x29,sp
+001058a4: stp x19,x20,[sp, #0x10]
+001058a8: adrp x20,0x10d000
+001058ac: add x20,x20,#0x9f8
+001058b0: ldrsw x1,[x0, #0x10]
+001058b4: mov x19,x0
+001058b8: mov w0,#0x0
+001058bc: ldr x4,[x20, #0x8]
+001058c0: add x1,x4,x1, LSL #0x3
+001058c4: ldr x1,[x1, #0x8]
+001058c8: ldr x1,[x1, #0x28]
+001058cc: ldr w1,[x1, #0x8]
+001058d0: cmp w1,#0x4
+001058d4: b.eq 0x001058e4
+001058d8: add x0,x19,#0x10
+001058dc: bl 0x0010503c
+001058e0: ldr x4,[x20, #0x8]
+001058e4: mov w1,#0x0
+001058e8: ldr w5,[x4]
+001058ec: b 0x001058f4
+001058f0: b.cc 0x00105934
+001058f4: add x3,x4,w1, SXTW  #0x3
+001058f8: add w2,w1,#0x1
+001058fc: and w1,w2,#0xff
+00105900: cmp w5,w2, UXTB 
+00105904: ldr x2,[x3, #0x8]
+00105908: ldr w2,[x2, #0x4c]
+0010590c: cbnz w2,0x001058f0
+00105910: mov w1,#0x1
+00105914: ldr x3,[x19, #0x8]
+00105918: cbz x3,0x00105924
+0010591c: ldr w2,[x19, #0x10]
+00105920: blr x3
+00105924: mov w0,#0xff
+00105928: ldp x19,x20,[sp, #0x10]
+0010592c: ldp x29,x30,[sp], #0x20
+00105930: ret
+00105934: mov w1,#0x0
+00105938: b 0x00105914
+
+RETURN INSTRUCTIONS:
+  00105930: ret
+
+REFERENCES TO 0010589c
+REFERENCE COUNT: 0
+
+HANDLER ADDRESS: 0x00104F48
+
+==================================================
+FUNCTION: FUN_00104f48
+ENTRY: 00104f48
+BODY: [[00104f48, 0010503b]]
+==================================================
+00104f48: stp x29,x30,[sp, #-0x20]!
+00104f4c: mov x29,sp
+00104f50: stp x19,x20,[sp, #0x10]
+00104f54: mov x19,x0
+00104f58: adrp x20,0x10d000
+00104f5c: add x20,x20,#0x9f8
+00104f60: ldr x0,[x0, #0x18]
+00104f64: ldr x1,[x20, #0x8]
+00104f68: ldrb w0,[x0, #0xd]
+00104f6c: ldr x2,[x1, #0x48]
+00104f70: add x0,x1,x0, LSL #0x3
+00104f74: ldr x0,[x0, #0x8]
+00104f78: str x0,[x2]
+00104f7c: ldr x0,[x1, #0x48]
+00104f80: ldr x2,[x19, #0x18]
+00104f84: str x2,[x0, #0x8]
+00104f88: ldr x0,[x1, #0x48]
+00104f8c: ldr x2,[x19, #0x20]
+00104f90: str x2,[x0, #0x10]
+00104f94: ldr x0,[x1, #0x48]
+00104f98: ldrb w2,[x19, #0x28]
+00104f9c: str w2,[x0, #0x18]
+00104fa0: ldr x0,[x1, #0x48]
+00104fa4: ldr w2,[x19, #0x2c]
+00104fa8: str w2,[x0, #0x1c]
+00104fac: ldr x0,[x1, #0x48]
+00104fb0: ldr w2,[x19, #0x10]
+00104fb4: str w2,[x0, #0x20]
+00104fb8: ldr x0,[x1, #0x48]
+00104fbc: ldr x2,[x0]
+00104fc0: ldr x2,[x2, #0x8]
+00104fc4: str x2,[x0, #0x28]
+00104fc8: ldr x0,[x1, #0x48]
+00104fcc: strb wzr,[x0, #0x30]
+00104fd0: ldr x0,[x1, #0x48]
+00104fd4: str wzr,[x0, #0x34]
+00104fd8: ldr x0,[x1, #0x48]
+00104fdc: str xzr,[x0, #0x38]
+00104fe0: ldr x0,[x1, #0x48]
+00104fe4: str xzr,[x0, #0x40]
+00104fe8: ldr x0,[x1, #0x48]
+00104fec: bl 0x00109f54
+00104ff0: ldr x1,[x20, #0x8]
+00104ff4: ldr x5,[x19, #0x8]
+00104ff8: ldr x4,[x1, #0x48]
+00104ffc: ldr w6,[x4, #0x20]
+00105000: ldrb w2,[x4, #0x30]
+00105004: ldr x3,[x4, #0x28]
+00105008: ldr w1,[x4, #0x34]
+0010500c: sub w1,w6,w1
+00105010: blr x5
+00105014: ldr x0,[x20, #0x8]
+00105018: ldr x0,[x0, #0x48]
+0010501c: ldr x1,[x0, #0x38]
+00105020: cbz x1,0x0010502c
+00105024: ldr x0,[x0, #0x40]
+00105028: blr x1
+0010502c: mov w0,#0xff
+00105030: ldp x19,x20,[sp, #0x10]
+00105034: ldp x29,x30,[sp], #0x20
+00105038: ret
+
+RETURN INSTRUCTIONS:
+  00105038: ret
+
+REFERENCES TO 00104f48
+REFERENCE COUNT: 0
+
+HANDLER ADDRESS: 0x00104ED8
+
+==================================================
+FUNCTION: FUN_00104ed8
+ENTRY: 00104ed8
+BODY: [[00104ed8, 00104f47]]
+==================================================
+00104ed8: stp x29,x30,[sp, #-0x20]!
+00104edc: mov x29,sp
+00104ee0: stp x19,x20,[sp, #0x10]
+00104ee4: adrp x19,0x10d000
+00104ee8: add x19,x19,#0x9f8
+00104eec: mov x20,x0
+00104ef0: ldr x0,[x19, #0x8]
+00104ef4: ldr x0,[x0, #0x48]
+00104ef8: bl 0x001071c0
+00104efc: ldr x1,[x19, #0x8]
+00104f00: ldr x5,[x20, #0x8]
+00104f04: ldr x4,[x1, #0x48]
+00104f08: ldr w6,[x4, #0x20]
+00104f0c: ldrb w2,[x4, #0x30]
+00104f10: ldr x3,[x4, #0x28]
+00104f14: ldr w1,[x4, #0x34]
+00104f18: sub w1,w6,w1
+00104f1c: blr x5
+00104f20: ldr x0,[x19, #0x8]
+00104f24: ldr x0,[x0, #0x48]
+00104f28: ldr x1,[x0, #0x38]
+00104f2c: cbz x1,0x00104f38
+00104f30: ldr x0,[x0, #0x40]
+00104f34: blr x1
+00104f38: mov w0,#0xff
+00104f3c: ldp x19,x20,[sp, #0x10]
+00104f40: ldp x29,x30,[sp], #0x20
+00104f44: ret
+
+RETURN INSTRUCTIONS:
+  00104f44: ret
+
+REFERENCES TO 00104ed8
+REFERENCE COUNT: 0
+
+##################################################
+STORAGE_EXECFUNC CALLERS
+##################################################
+
+REFERENCES TO 00102688
+  FROM Entry Point TYPE=EXTERNAL SOURCE=DEFAULT
+  FROM 00105bcc TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00105b70 @ 00105b70
+  FROM 0010320c TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_001031b0 @ 001031b0
+REFERENCE COUNT: 3
+
+CALLER ENTRY: 0x001031B0
+
+==================================================
+FUNCTION: FUN_001031b0
+ENTRY: 001031b0
+BODY: [[001031b0, 0010325b]]
+==================================================
+001031b0: stp x29,x30,[sp, #-0xc0]!
+001031b4: adrp x1,0x10d000
+001031b8: mov x29,sp
+001031bc: stp x19,x20,[sp, #0x10]
+001031c0: add x19,x1,#0x9e0
+001031c4: mov w20,#0x0
+001031c8: stp x21,x22,[sp, #0x20]
+001031cc: mrs x22,sp_el0
+001031d0: adrp x21,0x10d000
+001031d4: add x21,x21,#0x590
+001031d8: ldr x3,[x22, #0x448]
+001031dc: str x3,[sp, #0xb8]
+001031e0: mov x3,#0x0
+001031e4: str x0,[x1, #0x9e0]
+001031e8: ldr x0,[x19, #0x10]
+001031ec: add x1,sp,#0x30
+001031f0: bl 0x00100208
+001031f4: cmp w0,#0x0
+001031f8: cbz w0,0x001031e8
+001031fc: b.lt 0x00103254
+00103200: mov w1,w20
+00103204: mov x2,x21
+00103208: add x0,sp,#0x30
+0010320c: bl 0x00102688
+00103210: ldr x1,[x19]
+00103214: mov w20,w0
+00103218: ldr w0,[x1, #0x70]
+0010321c: cbz w0,0x001031e8
+00103220: bl 0x001026ec
+00103224: add x22,x22,#0x448
+00103228: ldr x0,[sp, #0xb8]
+0010322c: ldr x1,[x22]
+00103230: subs x0,x0,x1
+00103234: mov x1,#0x0
+00103238: b.ne 0x00103250
+0010323c: mov w0,#0x0
+00103240: ldp x19,x20,[sp, #0x10]
+00103244: ldp x21,x22,[sp, #0x20]
+00103248: ldp x29,x30,[sp], #0xc0
+0010324c: ret
+00103250: bl 0x0010e0b0
+00103254: bl 0x0010b634
+00103258: b 0x00103224
+
+RETURN INSTRUCTIONS:
+  0010324c: ret
+
+REFERENCES TO 001031b0
+  FROM 00104d20 TYPE=PARAM SOURCE=ANALYSIS
+    CONTAINING FUNCTION: storage_maincnt_allocThread @ 00104c6c
+REFERENCE COUNT: 1
+
+CALLER ENTRY: 0x00105B70
+
+==================================================
+FUNCTION: FUN_00105b70
+ENTRY: 00105b70
+BODY: [[00105b70, 00105c23]]
+==================================================
+00105b70: stp x29,x30,[sp, #-0xc0]!
+00105b74: adrp x1,0x10d000
+00105b78: mov x29,sp
+00105b7c: stp x19,x20,[sp, #0x10]
+00105b80: add x19,x1,#0x9f8
+00105b84: mov w20,#0x0
+00105b88: stp x21,x22,[sp, #0x20]
+00105b8c: mrs x22,sp_el0
+00105b90: adrp x21,0x10d000
+00105b94: add x21,x21,#0x648
+00105b98: ldr x3,[x22, #0x448]
+00105b9c: str x3,[sp, #0xb8]
+00105ba0: mov x3,#0x0
+00105ba4: str x0,[x1, #0x9f8]
+00105ba8: ldr x0,[x19, #0x10]
+00105bac: add x1,sp,#0x30
+00105bb0: bl 0x00100208
+00105bb4: cmp w0,#0x0
+00105bb8: cbz w0,0x00105ba8
+00105bbc: b.lt 0x00105c1c
+00105bc0: mov w1,w20
+00105bc4: mov x2,x21
+00105bc8: add x0,sp,#0x30
+00105bcc: bl 0x00102688
+00105bd0: ldr x1,[x19]
+00105bd4: mov w20,w0
+00105bd8: ldr w0,[x1, #0x70]
+00105bdc: cbz w0,0x00105ba8
+00105be0: ldr x1,[sp, #0x38]
+00105be4: mov w0,#0x0
+00105be8: blr x1
+00105bec: add x22,x22,#0x448
+00105bf0: ldr x0,[sp, #0xb8]
+00105bf4: ldr x1,[x22]
+00105bf8: subs x0,x0,x1
+00105bfc: mov x1,#0x0
+00105c00: b.ne 0x00105c18
+00105c04: mov w0,#0x0
+00105c08: ldp x19,x20,[sp, #0x10]
+00105c0c: ldp x21,x22,[sp, #0x20]
+00105c10: ldp x29,x30,[sp], #0xc0
+00105c14: ret
+00105c18: bl 0x0010e0b0
+00105c1c: bl 0x0010b668
+00105c20: b 0x00105bec
+
+RETURN INSTRUCTIONS:
+  00105c14: ret
+
+REFERENCES TO 00105b70
+  FROM 00106ff0 TYPE=PARAM SOURCE=ANALYSIS
+    CONTAINING FUNCTION: storage_drvcnt_allocThread @ 00106f24
+REFERENCE COUNT: 1
+
+##################################################
+SPECIAL HANDLER ADDRESSES
+##################################################
+
+TARGET 0x00102998
+
+UNDEFINED FUNCTION AT 00102998
+LINEAR DISASSEMBLY FROM 00102998
+  00102998: mov w0,#0x2
+  0010299c: ret
+  001029a0: adrp x1,0x10d000
+  001029a4: mov w2,#0x1
+  001029a8: mov w0,#0x0
+  001029ac: ldr x1,[x1, #0x9e0]
+  001029b0: str w2,[x1, #0x70]
+  001029b4: ret
+  001029b8: mov w0,#0xa
+  001029bc: ret
+  001029c0: mov w0,#0xb
+  001029c4: ret
+  001029c8: mov w0,#0xc
+  001029cc: ret
+  001029d0: mov w0,#0x5
+  001029d4: ret
+  001029d8: mov w0,#0x8
+  001029dc: ret
+  001029e0: mov w0,#0x9
+  001029e4: ret
+  001029e8: mov w0,#0x13
+  001029ec: ret
+  001029f0: stp x29,x30,[sp, #-0x20]!
+  001029f4: mov x29,sp
+  001029f8: stp x19,x20,[sp, #0x10]
+  001029fc: adrp x19,0x10d000
+  00102a00: add x20,x19,#0x9e0
+  00102a04: ldr x0,[x19, #0x9e0]
+  00102a08: add x0,x0,#0x30
+  00102a0c: bl 0x0010e188
+  00102a10: ldr x1,[x20, #0x8]
+  00102a14: ldr x0,[x19, #0x9e0]
+  00102a18: strb wzr,[x1, #0x3c]
+  00102a1c: add x0,x0,#0x30
+  00102a20: bl 0x0010e180
+  00102a24: ldp x19,x20,[sp, #0x10]
+  00102a28: ldp x29,x30,[sp], #0x20
+  00102a2c: ret
+  00102a30: stp x29,x30,[sp, #-0x10]!
+  00102a34: mov x29,sp
+  00102a38: bl 0x001029f0
+  00102a3c: adrp x0,0x103000
+  00102a40: add x0,x0,#0xc
+  00102a44: bl 0x00106b88
+  00102a48: mov w0,#0xff
+  00102a4c: ldp x29,x30,[sp], #0x10
+  00102a50: ret
+  00102a54: stp x29,x30,[sp, #-0x10]!
+  00102a58: adrp x1,0x10d000
+  00102a5c: mov x29,sp
+  00102a60: ldr x1,[x1, #0x9e8]
+  00102a64: ldrb w0,[x0, #0x8]
+  00102a68: strb w0,[x1, #0x68]
+  00102a6c: bl 0x00102850
+  00102a70: bl 0x001029f0
+  00102a74: adrp x0,0x103000
+  00102a78: add x0,x0,#0xc
+  00102a7c: bl 0x00106b88
+  00102a80: mov w0,#0xc
+  00102a84: ldp x29,x30,[sp], #0x10
+  00102a88: ret
+  00102a8c: stp x29,x30,[sp, #-0x10]!
+  00102a90: adrp x1,0x10d000
+  00102a94: mov x29,sp
+  00102a98: ldr x1,[x1, #0x9e8]
+  00102a9c: ldrb w0,[x0, #0x8]
+  00102aa0: strb w0,[x1, #0x68]
+  00102aa4: bl 0x00102850
+  00102aa8: bl 0x001029f0
+  00102aac: adrp x0,0x103000
+  00102ab0: add x0,x0,#0xc
+  00102ab4: bl 0x00106b88
+  00102ab8: mov w0,#0x9
+  00102abc: ldp x29,x30,[sp], #0x10
+  00102ac0: ret
+  00102ac4: stp x29,x30,[sp, #-0x10]!
+  00102ac8: adrp x1,0x10d000
+  00102acc: mov x29,sp
+  00102ad0: ldr x1,[x1, #0x9e8]
+  00102ad4: ldrb w0,[x0, #0x8]
+  00102ad8: strb w0,[x1, #0x68]
+  00102adc: bl 0x00102850
+  00102ae0: bl 0x001029f0
+  00102ae4: adrp x0,0x103000
+  00102ae8: add x0,x0,#0xc
+  00102aec: bl 0x00106b88
+  00102af0: mov w0,#0x7
+  00102af4: ldp x29,x30,[sp], #0x10
+  00102af8: ret
+  00102afc: stp x29,x30,[sp, #-0x30]!
+  00102b00: mov x29,sp
+  00102b04: stp x19,x20,[sp, #0x10]
+  00102b08: adrp x19,0x10d000
+  00102b0c: ldr x0,[x19, #0x9e0]
+  00102b10: stp x21,x22,[sp, #0x20]
+  00102b14: add x22,x19,#0x9e0
+  00102b18: add x0,x0,#0x30
+  00102b1c: bl 0x0010e188
+  00102b20: ldr x0,[x22, #0x8]
+  00102b24: ldr x21,[x0, #0x20]
+
+TARGET 0x001029E8
+
+UNDEFINED FUNCTION AT 001029e8
+LINEAR DISASSEMBLY FROM 001029e8
+  001029e8: mov w0,#0x13
+  001029ec: ret
+  001029f0: stp x29,x30,[sp, #-0x20]!
+  001029f4: mov x29,sp
+  001029f8: stp x19,x20,[sp, #0x10]
+  001029fc: adrp x19,0x10d000
+  00102a00: add x20,x19,#0x9e0
+  00102a04: ldr x0,[x19, #0x9e0]
+  00102a08: add x0,x0,#0x30
+  00102a0c: bl 0x0010e188
+  00102a10: ldr x1,[x20, #0x8]
+  00102a14: ldr x0,[x19, #0x9e0]
+  00102a18: strb wzr,[x1, #0x3c]
+  00102a1c: add x0,x0,#0x30
+  00102a20: bl 0x0010e180
+  00102a24: ldp x19,x20,[sp, #0x10]
+  00102a28: ldp x29,x30,[sp], #0x20
+  00102a2c: ret
+  00102a30: stp x29,x30,[sp, #-0x10]!
+  00102a34: mov x29,sp
+  00102a38: bl 0x001029f0
+  00102a3c: adrp x0,0x103000
+  00102a40: add x0,x0,#0xc
+  00102a44: bl 0x00106b88
+  00102a48: mov w0,#0xff
+  00102a4c: ldp x29,x30,[sp], #0x10
+  00102a50: ret
+  00102a54: stp x29,x30,[sp, #-0x10]!
+  00102a58: adrp x1,0x10d000
+  00102a5c: mov x29,sp
+  00102a60: ldr x1,[x1, #0x9e8]
+  00102a64: ldrb w0,[x0, #0x8]
+  00102a68: strb w0,[x1, #0x68]
+  00102a6c: bl 0x00102850
+  00102a70: bl 0x001029f0
+  00102a74: adrp x0,0x103000
+  00102a78: add x0,x0,#0xc
+  00102a7c: bl 0x00106b88
+  00102a80: mov w0,#0xc
+  00102a84: ldp x29,x30,[sp], #0x10
+  00102a88: ret
+  00102a8c: stp x29,x30,[sp, #-0x10]!
+  00102a90: adrp x1,0x10d000
+  00102a94: mov x29,sp
+  00102a98: ldr x1,[x1, #0x9e8]
+  00102a9c: ldrb w0,[x0, #0x8]
+  00102aa0: strb w0,[x1, #0x68]
+  00102aa4: bl 0x00102850
+  00102aa8: bl 0x001029f0
+  00102aac: adrp x0,0x103000
+  00102ab0: add x0,x0,#0xc
+  00102ab4: bl 0x00106b88
+  00102ab8: mov w0,#0x9
+  00102abc: ldp x29,x30,[sp], #0x10
+  00102ac0: ret
+  00102ac4: stp x29,x30,[sp, #-0x10]!
+  00102ac8: adrp x1,0x10d000
+  00102acc: mov x29,sp
+  00102ad0: ldr x1,[x1, #0x9e8]
+  00102ad4: ldrb w0,[x0, #0x8]
+  00102ad8: strb w0,[x1, #0x68]
+  00102adc: bl 0x00102850
+  00102ae0: bl 0x001029f0
+  00102ae4: adrp x0,0x103000
+  00102ae8: add x0,x0,#0xc
+  00102aec: bl 0x00106b88
+  00102af0: mov w0,#0x7
+  00102af4: ldp x29,x30,[sp], #0x10
+  00102af8: ret
+  00102afc: stp x29,x30,[sp, #-0x30]!
+  00102b00: mov x29,sp
+  00102b04: stp x19,x20,[sp, #0x10]
+  00102b08: adrp x19,0x10d000
+  00102b0c: ldr x0,[x19, #0x9e0]
+  00102b10: stp x21,x22,[sp, #0x20]
+  00102b14: add x22,x19,#0x9e0
+  00102b18: add x0,x0,#0x30
+  00102b1c: bl 0x0010e188
+  00102b20: ldr x0,[x22, #0x8]
+  00102b24: ldr x21,[x0, #0x20]
+  00102b28: cbz x21,0x00102bd8
+  00102b2c: ldr x3,[x21]
+  00102b30: mov x1,#0x1f
+  00102b34: ldr x2,[x0, #0x8]
+  00102b38: mov x0,x21
+  00102b3c: ldr x3,[x3]
+  00102b40: ldr x20,[x3]
+  00102b44: str xzr,[x2]
+  00102b48: str wzr,[x2, #0x8]
+  00102b4c: strb wzr,[x2, #0xc]
+  00102b50: str x2,[x20]
+  00102b54: bl 0x0010e130
+  00102b58: str w0,[x20, #0x8]
+  00102b5c: ldrb w2,[x20, #0x2a]
+  00102b60: adrp x1,0x103000
+  00102b64: ldr x3,[x22, #0x8]
+  00102b68: add x1,x1,#0x384
+  00102b6c: and w2,w2,#0xfffffff1
+  00102b70: str xzr,[x20, #0x10]
+  00102b74: strb w2,[x20, #0x2a]
+
+TARGET 0x001029F0
+
+==================================================
+FUNCTION: FUN_001029f0
+ENTRY: 001029f0
+BODY: [[001029f0, 00102a2f]]
+==================================================
+001029f0: stp x29,x30,[sp, #-0x20]!
+001029f4: mov x29,sp
+001029f8: stp x19,x20,[sp, #0x10]
+001029fc: adrp x19,0x10d000
+00102a00: add x20,x19,#0x9e0
+00102a04: ldr x0,[x19, #0x9e0]
+00102a08: add x0,x0,#0x30
+00102a0c: bl 0x0010e188
+00102a10: ldr x1,[x20, #0x8]
+00102a14: ldr x0,[x19, #0x9e0]
+00102a18: strb wzr,[x1, #0x3c]
+00102a1c: add x0,x0,#0x30
+00102a20: bl 0x0010e180
+00102a24: ldp x19,x20,[sp, #0x10]
+00102a28: ldp x29,x30,[sp], #0x20
+00102a2c: ret
+
+RETURN INSTRUCTIONS:
+  00102a2c: ret
+
+REFERENCES TO 001029f0
+  FROM 00102a38 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00102a30 @ 00102a30
+  FROM 00102a70 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00102a54 @ 00102a54
+  FROM 00102aa8 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00102a8c @ 00102a8c
+  FROM 00102ae0 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00102ac4 @ 00102ac4
+  FROM 00102be4 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00102afc @ 00102afc
+  FROM 00102c5c TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00102c50 @ 00102c50
+  FROM 00102c84 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00102c78 @ 00102c78
+  FROM 00102ca8 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00102ca0 @ 00102ca0
+  FROM 001034c8 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_001033b4 @ 001033b4
+  FROM 001037bc TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00103700 @ 00103700
+  FROM 001032d4 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_0010325c @ 0010325c
+  FROM 001039fc TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_001039f4 @ 001039f4
+  FROM 00103a20 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00103a18 @ 00103a18
+  FROM 00103a44 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00103a3c @ 00103a3c
+  FROM 00103a68 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00103a60 @ 00103a60
+  FROM 00103af0 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00103a84 @ 00103a84
+  FROM 00103de4 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00103b5c @ 00103b5c
+  FROM 00104248 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_00104044 @ 00104044
+  FROM 001045b0 TYPE=UNCONDITIONAL_CALL SOURCE=DEFAULT
+    CONTAINING FUNCTION: FUN_0010434c @ 0010434c
+REFERENCE COUNT: 19
+
+TARGET 0x00102C08
+ALREADY DUMPED: FUN_00102c08 @ 00102c08
+
+TARGET 0x00102C0C
+
+==================================================
+FUNCTION: FUN_00102c0c
+ENTRY: 00102c0c
+BODY: [[00102c0c, 00102c2b]]
+==================================================
+00102c0c: stp x29,x30,[sp, #-0x10]!
+00102c10: mov x29,sp
+00102c14: ldr w0,[x0, #0x4]
+00102c18: ldr w1,[x1, #0xc]
+00102c1c: bl 0x00102750
+00102c20: mov w0,#0xff
+00102c24: ldp x29,x30,[sp], #0x10
+00102c28: ret
+
+RETURN INSTRUCTIONS:
+  00102c28: ret
+
+REFERENCES TO 00102c0c
+REFERENCE COUNT: 0
+
+TARGET 0x001035D4
+
+UNDEFINED FUNCTION AT 001035d4
+LINEAR DISASSEMBLY FROM 001035d4
+  001035d4: stp x29,x30,[sp, #-0x30]!
+  001035d8: mov x29,sp
+  001035dc: stp x19,x20,[sp, #0x10]
+  001035e0: mov x19,x0
+  001035e4: adrp x20,0x10d000
+  001035e8: str x21,[sp, #0x20]
+  001035ec: add x21,x20,#0x9e0
+  001035f0: ldr w0,[x0, #0x4]
+  001035f4: ldr w1,[x19, #0xc]
+  001035f8: bl 0x00102750
+  001035fc: ldr x1,[x21, #0x8]
+  00103600: ldrb w2,[x19, #0x8]
+  00103604: ldr x0,[x20, #0x9e0]
+  00103608: strb w2,[x1, #0x68]
+  0010360c: add x0,x0,#0x30
+  00103610: bl 0x0010e188
+  00103614: ldr x0,[x21, #0x8]
+  00103618: ldrb w1,[x0, #0x3d]
+  0010361c: cmp w1,#0x1
+  00103620: b.eq 0x00103644
+  00103624: ldr x0,[x20, #0x9e0]
+  00103628: add x0,x0,#0x30
+  0010362c: bl 0x0010e180
+  00103630: mov w0,#0xff
+  00103634: ldp x19,x20,[sp, #0x10]
+  00103638: ldr x21,[sp, #0x20]
+  0010363c: ldp x29,x30,[sp], #0x30
+  00103640: ret
+  00103644: add x0,x0,#0x40
+  00103648: bl 0x0010e1f8
+  0010364c: ldr x1,[x21, #0x8]
+  00103650: ldr x0,[x20, #0x9e0]
+  00103654: strb wzr,[x1, #0x3d]
+  00103658: add x0,x0,#0x30
+  0010365c: bl 0x0010e180
+  00103660: mov x0,x19
+  00103664: bl 0x00102afc
+  00103668: ldp x19,x20,[sp, #0x10]
+  0010366c: ldr x21,[sp, #0x20]
+  00103670: ldp x29,x30,[sp], #0x30
+  00103674: ret
+  00103678: stp x29,x30,[sp, #-0xb0]!
+  0010367c: mov x2,x0
+  00103680: mov x4,#0xb
+  00103684: mov x29,sp
+  00103688: str x19,[sp, #0x10]
+  0010368c: mrs x19,sp_el0
+  00103690: mov w1,#0x18
+  00103694: ldr x3,[x2]
+  00103698: ldr x0,[x19, #0x448]
+  0010369c: str x0,[sp, #0xa8]
+  001036a0: mov x0,#0x0
+  001036a4: ldr w2,[x2, #0x58]
+  001036a8: add x0,sp,#0x20
+  001036ac: stp x4,x3,[sp, #0x20]
+  001036b0: str w2,[sp, #0x30]
+  001036b4: bl 0x00102db0
+  001036b8: ldr x0,[sp, #0xa8]
+  001036bc: ldr x1,[x19, #0x448]
+  001036c0: subs x0,x0,x1
+  001036c4: mov x1,#0x0
+  001036c8: b.ne 0x001036d8
+  001036cc: ldr x19,[sp, #0x10]
+  001036d0: ldp x29,x30,[sp], #0xb0
+  001036d4: ret
+  001036d8: bl 0x0010e0b0
+  001036dc: ldr w0,[x1, #0x54]
+  001036e0: cbz w0,0x001036e8
+  001036e4: ret
+  001036e8: stp x29,x30,[sp, #-0x10]!
+  001036ec: mov x0,x1
+  001036f0: mov x29,sp
+  001036f4: bl 0x00103678
+  001036f8: ldp x29,x30,[sp], #0x10
+  001036fc: ret
+  00103700: stp x29,x30,[sp, #-0x20]!
+  00103704: mov x29,sp
+  00103708: stp x19,x20,[sp, #0x10]
+  0010370c: adrp x19,0x10d000
+  00103710: add x20,x19,#0x9e0
+  00103714: ldr x0,[x19, #0x9e0]
+  00103718: add x0,x0,#0x30
+  0010371c: bl 0x0010e188
+  00103720: ldr x2,[x20, #0x8]
+  00103724: ldr x0,[x2, #0x18]
+  00103728: cbz x0,0x001037ac
+  0010372c: ldr x1,[x0]
+  00103730: mov w4,#0x5355
+  00103734: ldr x5,[x2, #0x10]
+  00103738: movk w4,#0x5342, LSL #16
+  0010373c: ldr x1,[x1]
+  00103740: mov w6,#0xd
+  00103744: adrp x3,0x103000
+  00103748: add x3,x3,#0x6dc
+  0010374c: ldr x1,[x1]
+  00103750: str w4,[x5]
+  00103754: ldrb w4,[x1, #0x2a]
+  00103758: str x5,[x1]
+  0010375c: and w4,w4,#0xfffffff1
+  00103760: str w6,[x1, #0x8]
+
+TARGET 0x0010593C
+
+UNDEFINED FUNCTION AT 0010593c
+LINEAR DISASSEMBLY FROM 0010593c
+  0010593c: stp x29,x30,[sp, #-0xb0]!
+  00105940: mov x29,sp
+  00105944: stp x19,x20,[sp, #0x10]
+  00105948: adrp x20,0x10d000
+  0010594c: add x20,x20,#0x9f8
+  00105950: stp x21,x22,[sp, #0x20]
+  00105954: mrs x21,sp_el0
+  00105958: mov x22,x0
+  0010595c: ldr x1,[x21, #0x448]
+  00105960: str x1,[sp, #0xa8]
+  00105964: mov x1,#0x0
+  00105968: mov w19,#0x0
+  0010596c: str wzr,[sp, #0x34]
+  00105970: stp xzr,xzr,[sp, #0x38]
+  00105974: stp xzr,xzr,[sp, #0x48]
+  00105978: stp xzr,xzr,[sp, #0x58]
+  0010597c: stp xzr,xzr,[sp, #0x68]
+  00105980: stp xzr,xzr,[sp, #0x78]
+  00105984: stp xzr,xzr,[sp, #0x88]
+  00105988: stp xzr,xzr,[sp, #0x98]
+  0010598c: nop
+  00105990: add x0,sp,#0x30
+  00105994: str w19,[sp, #0x30]
+  00105998: bl 0x0010503c
+  0010599c: ldr x1,[x20, #0x8]
+  001059a0: add w19,w19,#0x1
+  001059a4: ldr w1,[x1]
+  001059a8: cmp w1,w19
+  001059ac: b.cs 0x00105990
+  001059b0: ldr x1,[x22, #0x8]
+  001059b4: add x21,x21,#0x448
+  001059b8: blr x1
+  001059bc: ldr x0,[sp, #0xa8]
+  001059c0: ldr x1,[x21]
+  001059c4: subs x0,x0,x1
+  001059c8: mov x1,#0x0
+  001059cc: b.ne 0x001059e4
+  001059d0: mov w0,#0x0
+  001059d4: ldp x19,x20,[sp, #0x10]
+  001059d8: ldp x21,x22,[sp, #0x20]
+  001059dc: ldp x29,x30,[sp], #0xb0
+  001059e0: ret
+  001059e4: bl 0x0010e0b0
+  001059e8: stp x29,x30,[sp, #-0xc0]!
+  001059ec: mov x29,sp
+  001059f0: stp x23,x24,[sp, #0x30]
+  001059f4: adrp x23,0x10d000
+  001059f8: add x23,x23,#0x9f8
+  001059fc: stp x19,x20,[sp, #0x10]
+  00105a00: mov w20,#0x0
+  00105a04: stp x21,x22,[sp, #0x20]
+  00105a08: mrs x21,sp_el0
+  00105a0c: mov x22,x0
+  00105a10: ldr x2,[x21, #0x448]
+  00105a14: str x2,[sp, #0xb8]
+  00105a18: mov x2,#0x0
+  00105a1c: stp xzr,xzr,[sp, #0x40]
+  00105a20: stp xzr,xzr,[sp, #0x50]
+  00105a24: stp xzr,xzr,[sp, #0x60]
+  00105a28: stp xzr,xzr,[sp, #0x70]
+  00105a2c: stp xzr,xzr,[sp, #0x80]
+  00105a30: stp xzr,xzr,[sp, #0x90]
+  00105a34: stp xzr,xzr,[sp, #0xa0]
+  00105a38: str xzr,[sp, #0xb0]
+  00105a3c: ldr x1,[x23, #0x8]
+  00105a40: b 0x00105a74
+  00105a44: ldr x2,[x23, #0x8]
+  00105a48: mov w1,#0x0
+  00105a4c: add x2,x2,x24
+  00105a50: ldr x0,[x2, #0x8]
+  00105a54: add x0,x0,#0x68
+  00105a58: bl 0x00108ae8
+  00105a5c: ldr x1,[x23, #0x8]
+  00105a60: add w2,w20,#0x1
+  00105a64: and w20,w2,#0xff
+  00105a68: ldr w0,[x1]
+  00105a6c: cmp w0,w2, UXTB 
+  00105a70: b.cc 0x00105aac
+  00105a74: sbfiz x24,x20,#0x3,#0x20
+  00105a78: add x0,sp,#0x40
+  00105a7c: add x1,x1,x24
+  00105a80: ldr x1,[x1, #0x8]
+  00105a84: ldr x1,[x1, #0x28]
+  00105a88: ldr w1,[x1, #0x8]
+  00105a8c: cmp w1,#0x4
+  00105a90: cset w1,eq
+  00105a94: stp w20,w1,[sp, #0x40]
+  00105a98: bl 0x0010503c
+  00105a9c: mov w19,w0
+  00105aa0: cbz w0,0x00105a44
+  00105aa4: ldr x1,[x23, #0x8]
+  00105aa8: ldr w0,[x1]
+  00105aac: mov w2,#0x0
+  00105ab0: b 0x00105ac4
+  00105ab4: add w3,w2,#0x1
+  00105ab8: and w2,w3,#0xff
+  00105abc: cmp w0,w3, UXTB 
+  00105ac0: b.cc 0x00105b14
+  00105ac4: add x3,x1,w2, SXTW  #0x3
+  00105ac8: ldr x3,[x3, #0x8]
+
+##################################################
+POTENTIAL IMMEDIATE RETURN PATTERNS
+##################################################
+
+FUNCTION: bdio_init @ 001005bc
+  POSSIBLE RETURN VALUE SET:
+  001005d4: mov w0,#0x0
+  RETURN:
+  001005e0: ret
+
+FUNCTION: bdio_write @ 00100678
+  POSSIBLE RETURN VALUE SET:
+  001006d0: mov w0,#0x800
+  RETURN:
+  001006ec: ret
+
+FUNCTION: bdio_read @ 00100794
+  POSSIBLE RETURN VALUE SET:
+  001007ec: mov w0,#0x0
+  RETURN:
+  00100808: ret
+
+FUNCTION: FUN_001009ec @ 001009ec
+  POSSIBLE RETURN VALUE SET:
+  00100a4c: mov w0,#0x0
+  RETURN:
+  00100a5c: ret
+
+FUNCTION: FUN_001009ec @ 001009ec
+  POSSIBLE RETURN VALUE SET:
+  00100a78: mov w0,#0x0
+  RETURN:
+  00100a88: ret
+
+FUNCTION: FUN_00100b28 @ 00100b28
+  POSSIBLE RETURN VALUE SET:
+  00100b68: mov w0,#0x0
+  RETURN:
+  00100b74: ret
+
+FUNCTION: FUN_00100d7c @ 00100d7c
+  POSSIBLE RETURN VALUE SET:
+  00100dac: mov w0,#0x0
+  RETURN:
+  00100dbc: ret
+
+FUNCTION: FUN_00100f6c @ 00100f6c
+  POSSIBLE RETURN VALUE SET:
+  00101014: mov w0,#0x0
+  RETURN:
+  00101020: ret
+
+FUNCTION: FUN_00100f6c @ 00100f6c
+  POSSIBLE RETURN VALUE SET:
+  00101028: mov w0,#0x2
+  RETURN:
+  0010103c: ret
+
+FUNCTION: FUN_00100f6c @ 00100f6c
+  POSSIBLE RETURN VALUE SET:
+  001010f4: mov w0,#0x1
+  RETURN:
+  00101104: ret
+
+FUNCTION: storage_storageIn @ 00102850
+  POSSIBLE RETURN VALUE SET:
+  001028bc: mov w0,#0x0
+  RETURN:
+  001028d0: ret
+
+FUNCTION: storage_storageOut @ 001028e8
+  POSSIBLE RETURN VALUE SET:
+  00102944: mov w0,#0x0
+  RETURN:
+  00102958: ret
+
+FUNCTION: FUN_00102a30 @ 00102a30
+  POSSIBLE RETURN VALUE SET:
+  00102a48: mov w0,#0xff
+  RETURN:
+  00102a50: ret
+
+FUNCTION: FUN_00102a54 @ 00102a54
+  POSSIBLE RETURN VALUE SET:
+  00102a80: mov w0,#0xc
+  RETURN:
+  00102a88: ret
+
+FUNCTION: FUN_00102a8c @ 00102a8c
+  POSSIBLE RETURN VALUE SET:
+  00102ab8: mov w0,#0x9
+  RETURN:
+  00102ac0: ret
+
+FUNCTION: FUN_00102ac4 @ 00102ac4
+  POSSIBLE RETURN VALUE SET:
+  00102af0: mov w0,#0x7
+  RETURN:
+  00102af8: ret
+
+FUNCTION: FUN_00102afc @ 00102afc
+  POSSIBLE RETURN VALUE SET:
+  00102b90: mov w0,#0xff
+  RETURN:
+  00102ba0: ret
+
+FUNCTION: FUN_00102afc @ 00102afc
+  POSSIBLE RETURN VALUE SET:
+  00102bf4: mov w0,#0x7
+  RETURN:
+  00102c04: ret
+
+FUNCTION: FUN_00102c0c @ 00102c0c
+  POSSIBLE RETURN VALUE SET:
+  00102c20: mov w0,#0xff
+  RETURN:
+  00102c28: ret
+
+FUNCTION: FUN_00102c2c @ 00102c2c
+  POSSIBLE RETURN VALUE SET:
+  00102c44: mov w0,#0xff
+  RETURN:
+  00102c4c: ret
+
+FUNCTION: FUN_00102c50 @ 00102c50
+  POSSIBLE RETURN VALUE SET:
+  00102c6c: mov w0,#0x7
+  RETURN:
+  00102c74: ret
+
+FUNCTION: FUN_00102c78 @ 00102c78
+  POSSIBLE RETURN VALUE SET:
+  00102c94: mov w0,#0x6
+  RETURN:
+  00102c9c: ret
+
+FUNCTION: FUN_00102ca0 @ 00102ca0
+  POSSIBLE RETURN VALUE SET:
+  00102cb0: mov w0,#0x7
+  RETURN:
+  00102cb8: ret
+
+FUNCTION: FUN_00102cbc @ 00102cbc
+  POSSIBLE RETURN VALUE SET:
+  00102cc8: mov w0,#0x6
+  RETURN:
+  00102cd0: ret
+
+FUNCTION: FUN_00102cd4 @ 00102cd4
+  POSSIBLE RETURN VALUE SET:
+  00102ce0: mov w0,#0x4
+  RETURN:
+  00102ce8: ret
+
+FUNCTION: FUN_00102cec @ 00102cec
+  POSSIBLE RETURN VALUE SET:
+  00102d00: mov w0,#0x10
+  RETURN:
+  00102d08: ret
+
+FUNCTION: FUN_00102d0c @ 00102d0c
+  POSSIBLE RETURN VALUE SET:
+  00102d18: mov w0,#0x2
+  RETURN:
+  00102d20: ret
+
+FUNCTION: FUN_00102d24 @ 00102d24
+  POSSIBLE RETURN VALUE SET:
+  00102d44: mov w0,#0x1
+  RETURN:
+  00102d4c: ret
+
+FUNCTION: FUN_00102d24 @ 00102d24
+  POSSIBLE RETURN VALUE SET:
+  00102d60: mov w0,#0x1
+  RETURN:
+  00102d68: ret
+
+FUNCTION: FUN_00102d6c @ 00102d6c
+  POSSIBLE RETURN VALUE SET:
+  00102d84: mov w0,#0x3
+  RETURN:
+  00102d8c: ret
+
+FUNCTION: FUN_00102d90 @ 00102d90
+  POSSIBLE RETURN VALUE SET:
+  00102da4: mov w0,#0x3
+  RETURN:
+  00102dac: ret
+
+FUNCTION: FUN_001031b0 @ 001031b0
+  POSSIBLE RETURN VALUE SET:
+  0010323c: mov w0,#0x0
+  RETURN:
+  0010324c: ret
+
+FUNCTION: FUN_0010325c @ 0010325c
+  POSSIBLE RETURN VALUE SET:
+  001032e4: mov w0,#0x7
+  RETURN:
+  001032f4: ret
+
+FUNCTION: FUN_0010325c @ 0010325c
+  POSSIBLE RETURN VALUE SET:
+  00103304: mov w0,#0x12
+  RETURN:
+  00103314: ret
+
+FUNCTION: FUN_001037d0 @ 001037d0
+  POSSIBLE RETURN VALUE SET:
+  00103858: mov w0,#0x15
+  RETURN:
+  00103864: ret
+
+FUNCTION: FUN_001038cc @ 001038cc
+  POSSIBLE RETURN VALUE SET:
+  00103938: mov w0,#0x15
+  RETURN:
+  00103940: ret
+
+FUNCTION: FUN_00103974 @ 00103974
+  POSSIBLE RETURN VALUE SET:
+  0010399c: mov w0,#0x3
+  RETURN:
+  001039b4: ret
+
+FUNCTION: FUN_001039b8 @ 001039b8
+  POSSIBLE RETURN VALUE SET:
+  001039c4: mov w0,#0x4
+  RETURN:
+  001039cc: ret
+
+FUNCTION: FUN_001039d0 @ 001039d0
+  POSSIBLE RETURN VALUE SET:
+  001039e8: mov w0,#0x3
+  RETURN:
+  001039f0: ret
+
+FUNCTION: FUN_001039f4 @ 001039f4
+  POSSIBLE RETURN VALUE SET:
+  00103a0c: mov w0,#0xff
+  RETURN:
+  00103a14: ret
+
+FUNCTION: FUN_00103a18 @ 00103a18
+  POSSIBLE RETURN VALUE SET:
+  00103a30: mov w0,#0xff
+  RETURN:
+  00103a38: ret
+
+FUNCTION: FUN_00103a3c @ 00103a3c
+  POSSIBLE RETURN VALUE SET:
+  00103a54: mov w0,#0xff
+  RETURN:
+  00103a5c: ret
+
+FUNCTION: FUN_00103a60 @ 00103a60
+  POSSIBLE RETURN VALUE SET:
+  00103a78: mov w0,#0xff
+  RETURN:
+  00103a80: ret
+
+FUNCTION: FUN_00103a84 @ 00103a84
+  POSSIBLE RETURN VALUE SET:
+  00103b00: mov w0,#0x7
+  RETURN:
+  00103b10: ret
+
+FUNCTION: FUN_00103a84 @ 00103a84
+  POSSIBLE RETURN VALUE SET:
+  00103b44: mov w0,#0x16
+  RETURN:
+  00103b58: ret
+
+FUNCTION: FUN_00104044 @ 00104044
+  POSSIBLE RETURN VALUE SET:
+  00104220: mov w0,#0x11
+  RETURN:
+  00104238: ret
+
+FUNCTION: FUN_00104044 @ 00104044
+  POSSIBLE RETURN VALUE SET:
+  00104258: mov w0,#0x7
+  RETURN:
+  0010426c: ret
+
+FUNCTION: storage_maincnt_setInitInfo @ 0010474c
+  POSSIBLE RETURN VALUE SET:
+  00104858: mov w0,#0x0
+  RETURN:
+  00104868: ret
+
+FUNCTION: storage_maincnt_allocThread @ 00104c6c
+  POSSIBLE RETURN VALUE SET:
+  00104d40: mov w0,#0x0
+  RETURN:
+  00104d50: ret
+
+FUNCTION: FUN_00104ed8 @ 00104ed8
+  POSSIBLE RETURN VALUE SET:
+  00104f38: mov w0,#0xff
+  RETURN:
+  00104f44: ret
+
+FUNCTION: FUN_00104f48 @ 00104f48
+  POSSIBLE RETURN VALUE SET:
+  0010502c: mov w0,#0xff
+  RETURN:
+  00105038: ret
+
+FUNCTION: FUN_0010589c @ 0010589c
+  POSSIBLE RETURN VALUE SET:
+  00105924: mov w0,#0xff
+  RETURN:
+  00105930: ret
+
+FUNCTION: FUN_00105b70 @ 00105b70
+  POSSIBLE RETURN VALUE SET:
+  00105c04: mov w0,#0x0
+  RETURN:
+  00105c14: ret
+
+FUNCTION: storage_drvcnt_setInitInfo @ 00105c80
+  POSSIBLE RETURN VALUE SET:
+  00106280: mov w0,#0x0
+  RETURN:
+  00106298: ret
+
+FUNCTION: storage_drvcnt_setInitInfo @ 00105c80
+  POSSIBLE RETURN VALUE SET:
+  0010636c: mov w0,#0x1
+  RETURN:
+  00106388: ret
+
+FUNCTION: storage_drvcnt_extcmdOpen @ 00106a60
+  POSSIBLE RETURN VALUE SET:
+  00106a80: mov w0,#0x0
+  RETURN:
+  00106a8c: ret
+
+FUNCTION: storage_drvcnt_extcmdClose @ 00106ac4
+  POSSIBLE RETURN VALUE SET:
+  00106af8: mov w0,#0x0
+  RETURN:
+  00106b08: ret
+
+FUNCTION: storage_drvcnt_extcmdCancel @ 00106b0c
+  POSSIBLE RETURN VALUE SET:
+  00106b20: mov w0,#0x0
+  RETURN:
+  00106b28: ret
+
+FUNCTION: storage_drvcnt_allocThread @ 00106f24
+  POSSIBLE RETURN VALUE SET:
+  0010700c: mov w0,#0x0
+  RETURN:
+  0010701c: ret
+
+FUNCTION: storage_cmd_cmdContinue @ 001071c0
+  POSSIBLE RETURN VALUE SET:
+  00107204: mov w0,#0x0
+  RETURN:
+  0010720c: ret
+
+FUNCTION: storage_cmd_cmdContinue @ 001071c0
+  POSSIBLE RETURN VALUE SET:
+  00107240: mov w0,#0x0
+  RETURN:
+  00107248: ret
+
+FUNCTION: storage_cmd_cmdContinue @ 001071c0
+  POSSIBLE RETURN VALUE SET:
+  00107258: mov w0,#0x0
+  RETURN:
+  00107260: ret
+
+FUNCTION: inquiry_std @ 00107264
+  POSSIBLE RETURN VALUE SET:
+  0010729c: mov w0,#0x0
+  RETURN:
+  001072a8: ret
+
+FUNCTION: inquiry_std @ 00107264
+  POSSIBLE RETURN VALUE SET:
+  0010733c: mov w0,#0x0
+  RETURN:
+  0010734c: ret
+
+FUNCTION: modeSense6_ms @ 001074a0
+  POSSIBLE RETURN VALUE SET:
+  001074e0: mov w0,#0x0
+  RETURN:
+  001074e4: ret
+
+FUNCTION: modeSense6_ms @ 001074a0
+  POSSIBLE RETURN VALUE SET:
+  001074f4: mov w0,#0x0
+  RETURN:
+  00107500: ret
+
+FUNCTION: modeSense6_ms @ 001074a0
+  POSSIBLE RETURN VALUE SET:
+  0010760c: mov w0,#0x0
+  RETURN:
+  00107618: ret
+
+FUNCTION: modeSense10_ms @ 0010771c
+  POSSIBLE RETURN VALUE SET:
+  0010775c: mov w0,#0x0
+  RETURN:
+  00107760: ret
+
+FUNCTION: modeSense10_ms @ 0010771c
+  POSSIBLE RETURN VALUE SET:
+  00107770: mov w0,#0x0
+  RETURN:
+  0010777c: ret
+
+FUNCTION: modeSense10_ms @ 0010771c
+  POSSIBLE RETURN VALUE SET:
+  00107898: mov w0,#0x0
+  RETURN:
+  001078a4: ret
+
+FUNCTION: modeSense6_ata @ 001079ac
+  POSSIBLE RETURN VALUE SET:
+  001079ec: mov w0,#0x0
+  RETURN:
+  001079f0: ret
+
+FUNCTION: modeSense6_ata @ 001079ac
+  POSSIBLE RETURN VALUE SET:
+  00107a00: mov w0,#0x0
+  RETURN:
+  00107a0c: ret
+
+FUNCTION: modeSense6_ata @ 001079ac
+  POSSIBLE RETURN VALUE SET:
+  00107a7c: mov w0,#0x0
+  RETURN:
+  00107a80: ret
+
+FUNCTION: modeSense6_ata @ 001079ac
+  POSSIBLE RETURN VALUE SET:
+  00107a90: mov w0,#0x0
+  RETURN:
+  00107a9c: ret
+
+FUNCTION: modeSense10_ata @ 00107b7c
+  POSSIBLE RETURN VALUE SET:
+  00107bbc: mov w0,#0x0
+  RETURN:
+  00107bc0: ret
+
+FUNCTION: modeSense10_ata @ 00107b7c
+  POSSIBLE RETURN VALUE SET:
+  00107bd0: mov w0,#0x0
+  RETURN:
+  00107bdc: ret
+
+FUNCTION: modeSense10_ata @ 00107b7c
+  POSSIBLE RETURN VALUE SET:
+  00107c50: mov w0,#0x0
+  RETURN:
+  00107c54: ret
+
+FUNCTION: modeSense10_ata @ 00107b7c
+  POSSIBLE RETURN VALUE SET:
+  00107c64: mov w0,#0x0
+  RETURN:
+  00107c70: ret
+
+FUNCTION: readFormatCapa_ms @ 00107d58
+  POSSIBLE RETURN VALUE SET:
+  00107db0: mov w0,#0x0
+  RETURN:
+  00107db4: ret
+
+FUNCTION: readFormatCapa_ms @ 00107d58
+  POSSIBLE RETURN VALUE SET:
+  00107e10: mov w0,#0x0
+  RETURN:
+  00107e1c: ret
+
+FUNCTION: readFormatCapa_ms @ 00107d58
+  POSSIBLE RETURN VALUE SET:
+  00107e2c: mov w0,#0x0
+  RETURN:
+  00107e38: ret
+
+FUNCTION: readFormatCapa_ms @ 00107d58
+  POSSIBLE RETURN VALUE SET:
+  00107e50: mov w0,#0x0
+  RETURN:
+  00107e58: ret
+
+FUNCTION: readFormatCapa_std @ 00107f8c
+  POSSIBLE RETURN VALUE SET:
+  00107fe4: mov w0,#0x0
+  RETURN:
+  00107fe8: ret
+
+FUNCTION: readFormatCapa_std @ 00107f8c
+  POSSIBLE RETURN VALUE SET:
+  00108044: mov w0,#0x0
+  RETURN:
+  00108050: ret
+
+FUNCTION: readFormatCapa_std @ 00107f8c
+  POSSIBLE RETURN VALUE SET:
+  00108060: mov w0,#0x0
+  RETURN:
+  0010806c: ret
+
+FUNCTION: readFormatCapa_std @ 00107f8c
+  POSSIBLE RETURN VALUE SET:
+  00108084: mov w0,#0x0
+  RETURN:
+  0010808c: ret
+
+FUNCTION: requestSense_std @ 001081c0
+  POSSIBLE RETURN VALUE SET:
+  001081f4: mov w0,#0x0
+  RETURN:
+  00108200: ret
+
+FUNCTION: requestSense_std @ 001081c0
+  POSSIBLE RETURN VALUE SET:
+  00108228: mov w0,#0x0
+  RETURN:
+  00108234: ret
+
+FUNCTION: requestSense_std @ 001081c0
+  POSSIBLE RETURN VALUE SET:
+  001082dc: mov w0,#0x0
+  RETURN:
+  001082e8: ret
+
+FUNCTION: requestSense_std @ 001081c0
+  POSSIBLE RETURN VALUE SET:
+  001082fc: mov w0,#0x0
+  RETURN:
+  00108308: ret
+
+FUNCTION: startStop_ms @ 00108324
+  POSSIBLE RETURN VALUE SET:
+  00108384: mov w0,#0x0
+  RETURN:
+  00108388: ret
+
+FUNCTION: startStop_ms @ 00108324
+  POSSIBLE RETURN VALUE SET:
+  00108418: mov w0,#0x0
+  RETURN:
+  00108420: ret
+
+FUNCTION: synchronize_cache_std @ 0010847c
+  POSSIBLE RETURN VALUE SET:
+  001084c8: mov w0,#0x0
+  RETURN:
+  001084d4: ret
+
+FUNCTION: synchronize_cache_std @ 0010847c
+  POSSIBLE RETURN VALUE SET:
+  001084e4: mov w0,#0x0
+  RETURN:
+  001084f0: ret
+
+FUNCTION: synchronize_cache_std @ 0010847c
+  POSSIBLE RETURN VALUE SET:
+  00108508: mov w0,#0x0
+  RETURN:
+  00108510: ret
+
+FUNCTION: synchronize_cache_std @ 0010847c
+  POSSIBLE RETURN VALUE SET:
+  00108528: mov w0,#0x0
+  RETURN:
+  00108530: ret
+
+FUNCTION: synchronize_cache_std @ 0010847c
+  POSSIBLE RETURN VALUE SET:
+  00108540: mov w0,#0x0
+  RETURN:
+  0010854c: ret
+
+FUNCTION: synchronize_cache_std @ 0010847c
+  POSSIBLE RETURN VALUE SET:
+  00108564: mov w0,#0x0
+  RETURN:
+  0010856c: ret
+
+FUNCTION: unknownCmd_std @ 00108570
+  POSSIBLE RETURN VALUE SET:
+  0010857c: mov w0,#0x0
+  RETURN:
+  00108594: ret
+
+FUNCTION: setMediaCommonError @ 001085b8
+  POSSIBLE RETURN VALUE SET:
+  001085f4: mov w0,#0x3a02
+  RETURN:
+  00108600: ret
+
+FUNCTION: readCapa_std @ 00108628
+  POSSIBLE RETURN VALUE SET:
+  0010867c: mov w0,#0x0
+  RETURN:
+  00108684: ret
+
+FUNCTION: readCapa_std @ 00108628
+  POSSIBLE RETURN VALUE SET:
+  0010869c: mov w0,#0x0
+  RETURN:
+  001086a0: ret
+
+FUNCTION: readCapa_std @ 00108628
+  POSSIBLE RETURN VALUE SET:
+  001086fc: mov w0,#0x0
+  RETURN:
+  00108704: ret
+
+FUNCTION: readCapa_std @ 00108628
+  POSSIBLE RETURN VALUE SET:
+  0010871c: mov w0,#0x0
+  RETURN:
+  00108724: ret
+
+FUNCTION: testUnit_std @ 001087ec
+  POSSIBLE RETURN VALUE SET:
+  00108850: mov w0,#0x0
+  RETURN:
+  00108858: ret
+
+FUNCTION: testUnit_std @ 001087ec
+  POSSIBLE RETURN VALUE SET:
+  00108870: mov w0,#0x0
+  RETURN:
+  00108874: ret
+
+FUNCTION: testUnit_std @ 001087ec
+  POSSIBLE RETURN VALUE SET:
+  0010888c: mov w0,#0x0
+  RETURN:
+  00108894: ret
+
+FUNCTION: testUnit_std @ 001087ec
+  POSSIBLE RETURN VALUE SET:
+  001088c4: mov w0,#0x0
+  RETURN:
+  001088c8: ret
+
+FUNCTION: verify_std @ 00108900
+  POSSIBLE RETURN VALUE SET:
+  00108950: mov w0,#0x0
+  RETURN:
+  00108958: ret
+
+FUNCTION: verify_std @ 00108900
+  POSSIBLE RETURN VALUE SET:
+  00108970: mov w0,#0x0
+  RETURN:
+  00108974: ret
+
+FUNCTION: verify_std @ 00108900
+  POSSIBLE RETURN VALUE SET:
+  0010898c: mov w0,#0x0
+  RETURN:
+  00108994: ret
+
+FUNCTION: verify_std @ 00108900
+  POSSIBLE RETURN VALUE SET:
+  001089b0: mov w0,#0x0
+  RETURN:
+  001089b4: ret
+
+FUNCTION: read_std_continue @ 00108ccc
+  POSSIBLE RETURN VALUE SET:
+  00108d1c: mov w0,#0x0
+  RETURN:
+  00108d28: ret
+
+FUNCTION: read_std_continue @ 00108ccc
+  POSSIBLE RETURN VALUE SET:
+  00108d38: mov w0,#0x0
+  RETURN:
+  00108d44: ret
+
+FUNCTION: read_std @ 00108d48
+  POSSIBLE RETURN VALUE SET:
+  00108d94: mov w0,#0x0
+  RETURN:
+  00108da4: ret
+
+FUNCTION: read_std @ 00108d48
+  POSSIBLE RETURN VALUE SET:
+  00108db4: mov w0,#0x0
+  RETURN:
+  00108dc0: ret
+
+FUNCTION: read_std @ 00108d48
+  POSSIBLE RETURN VALUE SET:
+  00108e3c: mov w0,#0x0
+  RETURN:
+  00108e48: ret
+
+FUNCTION: read_std @ 00108d48
+  POSSIBLE RETURN VALUE SET:
+  00108e58: mov w0,#0x0
+  RETURN:
+  00108e68: ret
+
+FUNCTION: read_std @ 00108d48
+  POSSIBLE RETURN VALUE SET:
+  00108e78: mov w0,#0x0
+  RETURN:
+  00108e88: ret
+
+FUNCTION: read_std @ 00108d48
+  POSSIBLE RETURN VALUE SET:
+  00108e98: mov w0,#0x0
+  RETURN:
+  00108ea8: ret
+
+FUNCTION: read_std @ 00108d48
+  POSSIBLE RETURN VALUE SET:
+  00108eb8: mov w0,#0x0
+  RETURN:
+  00108ec4: ret
+
+FUNCTION: read_std @ 00108d48
+  POSSIBLE RETURN VALUE SET:
+  00108f18: mov w0,#0x0
+  RETURN:
+  00108f20: ret
+
+FUNCTION: preRead_std @ 00109000
+  POSSIBLE RETURN VALUE SET:
+  0010908c: mov w0,#0x0
+  RETURN:
+  0010909c: ret
+
+FUNCTION: preRead_std @ 00109000
+  POSSIBLE RETURN VALUE SET:
+  001090a8: mov w0,#0x0
+  RETURN:
+  001090bc: ret
+
+FUNCTION: writeMedia @ 00109174
+  POSSIBLE RETURN VALUE SET:
+  001091c0: mov w0,#0x1
+  RETURN:
+  001091cc: ret
+
+FUNCTION: write_std_continue @ 0010922c
+  POSSIBLE RETURN VALUE SET:
+  00109260: mov w0,#0x0
+  RETURN:
+  0010926c: ret
+
+FUNCTION: write_std_continue @ 0010922c
+  POSSIBLE RETURN VALUE SET:
+  0010927c: mov w0,#0x0
+  RETURN:
+  00109288: ret
+
+FUNCTION: standbyImmediate_ata_cmn @ 001095b8
+  POSSIBLE RETURN VALUE SET:
+  001095dc: mov w0,#0x0
+  RETURN:
+  001095e0: ret
+
+FUNCTION: standbyImmediate_ata @ 00109604
+  POSSIBLE RETURN VALUE SET:
+  00109624: mov w0,#0x0
+  RETURN:
+  00109628: ret
+
+FUNCTION: idleImmediate_ata_cmn @ 00109650
+  POSSIBLE RETURN VALUE SET:
+  00109674: mov w0,#0x0
+  RETURN:
+  00109678: ret
+
+FUNCTION: idleImmediate_ata @ 0010969c
+  POSSIBLE RETURN VALUE SET:
+  001096bc: mov w0,#0x0
+  RETURN:
+  001096c0: ret
+
+FUNCTION: preventAllow_std @ 001097a4
+  POSSIBLE RETURN VALUE SET:
+  00109840: mov w0,#0x0
+  RETURN:
+  0010984c: ret
+
+FUNCTION: preventAllow_std @ 001097a4
+  POSSIBLE RETURN VALUE SET:
+  00109868: mov w0,#0x0
+  RETURN:
+  00109874: ret
+
+FUNCTION: preventAllow_std @ 001097a4
+  POSSIBLE RETURN VALUE SET:
+  0010988c: mov w0,#0x0
+  RETURN:
+  00109898: ret
+
+FUNCTION: preventAllow_std @ 001097a4
+  POSSIBLE RETURN VALUE SET:
+  001098f8: mov w0,#0x0
+  RETURN:
+  00109904: ret
+
+FUNCTION: startStop_ata @ 00109984
+  POSSIBLE RETURN VALUE SET:
+  00109ab8: mov w0,#0x0
+  RETURN:
+  00109ad0: ret
+
+FUNCTION: startStop_std @ 00109bb4
+  POSSIBLE RETURN VALUE SET:
+  00109c34: mov w0,#0x0
+  RETURN:
+  00109c3c: ret
+
+FUNCTION: startStop_std @ 00109bb4
+  POSSIBLE RETURN VALUE SET:
+  00109c54: mov w0,#0x0
+  RETURN:
+  00109c58: ret
+
+FUNCTION: startStop_std @ 00109bb4
+  POSSIBLE RETURN VALUE SET:
+  00109c74: mov w0,#0x0
+  RETURN:
+  00109c78: ret
+
+FUNCTION: startStop_std @ 00109bb4
+  POSSIBLE RETURN VALUE SET:
+  00109c98: mov w0,#0x0
+  RETURN:
+  00109ca0: ret
+
+FUNCTION: startStop_std @ 00109bb4
+  POSSIBLE RETURN VALUE SET:
+  00109cb4: mov w0,#0x0
+  RETURN:
+  00109cbc: ret
+
+FUNCTION: checkExtCommand @ 0010a04c
+  POSSIBLE RETURN VALUE SET:
+  0010a09c: mov w0,#0x2
+  RETURN:
+  0010a0a8: ret
+
+FUNCTION: checkExtCommand @ 0010a04c
+  POSSIBLE RETURN VALUE SET:
+  0010a0c4: mov w0,#0x3
+  RETURN:
+  0010a0d8: ret
+
+FUNCTION: atapi_dvd_cmn @ 0010a0dc
+  POSSIBLE RETURN VALUE SET:
+  0010a2b4: mov w0,#0x0
+  RETURN:
+  0010a2c4: ret
+
+FUNCTION: atapi_dvd_std @ 0010a52c
+  POSSIBLE RETURN VALUE SET:
+  0010a5ec: mov w0,#0x0
+  RETURN:
+  0010a608: ret
+
+FUNCTION: requestSense_dvd @ 0010aaac
+  POSSIBLE RETURN VALUE SET:
+  0010ab24: mov w0,#0x0
+  RETURN:
+  0010ab28: ret
+
+FUNCTION: requestSense_dvd @ 0010aaac
+  POSSIBLE RETURN VALUE SET:
+  0010ac9c: mov w0,#0x0
+  RETURN:
+  0010aca4: ret
+
+FUNCTION: requestSense_dvd @ 0010aaac
+  POSSIBLE RETURN VALUE SET:
+  0010acec: mov w0,#0x0
+  RETURN:
+  0010acf0: ret
+
+FUNCTION: extCmd_write_std_continue @ 0010af84
+  POSSIBLE RETURN VALUE SET:
+  0010afbc: mov w0,#0x0
+  RETURN:
+  0010afc8: ret
+
+FUNCTION: extCmd_write_std_continue @ 0010af84
+  POSSIBLE RETURN VALUE SET:
+  0010afdc: mov w0,#0x0
+  RETURN:
+  0010afe8: ret
+
+FUNCTION: extCmd_read_std_continue @ 0010b154
+  POSSIBLE RETURN VALUE SET:
+  0010b18c: mov w0,#0x0
+  RETURN:
+  0010b198: ret
+
+FUNCTION: extCmd_read_std_continue @ 0010b154
+  POSSIBLE RETURN VALUE SET:
+  0010b1ac: mov w0,#0x0
+  RETURN:
+  0010b1b8: ret
+
+FUNCTIONS SCANNED: 274
+POTENTIAL PATTERNS: 152
+NOTE: These are candidates, not proven control-flow returns.
+
+##################################################
+AUDIT FINISHED
+REPORT: C:\1\USBG_STATE_RETURN_FLOW_AUDIT.txt
+##################################################
