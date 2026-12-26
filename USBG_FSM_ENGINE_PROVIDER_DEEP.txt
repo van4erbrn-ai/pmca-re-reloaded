@@ -1,0 +1,3311 @@
+
+############################################################
+USB FSM ENGINE PROVIDER DEEP AUDIT
+############################################################
+PROGRAM: libUsbControl.so
+EXECUTABLE: /Z:/a7v/partitions_200/rootfs/lib/libUsbControl.so
+LANGUAGE: AARCH64:LE:64:v8A
+IMAGE BASE: 00100000
+DATE: Sat Dec 26 22:31:47 GMT+07:00 2026
+OUTPUT: C:\1\USBG_FSM_ENGINE_PROVIDER_DEEP.txt
+
+############################################################
+MEMORY BLOCKS
+############################################################
+----------------------------------------
+NAME: segment_0.1
+START: 00100000
+END: 001001c7
+SIZE: 0x1c8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .note.gnu.build-id
+START: 001001c8
+END: 001001eb
+SIZE: 0x24
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.hash
+START: 001001f0
+END: 00100c8f
+SIZE: 0xaa0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .dynsym
+START: 00100c90
+END: 001039d7
+SIZE: 0x2d48
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .dynstr
+START: 001039d8
+END: 00107c68
+SIZE: 0x4291
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.version
+START: 00107c6a
+END: 0010802f
+SIZE: 0x3c6
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.version_r
+START: 00108030
+END: 0010810f
+SIZE: 0xe0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rela.dyn
+START: 00108110
+END: 00108e2f
+SIZE: 0xd20
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rela.plt
+START: 00108e30
+END: 0010a827
+SIZE: 0x19f8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .init
+START: 0010a828
+END: 0010a83b
+SIZE: 0x14
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .plt
+START: 0010a840
+END: 0010b9af
+SIZE: 0x1170
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .text
+START: 0010b9b0
+END: 0011c3af
+SIZE: 0x10a00
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .fini
+START: 0011c3b0
+END: 0011c3bf
+SIZE: 0x10
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rodata
+START: 0011c3c0
+END: 0011cd43
+SIZE: 0x984
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .eh_frame_hdr
+START: 0011cd44
+END: 0011d717
+SIZE: 0x9d4
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .eh_frame
+START: 0011d718
+END: 00120a7f
+SIZE: 0x3368
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gcc_except_table
+START: 00120a80
+END: 00121bec
+SIZE: 0x116d
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .init_array
+START: 001326c0
+END: 001326c7
+SIZE: 0x8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .fini_array
+START: 001326c8
+END: 001326cf
+SIZE: 0x8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .data.rel.ro
+START: 001326d0
+END: 00132cd7
+SIZE: 0x608
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .dynamic
+START: 00132cd8
+END: 00132f07
+SIZE: 0x230
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .got
+START: 00132f08
+END: 00132fe7
+SIZE: 0xe0
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .got.plt
+START: 00132fe8
+END: 001338a7
+SIZE: 0x8c0
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .data
+START: 001338a8
+END: 0013396f
+SIZE: 0xc8
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .bss
+START: 00133970
+END: 00133ad7
+SIZE: 0x168
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: false
+----------------------------------------
+NAME: EXTERNAL
+START: 00134000
+END: 00134417
+SIZE: 0x418
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: false
+----------------------------------------
+NAME: .comment
+START: .comment::00000000
+END: .comment::0000001d
+SIZE: 0x1e
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .shstrtab
+START: .shstrtab::00000000
+END: .shstrtab::000000fb
+SIZE: 0xfc
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: _elfSectionHeaders
+START: _elfSectionHeaders::00000000
+END: _elfSectionHeaders::000006bf
+SIZE: 0x6c0
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+
+############################################################
+TARGET: UFW::Fsm::DispatchEventMain
+############################################################
+ADDRESS: 0010c9c8
+NAME: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+
+############################################################
+INSTRUCTIONS: DispatchEventMain @ 0010c9c8
+############################################################
+0010c9c8  stp  x29, x30, [sp, #-0x20]!
+0010c9cc  mov  x4, x3
+0010c9d0  cmp  w2, #0x1
+0010c9d4  mov  x29, sp
+0010c9d8  str  x19, [sp, #0x10]
+0010c9dc  mov  x19, x0
+0010c9e0  b.eq  0x0010ca10
+0010c9e4  cmp  w2, #0x2
+0010c9e8  b.ne  0x0010ca18
+0010c9ec  mov  w3, #0x1
+0010c9f0  mov  w2, w1
+0010c9f4  mov  x0, x19
+0010c9f8  add  x1, x19, #0x60
+0010c9fc  bl  0x0010b660
+0010ca00  mov  x0, x19
+0010ca04  ldr  x19, [sp, #0x10]
+0010ca08  ldp  x29, x30, [sp], #0x20
+0010ca0c  b  0x0010b5d0
+0010ca10  mov  w3, #0x0
+0010ca14  b  0x0010c9f0
+0010ca18  ldr  x19, [sp, #0x10]
+0010ca1c  ldp  x29, x30, [sp], #0x20
+0010ca20  ret  <UNSUPPORTED>
+INSTRUCTION COUNT PRINTED: 23
+
+############################################################
+DECOMPILE: DispatchEventMain @ 0010c9c8
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::DispatchEventMain(int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  uint uVar1;
+  
+  if (param_2 == 1) {
+    uVar1 = 0;
+  }
+  else {
+    if (param_2 != 2) {
+      return;
+    }
+    uVar1 = 1;
+  }
+  pushEvent(this,(list *)(this + 0x60),param_1,uVar1,param_3);
+  execute(this);
+  return;
+}
+
+
+
+############################################################
+REFERENCES FROM FUNCTION: DispatchEventMain
+############################################################
+0010c9c8 -> Stack[-0x20] [WRITE]
+0010c9d8 -> Stack[-0x10] [WRITE]
+0010c9e0 -> 0010ca10 [CONDITIONAL_JUMP]
+0010c9e8 -> 0010ca18 [CONDITIONAL_JUMP]
+0010c9fc -> 0010b660 [UNCONDITIONAL_CALL]
+0010ca04 -> Stack[-0x10] [READ]
+0010ca08 -> Stack[-0x20] [DATA]
+0010ca0c -> 0010b5d0 [UNCONDITIONAL_CALL]
+0010ca14 -> 0010c9f0 [UNCONDITIONAL_JUMP]
+0010ca18 -> Stack[-0x10] [READ]
+0010ca1c -> Stack[-0x20] [DATA]
+REFERENCE COUNT PRINTED: 11
+
+############################################################
+REFERENCES TO 0010c9c8
+############################################################
+----------------------------------------
+FROM: Entry Point
+TO: 0010c9c8
+TYPE: EXTERNAL
+OPERAND INDEX: -1
+CALLER FUNCTION: <none>
+----------------------------------------
+FROM: 00133410
+TO: 0010c9c8
+TYPE: DATA
+OPERAND INDEX: 0
+CALLER FUNCTION: <none>
+----------------------------------------
+FROM: 0010b08c
+TO: 0010c9c8
+TYPE: COMPUTED_CALL
+OPERAND INDEX: 0
+CALLER FUNCTION: DispatchEventMain
+CALLER ENTRY: 0010b080
+----------------------------------------
+FROM: 0011ceb0
+TO: 0010c9c8
+TYPE: INDIRECTION
+OPERAND INDEX: 0
+CALLER FUNCTION: <none>
+----------------------------------------
+FROM: 0011dce8
+TO: 0010c9c8
+TYPE: DATA
+OPERAND INDEX: 0
+CALLER FUNCTION: <none>
+REFERENCE COUNT PRINTED: 5
+
+############################################################
+TARGET: DispatchEventMain candidate thunk
+############################################################
+ADDRESS: 0010b080
+NAME: DispatchEventMain
+ENTRY: 0010b080
+BODY: [[0010b080, 0010b08f]]
+THUNK: true
+THUNK TARGET: 0010c9c8
+THUNK TARGET NAME: DispatchEventMain
+NAMESPACE: Fsm
+EXTERNAL: false
+
+############################################################
+INSTRUCTIONS: DispatchEventMain @ 0010b080
+############################################################
+0010b080  adrp  x16, 0x133000
+0010b084  ldr  x17, [x16, #0x410]
+0010b088  add  x16, x16, #0x410
+0010b08c  br  x17
+INSTRUCTION COUNT PRINTED: 4
+
+############################################################
+DECOMPILE: DispatchEventMain @ 0010b080
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  (*(code *)PTR_DispatchEventMain_00133410)(this,param_1,param_2);
+  return;
+}
+
+
+
+############################################################
+REFERENCES FROM FUNCTION: DispatchEventMain
+############################################################
+0010b084 -> 00133410 [READ]
+0010b08c -> 0010c9c8 [COMPUTED_CALL]
+REFERENCE COUNT PRINTED: 2
+
+############################################################
+REFERENCES TO 0010b080
+############################################################
+----------------------------------------
+FROM: 00115a50
+TO: 0010b080
+TYPE: UNCONDITIONAL_CALL
+OPERAND INDEX: 0
+CALLER FUNCTION: DispatchEvent
+CALLER ENTRY: 00115a0c
+REFERENCE COUNT PRINTED: 1
+
+############################################################
+TARGET: UsbControl::DispatchEvent
+############################################################
+ADDRESS: 00115a0c
+NAME: DispatchEvent
+ENTRY: 00115a0c
+BODY: [[00115a0c, 00115a93]]
+THUNK: false
+NAMESPACE: UsbControl
+EXTERNAL: false
+
+############################################################
+INSTRUCTIONS: DispatchEvent @ 00115a0c
+############################################################
+00115a0c  stp  x29, x30, [sp, #-0x30]!
+00115a10  mov  x29, sp
+00115a14  stp  x19, x20, [sp, #0x10]
+00115a18  mov  w20, w2
+00115a1c  mov  x19, x0
+00115a20  mov  x0, x1
+00115a24  str  x21, [sp, #0x20]
+00115a28  mov  x21, x1
+00115a2c  bl  0x0010a960
+00115a30  mov  w1, w0
+00115a34  mov  x0, x19
+00115a38  add  x19, x19, #0x1c0
+00115a3c  bl  0x0010ac00
+00115a40  mov  x3, x21
+00115a44  mov  w1, w0
+00115a48  mov  w2, w20
+00115a4c  mov  x0, x19
+00115a50  bl  0x0010b080
+00115a54  cmp  w20, #0x1
+00115a58  b.ne  0x00115a7c
+00115a5c  ldr  w3, [x19, #0x18]
+00115a60  mov  w2, w20
+00115a64  mov  w1, #0x2
+00115a68  ldp  x19, x20, [sp, #0x10]
+00115a6c  mov  w0, #0x67
+00115a70  ldr  x21, [sp, #0x20]
+00115a74  ldp  x29, x30, [sp], #0x30
+00115a78  b  0x0010ad60
+00115a7c  cmp  w20, #0x2
+00115a80  b.ne  0x00115a8c
+00115a84  ldr  w3, [x19, #0x1c]
+00115a88  b  0x00115a60
+00115a8c  mov  w3, #0xffffffff
+00115a90  b  0x00115a60
+INSTRUCTION COUNT PRINTED: 34
+
+############################################################
+DECOMPILE: DispatchEvent @ 00115a0c
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UsbControl::DispatchEvent(MWF::ObjMsg*, unsigned int) */
+
+void __thiscall UsbControl::DispatchEvent(UsbControl *this,ObjMsg *param_1,uint param_2)
+
+{
+  uint uVar1;
+  int iVar2;
+  
+  uVar1 = MWF::ObjMsg::GetMessageId();
+  iVar2 = MsgId2EventId(this,uVar1);
+  UFW::Fsm::DispatchEventMain((Fsm *)(this + 0x1c0),iVar2,param_2,param_1);
+  if (param_2 == 1) {
+    uVar1 = *(uint *)(this + 0x1d8);
+  }
+  else if (param_2 == 2) {
+    uVar1 = *(uint *)(this + 0x1dc);
+  }
+  else {
+    uVar1 = 0xffffffff;
+  }
+  UsbControlDebug::BlogWrite('g','\x02',param_2,uVar1);
+  return;
+}
+
+
+
+############################################################
+REFERENCES FROM FUNCTION: DispatchEvent
+############################################################
+00115a0c -> Stack[-0x30] [WRITE]
+00115a14 -> Stack[-0x20] [WRITE]
+00115a24 -> Stack[-0x10] [WRITE]
+00115a2c -> 0010a960 [UNCONDITIONAL_CALL]
+00115a3c -> 0010ac00 [UNCONDITIONAL_CALL]
+00115a50 -> 0010b080 [UNCONDITIONAL_CALL]
+00115a58 -> 00115a7c [CONDITIONAL_JUMP]
+00115a68 -> Stack[-0x20] [READ]
+00115a70 -> Stack[-0x10] [READ]
+00115a74 -> Stack[-0x30] [DATA]
+00115a78 -> 0010ad60 [UNCONDITIONAL_CALL]
+00115a80 -> 00115a8c [CONDITIONAL_JUMP]
+00115a88 -> 00115a60 [UNCONDITIONAL_JUMP]
+00115a90 -> 00115a60 [UNCONDITIONAL_JUMP]
+REFERENCE COUNT PRINTED: 14
+
+############################################################
+REFERENCES TO 00115a0c
+############################################################
+----------------------------------------
+FROM: Entry Point
+TO: 00115a0c
+TYPE: EXTERNAL
+OPERAND INDEX: -1
+CALLER FUNCTION: <none>
+----------------------------------------
+FROM: 001336c0
+TO: 00115a0c
+TYPE: DATA
+OPERAND INDEX: 0
+CALLER FUNCTION: <none>
+----------------------------------------
+FROM: 0010b5ec
+TO: 00115a0c
+TYPE: COMPUTED_CALL
+OPERAND INDEX: 0
+CALLER FUNCTION: DispatchEvent
+CALLER ENTRY: 0010b5e0
+----------------------------------------
+FROM: 0011d358
+TO: 00115a0c
+TYPE: INDIRECTION
+OPERAND INDEX: 0
+CALLER FUNCTION: <none>
+----------------------------------------
+FROM: 0011f7b4
+TO: 00115a0c
+TYPE: DATA
+OPERAND INDEX: 0
+CALLER FUNCTION: <none>
+REFERENCE COUNT PRINTED: 5
+
+############################################################
+FUNCTIONS REFERENCING DISPATCH MAIN
+############################################################
+----------------------------------------
+FROM: Entry Point
+TYPE: EXTERNAL
+----------------------------------------
+FROM: 00133410
+TYPE: DATA
+----------------------------------------
+FROM: 0010b08c
+TYPE: COMPUTED_CALL
+FUNCTION: DispatchEventMain
+ENTRY: 0010b080
+----------------------------------------
+FROM: 0011ceb0
+TYPE: INDIRECTION
+----------------------------------------
+FROM: 0011dce8
+TYPE: DATA
+TOTAL: 5
+
+############################################################
+FSM / DISPATCH / INIT CANDIDATE FUNCTIONS
+############################################################
+----------------------------------------
+NAME: DispatchImEvent
+ENTRY: 0010a9b0
+BODY: [[0010a9b0, 0010a9bf]]
+THUNK: true
+THUNK TARGET: 001150d4
+THUNK TARGET NAME: DispatchImEvent
+NAMESPACE: UsbControl
+EXTERNAL: false
+----------------------------------------
+NAME: MsgId2EventId
+ENTRY: 0010ac00
+BODY: [[0010ac00, 0010ac0f]]
+THUNK: true
+THUNK TARGET: 00114df8
+THUNK TARGET NAME: MsgId2EventId
+NAMESPACE: UsbControl
+EXTERNAL: false
+----------------------------------------
+NAME: Init
+ENTRY: 0010ad90
+BODY: [[0010ad90, 0010ad9f]]
+THUNK: true
+THUNK TARGET: 0010c548
+THUNK TARGET NAME: Init
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: Init
+ENTRY: 0010ae70
+BODY: [[0010ae70, 0010ae7f]]
+THUNK: true
+THUNK TARGET: 001177f4
+THUNK TARGET NAME: Init
+NAMESPACE: UsbControl
+EXTERNAL: false
+----------------------------------------
+NAME: DispatchEventMain
+ENTRY: 0010b080
+BODY: [[0010b080, 0010b08f]]
+THUNK: true
+THUNK TARGET: 0010c9c8
+THUNK TARGET NAME: DispatchEventMain
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: DispatchImEvent
+ENTRY: 0010b1e0
+BODY: [[0010b1e0, 0010b1ef]]
+THUNK: true
+THUNK TARGET: 0010ca24
+THUNK TARGET NAME: DispatchImEvent
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: popEvent
+ENTRY: 0010b240
+BODY: [[0010b240, 0010b24f]]
+THUNK: true
+THUNK TARGET: 0010c614
+THUNK TARGET NAME: popEvent
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: InternalImEvent
+ENTRY: 0010b440
+BODY: [[0010b440, 0010b44f]]
+THUNK: true
+THUNK TARGET: 0010c5f8
+THUNK TARGET NAME: InternalImEvent
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: EventListner
+ENTRY: 0010b530
+BODY: [[0010b530, 0010b53f]]
+THUNK: true
+THUNK TARGET: 0011b4fc
+THUNK TARGET NAME: EventListner
+NAMESPACE: UsbIfWrapper
+EXTERNAL: false
+----------------------------------------
+NAME: DispatchEvent
+ENTRY: 0010b5e0
+BODY: [[0010b5e0, 0010b5ef]]
+THUNK: true
+THUNK TARGET: 00115a0c
+THUNK TARGET NAME: DispatchEvent
+NAMESPACE: UsbControl
+EXTERNAL: false
+----------------------------------------
+NAME: pushEvent
+ENTRY: 0010b660
+BODY: [[0010b660, 0010b66f]]
+THUNK: true
+THUNK TARGET: 0010c578
+THUNK TARGET NAME: pushEvent
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: ~Fsm
+ENTRY: 0010b680
+BODY: [[0010b680, 0010b68f]]
+THUNK: true
+THUNK TARGET: 0010ca98
+THUNK TARGET NAME: ~Fsm
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: Fsm
+ENTRY: 0010b790
+BODY: [[0010b790, 0010b79f]]
+THUNK: true
+THUNK TARGET: 0010c4a4
+THUNK TARGET NAME: Fsm
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: handleEvent
+ENTRY: 0010b860
+BODY: [[0010b860, 0010b86f]]
+THUNK: true
+THUNK TARGET: 0010c664
+THUNK TARGET NAME: handleEvent
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: getStateDispatchTable
+ENTRY: 0010b9a0
+BODY: [[0010b9a0, 0010b9af]]
+THUNK: true
+THUNK TARGET: 0010c550
+THUNK TARGET NAME: getStateDispatchTable
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: Fsm
+ENTRY: 0010c4a4
+BODY: [[0010c4a4, 0010c547]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: Init
+ENTRY: 0010c548
+BODY: [[0010c548, 0010c54f]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: getStateDispatchTable
+ENTRY: 0010c550
+BODY: [[0010c550, 0010c55b]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: pushEvent
+ENTRY: 0010c578
+BODY: [[0010c578, 0010c5e3]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: InternalEvent
+ENTRY: 0010c5e4
+BODY: [[0010c5e4, 0010c5f7]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: InternalImEvent
+ENTRY: 0010c5f8
+BODY: [[0010c5f8, 0010c613]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: popEvent
+ENTRY: 0010c614
+BODY: [[0010c614, 0010c663]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: handleEvent
+ENTRY: 0010c664
+BODY: [[0010c664, 0010c6f3]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: DispatchImEvent
+ENTRY: 0010ca24
+BODY: [[0010ca24, 0010ca5f]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: ~Fsm
+ENTRY: 0010ca98
+BODY: [[0010ca98, 0010cadf]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: ~Fsm
+ENTRY: 0010cae0
+BODY: [[0010cae0, 0010cb07]]
+THUNK: false
+NAMESPACE: Fsm
+EXTERNAL: false
+----------------------------------------
+NAME: MsgId2EventId
+ENTRY: 00114df8
+BODY: [[00114df8, 00114fe7]]
+THUNK: false
+NAMESPACE: UsbControl
+EXTERNAL: false
+----------------------------------------
+NAME: DispatchImEvent
+ENTRY: 001150d4
+BODY: [[001150d4, 00115113]]
+THUNK: false
+NAMESPACE: UsbControl
+EXTERNAL: false
+----------------------------------------
+NAME: DispatchEvent
+ENTRY: 00115a0c
+BODY: [[00115a0c, 00115a93]]
+THUNK: false
+NAMESPACE: UsbControl
+EXTERNAL: false
+----------------------------------------
+NAME: Init
+ENTRY: 001177f4
+BODY: [[001177f4, 00117827]]
+THUNK: false
+NAMESPACE: UsbControl
+EXTERNAL: false
+----------------------------------------
+NAME: EventListner
+ENTRY: 0011b4fc
+BODY: [[0011b4fc, 0011b503]]
+THUNK: false
+NAMESPACE: UsbIfWrapper
+EXTERNAL: false
+CANDIDATE COUNT: 32
+
+############################################################
+CANDIDATE FUNCTION DECOMPILATIONS
+############################################################
+
+############################################################
+DECOMPILE: DispatchImEvent @ 0010a9b0
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UsbControl::DispatchImEvent(UsbControl *this,ObjMsg *param_1)
+
+{
+  (*(code *)PTR_DispatchImEvent_001330a8)();
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: MsgId2EventId @ 0010ac00
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UsbControl::MsgId2EventId(UsbControl *this,uint param_1)
+
+{
+  (*(code *)PTR_MsgId2EventId_001331d0)(this,param_1);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: Init @ 0010ad90
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UFW::Fsm::Init(Fsm *this,int param_1)
+
+{
+  (*(code *)PTR_Init_00133298)(this,param_1);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: Init @ 0010ae70
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UsbControl::Init(UsbControl *this)
+
+{
+  (*(code *)PTR_Init_00133308)();
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: DispatchEventMain @ 0010b080
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  (*(code *)PTR_DispatchEventMain_00133410)(this,param_1,param_2);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: DispatchImEvent @ 0010b1e0
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UFW::Fsm::DispatchImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  (*(code *)PTR_DispatchImEvent_001334c0)(this,param_1);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: popEvent @ 0010b240
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UFW::Fsm::popEvent(Fsm *this,list *param_1)
+
+{
+  (*(code *)PTR_popEvent_001334f0)();
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: InternalImEvent @ 0010b440
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UFW::Fsm::InternalImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  (*(code *)PTR_InternalImEvent_001335f0)(this,param_1);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: EventListner @ 0010b530
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UsbIfWrapper::EventListner(UsbIfWrapper *this,ObjMsg *param_1)
+
+{
+  (*(code *)PTR_EventListner_00133668)();
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: DispatchEvent @ 0010b5e0
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UsbControl::DispatchEvent(UsbControl *this,ObjMsg *param_1,uint param_2)
+
+{
+  (*(code *)PTR_DispatchEvent_001336c0)(this,param_1,param_2);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: pushEvent @ 0010b660
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UFW::Fsm::pushEvent(Fsm *this,list *param_1,int param_2,uint param_3,void *param_4)
+
+{
+  (*(code *)PTR_pushEvent_00133700)(this,param_1,param_2,param_3);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: ~Fsm @ 0010b680
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UFW::Fsm::~Fsm(Fsm *this)
+
+{
+  (*(code *)PTR__Fsm_00133710)();
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: Fsm @ 0010b790
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall
+UFW::Fsm::Fsm(Fsm *this,char *param_1,FsmEventDispatcher **param_2,void *param_3,ushort param_4)
+
+{
+  (*(code *)PTR_Fsm_00133798)();
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: handleEvent @ 0010b860
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall
+UFW::Fsm::handleEvent
+          (Fsm *this,FsmEventDispatcher *param_1,int param_2,int *param_3,
+          _func_void_Fsm_ptr_int_void_ptr *param_4)
+
+{
+  (*(code *)PTR_handleEvent_00133800)(this,param_1,param_2);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: getStateDispatchTable @ 0010b9a0
+############################################################
+COMPLETED: true
+ERROR: 
+
+void __thiscall UFW::Fsm::getStateDispatchTable(Fsm *this,int param_1)
+
+{
+  (*(code *)PTR_getStateDispatchTable_001338a0)(this,param_1);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: Fsm @ 0010c4a4
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::Fsm(char const*, UFW::FsmEventDispatcher const**, void*, unsigned short) */
+
+void __thiscall
+UFW::Fsm::Fsm(Fsm *this,char *param_1,FsmEventDispatcher **param_2,void *param_3,ushort param_4)
+
+{
+  *(undefined **)this = PTR_vtable_00132fb8 + 0x10;
+  *(ushort *)(this + 8) = param_4;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(char **)(this + 0x10) = param_1;
+  osal_dynamic_id(0x31,param_4,this + 0xc);
+  *(FsmEventDispatcher ***)(this + 0x28) = param_2;
+  *(char **)(this + 0x30) = param_1;
+  *(void **)(this + 0x38) = param_3;
+  *(ushort *)(this + 0x40) = param_4;
+  this[0x42] = (Fsm)0x0;
+  *(Fsm **)(this + 0x50) = this + 0x48;
+  *(Fsm **)(this + 0x48) = this + 0x48;
+  *(undefined8 *)(this + 0x58) = 0;
+  *(Fsm **)(this + 0x68) = this + 0x60;
+  *(Fsm **)(this + 0x60) = this + 0x60;
+  *(undefined8 *)(this + 0x70) = 0;
+  *(undefined8 *)(this + 0x18) = 0xffffffffffffffff;
+  *(undefined8 *)(this + 0x20) = 0;
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: Init @ 0010c548
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::Init(int) */
+
+void __thiscall UFW::Fsm::Init(Fsm *this,int param_1)
+
+{
+  *(int *)(this + 0x18) = param_1;
+  *(int *)(this + 0x1c) = param_1;
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: getStateDispatchTable @ 0010c550
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::getStateDispatchTable(int) const */
+
+undefined8 __thiscall UFW::Fsm::getStateDispatchTable(Fsm *this,int param_1)
+
+{
+  return *(undefined8 *)(*(long *)(this + 0x28) + (long)param_1 * 8);
+}
+
+
+
+############################################################
+DECOMPILE: pushEvent @ 0010c578
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::pushEvent(std::__cxx11::list<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >&,
+   int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::pushEvent(Fsm *this,list *param_1,int param_2,uint param_3,void *param_4)
+
+{
+  int *piVar1;
+  _List_node_base *p_Var2;
+  
+  piVar1 = operator_new(0x10);
+  *piVar1 = param_2;
+  piVar1[1] = param_3;
+  *(void **)(piVar1 + 2) = param_4;
+  p_Var2 = operator_new(0x18);
+  *(int **)(p_Var2 + 0x10) = piVar1;
+  std::__detail::_List_node_base::_M_hook(p_Var2);
+  *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + 1;
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: InternalEvent @ 0010c5e4
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::InternalEvent(int, void*) */
+
+void __thiscall UFW::Fsm::InternalEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  pushEvent(this,(list *)(this + 0x48),param_1,0,param_2);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: InternalImEvent @ 0010c5f8
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::InternalImEvent(int, void*) */
+
+void __thiscall UFW::Fsm::InternalImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  this[0x42] = (Fsm)0x1;
+  pushEvent(this,(list *)(this + 0x48),param_1,0,param_2);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: popEvent @ 0010c614
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::popEvent(std::__cxx11::list<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >&) */
+
+undefined8 __thiscall UFW::Fsm::popEvent(Fsm *this,list *param_1)
+
+{
+  list *plVar1;
+  undefined8 uVar2;
+  
+  plVar1 = *(list **)param_1;
+  if (param_1 == plVar1) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = *(undefined8 *)(plVar1 + 0x10);
+    *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + -1;
+    std::__detail::_List_node_base::_M_unhook();
+    operator_delete(plVar1);
+  }
+  return uVar2;
+}
+
+
+
+############################################################
+DECOMPILE: handleEvent @ 0010c664
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::handleEvent(UFW::FsmEventDispatcher const*, int, int*, void (**)(UFW::Fsm*, int,
+   void*)) */
+
+undefined8 __thiscall
+UFW::Fsm::handleEvent
+          (Fsm *this,FsmEventDispatcher *param_1,int param_2,int *param_3,
+          _func_void_Fsm_ptr_int_void_ptr *param_4)
+
+{
+  char cVar1;
+  
+  while ((*(int *)param_1 != param_2 ||
+         ((*(code **)(param_1 + 8) != (code *)0x0 &&
+          (cVar1 = (**(code **)(param_1 + 8))(this,param_2,*(undefined8 *)(this + 0x38)),
+          cVar1 == '\0'))))) {
+    param_1 = param_1 + 0x18;
+    if (*(int *)param_1 == -3) {
+      return 0xffffffff;
+    }
+  }
+  *param_3 = *(int *)(param_1 + 4);
+  *(undefined8 *)param_4 = *(undefined8 *)(param_1 + 0x10);
+  return 0;
+}
+
+
+
+############################################################
+DECOMPILE: DispatchEventMain @ 0010c9c8
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::DispatchEventMain(int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  uint uVar1;
+  
+  if (param_2 == 1) {
+    uVar1 = 0;
+  }
+  else {
+    if (param_2 != 2) {
+      return;
+    }
+    uVar1 = 1;
+  }
+  pushEvent(this,(list *)(this + 0x60),param_1,uVar1,param_3);
+  execute(this);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: DispatchImEvent @ 0010ca24
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::DispatchImEvent(int, void*) */
+
+void __thiscall UFW::Fsm::DispatchImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  this[0x42] = (Fsm)0x1;
+  pushEvent(this,(list *)(this + 0x60),param_1,0,param_2);
+  execute(this);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: ~Fsm @ 0010ca98
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::~Fsm() */
+
+void __thiscall UFW::Fsm::~Fsm(Fsm *this)
+
+{
+  *(undefined **)this = PTR_vtable_00132fb8 + 0x10;
+  std::__cxx11::_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>>::_M_clear
+            ((_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>> *)(this + 0x60));
+  std::__cxx11::_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>>::_M_clear
+            ((_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>> *)(this + 0x48));
+  osal_dynamic_id(0x51,0,*(undefined4 *)(this + 0xc));
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: ~Fsm @ 0010cae0
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UFW::Fsm::~Fsm() */
+
+void __thiscall UFW::Fsm::~Fsm(Fsm *this)
+
+{
+  ~Fsm(this);
+  operator_delete(this,0x78);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: MsgId2EventId @ 00114df8
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UsbControl::MsgId2EventId(unsigned int) */
+
+undefined8 __thiscall UsbControl::MsgId2EventId(UsbControl *this,uint param_1)
+
+{
+  long lVar1;
+  ulong uVar2;
+  ulong uVar3;
+  
+  uVar3 = (ulong)param_1;
+  if (param_1 < 0xa400e) {
+    lVar1 = 0xa3fff;
+    if (param_1 < 0xa4000) {
+      lVar1 = 0x85002;
+      if (param_1 == 0x85002) {
+        return 3;
+      }
+      if (param_1 < 0x85003) {
+        uVar3 = (ulong)(param_1 - 0x83001);
+        switch((ulong)(param_1 - 0x83001)) {
+        case 0:
+          return 0xc;
+        case 1:
+          return 0xd;
+        case 2:
+          return 0xb;
+        case 3:
+          return 0x19;
+        case 4:
+          return 0xe;
+        }
+      }
+      else {
+        lVar1 = 0xa2001;
+        if (param_1 == 0xa2001) {
+          return 5;
+        }
+        if (param_1 < 0xa2002) {
+          if (param_1 == 0x85003) {
+            return 4;
+          }
+          lVar1 = 0;
+          if (param_1 == 0xa2000) {
+            return 0;
+          }
+        }
+        else {
+          uVar3 = (ulong)(param_1 - 0xa2002);
+          if (param_1 - 0xa2002 == 0) {
+            return 0x10;
+          }
+        }
+      }
+    }
+    else {
+      uVar2 = (ulong)(param_1 - 0xa4000);
+      uVar3 = uVar2;
+      if (param_1 - 0xa4000 < 0xe) {
+        uVar3 = 0x114e80;
+        lVar1 = (long)(char)(&switchD_00114e7c::switchdataD_0011c6e4)[uVar2] * 4 + 0x114e80;
+        switch(uVar2) {
+        case 0:
+          return 2;
+        case 1:
+          return 0x13;
+        case 6:
+          return 0xf;
+        case 10:
+          return 0x11;
+        case 0xb:
+          return 0x12;
+        case 0xc:
+          return 0x14;
+        case 0xd:
+          return 0x15;
+        }
+      }
+    }
+  }
+  else if (param_1 < 0xa6006) {
+    lVar1 = 0xa5fff;
+    if (0xa5fff < param_1) {
+      switch(param_1) {
+      case 0xa6001:
+        return 10;
+      case 0xa6002:
+        return 6;
+      case 0xa6003:
+        return 9;
+      case 0xa6004:
+        return 7;
+      case 0xa6005:
+        return 8;
+      default:
+        return 1;
+      }
+    }
+  }
+  else {
+    if (param_1 == 0xa7000) {
+      return 0x17;
+    }
+    lVar1 = 0x18;
+    uVar3 = (ulong)(param_1 - 0xa7001);
+    if (param_1 - 0xa7001 == 0) {
+      return 0x18;
+    }
+  }
+  FUN_00114ca8(lVar1,uVar3);
+  return 0xfffffffd;
+}
+
+
+
+############################################################
+DECOMPILE: DispatchImEvent @ 001150d4
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UsbControl::DispatchImEvent(MWF::ObjMsg*) */
+
+void __thiscall UsbControl::DispatchImEvent(UsbControl *this,ObjMsg *param_1)
+
+{
+  uint uVar1;
+  int iVar2;
+  
+  uVar1 = MWF::ObjMsg::GetMessageId();
+  iVar2 = MsgId2EventId(this,uVar1);
+  UFW::Fsm::DispatchImEvent((Fsm *)(this + 0x1c0),iVar2,param_1);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: DispatchEvent @ 00115a0c
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UsbControl::DispatchEvent(MWF::ObjMsg*, unsigned int) */
+
+void __thiscall UsbControl::DispatchEvent(UsbControl *this,ObjMsg *param_1,uint param_2)
+
+{
+  uint uVar1;
+  int iVar2;
+  
+  uVar1 = MWF::ObjMsg::GetMessageId();
+  iVar2 = MsgId2EventId(this,uVar1);
+  UFW::Fsm::DispatchEventMain((Fsm *)(this + 0x1c0),iVar2,param_2,param_1);
+  if (param_2 == 1) {
+    uVar1 = *(uint *)(this + 0x1d8);
+  }
+  else if (param_2 == 2) {
+    uVar1 = *(uint *)(this + 0x1dc);
+  }
+  else {
+    uVar1 = 0xffffffff;
+  }
+  UsbControlDebug::BlogWrite('g','\x02',param_2,uVar1);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: Init @ 001177f4
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UsbControl::Init() */
+
+void __thiscall UsbControl::Init(UsbControl *this)
+
+{
+  UFW::Fsm::Init((Fsm *)(this + 0x1c0),0);
+  createUsbCtrlResource(this);
+  acquireUsbResource(this);
+  return;
+}
+
+
+
+############################################################
+DECOMPILE: EventListner @ 0011b4fc
+############################################################
+COMPLETED: true
+ERROR: 
+
+/* UsbIfWrapper::EventListner(MWF::ObjMsg*) */
+
+void __thiscall UsbIfWrapper::EventListner(UsbIfWrapper *this,ObjMsg *param_1)
+
+{
+  UFW::MsgSender::SendEvt((MsgSender *)(this + 8),param_1);
+  return;
+}
+
+
+CANDIDATE DECOMPILES: 32
+
+############################################################
+SYMBOL SEARCH: FSM / DISPATCH / INIT
+############################################################
+----------------------------------------
+NAME: DispatchImEvent
+ADDRESS: 0010a9b0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: MsgId2EventId
+ADDRESS: 0010ac00
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: Init
+ADDRESS: 0010ad90
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: Init
+ADDRESS: 0010ae70
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: DispatchEventMain
+ADDRESS: 0010b080
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: DispatchImEvent
+ADDRESS: 0010b1e0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: popEvent
+ADDRESS: 0010b240
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: InternalImEvent
+ADDRESS: 0010b440
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: EventListner
+ADDRESS: 0010b530
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: DispatchEvent
+ADDRESS: 0010b5e0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: pushEvent
+ADDRESS: 0010b660
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: ~Fsm
+ADDRESS: 0010b680
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: Fsm
+ADDRESS: 0010b790
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: handleEvent
+ADDRESS: 0010b860
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: getStateDispatchTable
+ADDRESS: 0010b9a0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: Fsm
+ADDRESS: 0010c4a4
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt
+ADDRESS: 0010c4a4
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN3UFW3FsmC2EPKcPPKNS_18FsmEventDispatcherEPvt
+ADDRESS: 0010c4a4
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: Init
+ADDRESS: 0010c548
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3Fsm4InitEi
+ADDRESS: 0010c548
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: getStateDispatchTable
+ADDRESS: 0010c550
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZNK3UFW3Fsm21getStateDispatchTableEi
+ADDRESS: 0010c550
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN3UFW3Fsm8doActionEPFvPS0_iPvEij
+ADDRESS: 0010c55c
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: pushEvent
+ADDRESS: 0010c578
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3Fsm9pushEventERNSt7__cxx114listIPNS0_5EventESaIS4_EEEijPv
+ADDRESS: 0010c578
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: InternalEvent
+ADDRESS: 0010c5e4
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3Fsm13InternalEventEiPv
+ADDRESS: 0010c5e4
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: InternalImEvent
+ADDRESS: 0010c5f8
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3Fsm15InternalImEventEiPv
+ADDRESS: 0010c5f8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: popEvent
+ADDRESS: 0010c614
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3Fsm8popEventERNSt7__cxx114listIPNS0_5EventESaIS4_EEE
+ADDRESS: 0010c614
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: handleEvent
+ADDRESS: 0010c664
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3Fsm11handleEventEPKNS_18FsmEventDispatcherEiPiPPFvPS0_iPvE
+ADDRESS: 0010c664
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN3UFW3Fsm6doExitEPKNS_18FsmEventDispatcherEj
+ADDRESS: 0010c6f4
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN3UFW3Fsm7doEntryEPKNS_18FsmEventDispatcherEj
+ADDRESS: 0010c774
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN3UFW3Fsm11executeMainEij
+ADDRESS: 0010c7f4
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN3UFW3Fsm7executeEv
+ADDRESS: 0010c944
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: DispatchEventMain
+ADDRESS: 0010c9c8
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3Fsm17DispatchEventMainEijPv
+ADDRESS: 0010c9c8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: DispatchImEvent
+ADDRESS: 0010ca24
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3Fsm15DispatchImEventEiPv
+ADDRESS: 0010ca24
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZNSt7__cxx1110_List_baseIPN3UFW3Fsm5EventESaIS4_EE8_M_clearEv
+ADDRESS: 0010ca60
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: ~Fsm
+ADDRESS: 0010ca98
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3FsmD2Ev
+ADDRESS: 0010ca98
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN3UFW3FsmD1Ev
+ADDRESS: 0010ca98
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: ~Fsm
+ADDRESS: 0010cae0
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN3UFW3FsmD0Ev
+ADDRESS: 0010cae0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: MsgId2EventId
+ADDRESS: 00114df8
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl13MsgId2EventIdEj
+ADDRESS: 00114df8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: DispatchImEvent
+ADDRESS: 001150d4
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl15DispatchImEventEPN3MWF6ObjMsgE
+ADDRESS: 001150d4
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: DispatchEvent
+ADDRESS: 00115a0c
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl13DispatchEventEPN3MWF6ObjMsgEj
+ADDRESS: 00115a0c
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: Init
+ADDRESS: 001177f4
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl17actionOnChangeCidEPN3UFW3FsmEiPv
+ADDRESS: 00117ed0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl18actionOnChangeVbusEPN3UFW3FsmEiPv
+ADDRESS: 00117ed4
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl19actionWUsbRsrcEntryEPN3UFW3FsmEiPv
+ADDRESS: 00117ed8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl16actionInitToStopEPN3UFW3FsmEiPv
+ADDRESS: 00117f10
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl15actionStopEntryEPN3UFW3FsmEiPv
+ADDRESS: 00117f2c
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl21actionStopToStartHostEPN3UFW3FsmEiPv
+ADDRESS: 00118078
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl19actionHRsrcAcqEntryEPN3UFW3FsmEiPv
+ADDRESS: 001180e0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl21actionHRsrcNoAcqEntryEPN3UFW3FsmEiPv
+ADDRESS: 00118250
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl21actionStartHostToStopEPN3UFW3FsmEiPv
+ADDRESS: 001183a0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl17actionIfStartHostEPN3UFW3FsmEiPv
+ADDRESS: 001183a4
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl16actionIfStopHostEPN3UFW3FsmEiPv
+ADDRESS: 0011859c
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl19actionStartFunctionEPN3UFW3FsmEiPv
+ADDRESS: 00118790
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl18actionStopFunctionEPN3UFW3FsmEiPv
+ADDRESS: 001188e0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl18actionPauseUsbRsrcEPN3UFW3FsmEiPv
+ADDRESS: 00118a34
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl19actionDeleteUsbRsrcEPN3UFW3FsmEiPv
+ADDRESS: 00118af0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl15actionNopAndCmpEPN3UFW3FsmEiPv
+ADDRESS: 00118b34
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl14guardStartHostEPN3UFW3FsmEiPv
+ADDRESS: 00118c58
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl13guardStopHostEPN3UFW3FsmEiPv
+ADDRESS: 00118c60
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl17guardHostRsrcNeedEPN3UFW3FsmEiPv
+ADDRESS: 00118cc0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl19guardHostRsrcNoNeedEPN3UFW3FsmEiPv
+ADDRESS: 00118cc8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl19guardOtherFuncStartEPN3UFW3FsmEiPv
+ADDRESS: 00118cd0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl18actionGStartGadgetEPN3UFW3FsmEiPv
+ADDRESS: 00118e04
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl20actionGConfigureFuncEPN3UFW3FsmEiPv
+ADDRESS: 00118f6c
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl23actionGConfigureFuncErrEPN3UFW3FsmEiPv
+ADDRESS: 00119138
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl25actionGConfigureResetFuncEPN3UFW3FsmEiPv
+ADDRESS: 0011925c
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl23actionGSetconfigTimeoutEPN3UFW3FsmEiPv
+ADDRESS: 00119350
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl13actionGVbusONEPN3UFW3FsmEiPv
+ADDRESS: 00119354
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl14actionGVbusOFFEPN3UFW3FsmEiPv
+ADDRESS: 00119358
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl16actionGSetConfigEPN3UFW3FsmEiPv
+ADDRESS: 0011935c
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl23actionGGadgetStartEntryEPN3UFW3FsmEiPv
+ADDRESS: 00119360
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl22actionGGadgetStartExitEPN3UFW3FsmEiPv
+ADDRESS: 001193c0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl17actionGStopGadgetEPN3UFW3FsmEiPv
+ADDRESS: 00119404
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZN10UsbControl21actionGStartGadgetCmpEPN3UFW3FsmEiPv
+ADDRESS: 00119578
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: EventListner
+ADDRESS: 0011b4fc
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN12UsbIfWrapper12EventListnerEPN3MWF6ObjMsgE
+ADDRESS: 0011b4fc
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZTSN3UFW3FsmE
+ADDRESS: 0011c596
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_FsysWrapper.m_semFsysState_0011c624
+ADDRESS: 0011c624
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: s_usbctrl.eventSnder_0011cc69
+ADDRESS: 0011cc69
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl28s_tbl_STATE_ID_HOST_ERR_STOPE
+ADDRESS: 0011cca0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_tbl_STATE_ID_HOST_ERR_STOP
+ADDRESS: 0011cca0
+TYPE: Label
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZTIN3UFW3FsmE
+ADDRESS: 00132730
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: _ZTVN3UFW3FsmE
+ADDRESS: 00132740
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: PTR_~Fsm_00132750
+ADDRESS: 00132750
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl19s_tbl_STATE_ID_STOPE
+ADDRESS: 001328b8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_tbl_STATE_ID_STOP
+ADDRESS: 001328b8
+TYPE: Label
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl22s_tbl_STATE_ID_G_STARTE
+ADDRESS: 00132990
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_tbl_STATE_ID_G_START
+ADDRESS: 00132990
+TYPE: Label
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl25s_tbl_STATE_ID_HOST_STARTE
+ADDRESS: 00132a20
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_tbl_STATE_ID_HOST_START
+ADDRESS: 00132a20
+TYPE: Label
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl25s_tbl_STATE_ID_H_RSRC_ACQE
+ADDRESS: 00132b10
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_tbl_STATE_ID_H_RSRC_ACQ
+ADDRESS: 00132b10
+TYPE: Label
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl25s_tbl_STATE_ID_W_USB_RSRCE
+ADDRESS: 00132b70
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_tbl_STATE_ID_W_USB_RSRC
+ADDRESS: 00132b70
+TYPE: Label
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl31s_tbl_STATE_ID_G_WAIT_CONFIGUREE
+ADDRESS: 00132c00
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_tbl_STATE_ID_G_WAIT_CONFIGURE
+ADDRESS: 00132c00
+TYPE: Label
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl32s_tbl_STATE_ID_G_WAIT_START_FUNCE
+ADDRESS: 00132c78
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_tbl_STATE_ID_G_WAIT_START_FUNC
+ADDRESS: 00132c78
+TYPE: Label
+SOURCE: ANALYSIS
+PRIMARY: true
+----------------------------------------
+NAME: PTR_s_stateTbl_00132f78
+ADDRESS: 00132f78
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_DispatchImEvent_001330a8
+ADDRESS: 001330a8
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_MsgId2EventId_001331d0
+ADDRESS: 001331d0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_DispatchEventMain_00133410
+ADDRESS: 00133410
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_DispatchImEvent_001334c0
+ADDRESS: 001334c0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_popEvent_001334f0
+ADDRESS: 001334f0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_InternalImEvent_001335f0
+ADDRESS: 001335f0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_EventListner_00133668
+ADDRESS: 00133668
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_DispatchEvent_001336c0
+ADDRESS: 001336c0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_pushEvent_00133700
+ADDRESS: 00133700
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_~Fsm_00133710
+ADDRESS: 00133710
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_Fsm_00133798
+ADDRESS: 00133798
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_handleEvent_00133800
+ADDRESS: 00133800
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: PTR_getStateDispatchTable_001338a0
+ADDRESS: 001338a0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+----------------------------------------
+NAME: _ZN10UsbControl10s_stateTblE
+ADDRESS: 001338b8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+----------------------------------------
+NAME: s_stateTbl
+ADDRESS: 001338b8
+TYPE: Label
+SOURCE: ANALYSIS
+PRIMARY: true
+MATCHING SYMBOL COUNT: 127
+
+############################################################
+INTERESTING DEFINED DATA / STRINGS
+############################################################
+----------------------------------------
+ADDRESS: 001041a2
+DATA TYPE: string-utf8
+LENGTH: 48
+VALUE: _ZN3UFW3FsmC2EPKcPPKNS_18FsmEventDispatcherEPvt
+----------------------------------------
+ADDRESS: 001041d2
+DATA TYPE: string-utf8
+LENGTH: 15
+VALUE: _ZTVN3UFW3FsmE
+----------------------------------------
+ADDRESS: 001041e1
+DATA TYPE: string-utf8
+LENGTH: 48
+VALUE: _ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt
+----------------------------------------
+ADDRESS: 00104211
+DATA TYPE: string-utf8
+LENGTH: 19
+VALUE: _ZN3UFW3Fsm4InitEi
+----------------------------------------
+ADDRESS: 00104224
+DATA TYPE: string-utf8
+LENGTH: 38
+VALUE: _ZNK3UFW3Fsm21getStateDispatchTableEi
+----------------------------------------
+ADDRESS: 0010424a
+DATA TYPE: string-utf8
+LENGTH: 35
+VALUE: _ZN3UFW3Fsm8doActionEPFvPS0_iPvEij
+----------------------------------------
+ADDRESS: 0010426d
+DATA TYPE: string-utf8
+LENGTH: 66
+VALUE: _ZN3UFW3Fsm9pushEventERNSt7__cxx114listIPNS0_5EventESaIS4_EEEijPv
+----------------------------------------
+ADDRESS: 001042dc
+DATA TYPE: string-utf8
+LENGTH: 31
+VALUE: _ZN3UFW3Fsm13InternalEventEiPv
+----------------------------------------
+ADDRESS: 001042fb
+DATA TYPE: string-utf8
+LENGTH: 33
+VALUE: _ZN3UFW3Fsm15InternalImEventEiPv
+----------------------------------------
+ADDRESS: 0010431c
+DATA TYPE: string-utf8
+LENGTH: 61
+VALUE: _ZN3UFW3Fsm8popEventERNSt7__cxx114listIPNS0_5EventESaIS4_EEE
+----------------------------------------
+ADDRESS: 0010438c
+DATA TYPE: string-utf8
+LENGTH: 67
+VALUE: _ZN3UFW3Fsm11handleEventEPKNS_18FsmEventDispatcherEiPiPPFvPS0_iPvE
+----------------------------------------
+ADDRESS: 001043cf
+DATA TYPE: string-utf8
+LENGTH: 47
+VALUE: _ZN3UFW3Fsm6doExitEPKNS_18FsmEventDispatcherEj
+----------------------------------------
+ADDRESS: 001043fe
+DATA TYPE: string-utf8
+LENGTH: 48
+VALUE: _ZN3UFW3Fsm7doEntryEPKNS_18FsmEventDispatcherEj
+----------------------------------------
+ADDRESS: 0010442e
+DATA TYPE: string-utf8
+LENGTH: 28
+VALUE: _ZN3UFW3Fsm11executeMainEij
+----------------------------------------
+ADDRESS: 0010444a
+DATA TYPE: string-utf8
+LENGTH: 22
+VALUE: _ZN3UFW3Fsm7executeEv
+----------------------------------------
+ADDRESS: 00104460
+DATA TYPE: string-utf8
+LENGTH: 36
+VALUE: _ZN3UFW3Fsm17DispatchEventMainEijPv
+----------------------------------------
+ADDRESS: 00104484
+DATA TYPE: string-utf8
+LENGTH: 33
+VALUE: _ZN3UFW3Fsm15DispatchImEventEiPv
+----------------------------------------
+ADDRESS: 001044a5
+DATA TYPE: string-utf8
+LENGTH: 63
+VALUE: _ZNSt7__cxx1110_List_baseIPN3UFW3Fsm5EventESaIS4_EE8_M_clearEv
+----------------------------------------
+ADDRESS: 001044e4
+DATA TYPE: string-utf8
+LENGTH: 16
+VALUE: _ZN3UFW3FsmD2Ev
+----------------------------------------
+ADDRESS: 001044f4
+DATA TYPE: string-utf8
+LENGTH: 16
+VALUE: _ZN3UFW3FsmD1Ev
+----------------------------------------
+ADDRESS: 00104504
+DATA TYPE: string-utf8
+LENGTH: 16
+VALUE: _ZN3UFW3FsmD0Ev
+----------------------------------------
+ADDRESS: 00104514
+DATA TYPE: string-utf8
+LENGTH: 15
+VALUE: _ZTSN3UFW3FsmE
+----------------------------------------
+ADDRESS: 00104523
+DATA TYPE: string-utf8
+LENGTH: 15
+VALUE: _ZTIN3UFW3FsmE
+----------------------------------------
+ADDRESS: 001059ce
+DATA TYPE: string-utf8
+LENGTH: 36
+VALUE: _ZN15UsbControlDebug9BlogWriteEhhjj
+----------------------------------------
+ADDRESS: 00106457
+DATA TYPE: string-utf8
+LENGTH: 23
+VALUE: _ZN10UsbControl4InitEv
+----------------------------------------
+ADDRESS: 0010646e
+DATA TYPE: string-utf8
+LENGTH: 23
+VALUE: _ZN10UsbControl4MainEv
+----------------------------------------
+ADDRESS: 00106485
+DATA TYPE: string-utf8
+LENGTH: 16
+VALUE: UsbControl_Init
+----------------------------------------
+ADDRESS: 001064ca
+DATA TYPE: string-utf8
+LENGTH: 31
+VALUE: _ZN10UsbControl11GetInstanceEv
+----------------------------------------
+ADDRESS: 001064e9
+DATA TYPE: string-utf8
+LENGTH: 26
+VALUE: _ZN10UsbControl7PreInitEv
+----------------------------------------
+ADDRESS: 00106528
+DATA TYPE: string-utf8
+LENGTH: 18
+VALUE: UsbControl_Resume
+----------------------------------------
+ADDRESS: 0010653a
+DATA TYPE: string-utf8
+LENGTH: 25
+VALUE: _ZN10UsbControl6ResumeEv
+----------------------------------------
+ADDRESS: 00106553
+DATA TYPE: string-utf8
+LENGTH: 19
+VALUE: UsbControl_Suspend
+----------------------------------------
+ADDRESS: 00106566
+DATA TYPE: string-utf8
+LENGTH: 26
+VALUE: _ZN10UsbControl7SuspendEv
+----------------------------------------
+ADDRESS: 00106580
+DATA TYPE: string-utf8
+LENGTH: 16
+VALUE: UsbControl_Exit
+----------------------------------------
+ADDRESS: 00106590
+DATA TYPE: string-utf8
+LENGTH: 38
+VALUE: _ZN10UsbControl14funcInputGetCbEPvS0_
+----------------------------------------
+ADDRESS: 001065b6
+DATA TYPE: string-utf8
+LENGTH: 38
+VALUE: _ZN10UsbControl14funcOsalSyncCbEPvS0_
+----------------------------------------
+ADDRESS: 001065dc
+DATA TYPE: string-utf8
+LENGTH: 33
+VALUE: _ZN10UsbControl13MsgId2EventIdEj
+----------------------------------------
+ADDRESS: 001065fd
+DATA TYPE: string-utf8
+LENGTH: 47
+VALUE: _ZN10UsbControl12SetCmpTargetEPN3MWF6ObjMsgEjj
+----------------------------------------
+ADDRESS: 0010662c
+DATA TYPE: string-utf8
+LENGTH: 48
+VALUE: _ZN10UsbControl15DispatchImEventEPN3MWF6ObjMsgE
+----------------------------------------
+ADDRESS: 0010665c
+DATA TYPE: string-utf8
+LENGTH: 34
+VALUE: _ZN10UsbControl14checkParamPortEj
+----------------------------------------
+ADDRESS: 0010667e
+DATA TYPE: string-utf8
+LENGTH: 38
+VALUE: _ZN10UsbControl18checkRunningGadgetEj
+----------------------------------------
+ADDRESS: 001066a4
+DATA TYPE: string-utf8
+LENGTH: 41
+VALUE: _ZN10UsbControl9getMsgSrcEPN3MWF6ObjMsgE
+----------------------------------------
+ADDRESS: 001066cd
+DATA TYPE: string-utf8
+LENGTH: 35
+VALUE: _ZN10UsbControl12sndMsgErrCmpEjjij
+----------------------------------------
+ADDRESS: 00106758
+DATA TYPE: string-utf8
+LENGTH: 34
+VALUE: _ZN10UsbControl14getMsgIdStringEi
+----------------------------------------
+ADDRESS: 0010677a
+DATA TYPE: string-utf8
+LENGTH: 41
+VALUE: _ZN10UsbControl21deleteUsbCtrlResourceEv
+----------------------------------------
+ADDRESS: 001067a3
+DATA TYPE: string-utf8
+LENGTH: 47
+VALUE: _ZN10UsbControl13DispatchEventEPN3MWF6ObjMsgEj
+----------------------------------------
+ADDRESS: 001067d2
+DATA TYPE: string-utf8
+LENGTH: 38
+VALUE: _ZN10UsbControl18acquireUsbResourceEv
+----------------------------------------
+ADDRESS: 001067f8
+DATA TYPE: string-utf8
+LENGTH: 74
+VALUE: _ZN10UsbControl21funcOnUsbRsrcReqPauseEPvN3MWF6ObjMsgEN7DefRsrc8AcsrId_tE
+----------------------------------------
+ADDRESS: 00106842
+DATA TYPE: string-utf8
+LENGTH: 55
+VALUE: _ZN10UsbControl21funcOnUsbRsrcAcquiredEPvN3MWF6ObjMsgE
+----------------------------------------
+ADDRESS: 001068c2
+DATA TYPE: string-utf8
+LENGTH: 43
+VALUE: _ZN10UsbControl21sendJackStatusToInputEjii
+----------------------------------------
+ADDRESS: 001068ed
+DATA TYPE: string-utf8
+LENGTH: 38
+VALUE: _ZN10UsbControl18notifyPowerOffCompEv
+----------------------------------------
+ADDRESS: 00106913
+DATA TYPE: string-utf8
+LENGTH: 36
+VALUE: _ZN10UsbControl16sendFrontVmodifyEh
+----------------------------------------
+ADDRESS: 00106937
+DATA TYPE: string-utf8
+LENGTH: 35
+VALUE: _ZN10UsbControl15RecoveryVoltageEv
+----------------------------------------
+ADDRESS: 0010695a
+DATA TYPE: string-utf8
+LENGTH: 32
+VALUE: _ZN10UsbControl12SetupVoltageEv
+----------------------------------------
+ADDRESS: 0010697a
+DATA TYPE: string-utf8
+LENGTH: 49
+VALUE: _ZN10UsbControl16getParamFunctionEPN3MWF6ObjMsgE
+----------------------------------------
+ADDRESS: 001069ab
+DATA TYPE: string-utf8
+LENGTH: 45
+VALUE: _ZN10UsbControl12getParamPortEPN3MWF6ObjMsgE
+----------------------------------------
+ADDRESS: 001069ff
+DATA TYPE: string-utf8
+LENGTH: 44
+VALUE: _ZN10UsbControl10ProcessMsgEjPN3MWF6ObjMsgE
+----------------------------------------
+ADDRESS: 00106a4c
+DATA TYPE: string-utf8
+LENGTH: 72
+VALUE: _ZN10UsbControl21convCidChgEvt2KeyCodeEPN3MWF6ObjMsgEPNS_11KeyStatus_tE
+----------------------------------------
+ADDRESS: 00106a94
+DATA TYPE: string-utf8
+LENGTH: 62
+VALUE: _ZN10UsbControl12CidChangeEvtEPN3MWF6ObjMsgENS_11KeyStatus_tE
+----------------------------------------
+ADDRESS: 00106ad2
+DATA TYPE: string-utf8
+LENGTH: 73
+VALUE: _ZN10UsbControl22convVbusChgEvt2KeyCodeEPN3MWF6ObjMsgEPNS_11KeyStatus_tE
+----------------------------------------
+ADDRESS: 00106b1b
+DATA TYPE: string-utf8
+LENGTH: 51
+VALUE: _ZN10UsbControl13SetJackStatusERKNS_11KeyStatus_tE
+----------------------------------------
+ADDRESS: 00106b4e
+DATA TYPE: string-utf8
+LENGTH: 36
+VALUE: _ZN10UsbControl16chkStartGadgetOKEj
+----------------------------------------
+ADDRESS: 00106b72
+DATA TYPE: string-utf8
+LENGTH: 41
+VALUE: _ZN10UsbControl21createUsbCtrlResourceEv
+----------------------------------------
+ADDRESS: 00106bef
+DATA TYPE: string-utf8
+LENGTH: 72
+VALUE: _ZNSt7__cxx1110_List_baseIN10UsbControl10CmdParam_tESaIS2_EE8_M_clearEv
+----------------------------------------
+ADDRESS: 00106c37
+DATA TYPE: string-utf8
+LENGTH: 37
+VALUE: _ZN10UsbControl17sndStartGadgetCmpEi
+----------------------------------------
+ADDRESS: 00106c5c
+DATA TYPE: string-utf8
+LENGTH: 20
+VALUE: _ZN10UsbControlC2Ev
+----------------------------------------
+ADDRESS: 00106c70
+DATA TYPE: string-utf8
+LENGTH: 17
+VALUE: _ZTV10UsbControl
+----------------------------------------
+ADDRESS: 00106c81
+DATA TYPE: string-utf8
+LENGTH: 29
+VALUE: _ZN10UsbControl10s_stateTblE
+----------------------------------------
+ADDRESS: 00106cb7
+DATA TYPE: string-utf8
+LENGTH: 20
+VALUE: _ZN10UsbControlC1Ev
+----------------------------------------
+ADDRESS: 00106ccb
+DATA TYPE: string-utf8
+LENGTH: 20
+VALUE: _ZN10UsbControlD2Ev
+----------------------------------------
+ADDRESS: 00106cdf
+DATA TYPE: string-utf8
+LENGTH: 20
+VALUE: _ZN10UsbControlD1Ev
+----------------------------------------
+ADDRESS: 00106cf3
+DATA TYPE: string-utf8
+LENGTH: 20
+VALUE: _ZN10UsbControlD0Ev
+----------------------------------------
+ADDRESS: 00106d07
+DATA TYPE: string-utf8
+LENGTH: 17
+VALUE: _ZTS10UsbControl
+----------------------------------------
+ADDRESS: 00106d18
+DATA TYPE: string-utf8
+LENGTH: 17
+VALUE: _ZTI10UsbControl
+----------------------------------------
+ADDRESS: 00106d29
+DATA TYPE: string-utf8
+LENGTH: 41
+VALUE: _ZN10UsbControl22s_tbl_STATE_ID_G_STARTE
+----------------------------------------
+ADDRESS: 00106d52
+DATA TYPE: string-utf8
+LENGTH: 51
+VALUE: _ZN10UsbControl32s_tbl_STATE_ID_G_WAIT_START_FUNCE
+----------------------------------------
+ADDRESS: 00106d85
+DATA TYPE: string-utf8
+LENGTH: 50
+VALUE: _ZN10UsbControl31s_tbl_STATE_ID_G_WAIT_CONFIGUREE
+----------------------------------------
+ADDRESS: 00106db7
+DATA TYPE: string-utf8
+LENGTH: 47
+VALUE: _ZN10UsbControl28s_tbl_STATE_ID_HOST_ERR_STOPE
+----------------------------------------
+ADDRESS: 00106de6
+DATA TYPE: string-utf8
+LENGTH: 44
+VALUE: _ZN10UsbControl25s_tbl_STATE_ID_HOST_STARTE
+----------------------------------------
+ADDRESS: 00106e12
+DATA TYPE: string-utf8
+LENGTH: 44
+VALUE: _ZN10UsbControl25s_tbl_STATE_ID_H_RSRC_ACQE
+----------------------------------------
+ADDRESS: 00106e3e
+DATA TYPE: string-utf8
+LENGTH: 38
+VALUE: _ZN10UsbControl19s_tbl_STATE_ID_STOPE
+----------------------------------------
+ADDRESS: 00106e64
+DATA TYPE: string-utf8
+LENGTH: 44
+VALUE: _ZN10UsbControl25s_tbl_STATE_ID_W_USB_RSRCE
+----------------------------------------
+ADDRESS: 00106e90
+DATA TYPE: string-utf8
+LENGTH: 48
+VALUE: _ZN10UsbControl15actionStopEntryEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00106ec0
+DATA TYPE: string-utf8
+LENGTH: 47
+VALUE: _ZN10UsbControl14guardStartHostEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00106eef
+DATA TYPE: string-utf8
+LENGTH: 54
+VALUE: _ZN10UsbControl21actionStopToStartHostEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00106f25
+DATA TYPE: string-utf8
+LENGTH: 48
+VALUE: _ZN10UsbControl15actionNopAndCmpEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00106f55
+DATA TYPE: string-utf8
+LENGTH: 54
+VALUE: _ZN10UsbControl21actionGStartGadgetCmpEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00106f8b
+DATA TYPE: string-utf8
+LENGTH: 50
+VALUE: _ZN10UsbControl17actionGStopGadgetEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00106fbd
+DATA TYPE: string-utf8
+LENGTH: 52
+VALUE: _ZN10UsbControl19guardOtherFuncStartEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00106ff1
+DATA TYPE: string-utf8
+LENGTH: 53
+VALUE: _ZN10UsbControl20actionGConfigureFuncEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107026
+DATA TYPE: string-utf8
+LENGTH: 51
+VALUE: _ZN10UsbControl18actionPauseUsbRsrcEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107059
+DATA TYPE: string-utf8
+LENGTH: 52
+VALUE: _ZN10UsbControl19actionDeleteUsbRsrcEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 0010708d
+DATA TYPE: string-utf8
+LENGTH: 56
+VALUE: _ZN10UsbControl23actionGGadgetStartEntryEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001070c5
+DATA TYPE: string-utf8
+LENGTH: 55
+VALUE: _ZN10UsbControl22actionGGadgetStartExitEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001070fc
+DATA TYPE: string-utf8
+LENGTH: 49
+VALUE: _ZN10UsbControl16actionGSetConfigEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 0010712d
+DATA TYPE: string-utf8
+LENGTH: 56
+VALUE: _ZN10UsbControl23actionGConfigureFuncErrEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107165
+DATA TYPE: string-utf8
+LENGTH: 50
+VALUE: _ZN10UsbControl17actionIfStartHostEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107197
+DATA TYPE: string-utf8
+LENGTH: 49
+VALUE: _ZN10UsbControl16actionIfStopHostEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001071c8
+DATA TYPE: string-utf8
+LENGTH: 52
+VALUE: _ZN10UsbControl19actionStartFunctionEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001071fc
+DATA TYPE: string-utf8
+LENGTH: 46
+VALUE: _ZN10UsbControl13guardStopHostEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 0010722a
+DATA TYPE: string-utf8
+LENGTH: 54
+VALUE: _ZN10UsbControl21actionStartHostToStopEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107260
+DATA TYPE: string-utf8
+LENGTH: 51
+VALUE: _ZN10UsbControl18actionStopFunctionEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107293
+DATA TYPE: string-utf8
+LENGTH: 50
+VALUE: _ZN10UsbControl17guardHostRsrcNeedEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001072c5
+DATA TYPE: string-utf8
+LENGTH: 52
+VALUE: _ZN10UsbControl19actionHRsrcAcqEntryEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001072f9
+DATA TYPE: string-utf8
+LENGTH: 52
+VALUE: _ZN10UsbControl19guardHostRsrcNoNeedEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 0010732d
+DATA TYPE: string-utf8
+LENGTH: 54
+VALUE: _ZN10UsbControl21actionHRsrcNoAcqEntryEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107363
+DATA TYPE: string-utf8
+LENGTH: 52
+VALUE: _ZN10UsbControl19actionWUsbRsrcEntryEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107397
+DATA TYPE: string-utf8
+LENGTH: 49
+VALUE: _ZN10UsbControl16actionInitToStopEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001073c8
+DATA TYPE: string-utf8
+LENGTH: 51
+VALUE: _ZN10UsbControl18actionGStartGadgetEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001073fb
+DATA TYPE: string-utf8
+LENGTH: 58
+VALUE: _ZN10UsbControl25actionGConfigureResetFuncEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107435
+DATA TYPE: string-utf8
+LENGTH: 50
+VALUE: _ZN10UsbControl17actionOnChangeCidEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107467
+DATA TYPE: string-utf8
+LENGTH: 51
+VALUE: _ZN10UsbControl18actionOnChangeVbusEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001074db
+DATA TYPE: string-utf8
+LENGTH: 44
+VALUE: _ZN10UsbControl24BroadCastUsbRsrcAcquiredEv
+----------------------------------------
+ADDRESS: 00107507
+DATA TYPE: string-utf8
+LENGTH: 61
+VALUE: _ZN10UsbControl27funcOnHostStartRsrcAcquiredEPvN3MWF6ObjMsgE
+----------------------------------------
+ADDRESS: 0010759e
+DATA TYPE: string-utf8
+LENGTH: 35
+VALUE: _ZN10UsbControl15ClearJackStatusEv
+----------------------------------------
+ADDRESS: 001075da
+DATA TYPE: string-utf8
+LENGTH: 56
+VALUE: _ZN10UsbControl23actionGSetconfigTimeoutEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107612
+DATA TYPE: string-utf8
+LENGTH: 46
+VALUE: _ZN10UsbControl13actionGVbusONEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 00107640
+DATA TYPE: string-utf8
+LENGTH: 47
+VALUE: _ZN10UsbControl14actionGVbusOFFEPN3UFW3FsmEiPv
+----------------------------------------
+ADDRESS: 001076dd
+DATA TYPE: string-utf8
+LENGTH: 35
+VALUE: _ZN10UsbControl15regNotifyTargetEj
+----------------------------------------
+ADDRESS: 0010770f
+DATA TYPE: string-utf8
+LENGTH: 37
+VALUE: _ZN10UsbControl17unRegNotifyTargetEj
+----------------------------------------
+ADDRESS: 00107734
+DATA TYPE: string-utf8
+LENGTH: 31
+VALUE: _ZN10UsbControl10preProcessEPv
+----------------------------------------
+ADDRESS: 00107753
+DATA TYPE: string-utf8
+LENGTH: 36
+VALUE: _ZN10UsbControl16NotifyJackStatusEj
+----------------------------------------
+ADDRESS: 00107777
+DATA TYPE: string-utf8
+LENGTH: 41
+VALUE: _ZN10UsbControl21NotifyUsbRsrcAcquiredEj
+----------------------------------------
+ADDRESS: 001077a0
+DATA TYPE: string-utf8
+LENGTH: 37
+VALUE: _ZN10UsbControl17onUsbRsrcAcquiredEv
+----------------------------------------
+ADDRESS: 001077c5
+DATA TYPE: string-utf8
+LENGTH: 55
+VALUE: _ZN10UsbControl17onUsbRsrcReqPauseEN7DefRsrc8AcsrId_tE
+----------------------------------------
+ADDRESS: 001077fc
+DATA TYPE: string-utf8
+LENGTH: 52
+VALUE: _ZN10UsbControl13GetJackStatusEjPNS_12JackStatus_tE
+----------------------------------------
+ADDRESS: 00107830
+DATA TYPE: string-utf8
+LENGTH: 33
+VALUE: _ZN10UsbControl13GetJackStatusEj
+----------------------------------------
+ADDRESS: 00107851
+DATA TYPE: string-utf8
+LENGTH: 35
+VALUE: _ZN10UsbControl14SendVbusEvtMsgEji
+----------------------------------------
+ADDRESS: 00107874
+DATA TYPE: string-utf8
+LENGTH: 34
+VALUE: _ZN10UsbControl13SendCidEvtMsgEji
+----------------------------------------
+ADDRESS: 00107896
+DATA TYPE: string-utf8
+LENGTH: 37
+VALUE: _ZN10UsbControl17keyLocal2PhysCodeEj
+----------------------------------------
+ADDRESS: 001078bb
+DATA TYPE: string-utf8
+LENGTH: 37
+VALUE: _ZN10UsbControl17keyPhys2LocalCodeEj
+----------------------------------------
+ADDRESS: 001078ee
+DATA TYPE: string-utf8
+LENGTH: 44
+VALUE: _ZN10UsbControl23needToSendStatusToInputEji
+----------------------------------------
+ADDRESS: 0010799a
+DATA TYPE: string-utf8
+LENGTH: 47
+VALUE: _ZN12UsbIfWrapper12EventListnerEPN3MWF6ObjMsgE
+----------------------------------------
+ADDRESS: 00107c03
+DATA TYPE: string-utf8
+LENGTH: 17
+VALUE: libUsbControl.so
+----------------------------------------
+ADDRESS: 0011c596
+DATA TYPE: TerminatedCString
+LENGTH: 11
+VALUE: N3UFW3FsmE
+  XREF FROM: Entry Point TYPE: EXTERNAL
+  XREF FROM: 00132738 TYPE: DATA
+----------------------------------------
+ADDRESS: 0011c624
+DATA TYPE: string
+LENGTH: 27
+VALUE: FsysWrapper.m_semFsysState
+  XREF FROM: 0011233c TYPE: DATA
+  XREF FUNCTION: FsysWrapper @ 001122e0
+----------------------------------------
+ADDRESS: 0011c6d8
+DATA TYPE: string
+LENGTH: 11
+VALUE: UsbControl
+  XREF FROM: 00117be0 TYPE: PARAM
+  XREF FUNCTION: UsbControl @ 00117a04
+  XREF FROM: 00114ae4 TYPE: DATA
+  XREF FUNCTION: UsbControl_Init @ 00114a10
+----------------------------------------
+ADDRESS: 0011cc69
+DATA TYPE: string
+LENGTH: 19
+VALUE: usbctrl.eventSnder
+  XREF FROM: 00117c10 TYPE: DATA
+  XREF FUNCTION: UsbControl @ 00117a04
+----------------------------------------
+ADDRESS: 0011cc8d
+DATA TYPE: TerminatedCString
+LENGTH: 13
+VALUE: 10UsbControl
+  XREF FROM: Entry Point TYPE: EXTERNAL
+  XREF FROM: 00132890 TYPE: DATA
+----------------------------------------
+ADDRESS: 0011cd1a
+DATA TYPE: string
+LENGTH: 25
+VALUE: UsbControl_PortStatusRcv
+  XREF FROM: 0011c25c TYPE: DATA
+  XREF FUNCTION: entryPortStatusThread @ 0011c208
+INTERESTING DATA COUNT: 140
+
+############################################################
+DATA NEIGHBORHOOD AROUND 0010c9c8
+############################################################
+----------------------------------------
+ADDRESS: 0010c968
+QWORD: 0x97fffac1aa1303e0
+AS ADDRESS: 97fffac1aa1303e0
+----------------------------------------
+ADDRESS: 0010c970
+QWORD: 0xb4000060f9401260
+AS ADDRESS: b4000060f9401260
+----------------------------------------
+ADDRESS: 0010c978
+QWORD: 0x97fff9edd2800201
+AS ADDRESS: 97fff9edd2800201
+----------------------------------------
+ADDRESS: 0010c980
+QWORD: 0xaa1403e191012274
+AS ADDRESS: aa1403e191012274
+----------------------------------------
+ADDRESS: 0010c988
+QWORD: 0x97fffa2daa1303e0
+AS ADDRESS: 97fffa2daa1303e0
+----------------------------------------
+ADDRESS: 0010c990
+QWORD: 0xf9401260f9001260
+AS ADDRESS: f9401260f9001260
+----------------------------------------
+ADDRESS: 0010c998
+QWORD: 0x29400801b4000120
+AS ADDRESS: 29400801b4000120
+----------------------------------------
+ADDRESS: 0010c9a0
+QWORD: 0x97fffab3aa1303e0
+AS ADDRESS: 97fffab3aa1303e0
+----------------------------------------
+ADDRESS: 0010c9a8
+QWORD: 0xb4fffec0f9401260
+AS ADDRESS: b4fffec0f9401260
+----------------------------------------
+ADDRESS: 0010c9b0
+QWORD: 0x97fff9dfd2800201
+AS ADDRESS: 97fff9dfd2800201
+----------------------------------------
+ADDRESS: 0010c9b8
+QWORD: 0xa94153f317fffff3
+AS ADDRESS: a94153f317fffff3
+----------------------------------------
+ADDRESS: 0010c9c0
+QWORD: 0xd65f03c0a8c27bfd
+AS ADDRESS: d65f03c0a8c27bfd
+----------------------------------------
+ADDRESS: 0010c9c8
+QWORD: 0xaa0303e4a9be7bfd
+AS ADDRESS: aa0303e4a9be7bfd
+----------------------------------------
+ADDRESS: 0010c9d0
+QWORD: 0x910003fd7100045f
+AS ADDRESS: 910003fd7100045f
+----------------------------------------
+ADDRESS: 0010c9d8
+QWORD: 0xaa0003f3f9000bf3
+AS ADDRESS: aa0003f3f9000bf3
+----------------------------------------
+ADDRESS: 0010c9e0
+QWORD: 0x7100085f54000180
+AS ADDRESS: 7100085f54000180
+----------------------------------------
+ADDRESS: 0010c9e8
+QWORD: 0x5280002354000181
+AS ADDRESS: 5280002354000181
+----------------------------------------
+ADDRESS: 0010c9f0
+QWORD: 0xaa1303e02a0103e2
+AS ADDRESS: aa1303e02a0103e2
+----------------------------------------
+ADDRESS: 0010c9f8
+QWORD: 0x97fffb1991018261
+AS ADDRESS: 97fffb1991018261
+----------------------------------------
+ADDRESS: 0010ca00
+QWORD: 0xf9400bf3aa1303e0
+AS ADDRESS: f9400bf3aa1303e0
+----------------------------------------
+ADDRESS: 0010ca08
+QWORD: 0x17fffaf1a8c27bfd
+AS ADDRESS: 17fffaf1a8c27bfd
+----------------------------------------
+ADDRESS: 0010ca10
+QWORD: 0x17fffff752800003
+AS ADDRESS: 17fffff752800003
+----------------------------------------
+ADDRESS: 0010ca18
+QWORD: 0xa8c27bfdf9400bf3
+AS ADDRESS: a8c27bfdf9400bf3
+----------------------------------------
+ADDRESS: 0010ca20
+QWORD: 0xa9be7bfdd65f03c0
+AS ADDRESS: a9be7bfdd65f03c0
+----------------------------------------
+ADDRESS: 0010ca28
+QWORD: 0xaa0203e452800023
+AS ADDRESS: aa0203e452800023
+----------------------------------------
+ADDRESS: 0010ca30
+QWORD: 0xf9000bf3910003fd
+AS ADDRESS: f9000bf3910003fd
+----------------------------------------
+ADDRESS: 0010ca38
+QWORD: 0x390108032a0103e2
+AS ADDRESS: 390108032a0103e2
+----------------------------------------
+ADDRESS: 0010ca40
+QWORD: 0x91018001aa0003f3
+AS ADDRESS: 91018001aa0003f3
+----------------------------------------
+ADDRESS: 0010ca48
+QWORD: 0x97fffb0552800003
+AS ADDRESS: 97fffb0552800003
+----------------------------------------
+ADDRESS: 0010ca50
+QWORD: 0xf9400bf3aa1303e0
+AS ADDRESS: f9400bf3aa1303e0
+----------------------------------------
+ADDRESS: 0010ca58
+QWORD: 0x17fffadda8c27bfd
+AS ADDRESS: 17fffadda8c27bfd
+----------------------------------------
+ADDRESS: 0010ca60
+QWORD: 0x910003fda9be7bfd
+AS ADDRESS: 910003fda9be7bfd
+----------------------------------------
+ADDRESS: 0010ca68
+QWORD: 0xaa0003f3a90153f3
+AS ADDRESS: aa0003f3a90153f3
+
+############################################################
+DATA NEIGHBORHOOD AROUND 0010b080
+############################################################
+----------------------------------------
+ADDRESS: 0010b040
+QWORD: 0xf941fa1190000150
+AS ADDRESS: f941fa1190000150
+----------------------------------------
+ADDRESS: 0010b048
+QWORD: 0xd61f0220910fc210
+AS ADDRESS: d61f0220910fc210
+----------------------------------------
+ADDRESS: 0010b050
+QWORD: 0xf941fe1190000150
+AS ADDRESS: f941fe1190000150
+----------------------------------------
+ADDRESS: 0010b058
+QWORD: 0xd61f0220910fe210
+AS ADDRESS: d61f0220910fe210
+----------------------------------------
+ADDRESS: 0010b060
+QWORD: 0xf942021190000150
+AS ADDRESS: f942021190000150
+----------------------------------------
+ADDRESS: 0010b068
+QWORD: 0xd61f022091100210
+AS ADDRESS: d61f022091100210
+----------------------------------------
+ADDRESS: 0010b070
+QWORD: 0xf942061190000150
+AS ADDRESS: f942061190000150
+----------------------------------------
+ADDRESS: 0010b078
+QWORD: 0xd61f022091102210
+AS ADDRESS: d61f022091102210
+----------------------------------------
+ADDRESS: 0010b080
+QWORD: 0xf9420a1190000150
+AS ADDRESS: f9420a1190000150
+----------------------------------------
+ADDRESS: 0010b088
+QWORD: 0xd61f022091104210
+AS ADDRESS: d61f022091104210
+----------------------------------------
+ADDRESS: 0010b090
+QWORD: 0xf9420e1190000150
+AS ADDRESS: f9420e1190000150
+----------------------------------------
+ADDRESS: 0010b098
+QWORD: 0xd61f022091106210
+AS ADDRESS: d61f022091106210
+----------------------------------------
+ADDRESS: 0010b0a0
+QWORD: 0xf942121190000150
+AS ADDRESS: f942121190000150
+----------------------------------------
+ADDRESS: 0010b0a8
+QWORD: 0xd61f022091108210
+AS ADDRESS: d61f022091108210
+----------------------------------------
+ADDRESS: 0010b0b0
+QWORD: 0xf942161190000150
+AS ADDRESS: f942161190000150
+----------------------------------------
+ADDRESS: 0010b0b8
+QWORD: 0xd61f02209110a210
+AS ADDRESS: d61f02209110a210
+----------------------------------------
+ADDRESS: 0010b0c0
+QWORD: 0xf9421a1190000150
+AS ADDRESS: f9421a1190000150
+----------------------------------------
+ADDRESS: 0010b0c8
+QWORD: 0xd61f02209110c210
+AS ADDRESS: d61f02209110c210
+----------------------------------------
+ADDRESS: 0010b0d0
+QWORD: 0xf9421e1190000150
+AS ADDRESS: f9421e1190000150
+----------------------------------------
+ADDRESS: 0010b0d8
+QWORD: 0xd61f02209110e210
+AS ADDRESS: d61f02209110e210
+----------------------------------------
+ADDRESS: 0010b0e0
+QWORD: 0xf942221190000150
+AS ADDRESS: f942221190000150
+
+############################################################
+AUDIT FINISHED
+############################################################
+PROGRAM: libUsbControl.so
+OUTPUT: C:\1\USBG_FSM_ENGINE_PROVIDER_DEEP.txt
