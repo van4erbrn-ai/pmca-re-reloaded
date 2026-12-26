@@ -1,0 +1,1537 @@
+
+================================================================
+SONY A7V SENSER A-ONLY DEEP TRACE
+================================================================
+Program: libsencore.so
+Language: AARCH64:LE:64:v8A
+Image base: 00100000
+Mode: READ ONLY
+Output: C:\1\A7V_SENSER_A_ONLY_DEEP_TRACE.txt
+
+================================================================
+FUNCTION NAME SEARCH
+================================================================
+~PluginCommand @ 0010a870 BODY=[[0010a870, 0010a87f]]
+~HostCommunicationCommand @ 0010acc0 BODY=[[0010acc0, 0010accf]]
+CreatePluginCommand @ 0010ae90 BODY=[[0010ae90, 0010ae9f]]
+UnloadSenserPluginModules @ 0010af90 BODY=[[0010af90, 0010af9f]]
+GetPluginModule @ 0010b360 BODY=[[0010b360, 0010b36f]]
+HostCommunicationCommand @ 0010b400 BODY=[[0010b400, 0010b40f]]
+GetPluginModule @ 0010f068 BODY=[[0010f068, 0010f203]]
+UnloadSenserPluginModules @ 0010f204 BODY=[[0010f204, 0010f243]]
+~HostCommunicationCommand @ 0010f3b0 BODY=[[0010f3b0, 0010f3c3]]
+~HostCommunicationCommand @ 0010f3c4 BODY=[[0010f3c4, 0010f3eb]]
+~PluginCommand @ 0010f3ec BODY=[[0010f3ec, 0010f3ff]]
+~PluginCommand @ 0010f400 BODY=[[0010f400, 0010f427]]
+HostCommunicationCommand @ 0010f4a0 BODY=[[0010f4a0, 0010f543] [0010f56c, 0010f57b]]
+CreatePluginCommand @ 0010f994 BODY=[[0010f994, 0010fb87] [0010fbe0, 0010fbfb]]
+ProductInfoFunc @ 001101f4 BODY=[[001101f4, 001102ef] [00110308, 00110317]]
+TestMode @ 00110380 BODY=[[00110380, 001103f3] [0011040c, 0011043b]]
+SonarFunc @ 0011043c BODY=[[0011043c, 0011046f]]
+
+================================================================
+FIXED ADDRESS TARGETS
+================================================================
+
+================================================================
+FUNCTION: TestMode @ 00110380
+================================================================
+Reason: TestMode
+Entry: 00110380
+Body: [[00110380, 001103f3] [0011040c, 0011043b]]
+Signature: undefined __cdecl TestMode(SenserPacket * param_1)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* TestMode(SenserPacket const*) */
+
+HostCommunicationCommand * TestMode(SenserPacket *param_1)
+
+{
+  HostCommunicationCommand *this;
+  CommandCodeType aCStack_10 [8];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  Serialize((_func_int_uchar_ptr_ulong *)PTR_SenserIfReceive_00172e80,aCStack_10,4);
+  cppdump_logrec(0x83,"TEST_MODE",(uchar *)aCStack_10,4);
+  this = operator_new(0x120);
+                    /* try { // try from 001103ec to 001103ef has its CatchHandler @ 001103f4 */
+  HostCommunicationCommand::HostCommunicationCommand(this,param_1,aCStack_10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return this;
+}
+
+
+
+----- INSTRUCTIONS -----
+00110380  stp x29,x30,[sp, #-0x40]!
+00110384  mov x2,#0x4
+00110388  mov x29,sp
+0011038c  stp x19,x20,[sp, #0x10]
+00110390  adrp x19,0x172000
+00110394  add x20,sp,#0x30
+00110398  stp x21,x22,[sp, #0x20]
+0011039c  mov x22,x0
+001103a0  ldr x0,[x19, #0xe58]
+001103a4  ldr x1,[x0]
+001103a8  str x1,[sp, #0x38]
+001103ac  mov x1,#0x0
+001103b0  adrp x0,0x172000
+001103b4  mov x1,x20
+001103b8  ldr x0,[x0, #0xe80]
+001103bc  bl 0x0010afa0
+001103c0  mov x2,x20
+001103c4  adrp x1,0x119000
+001103c8  add x1,x1,#0x19d
+001103cc  mov w3,#0x4
+001103d0  mov w0,#0xffffff83
+001103d4  bl 0x0010b3e0
+001103d8  mov x0,#0x120
+001103dc  bl 0x0010b0b0
+001103e0  mov x21,x0
+001103e4  mov x2,x20
+001103e8  mov x1,x22
+001103ec  bl 0x0010b400
+001103f0  b 0x0011040c
+0011040c  ldr x19,[x19, #0xe58]
+00110410  ldr x0,[sp, #0x38]
+00110414  ldr x1,[x19]
+00110418  subs x0,x0,x1
+0011041c  mov x1,#0x0
+00110420  b.eq 0x00110428
+00110424  bl 0x0010aa20
+00110428  mov x0,x21
+0011042c  ldp x19,x20,[sp, #0x10]
+00110430  ldp x21,x22,[sp, #0x20]
+00110434  ldp x29,x30,[sp], #0x40
+00110438  ret
+
+----- CALL / DATA REFERENCES OUT -----
+00110380 -> Stack[-0x40] [WRITE]
+0011038c -> Stack[-0x30] [WRITE]
+00110398 -> Stack[-0x20] [WRITE]
+001103a0 -> 00172e58 [READ]
+001103a4 -> 001750c8 [READ]
+001103a8 -> Stack[-0x8] [WRITE]
+001103b8 -> 00172e80 [READ]
+001103b8 -> 0010e448 [PARAM] FUNC=SenserIfReceive
+001103bc -> 0010afa0 [UNCONDITIONAL_CALL] FUNC=Serialize
+001103c8 -> 0011919d [PARAM]
+001103d4 -> 0010b3e0 [UNCONDITIONAL_CALL] FUNC=cppdump_logrec
+001103dc -> 0010b0b0 [UNCONDITIONAL_CALL] FUNC=operator.new
+001103ec -> 0010b400 [UNCONDITIONAL_CALL] FUNC=HostCommunicationCommand
+001103f0 -> 0011040c [UNCONDITIONAL_JUMP] FUNC=TestMode
+00110410 -> Stack[-0x8] [READ]
+00110420 -> 00110428 [CONDITIONAL_JUMP] FUNC=TestMode
+00110424 -> 0010aa20 [UNCONDITIONAL_CALL] FUNC=__stack_chk_fail
+0011042c -> Stack[-0x30] [READ]
+00110430 -> Stack[-0x20] [READ]
+00110434 -> Stack[-0x40] [DATA]
+
+----- REFERENCES TO FUNCTION -----
+Entry Point [EXTERNAL]
+0015e344 [INDIRECTION]
+0015fd54 [DATA]
+0016146b [DATA]
+00161474 [DATA]
+
+================================================================
+STRINGS REFERENCED BY TestMode @ 00110380
+================================================================
+0011919d = TEST_MODE
+
+================================================================
+FUNCTION: HostCommunicationCommand @ 0010b400
+================================================================
+Reason: HostCommunicationCommand PLT
+Entry: 0010b400
+Body: [[0010b400, 0010b40f]]
+Signature: undefined __thiscall HostCommunicationCommand(HostCommunicationCommand * this, SenserPacket * param_1, CommandCodeType * param_2)
+Thunk: true
+THUNK TARGET: HostCommunicationCommand @ 0010f4a0
+
+----- DECOMPILATION -----
+
+void __thiscall
+HostCommunicationCommand::HostCommunicationCommand
+          (HostCommunicationCommand *this,SenserPacket *param_1,CommandCodeType *param_2)
+
+{
+  (*(code *)PTR_HostCommunicationCommand_001735f0)();
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010b400  adrp x16,0x173000
+0010b404  ldr x17,[x16, #0x5f0]
+0010b408  add x16,x16,#0x5f0
+0010b40c  br x17
+
+----- CALL / DATA REFERENCES OUT -----
+0010b404 -> 001735f0 [READ]
+0010b40c -> 0010f4a0 [COMPUTED_CALL] FUNC=HostCommunicationCommand
+
+----- REFERENCES TO FUNCTION -----
+001103ec [UNCONDITIONAL_CALL] CALLER=TestMode @00110380
+
+================================================================
+STRINGS REFERENCED BY HostCommunicationCommand @ 0010b400
+================================================================
+
+================================================================
+FUNCTION: SonarFunc @ 0011043c
+================================================================
+Reason: SonarFunc
+Entry: 0011043c
+Body: [[0011043c, 0011046f]]
+Signature: undefined __cdecl SonarFunc(SenserPacket * param_1)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* SonarFunc(SenserPacket const*) */
+
+void SonarFunc(SenserPacket *param_1)
+
+{
+  long *plVar1;
+  
+  plVar1 = operator_new(0x18);
+  *plVar1 = (long)(PTR_vtable_00172f68 + 0x10);
+  plVar1[1] = 0;
+  plVar1[2] = (long)FUN_0010fcec;
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+0011043c  stp x29,x30,[sp, #-0x10]!
+00110440  mov x0,#0x18
+00110444  mov x29,sp
+00110448  bl 0x0010b0b0
+0011044c  adrp x2,0x172000
+00110450  ldr x2,[x2, #0xf68]
+00110454  add x2,x2,#0x10
+00110458  stp x2,xzr,[x0]
+0011045c  adrp x2,0x10f000
+00110460  add x2,x2,#0xcec
+00110464  str x2,[x0, #0x10]
+00110468  ldp x29,x30,[sp], #0x10
+0011046c  ret
+
+----- CALL / DATA REFERENCES OUT -----
+0011043c -> Stack[-0x10] [WRITE]
+00110448 -> 0010b0b0 [UNCONDITIONAL_CALL] FUNC=operator.new
+00110450 -> 00172f68 [READ]
+00110458 -> 00172aa8 [DATA]
+00110464 -> 0010fcec [DATA] FUNC=FUN_0010fcec
+00110468 -> Stack[-0x10] [DATA]
+
+----- REFERENCES TO FUNCTION -----
+Entry Point [EXTERNAL]
+0015e34c [INDIRECTION]
+0015fd84 [DATA]
+
+================================================================
+STRINGS REFERENCED BY SonarFunc @ 0011043c
+================================================================
+
+================================================================
+FUNCTION: FUN_0010fcec @ 0010fcec
+================================================================
+Reason: Sonar callback
+Entry: 0010fcec
+Body: [[0010fcec, 0010fdff]]
+Signature: undefined FUN_0010fcec(void)
+Thunk: false
+
+----- DECOMPILATION -----
+
+undefined8 FUN_0010fcec(undefined8 *param_1)
+
+{
+  int iVar1;
+  long lVar2;
+  code *pcVar3;
+  void *pvVar4;
+  MemoryData *this;
+  undefined8 uVar5;
+  uchar *__s;
+  size_t sVar6;
+  
+  lVar2 = GetPluginModule("libSnr.so",0xff02,'\0');
+  if (lVar2 == 0) {
+    uVar5 = 0x80;
+  }
+  else {
+    pcVar3 = (code *)dlsym(lVar2,"Sonar_Packet");
+    if (pcVar3 == (code *)0x0) {
+      __s = (uchar *)dlerror();
+      sVar6 = strlen((char *)__s);
+      cppdump_logrec(0x81,"DL_ERROR",__s,(uint)sVar6);
+      uVar5 = 0x82;
+    }
+    else {
+      cpp_logrec('\x04',"BEF_SONAR_CALL");
+      (**(code **)(*(long *)*param_1 + 0x10))();
+      iVar1 = (*pcVar3)();
+      cpp_logrec('\x04',"AFT_SONAR_CALL");
+      if (iVar1 < 0) {
+        uVar5 = 0x88;
+      }
+      else {
+        pvVar4 = (void *)(**(code **)(*(long *)*param_1 + 0x10))();
+        this = operator_new(0x30);
+                    /* try { // try from 0010fd9c to 0010fd9f has its CatchHandler @ 0010fe00 */
+        MemoryData::MemoryData
+                  (this,(_func_int_uchar_ptr_ulong *)PTR_SenserIfSend_00172f40,pvVar4,(long)iVar1,
+                   (_func_void_void_ptr *)0x0);
+        lVar2 = param_1[1];
+        param_1[1] = this;
+        if (lVar2 != 0) {
+          FUN_0010fcd4();
+        }
+        uVar5 = 1;
+      }
+    }
+  }
+  return uVar5;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010fcec  stp x29,x30,[sp, #-0x30]!
+0010fcf0  mov w2,#0x0
+0010fcf4  mov w1,#0xffffff02
+0010fcf8  mov x29,sp
+0010fcfc  stp x19,x20,[sp, #0x10]
+0010fd00  mov x19,x0
+0010fd04  adrp x0,0x119000
+0010fd08  add x0,x0,#0x40
+0010fd0c  stp x21,x22,[sp, #0x20]
+0010fd10  bl 0x0010b360
+0010fd14  cbz x0,0x0010fdf0
+0010fd18  adrp x1,0x119000
+0010fd1c  add x1,x1,#0x4a
+0010fd20  bl 0x0010ab90
+0010fd24  mov x20,x0
+0010fd28  cbz x0,0x0010fdb8
+0010fd2c  mov w0,#0x4
+0010fd30  adrp x1,0x119000
+0010fd34  add x1,x1,#0x57
+0010fd38  bl 0x0010b3a0
+0010fd3c  ldr x0,[x19]
+0010fd40  ldr x1,[x0]
+0010fd44  ldr x1,[x1, #0x10]
+0010fd48  blr x1
+0010fd4c  blr x20
+0010fd50  mov w21,w0
+0010fd54  adrp x1,0x119000
+0010fd58  mov w0,#0x4
+0010fd5c  add x1,x1,#0x66
+0010fd60  bl 0x0010b3a0
+0010fd64  tbnz w21,#0x1f,0x0010fdf8
+0010fd68  ldr x0,[x19]
+0010fd6c  ldr x1,[x0]
+0010fd70  ldr x1,[x1, #0x10]
+0010fd74  blr x1
+0010fd78  mov x22,x0
+0010fd7c  mov x0,#0x30
+0010fd80  bl 0x0010b0b0
+0010fd84  adrp x1,0x172000
+0010fd88  mov x20,x0
+0010fd8c  sxtw x3,w21
+0010fd90  mov x2,x22
+0010fd94  ldr x1,[x1, #0xf40]
+0010fd98  mov x4,#0x0
+0010fd9c  bl 0x0010a940
+0010fda0  ldr x0,[x19, #0x8]
+0010fda4  str x20,[x19, #0x8]
+0010fda8  cbz x0,0x0010fdb0
+0010fdac  bl 0x0010fcd4
+0010fdb0  mov w0,#0x1
+0010fdb4  b 0x0010fde0
+0010fdb8  bl 0x0010acd0
+0010fdbc  mov x19,x0
+0010fdc0  bl 0x0010a9f0
+0010fdc4  mov w3,w0
+0010fdc8  mov x2,x19
+0010fdcc  mov w0,#0xffffff81
+0010fdd0  adrp x1,0x118000
+0010fdd4  add x1,x1,#0xeca
+0010fdd8  bl 0x0010b3e0
+0010fddc  mov w0,#0x82
+0010fde0  ldp x19,x20,[sp, #0x10]
+0010fde4  ldp x21,x22,[sp, #0x20]
+0010fde8  ldp x29,x30,[sp], #0x30
+0010fdec  ret
+0010fdf0  mov w0,#0x80
+0010fdf4  b 0x0010fde0
+0010fdf8  mov w0,#0x88
+0010fdfc  b 0x0010fde0
+
+----- CALL / DATA REFERENCES OUT -----
+0010fcec -> Stack[-0x30] [WRITE]
+0010fcfc -> Stack[-0x20] [WRITE]
+0010fd08 -> 00119040 [PARAM]
+0010fd0c -> Stack[-0x10] [WRITE]
+0010fd10 -> 0010b360 [UNCONDITIONAL_CALL] FUNC=GetPluginModule
+0010fd14 -> 0010fdf0 [CONDITIONAL_JUMP] FUNC=FUN_0010fcec
+0010fd1c -> 0011904a [PARAM]
+0010fd20 -> 0010ab90 [UNCONDITIONAL_CALL] FUNC=dlsym
+0010fd28 -> 0010fdb8 [CONDITIONAL_JUMP] FUNC=FUN_0010fcec
+0010fd34 -> 00119057 [PARAM]
+0010fd38 -> 0010b3a0 [UNCONDITIONAL_CALL] FUNC=cpp_logrec
+0010fd5c -> 00119066 [PARAM]
+0010fd64 -> 0010fdf8 [CONDITIONAL_JUMP] FUNC=FUN_0010fcec
+0010fd80 -> 0010b0b0 [UNCONDITIONAL_CALL] FUNC=operator.new
+0010fd94 -> 00172f40 [READ]
+0010fd94 -> 0010e3ec [PARAM] FUNC=SenserIfSend
+0010fd9c -> 0010a940 [UNCONDITIONAL_CALL] FUNC=MemoryData
+0010fda8 -> 0010fdb0 [CONDITIONAL_JUMP] FUNC=FUN_0010fcec
+0010fdac -> 0010fcd4 [UNCONDITIONAL_CALL] FUNC=FUN_0010fcd4
+0010fdb4 -> 0010fde0 [UNCONDITIONAL_JUMP] FUNC=FUN_0010fcec
+0010fdb8 -> 0010acd0 [UNCONDITIONAL_CALL] FUNC=dlerror
+0010fdc0 -> 0010a9f0 [UNCONDITIONAL_CALL] FUNC=strlen
+0010fdd4 -> 00118eca [PARAM]
+0010fdd8 -> 0010b3e0 [UNCONDITIONAL_CALL] FUNC=cppdump_logrec
+0010fde0 -> Stack[-0x20] [READ]
+0010fde4 -> Stack[-0x10] [READ]
+0010fde8 -> Stack[-0x30] [DATA]
+
+----- REFERENCES TO FUNCTION -----
+0015e2f4 [INDIRECTION]
+0015fbe0 [DATA]
+00161424 [DATA]
+0016142f [DATA]
+00110464 [DATA] CALLER=SonarFunc @0011043c
+
+================================================================
+STRINGS REFERENCED BY FUN_0010fcec @ 0010fcec
+================================================================
+00119040 = libSnr.so
+0011904a = Sonar_Packet
+00119057 = BEF_SONAR_CALL
+00119066 = AFT_SONAR_CALL
+00118eca = DL_ERROR
+
+================================================================
+FUNCTION: ProductInfoFunc @ 001101f4
+================================================================
+Reason: ProductInfoFunc
+Entry: 001101f4
+Body: [[001101f4, 001102ef] [00110308, 00110317]]
+Signature: undefined __cdecl ProductInfoFunc(SenserPacket * param_1)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* ProductInfoFunc(SenserPacket const*) */
+
+void ProductInfoFunc(SenserPacket *param_1)
+
+{
+  DiscardRecvData *this;
+  long *plVar1;
+  void *pvVar2;
+  uchar auStack_10 [2];
+  ushort local_e;
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  Serialize((_func_int_uchar_ptr_ulong *)PTR_SenserIfReceive_00172e80,auStack_10,4);
+  cppdump_logrec(0x83,"PROD_INFO",auStack_10,4);
+  if ((local_e == 0xf1) && (*PTR_terminal_change_function_is_disabled_00172eb0 != '\0')) {
+    this = operator_new(8);
+                    /* try { // try from 00110274 to 00110277 has its CatchHandler @ 001102f0 */
+    NoAction::DiscardRecvData::DiscardRecvData(this);
+    plVar1 = operator_new(0x18);
+    *plVar1 = (long)(PTR_vtable_00172e60 + 0x10);
+    plVar1[1] = (long)this;
+    *(undefined1 *)(plVar1 + 2) = 1;
+  }
+  else {
+    pvVar2 = (void *)GetPluginModule("libpro%02X.so",0x10,(uchar)(local_e >> 8));
+    plVar1 = (long *)CreatePluginCommand(pvVar2,local_e,
+                                         (0xc - *(long *)PTR_NumberOfBytesReceived_00172eb8) +
+                                         (ulong)*(uint *)param_1);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(plVar1,local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+001101f4  stp x29,x30,[sp, #-0x40]!
+001101f8  mov x2,#0x4
+001101fc  mov x29,sp
+00110200  stp x19,x20,[sp, #0x10]
+00110204  adrp x19,0x172000
+00110208  add x20,sp,#0x30
+0011020c  str x21,[sp, #0x20]
+00110210  mov x21,x0
+00110214  ldr x0,[x19, #0xe58]
+00110218  ldr x1,[x0]
+0011021c  str x1,[sp, #0x38]
+00110220  mov x1,#0x0
+00110224  adrp x0,0x172000
+00110228  mov x1,x20
+0011022c  ldr x0,[x0, #0xe80]
+00110230  bl 0x0010afa0
+00110234  mov x2,x20
+00110238  mov w3,#0x4
+0011023c  adrp x1,0x119000
+00110240  mov w0,#0xffffff83
+00110244  add x1,x1,#0x185
+00110248  bl 0x0010b3e0
+0011024c  ldrh w2,[sp, #0x32]
+00110250  cmp w2,#0xf1
+00110254  b.ne 0x001102b4
+00110258  adrp x0,0x172000
+0011025c  ldr x0,[x0, #0xeb0]
+00110260  ldrb w0,[x0]
+00110264  cbz w0,0x001102b4
+00110268  mov x0,#0x8
+0011026c  bl 0x0010b0b0
+00110270  mov x20,x0
+00110274  bl 0x0010a960
+00110278  mov x0,#0x18
+0011027c  bl 0x0010b0b0
+00110280  adrp x1,0x172000
+00110284  ldr x1,[x1, #0xe60]
+00110288  add x1,x1,#0x10
+0011028c  stp x1,x20,[x0]
+00110290  mov w1,#0x1
+00110294  strb w1,[x0, #0x10]
+00110298  ldr x19,[x19, #0xe58]
+0011029c  ldr x1,[sp, #0x38]
+001102a0  ldr x2,[x19]
+001102a4  subs x1,x1,x2
+001102a8  mov x2,#0x0
+001102ac  b.eq 0x00110308
+001102b0  bl 0x0010aa20
+001102b4  ubfx x2,x2,#0x8,#0x8
+001102b8  mov w1,#0x10
+001102bc  adrp x0,0x119000
+001102c0  add x0,x0,#0x18f
+001102c4  bl 0x0010b360
+001102c8  adrp x1,0x172000
+001102cc  ldr x1,[x1, #0xeb8]
+001102d0  ldr x2,[x1]
+001102d4  mov x1,#0xc
+001102d8  sub x1,x1,x2
+001102dc  ldr w2,[x21]
+001102e0  add x2,x1,x2
+001102e4  ldrh w1,[sp, #0x32]
+001102e8  bl 0x0010ae90
+001102ec  b 0x00110298
+00110308  ldp x19,x20,[sp, #0x10]
+0011030c  ldr x21,[sp, #0x20]
+00110310  ldp x29,x30,[sp], #0x40
+00110314  ret
+
+----- CALL / DATA REFERENCES OUT -----
+001101f4 -> Stack[-0x40] [WRITE]
+00110200 -> Stack[-0x30] [WRITE]
+0011020c -> Stack[-0x20] [WRITE]
+00110214 -> 00172e58 [READ]
+00110218 -> 001750c8 [READ]
+0011021c -> Stack[-0x8] [WRITE]
+0011022c -> 00172e80 [READ]
+0011022c -> 0010e448 [PARAM] FUNC=SenserIfReceive
+00110230 -> 0010afa0 [UNCONDITIONAL_CALL] FUNC=Serialize
+00110244 -> 00119185 [PARAM]
+00110248 -> 0010b3e0 [UNCONDITIONAL_CALL] FUNC=cppdump_logrec
+0011024c -> Stack[-0xe] [READ]
+00110254 -> 001102b4 [CONDITIONAL_JUMP] FUNC=ProductInfoFunc
+0011025c -> 00172eb0 [READ]
+00110260 -> 00173a60 [READ]
+0011026c -> 0010b0b0 [UNCONDITIONAL_CALL] FUNC=operator.new
+00110274 -> 0010a960 [UNCONDITIONAL_CALL] FUNC=DiscardRecvData
+00110284 -> 00172e60 [READ]
+0011028c -> 00172a80 [DATA]
+0011029c -> Stack[-0x8] [READ]
+001102ac -> 00110308 [CONDITIONAL_JUMP] FUNC=ProductInfoFunc
+001102b0 -> 0010aa20 [UNCONDITIONAL_CALL] FUNC=__stack_chk_fail
+001102c0 -> 0011918f [PARAM]
+001102c4 -> 0010b360 [UNCONDITIONAL_CALL] FUNC=GetPluginModule
+001102cc -> 00172eb8 [READ]
+001102d0 -> 00173ae0 [READ]
+001102e8 -> 0010ae90 [UNCONDITIONAL_CALL] FUNC=CreatePluginCommand
+001102ec -> 00110298 [UNCONDITIONAL_JUMP] FUNC=ProductInfoFunc
+00110308 -> Stack[-0x30] [READ]
+0011030c -> Stack[-0x20] [READ]
+00110310 -> Stack[-0x40] [DATA]
+
+----- REFERENCES TO FUNCTION -----
+Entry Point [EXTERNAL]
+0015e32c [INDIRECTION]
+0015fce4 [DATA]
+00161447 [DATA]
+00161453 [DATA]
+
+================================================================
+STRINGS REFERENCED BY ProductInfoFunc @ 001101f4
+================================================================
+00119185 = PROD_INFO
+0011918f = libpro%02X.so
+
+================================================================
+RELATED NAMED FUNCTIONS
+================================================================
+
+================================================================
+FUNCTION: ~HostCommunicationCommand @ 0010acc0
+================================================================
+Reason: Name-based related function
+Entry: 0010acc0
+Body: [[0010acc0, 0010accf]]
+Signature: undefined __thiscall ~HostCommunicationCommand(HostCommunicationCommand * this)
+Thunk: true
+THUNK TARGET: ~HostCommunicationCommand @ 0010f3b0
+
+----- DECOMPILATION -----
+
+void __thiscall HostCommunicationCommand::~HostCommunicationCommand(HostCommunicationCommand *this)
+
+{
+  (*(code *)PTR__HostCommunicationCommand_00173250)();
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010acc0  adrp x16,0x173000
+0010acc4  ldr x17,[x16, #0x250]
+0010acc8  add x16,x16,#0x250
+0010accc  br x17
+
+----- CALL / DATA REFERENCES OUT -----
+0010acc4 -> 00173250 [READ]
+0010accc -> 0010f3b0 [COMPUTED_CALL] FUNC=~HostCommunicationCommand
+
+----- REFERENCES TO FUNCTION -----
+0010f3d4 [UNCONDITIONAL_CALL] CALLER=~HostCommunicationCommand @0010f3c4
+
+================================================================
+STRINGS REFERENCED BY ~HostCommunicationCommand @ 0010acc0
+================================================================
+
+================================================================
+FUNCTION: CreatePluginCommand @ 0010ae90
+================================================================
+Reason: Name-based related function
+Entry: 0010ae90
+Body: [[0010ae90, 0010ae9f]]
+Signature: undefined __cdecl CreatePluginCommand(void * param_1, ushort param_2, ulong param_3)
+Thunk: true
+THUNK TARGET: CreatePluginCommand @ 0010f994
+
+----- DECOMPILATION -----
+
+void CreatePluginCommand(void *param_1,ushort param_2,ulong param_3)
+
+{
+  (*(code *)PTR_CreatePluginCommand_00173338)(param_1,param_2);
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010ae90  adrp x16,0x173000
+0010ae94  ldr x17,[x16, #0x338]
+0010ae98  add x16,x16,#0x338
+0010ae9c  br x17
+
+----- CALL / DATA REFERENCES OUT -----
+0010ae94 -> 00173338 [READ]
+0010ae9c -> 0010f994 [COMPUTED_CALL] FUNC=CreatePluginCommand
+
+----- REFERENCES TO FUNCTION -----
+001102e8 [UNCONDITIONAL_CALL] CALLER=ProductInfoFunc @001101f4
+
+================================================================
+STRINGS REFERENCED BY CreatePluginCommand @ 0010ae90
+================================================================
+
+================================================================
+FUNCTION: GetPluginModule @ 0010b360
+================================================================
+Reason: Name-based related function
+Entry: 0010b360
+Body: [[0010b360, 0010b36f]]
+Signature: undefined __cdecl GetPluginModule(char * param_1, ushort param_2, uchar param_3)
+Thunk: true
+THUNK TARGET: GetPluginModule @ 0010f068
+
+----- DECOMPILATION -----
+
+void GetPluginModule(char *param_1,ushort param_2,uchar param_3)
+
+{
+  (*(code *)PTR_GetPluginModule_001735a0)(param_1,param_2,param_3);
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010b360  adrp x16,0x173000
+0010b364  ldr x17,[x16, #0x5a0]
+0010b368  add x16,x16,#0x5a0
+0010b36c  br x17
+
+----- CALL / DATA REFERENCES OUT -----
+0010b364 -> 001735a0 [READ]
+0010b36c -> 0010f068 [COMPUTED_CALL] FUNC=GetPluginModule
+
+----- REFERENCES TO FUNCTION -----
+0010fd10 [UNCONDITIONAL_CALL] CALLER=FUN_0010fcec @0010fcec
+001102c4 [UNCONDITIONAL_CALL] CALLER=ProductInfoFunc @001101f4
+
+================================================================
+STRINGS REFERENCED BY GetPluginModule @ 0010b360
+================================================================
+[ALREADY DUMPED] HostCommunicationCommand @ 0010b400
+
+================================================================
+STRINGS REFERENCED BY HostCommunicationCommand @ 0010b400
+================================================================
+
+================================================================
+FUNCTION: GetPluginModule @ 0010f068
+================================================================
+Reason: Name-based related function
+Entry: 0010f068
+Body: [[0010f068, 0010f203]]
+Signature: undefined __cdecl GetPluginModule(char * param_1, ushort param_2, uchar param_3)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* GetPluginModule(char const*, unsigned short, unsigned char) */
+
+void GetPluginModule(char *param_1,ushort param_2,uchar param_3)
+
+{
+  uint uVar1;
+  int iVar2;
+  long lVar3;
+  size_t sVar4;
+  uchar *__s;
+  long *plVar5;
+  char local_28 [8];
+  char local_20 [2];
+  undefined8 local_1e;
+  undefined8 uStack_16;
+  undefined4 local_e;
+  undefined2 local_a;
+  long local_8;
+  
+  uVar1 = (uint)param_3 | (uint)param_2 << 0x10;
+  plVar5 = &DAT_00173b88;
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  lVar3 = 0x21;
+  while ((*plVar5 != 0 && (lVar3 = lVar3 + -1, lVar3 != 0))) {
+    if (uVar1 == *(uint *)(plVar5 + 1)) goto LAB_0010f180;
+    plVar5 = plVar5 + 2;
+  }
+  lVar3 = 0x21;
+  for (plVar5 = &DAT_00173b88; *plVar5 != 0; plVar5 = plVar5 + 2) {
+    lVar3 = lVar3 + -1;
+    if (lVar3 == 0) {
+      plVar5 = &HostCommunicationCommand::mutex;
+      break;
+    }
+  }
+  local_e = 0;
+  local_a = 0;
+  local_28 = (char  [8])s__usr_lib__00119020._0_8_;
+  local_20 = (char  [2])s__usr_lib__00119020._8_2_;
+  local_1e = 0;
+  uStack_16 = 0;
+  if (plVar5 == &HostCommunicationCommand::mutex) {
+    cpp_logrec(0x81,"PluginResourceEmpty!");
+  }
+  else {
+    sVar4 = strlen(local_28);
+    __snprintf_chk(local_28 + sVar4,0x20 - sVar4,1,0xffffffffffffffff,param_1,param_3);
+    iVar2 = access(local_28,0);
+    if (iVar2 == 0) {
+      lVar3 = dlopen(local_28,1);
+      *plVar5 = lVar3;
+      if (lVar3 != 0) {
+        *(uint *)(plVar5 + 1) = uVar1;
+LAB_0010f180:
+        lVar3 = *plVar5;
+        goto LAB_0010f1c0;
+      }
+      iVar2 = access(local_28,0);
+      if (iVar2 == 0) {
+        __s = (uchar *)dlerror();
+        sVar4 = strlen((char *)__s);
+        cppdump_logrec(0x81,"DL_ERROR",__s,(uint)sVar4);
+      }
+    }
+  }
+  lVar3 = 0;
+LAB_0010f1c0:
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar3,local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010f068  stp x29,x30,[sp, #-0x70]!
+0010f06c  mov x29,sp
+0010f070  stp x19,x20,[sp, #0x10]
+0010f074  adrp x20,0x172000
+0010f078  stp x23,x24,[sp, #0x30]
+0010f07c  mov x23,x0
+0010f080  and w24,w2,#0xff
+0010f084  ldr x0,[x20, #0xe58]
+0010f088  stp x21,x22,[sp, #0x20]
+0010f08c  orr w22,w24,w1, LSL #0x10
+0010f090  adrp x1,0x173000
+0010f094  add x19,x1,#0xb88
+0010f098  ldr x2,[x0]
+0010f09c  str x2,[sp, #0x68]
+0010f0a0  mov x2,#0x0
+0010f0a4  mov x0,#0x21
+0010f0a8  ldr x2,[x19]
+0010f0ac  cbz x2,0x0010f0cc
+0010f0b0  subs x0,x0,#0x1
+0010f0b4  b.eq 0x0010f0cc
+0010f0b8  ldr w2,[x19, #0x8]
+0010f0bc  cmp w22,w2
+0010f0c0  b.eq 0x0010f180
+0010f0c4  add x19,x19,#0x10
+0010f0c8  b 0x0010f0a8
+0010f0cc  add x19,x1,#0xb88
+0010f0d0  mov x3,#0x21
+0010f0d4  ldr x0,[x19]
+0010f0d8  cbz x0,0x0010f0f4
+0010f0dc  subs x3,x3,#0x1
+0010f0e0  b.eq 0x0010f0ec
+0010f0e4  add x19,x19,#0x10
+0010f0e8  b 0x0010f0d4
+0010f0ec  add x19,x1,#0xb88
+0010f0f0  add x19,x19,#0x200
+0010f0f4  adrp x3,0x119000
+0010f0f8  add x3,x3,#0x20
+0010f0fc  add x1,x1,#0xb88
+0010f100  stur wzr,[sp, #0x62]
+0010f104  strh wzr,[sp, #0x66]
+0010f108  add x1,x1,#0x200
+0010f10c  ldr x0,[x3]
+0010f110  str x0,[sp, #0x48]
+0010f114  ldrh w0,[x3, #0x8]
+0010f118  add x21,sp,#0x48
+0010f11c  strh w0,[sp, #0x50]
+0010f120  add x0,sp,#0x2
+0010f124  cmp x19,x1
+0010f128  stp xzr,xzr,[x0, #0x50]
+0010f12c  b.eq 0x0010f1dc
+0010f130  mov x0,x21
+0010f134  bl 0x0010a9f0
+0010f138  mov w5,w24
+0010f13c  mov x4,x23
+0010f140  mov x3,#-0x1
+0010f144  mov w2,#0x1
+0010f148  mov x1,#0x20
+0010f14c  sub x1,x1,x0
+0010f150  add x0,x21,x0
+0010f154  bl 0x0010ad00
+0010f158  mov x0,x21
+0010f15c  mov w1,#0x0
+0010f160  bl 0x0010ade0
+0010f164  cbnz w0,0x0010f1bc
+0010f168  mov x0,x21
+0010f16c  mov w1,#0x1
+0010f170  bl 0x0010af00
+0010f174  str x0,[x19]
+0010f178  cbz x0,0x0010f188
+0010f17c  str w22,[x19, #0x8]
+0010f180  ldr x0,[x19]
+0010f184  b 0x0010f1c0
+0010f188  mov x0,x21
+0010f18c  mov w1,#0x0
+0010f190  bl 0x0010ade0
+0010f194  cbnz w0,0x0010f1bc
+0010f198  bl 0x0010acd0
+0010f19c  mov x19,x0
+0010f1a0  bl 0x0010a9f0
+0010f1a4  mov w3,w0
+0010f1a8  adrp x1,0x118000
+0010f1ac  mov x2,x19
+0010f1b0  add x1,x1,#0xeca
+0010f1b4  mov w0,#0xffffff81
+0010f1b8  bl 0x0010b3e0
+0010f1bc  mov x0,#0x0
+0010f1c0  ldr x20,[x20, #0xe58]
+0010f1c4  ldr x1,[sp, #0x68]
+0010f1c8  ldr x2,[x20]
+0010f1cc  subs x1,x1,x2
+0010f1d0  mov x2,#0x0
+0010f1d4  b.eq 0x0010f1f0
+0010f1d8  bl 0x0010aa20
+0010f1dc  adrp x1,0x118000
+0010f1e0  mov w0,#0xffffff81
+0010f1e4  add x1,x1,#0xed3
+0010f1e8  bl 0x0010b3a0
+0010f1ec  b 0x0010f1bc
+0010f1f0  ldp x19,x20,[sp, #0x10]
+0010f1f4  ldp x21,x22,[sp, #0x20]
+0010f1f8  ldp x23,x24,[sp, #0x30]
+0010f1fc  ldp x29,x30,[sp], #0x70
+0010f200  ret
+
+----- CALL / DATA REFERENCES OUT -----
+0010f068 -> Stack[-0x70] [WRITE]
+0010f070 -> Stack[-0x60] [WRITE]
+0010f078 -> Stack[-0x40] [WRITE]
+0010f084 -> 00172e58 [READ]
+0010f088 -> Stack[-0x50] [WRITE]
+0010f098 -> 001750c8 [READ]
+0010f09c -> Stack[-0x8] [WRITE]
+0010f0a8 -> 00173b88 [READ]
+0010f0a8 -> 00173b98 [READ]
+0010f0ac -> 0010f0cc [CONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f0b8 -> 00173b90 [READ]
+0010f0b8 -> 00173ba0 [READ]
+0010f0c0 -> 0010f180 [CONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f0c8 -> 0010f0a8 [UNCONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f0d8 -> 0010f0f4 [CONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f0e0 -> 0010f0ec [CONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f0e8 -> 0010f0d4 [UNCONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f0f8 -> 00119020 [PARAM]
+0010f100 -> Stack[-0xe] [WRITE]
+0010f104 -> Stack[-0xa] [WRITE]
+0010f108 -> 00173d88 [PARAM]
+0010f10c -> 00119020 [READ]
+0010f110 -> Stack[-0x28] [WRITE]
+0010f114 -> 00119028 [READ]
+0010f11c -> Stack[-0x20] [WRITE]
+0010f128 -> Stack[-0x1e] [WRITE]
+0010f12c -> 0010f1dc [CONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f134 -> 0010a9f0 [UNCONDITIONAL_CALL] FUNC=strlen
+0010f154 -> 0010ad00 [UNCONDITIONAL_CALL] FUNC=__snprintf_chk
+0010f160 -> 0010ade0 [UNCONDITIONAL_CALL] FUNC=access
+0010f164 -> 0010f1bc [CONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f170 -> 0010af00 [UNCONDITIONAL_CALL] FUNC=dlopen
+0010f174 -> 00173d88 [WRITE]
+0010f178 -> 0010f188 [CONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f17c -> 00173d90 [WRITE]
+0010f180 -> 00173d88 [READ]
+0010f184 -> 0010f1c0 [UNCONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f198 -> 0010acd0 [UNCONDITIONAL_CALL] FUNC=dlerror
+0010f1b0 -> 00118eca [PARAM]
+0010f1b8 -> 0010b3e0 [UNCONDITIONAL_CALL] FUNC=cppdump_logrec
+0010f1c4 -> Stack[-0x8] [READ]
+0010f1d4 -> 0010f1f0 [CONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f1d8 -> 0010aa20 [UNCONDITIONAL_CALL] FUNC=__stack_chk_fail
+0010f1e4 -> 00118ed3 [PARAM]
+0010f1e8 -> 0010b3a0 [UNCONDITIONAL_CALL] FUNC=cpp_logrec
+0010f1ec -> 0010f1bc [UNCONDITIONAL_JUMP] FUNC=GetPluginModule
+0010f1f0 -> Stack[-0x60] [READ]
+0010f1f4 -> Stack[-0x50] [READ]
+0010f1f8 -> Stack[-0x40] [READ]
+0010f1fc -> Stack[-0x70] [DATA]
+
+----- REFERENCES TO FUNCTION -----
+Entry Point [EXTERNAL]
+001735a0 [DATA]
+0010b36c [COMPUTED_CALL] CALLER=GetPluginModule @0010b360
+0015e214 [INDIRECTION]
+0015f7e4 [DATA]
+
+================================================================
+STRINGS REFERENCED BY GetPluginModule @ 0010f068
+================================================================
+00119020 = /usr/lib/
+00119028 = /usr/lib/
+00118eca = DL_ERROR
+00118ed3 = PluginResourceEmpty!
+
+================================================================
+FUNCTION: ~HostCommunicationCommand @ 0010f3b0
+================================================================
+Reason: Name-based related function
+Entry: 0010f3b0
+Body: [[0010f3b0, 0010f3c3]]
+Signature: undefined __thiscall ~HostCommunicationCommand(HostCommunicationCommand * this)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* HostCommunicationCommand::~HostCommunicationCommand() */
+
+void __thiscall HostCommunicationCommand::~HostCommunicationCommand(HostCommunicationCommand *this)
+
+{
+  *(undefined **)this = PTR_vtable_00172ef0 + 0x10;
+  Command::~Command((Command *)this);
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010f3b0  adrp x1,0x172000
+0010f3b4  ldr x1,[x1, #0xef0]
+0010f3b8  add x1,x1,#0x10
+0010f3bc  str x1,[x0]
+0010f3c0  b 0x0010b370
+
+----- CALL / DATA REFERENCES OUT -----
+0010f3b4 -> 00172ef0 [READ]
+0010f3b8 -> 00172af8 [PARAM]
+0010f3bc -> 00172af8 [DATA]
+0010f3c0 -> 0010b370 [UNCONDITIONAL_CALL] FUNC=~Command
+
+----- REFERENCES TO FUNCTION -----
+Entry Point [EXTERNAL]
+00173250 [DATA]
+0010accc [COMPUTED_CALL] CALLER=~HostCommunicationCommand @0010acc0
+0015e254 [INDIRECTION]
+0015f8f0 [DATA]
+00172af8 [DATA]
+
+================================================================
+STRINGS REFERENCED BY ~HostCommunicationCommand @ 0010f3b0
+================================================================
+
+================================================================
+FUNCTION: ~HostCommunicationCommand @ 0010f3c4
+================================================================
+Reason: Name-based related function
+Entry: 0010f3c4
+Body: [[0010f3c4, 0010f3eb]]
+Signature: undefined __thiscall ~HostCommunicationCommand(HostCommunicationCommand * this)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* HostCommunicationCommand::~HostCommunicationCommand() */
+
+void __thiscall HostCommunicationCommand::~HostCommunicationCommand(HostCommunicationCommand *this)
+
+{
+  ~HostCommunicationCommand(this);
+  operator_delete(this,0x120);
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010f3c4  stp x29,x30,[sp, #-0x20]!
+0010f3c8  mov x29,sp
+0010f3cc  str x19,[sp, #0x10]
+0010f3d0  mov x19,x0
+0010f3d4  bl 0x0010acc0
+0010f3d8  mov x0,x19
+0010f3dc  mov x1,#0x120
+0010f3e0  ldr x19,[sp, #0x10]
+0010f3e4  ldp x29,x30,[sp], #0x20
+0010f3e8  b 0x0010b0e0
+
+----- CALL / DATA REFERENCES OUT -----
+0010f3c4 -> Stack[-0x20] [WRITE]
+0010f3cc -> Stack[-0x10] [WRITE]
+0010f3d4 -> 0010acc0 [UNCONDITIONAL_CALL] FUNC=~HostCommunicationCommand
+0010f3e0 -> Stack[-0x10] [READ]
+0010f3e4 -> Stack[-0x20] [DATA]
+0010f3e8 -> 0010b0e0 [UNCONDITIONAL_CALL] FUNC=operator.delete
+
+----- REFERENCES TO FUNCTION -----
+Entry Point [EXTERNAL]
+0015e25c [INDIRECTION]
+0015f904 [DATA]
+00172b00 [DATA]
+
+================================================================
+STRINGS REFERENCED BY ~HostCommunicationCommand @ 0010f3c4
+================================================================
+
+================================================================
+FUNCTION: HostCommunicationCommand @ 0010f4a0
+================================================================
+Reason: Name-based related function
+Entry: 0010f4a0
+Body: [[0010f4a0, 0010f543] [0010f56c, 0010f57b]]
+Signature: undefined __thiscall HostCommunicationCommand(HostCommunicationCommand * this, SenserPacket * param_1, CommandCodeType * param_2)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* HostCommunicationCommand::HostCommunicationCommand(SenserPacket const*, CommandCodeType const&)
+    */
+
+void __thiscall
+HostCommunicationCommand::HostCommunicationCommand
+          (HostCommunicationCommand *this,SenserPacket *param_1,CommandCodeType *param_2)
+
+{
+  undefined4 uVar1;
+  uint uVar2;
+  MemoryData *this_00;
+  long lVar3;
+  
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined **)this = PTR_vtable_00172ef0 + 0x10;
+  uVar2 = (0xc - (int)*(undefined8 *)PTR_NumberOfBytesReceived_00172eb8) + *(int *)param_1;
+  *(uint *)(this + 0x18) = uVar2;
+  if (uVar2 < 0x101) {
+    *(undefined2 *)(this + 0x10) = *(undefined2 *)(param_1 + 4);
+    uVar1 = *(undefined4 *)param_2;
+    this[0x12] = (HostCommunicationCommand)0x0;
+    *(undefined4 *)(this + 0x14) = uVar1;
+                    /* try { // try from 0010f508 to 0010f50b has its CatchHandler @ 0010f564 */
+    this_00 = operator_new(0x30);
+                    /* try { // try from 0010f524 to 0010f527 has its CatchHandler @ 0010f544 */
+    MemoryData::MemoryData
+              (this_00,(_func_int_uchar_ptr_ulong *)PTR_SenserIfReceive_00172e80,this + 0x1c,
+               (ulong)*(uint *)(this + 0x18),(_func_void_void_ptr *)0x0);
+    lVar3 = *(long *)(this + 8);
+    *(MemoryData **)(this + 8) = this_00;
+    if (lVar3 != 0) {
+      FUN_0010eb6c();
+      return;
+    }
+  }
+  return;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010f4a0  stp x29,x30,[sp, #-0x30]!
+0010f4a4  mov x29,sp
+0010f4a8  stp x19,x20,[sp, #0x10]
+0010f4ac  mov x19,x0
+0010f4b0  str x21,[sp, #0x20]
+0010f4b4  str xzr,[x0, #0x8]
+0010f4b8  adrp x0,0x172000
+0010f4bc  ldr x0,[x0, #0xef0]
+0010f4c0  add x0,x0,#0x10
+0010f4c4  str x0,[x19]
+0010f4c8  adrp x0,0x172000
+0010f4cc  ldr x0,[x0, #0xeb8]
+0010f4d0  ldr x3,[x0]
+0010f4d4  mov x0,#0xc
+0010f4d8  sub x0,x0,x3
+0010f4dc  ldr w3,[x1]
+0010f4e0  add x0,x0,x3
+0010f4e4  str w0,[x19, #0x18]
+0010f4e8  cmp w0,#0x100
+0010f4ec  b.hi 0x0010f56c
+0010f4f0  ldrh w0,[x1, #0x4]
+0010f4f4  strh w0,[x19, #0x10]
+0010f4f8  ldr w0,[x2]
+0010f4fc  strb wzr,[x19, #0x12]
+0010f500  str w0,[x19, #0x14]
+0010f504  mov x0,#0x30
+0010f508  bl 0x0010b0b0
+0010f50c  adrp x1,0x172000
+0010f510  ldr w3,[x19, #0x18]
+0010f514  mov x21,x0
+0010f518  add x2,x19,#0x1c
+0010f51c  ldr x1,[x1, #0xe80]
+0010f520  mov x4,#0x0
+0010f524  bl 0x0010a940
+0010f528  ldr x0,[x19, #0x8]
+0010f52c  str x21,[x19, #0x8]
+0010f530  cbz x0,0x0010f56c
+0010f534  ldp x19,x20,[sp, #0x10]
+0010f538  ldr x21,[sp, #0x20]
+0010f53c  ldp x29,x30,[sp], #0x30
+0010f540  b 0x0010eb6c
+0010f56c  ldp x19,x20,[sp, #0x10]
+0010f570  ldr x21,[sp, #0x20]
+0010f574  ldp x29,x30,[sp], #0x30
+0010f578  ret
+
+----- CALL / DATA REFERENCES OUT -----
+0010f4a0 -> Stack[-0x30] [WRITE]
+0010f4a8 -> Stack[-0x20] [WRITE]
+0010f4b0 -> Stack[-0x10] [WRITE]
+0010f4bc -> 00172ef0 [READ]
+0010f4c4 -> 00172af8 [DATA]
+0010f4cc -> 00172eb8 [READ]
+0010f4d0 -> 00173ae0 [READ]
+0010f4ec -> 0010f56c [CONDITIONAL_JUMP] FUNC=HostCommunicationCommand
+0010f508 -> 0010b0b0 [UNCONDITIONAL_CALL] FUNC=operator.new
+0010f51c -> 00172e80 [READ]
+0010f51c -> 0010e448 [PARAM] FUNC=SenserIfReceive
+0010f524 -> 0010a940 [UNCONDITIONAL_CALL] FUNC=MemoryData
+0010f534 -> Stack[-0x20] [READ]
+0010f538 -> Stack[-0x10] [READ]
+0010f53c -> Stack[-0x30] [DATA]
+0010f540 -> 0010eb6c [UNCONDITIONAL_CALL] FUNC=FUN_0010eb6c
+
+----- REFERENCES TO FUNCTION -----
+Entry Point [EXTERNAL]
+001735f0 [DATA]
+0010b40c [COMPUTED_CALL] CALLER=HostCommunicationCommand @0010b400
+0015e294 [INDIRECTION]
+0015f9d0 [DATA]
+001613a6 [DATA]
+
+================================================================
+STRINGS REFERENCED BY HostCommunicationCommand @ 0010f4a0
+================================================================
+
+================================================================
+FUNCTION: CreatePluginCommand @ 0010f994
+================================================================
+Reason: Name-based related function
+Entry: 0010f994
+Body: [[0010f994, 0010fb87] [0010fbe0, 0010fbfb]]
+Signature: undefined __cdecl CreatePluginCommand(void * param_1, ushort param_2, ulong param_3)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* CreatePluginCommand(void*, unsigned short, unsigned long) */
+
+long * CreatePluginCommand(void *param_1,ushort param_2,ulong param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  DiscardRecvData *pDVar3;
+  long *plVar4;
+  code *pcVar5;
+  _func_int_int *p_Var6;
+  WriteDeviceData *this;
+  WriteDeviceData *pWVar7;
+  void *pvVar8;
+  MemoryData *this_00;
+  WriteDeviceData *local_20;
+  code *local_18;
+  _func_void_void_ptr *local_10;
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  plVar4 = (long *)0x0;
+  if (param_1 == (void *)0x0) goto LAB_0010fa1c;
+  lVar2 = FUN_0010e9a8(param_1,"command%04X",param_2);
+  if (lVar2 == 0) {
+    pDVar3 = operator_new(8);
+                    /* try { // try from 0010f9f4 to 0010f9f7 has its CatchHandler @ 0010fb88 */
+    NoAction::DiscardRecvData::DiscardRecvData(pDVar3);
+    plVar4 = operator_new(0x18);
+    *plVar4 = (long)(PTR_vtable_00172e60 + 0x10);
+    plVar4[1] = (long)pDVar3;
+    *(undefined1 *)(plVar4 + 2) = 0x80;
+    goto LAB_0010fa1c;
+  }
+  local_20 = (WriteDeviceData *)0x0;
+  pcVar5 = (code *)FUN_0010e9a8(param_1,"open%04X",param_2);
+  if (pcVar5 == (code *)0x0) {
+    pcVar5 = (code *)FUN_0010e9a8(param_1,"memory%04X",param_2);
+    if (pcVar5 != (code *)0x0) {
+      local_18 = (code *)0x0;
+      local_10 = (_func_void_void_ptr *)0x0;
+      (*pcVar5)(&local_18);
+      if (local_18 != (code *)0x0) {
+        pvVar8 = (void *)(*local_18)(param_3);
+        this_00 = operator_new(0x30);
+                    /* try { // try from 0010fb5c to 0010fb5f has its CatchHandler @ 0010fbc8 */
+        MemoryData::MemoryData
+                  (this_00,(_func_int_uchar_ptr_ulong *)PTR_SenserIfReceive_00172e80,pvVar8,param_3,
+                   local_10);
+        pWVar7 = local_20;
+        local_20 = (WriteDeviceData *)this_00;
+        goto LAB_0010faec;
+      }
+    }
+LAB_0010faf4:
+                    /* try { // try from 0010faf8 to 0010fb43 has its CatchHandler @ 0010fbd8 */
+    plVar4 = operator_new(0x18);
+    plVar4[2] = lVar2;
+    *plVar4 = (long)(PTR_vtable_00172f50 + 0x10);
+    plVar4[1] = 0;
+  }
+  else {
+                    /* try { // try from 0010fa60 to 0010fa77 has its CatchHandler @ 0010fbd8 */
+    iVar1 = (*pcVar5)(param_3);
+    if (iVar1 != -1) {
+      p_Var6 = (_func_int_int *)FUN_0010e9a8(param_1,"close%04X",param_2);
+      this = operator_new(0x30);
+                    /* try { // try from 0010fae0 to 0010fae3 has its CatchHandler @ 0010fbbc */
+      WriteDeviceData::WriteDeviceData(this,iVar1,p_Var6,0x8000);
+      pWVar7 = local_20;
+      local_20 = this;
+LAB_0010faec:
+      if (pWVar7 != (WriteDeviceData *)0x0) {
+        FUN_0010eb6c();
+      }
+      goto LAB_0010faf4;
+    }
+    pDVar3 = operator_new(8);
+                    /* try { // try from 0010fa7c to 0010fa7f has its CatchHandler @ 0010fba0 */
+    NoAction::DiscardRecvData::DiscardRecvData(pDVar3);
+                    /* try { // try from 0010fa84 to 0010facf has its CatchHandler @ 0010fbd8 */
+    plVar4 = operator_new(0x18);
+    *plVar4 = (long)(PTR_vtable_00172e60 + 0x10);
+    plVar4[1] = (long)pDVar3;
+    *(undefined1 *)(plVar4 + 2) = 0x82;
+  }
+  std::unique_ptr<PacketData,std::default_delete<PacketData>>::~unique_ptr
+            ((unique_ptr<PacketData,std::default_delete<PacketData>> *)&local_20);
+LAB_0010fa1c:
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return plVar4;
+}
+
+
+
+----- INSTRUCTIONS -----
+0010f994  stp x29,x30,[sp, #-0x70]!
+0010f998  mov x29,sp
+0010f99c  stp x21,x22,[sp, #0x20]
+0010f9a0  adrp x21,0x172000
+0010f9a4  mov x22,x2
+0010f9a8  stp x23,x24,[sp, #0x30]
+0010f9ac  and w23,w1,#0xffff
+0010f9b0  ldr x1,[x21, #0xe58]
+0010f9b4  stp x19,x20,[sp, #0x10]
+0010f9b8  mov x19,x0
+0010f9bc  ldr x2,[x1]
+0010f9c0  str x2,[sp, #0x68]
+0010f9c4  mov x2,#0x0
+0010f9c8  str x25,[sp, #0x40]
+0010f9cc  cbz x0,0x0010fa1c
+0010f9d0  mov w2,w23
+0010f9d4  adrp x1,0x118000
+0010f9d8  add x1,x1,#0xf42
+0010f9dc  bl 0x0010e9a8
+0010f9e0  mov x24,x0
+0010f9e4  cbnz x0,0x0010fa38
+0010f9e8  mov x0,#0x8
+0010f9ec  bl 0x0010b0b0
+0010f9f0  mov x20,x0
+0010f9f4  bl 0x0010a960
+0010f9f8  mov x0,#0x18
+0010f9fc  bl 0x0010b0b0
+0010fa00  mov x19,x0
+0010fa04  adrp x0,0x172000
+0010fa08  ldr x0,[x0, #0xe60]
+0010fa0c  add x0,x0,#0x10
+0010fa10  stp x0,x20,[x19]
+0010fa14  mov w0,#0xffffff80
+0010fa18  strb w0,[x19, #0x10]
+0010fa1c  ldr x21,[x21, #0xe58]
+0010fa20  ldr x0,[sp, #0x68]
+0010fa24  ldr x1,[x21]
+0010fa28  subs x0,x0,x1
+0010fa2c  mov x1,#0x0
+0010fa30  b.eq 0x0010fbe0
+0010fa34  bl 0x0010aa20
+0010fa38  adrp x1,0x118000
+0010fa3c  add x1,x1,#0xf4e
+0010fa40  mov w2,w23
+0010fa44  mov x0,x19
+0010fa48  add x20,sp,#0x50
+0010fa4c  str xzr,[sp, #0x50]
+0010fa50  bl 0x0010e9a8
+0010fa54  mov x1,x0
+0010fa58  cbz x0,0x0010fb00
+0010fa5c  mov x0,x22
+0010fa60  blr x1
+0010fa64  mov w25,w0
+0010fa68  cmn w0,#0x1
+0010fa6c  b.ne 0x0010fab0
+0010fa70  mov x0,#0x8
+0010fa74  bl 0x0010b0b0
+0010fa78  mov x22,x0
+0010fa7c  bl 0x0010a960
+0010fa80  mov x0,#0x18
+0010fa84  bl 0x0010b0b0
+0010fa88  mov x19,x0
+0010fa8c  adrp x0,0x172000
+0010fa90  ldr x0,[x0, #0xe60]
+0010fa94  add x0,x0,#0x10
+0010fa98  stp x0,x22,[x19]
+0010fa9c  mov w0,#0xffffff82
+0010faa0  strb w0,[x19, #0x10]
+0010faa4  mov x0,x20
+0010faa8  bl 0x0010b1d0
+0010faac  b 0x0010fa1c
+0010fab0  mov w2,w23
+0010fab4  adrp x1,0x118000
+0010fab8  add x1,x1,#0xf57
+0010fabc  mov x0,x19
+0010fac0  bl 0x0010e9a8
+0010fac4  mov x19,x0
+0010fac8  mov x0,#0x30
+0010facc  bl 0x0010b0b0
+0010fad0  mov x22,x0
+0010fad4  mov x2,x19
+0010fad8  mov w1,w25
+0010fadc  mov x3,#0x8000
+0010fae0  bl 0x0010b8b0
+0010fae4  ldr x0,[sp, #0x50]
+0010fae8  str x22,[sp, #0x50]
+0010faec  cbz x0,0x0010faf4
+0010faf0  bl 0x0010eb6c
+0010faf4  mov x0,#0x18
+0010faf8  bl 0x0010b0b0
+0010fafc  b 0x0010fb6c
+0010fb00  adrp x1,0x118000
+0010fb04  add x1,x1,#0xf61
+0010fb08  mov w2,w23
+0010fb0c  mov x0,x19
+0010fb10  bl 0x0010e9a8
+0010fb14  mov x1,x0
+0010fb18  cbz x0,0x0010faf4
+0010fb1c  stp xzr,xzr,[sp, #0x58]
+0010fb20  add x0,sp,#0x58
+0010fb24  blr x1
+0010fb28  ldr x1,[sp, #0x58]
+0010fb2c  cbz x1,0x0010faf4
+0010fb30  mov x0,x22
+0010fb34  blr x1
+0010fb38  mov x19,x0
+0010fb3c  mov x0,#0x30
+0010fb40  bl 0x0010b0b0
+0010fb44  adrp x1,0x172000
+0010fb48  mov x23,x0
+0010fb4c  ldr x4,[sp, #0x60]
+0010fb50  mov x3,x22
+0010fb54  ldr x1,[x1, #0xe80]
+0010fb58  mov x2,x19
+0010fb5c  bl 0x0010a940
+0010fb60  ldr x0,[sp, #0x50]
+0010fb64  str x23,[sp, #0x50]
+0010fb68  b 0x0010faec
+0010fb6c  adrp x1,0x172000
+0010fb70  mov x19,x0
+0010fb74  str x24,[x0, #0x10]
+0010fb78  ldr x1,[x1, #0xf50]
+0010fb7c  add x1,x1,#0x10
+0010fb80  stp x1,xzr,[x0]
+0010fb84  b 0x0010faa4
+0010fbe0  mov x0,x19
+0010fbe4  ldp x19,x20,[sp, #0x10]
+0010fbe8  ldp x21,x22,[sp, #0x20]
+0010fbec  ldp x23,x24,[sp, #0x30]
+0010fbf0  ldr x25,[sp, #0x40]
+0010fbf4  ldp x29,x30,[sp], #0x70
+0010fbf8  ret
+
+----- CALL / DATA REFERENCES OUT -----
+0010f994 -> Stack[-0x70] [WRITE]
+0010f99c -> Stack[-0x50] [WRITE]
+0010f9a8 -> Stack[-0x40] [WRITE]
+0010f9b0 -> 00172e58 [READ]
+0010f9b4 -> Stack[-0x60] [WRITE]
+0010f9bc -> 001750c8 [READ]
+0010f9c0 -> Stack[-0x8] [WRITE]
+0010f9c8 -> Stack[-0x30] [WRITE]
+0010f9cc -> 0010fa1c [CONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010f9d8 -> 00118f42 [PARAM]
+0010f9dc -> 0010e9a8 [UNCONDITIONAL_CALL] FUNC=FUN_0010e9a8
+0010f9e4 -> 0010fa38 [CONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010f9ec -> 0010b0b0 [UNCONDITIONAL_CALL] FUNC=operator.new
+0010f9f4 -> 0010a960 [UNCONDITIONAL_CALL] FUNC=DiscardRecvData
+0010fa08 -> 00172e60 [READ]
+0010fa10 -> 00172a80 [DATA]
+0010fa20 -> Stack[-0x8] [READ]
+0010fa30 -> 0010fbe0 [CONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010fa34 -> 0010aa20 [UNCONDITIONAL_CALL] FUNC=__stack_chk_fail
+0010fa3c -> 00118f4e [PARAM]
+0010fa4c -> Stack[-0x20] [WRITE]
+0010fa58 -> 0010fb00 [CONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010fa6c -> 0010fab0 [CONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010faa8 -> 0010b1d0 [UNCONDITIONAL_CALL] FUNC=~unique_ptr
+0010faac -> 0010fa1c [UNCONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010fab8 -> 00118f57 [PARAM]
+0010fae0 -> 0010b8b0 [UNCONDITIONAL_CALL] FUNC=WriteDeviceData
+0010fae4 -> Stack[-0x20] [READ]
+0010faec -> 0010faf4 [CONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010faf0 -> 0010eb6c [UNCONDITIONAL_CALL] FUNC=FUN_0010eb6c
+0010fafc -> 0010fb6c [UNCONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010fb04 -> 00118f61 [PARAM]
+0010fb1c -> Stack[-0x18] [WRITE]
+0010fb28 -> Stack[-0x18] [READ]
+0010fb4c -> Stack[-0x10] [READ]
+0010fb54 -> 00172e80 [READ]
+0010fb54 -> 0010e448 [PARAM] FUNC=SenserIfReceive
+0010fb5c -> 0010a940 [UNCONDITIONAL_CALL] FUNC=MemoryData
+0010fb68 -> 0010faec [UNCONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010fb78 -> 00172f50 [READ]
+0010fb7c -> 00172ad0 [PARAM]
+0010fb80 -> 00172ad0 [DATA]
+0010fb84 -> 0010faa4 [UNCONDITIONAL_JUMP] FUNC=CreatePluginCommand
+0010fbe4 -> Stack[-0x60] [READ]
+0010fbe8 -> Stack[-0x50] [READ]
+0010fbec -> Stack[-0x40] [READ]
+0010fbf0 -> Stack[-0x30] [READ]
+0010fbf4 -> Stack[-0x70] [DATA]
+
+----- REFERENCES TO FUNCTION -----
+Entry Point [EXTERNAL]
+00173338 [DATA]
+0010ae9c [COMPUTED_CALL] CALLER=CreatePluginCommand @0010ae90
+0015e2cc [INDIRECTION]
+0015fb1c [DATA]
+001613ea [DATA]
+001613f3 [DATA]
+0016141c [DATA]
+
+================================================================
+STRINGS REFERENCED BY CreatePluginCommand @ 0010f994
+================================================================
+00118f42 = command%04X
+00118f4e = open%04X
+00118f57 = close%04X
+00118f61 = memory%04X
+[ALREADY DUMPED] ProductInfoFunc @ 001101f4
+
+================================================================
+STRINGS REFERENCED BY ProductInfoFunc @ 001101f4
+================================================================
+00119185 = PROD_INFO
+0011918f = libpro%02X.so
+[ALREADY DUMPED] TestMode @ 00110380
+
+================================================================
+STRINGS REFERENCED BY TestMode @ 00110380
+================================================================
+0011919d = TEST_MODE
+[ALREADY DUMPED] SonarFunc @ 0011043c
+
+================================================================
+STRINGS REFERENCED BY SonarFunc @ 0011043c
+================================================================
+
+================================================================
+FINISHED
+================================================================
+Functions dumped: 13
+Output file: C:\1\A7V_SENSER_A_ONLY_DEEP_TRACE.txt
