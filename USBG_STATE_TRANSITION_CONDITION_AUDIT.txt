@@ -1,0 +1,5449 @@
+==================================================
+USBG STATE TRANSITION CONDITION AUDIT
+==================================================
+PROGRAM: usbg_storage.ko
+LANGUAGE: AARCH64:LE:64:v8A
+IMAGE BASE: 00100000
+
+STATE TABLE BASE: 0x10D590
+STATE SLOT FORMULA:
+slot = 0x0010D590 + state * 8
+
+ANALYSIS PURPOSE:
+1. Inspect conditional branches in selected handlers.
+2. Record branch destinations and fallthrough addresses.
+3. Record preceding CMP/TST and flag-producing instructions.
+4. Dump instruction P-code for branch analysis.
+5. Record nearby instructions around each branch.
+6. Inspect helper functions and dispatch callers.
+7. Compare state-table pointers for states 0x00-0x18.
+
+IMPORTANT LIMITATIONS:
+This script does NOT solve branch conditions.
+It does NOT prove runtime reachability.
+P-code and assembly are evidence for manual verification.
+Calls may depend on runtime data and external functions.
+No instructions are modified or disassembled automatically.
+
+TARGET COUNT: 16
+==================================================
+
+##################################################
+STATE TABLE POINTER AUDIT
+##################################################
+
+STATE: 0x0
+SLOT: 0010d590
+TABLE POINTER: 0x10BF60
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x1
+SLOT: 0010d598
+TABLE POINTER: 0x10BF40
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x2
+SLOT: 0010d5a0
+TABLE POINTER: 0x10BF00
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x3
+SLOT: 0010d5a8
+TABLE POINTER: 0x10BEC0
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x4
+SLOT: 0010d5b0
+TABLE POINTER: 0x10BE70
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x5
+SLOT: 0010d5b8
+TABLE POINTER: 0x10BE30
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x6
+SLOT: 0010d5c0
+TABLE POINTER: 0x10BDD0
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x7
+SLOT: 0010d5c8
+TABLE POINTER: 0x10BD70
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x8
+SLOT: 0010d5d0
+TABLE POINTER: 0x10BD20
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x9
+SLOT: 0010d5d8
+TABLE POINTER: 0x10BCD0
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0xA
+SLOT: 0010d5e0
+TABLE POINTER: 0x10BCA0
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0xB
+SLOT: 0010d5e8
+TABLE POINTER: 0x10BC60
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0xC
+SLOT: 0010d5f0
+TABLE POINTER: 0x10BC20
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0xD
+SLOT: 0010d5f8
+TABLE POINTER: 0x10BBB0
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0xE
+SLOT: 0010d600
+TABLE POINTER: 0x10BB50
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0xF
+SLOT: 0010d608
+TABLE POINTER: 0x10BAF0
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x10
+SLOT: 0010d610
+TABLE POINTER: 0x10BA90
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x11
+SLOT: 0010d618
+TABLE POINTER: 0x10BA20
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x12
+SLOT: 0010d620
+TABLE POINTER: 0x10B9C0
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x13
+SLOT: 0010d628
+TABLE POINTER: 0x10B960
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x14
+SLOT: 0010d630
+TABLE POINTER: 0x10B8F0
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x15
+SLOT: 0010d638
+TABLE POINTER: 0x10B890
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x16
+SLOT: 0010d640
+TABLE POINTER: 0x10B840
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x17
+SLOT: 0010d648
+TABLE POINTER: 0x10C048
+STATUS: POINTER IS IN MAPPED MEMORY
+
+STATE: 0x18
+SLOT: 0010d650
+TABLE POINTER: 0x10BFF8
+STATUS: POINTER IS IN MAPPED MEMORY
+
+##################################################
+TARGET 0x1033B4
+##################################################
+FUNCTION NAME: FUN_001033b4
+FUNCTION ENTRY: 001033b4
+FUNCTION BODY: [[001033b4, 0010356b]]
+INSTRUCTION COUNT: 110
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+001033b4 : stp x29,x30,[sp, #-0x40]!
+001033b8 : mov x29,sp
+001033bc : stp x19,x20,[sp, #0x10]
+001033c0 : adrp x19,0x10d000
+001033c4 : add x20,x19,#0x9e0
+001033c8 : stp x21,x22,[sp, #0x20]
+001033cc : ldr w2,[x0]
+001033d0 : ldr x1,[x20, #0x8]
+001033d4 : cmp w2,#0x7
+001033d8 : b.ne 0x001033e4
+001033dc : ldrb w0,[x0, #0x8]
+001033e0 : strb w0,[x1, #0x68]
+001033e4 : ldrb w0,[x1, #0x3d]
+001033e8 : mov w21,#0xff
+001033ec : cbnz w0,0x001034a4
+001033f0 : ldr x0,[x19, #0x9e0]
+001033f4 : ldrb w22,[x1, #0x68]
+001033f8 : add x0,x0,#0x30
+001033fc : cmp w22,#0x1
+00103400 : b.eq 0x00103518
+00103404 : str x23,[sp, #0x30]
+00103408 : bl 0x0010e188
+0010340c : ldr x0,[x20, #0x8]
+00103410 : ldr x23,[x0, #0x20]
+00103414 : cbz x23,0x001034b8
+00103418 : ldr x3,[x23]
+0010341c : mov x1,#0x1f
+00103420 : ldr x2,[x0, #0x8]
+00103424 : mov x0,x23
+00103428 : ldr x3,[x3]
+0010342c : ldr x22,[x3]
+00103430 : str xzr,[x2]
+00103434 : str wzr,[x2, #0x8]
+00103438 : strb wzr,[x2, #0xc]
+0010343c : str x2,[x22]
+00103440 : bl 0x0010e130
+00103444 : str w0,[x22, #0x8]
+00103448 : ldrb w2,[x22, #0x2a]
+0010344c : adrp x1,0x103000
+00103450 : ldr x3,[x20, #0x8]
+00103454 : add x1,x1,#0x384
+00103458 : and w2,w2,#0xfffffff1
+0010345c : str xzr,[x22, #0x10]
+00103460 : strb w2,[x22, #0x2a]
+00103464 : str x1,[x22, #0x30]
+00103468 : ldrb w0,[x3, #0x3c]
+0010346c : cbnz w0,0x001034f0
+00103470 : ldr w0,[x3, #0x68]
+00103474 : tst w0,#0xffff00
+00103478 : b.ne 0x001034f0
+0010347c : mov x1,x22
+00103480 : mov x0,x23
+00103484 : mov w2,#0xa20
+00103488 : bl 0x0010e1e0
+0010348c : cbnz w0,0x00103558
+00103490 : ldr x0,[x19, #0x9e0]
+00103494 : mov w21,#0xd
+00103498 : add x0,x0,#0x30
+0010349c : bl 0x0010e180
+001034a0 : ldr x23,[sp, #0x30]
+001034a4 : mov w0,w21
+001034a8 : ldp x19,x20,[sp, #0x10]
+001034ac : ldp x21,x22,[sp, #0x20]
+001034b0 : ldp x29,x30,[sp], #0x40
+001034b4 : ret
+001034b8 : ldr x0,[x19, #0x9e0]
+001034bc : mov w21,#0x7
+001034c0 : add x0,x0,#0x30
+001034c4 : bl 0x0010e180
+001034c8 : bl 0x001029f0
+001034cc : adrp x0,0x103000
+001034d0 : add x0,x0,#0xc
+001034d4 : bl 0x00106b88
+001034d8 : mov w0,w21
+001034dc : ldp x19,x20,[sp, #0x10]
+001034e0 : ldp x21,x22,[sp, #0x20]
+001034e4 : ldr x23,[sp, #0x30]
+001034e8 : ldp x29,x30,[sp], #0x40
+001034ec : ret
+001034f0 : ldr x0,[x19, #0x9e0]
+001034f4 : mov w21,#0xff
+001034f8 : add x0,x0,#0x30
+001034fc : bl 0x0010e180
+00103500 : mov w0,w21
+00103504 : ldp x19,x20,[sp, #0x10]
+00103508 : ldp x21,x22,[sp, #0x20]
+0010350c : ldr x23,[sp, #0x30]
+00103510 : ldp x29,x30,[sp], #0x40
+00103514 : ret
+00103518 : bl 0x0010e188
+0010351c : mov w21,#0xd
+00103520 : adrp x0,0x10e000
+00103524 : adrp x2,0x102000
+00103528 : ldr x1,[x20, #0x8]
+0010352c : add x2,x2,#0xdfc
+00103530 : ldr x3,[x0, #0x190]
+00103534 : add x0,x1,#0x40
+00103538 : strb w22,[x1, #0x3d]
+0010353c : add x3,x3,#0x64
+00103540 : stp x3,x2,[x1, #0x50]
+00103544 : bl 0x0010e110
+00103548 : ldr x0,[x19, #0x9e0]
+0010354c : add x0,x0,#0x30
+00103550 : bl 0x0010e180
+00103554 : b 0x001034a4
+00103558 : ldr x0,[x19, #0x9e0]
+0010355c : add x0,x0,#0x30
+00103560 : bl 0x0010e180
+00103564 : ldr x23,[sp, #0x30]
+00103568 : b 0x001034a4
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001033d8
+INSTRUCTION: b.ne 0x001033e4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001033b8 : mov x29,sp
+  001033bc : stp x19,x20,[sp, #0x10]
+  001033c0 : adrp x19,0x10d000
+  001033c4 : add x20,x19,#0x9e0
+  001033c8 : stp x21,x22,[sp, #0x20]
+  001033cc : ldr w2,[x0]
+  001033d0 : ldr x1,[x20, #0x8]
+  001033d4 : cmp w2,#0x7
+>> 001033d8 : b.ne 0x001033e4
+  001033dc : ldrb w0,[x0, #0x8]
+  001033e0 : strb w0,[x1, #0x68]
+  001033e4 : ldrb w0,[x1, #0x3d]
+
+POSSIBLE CONDITION PRODUCERS:
+001033d4 : cmp w2,#0x7
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001033e4
+
+FALLTHROUGH:
+001033dc
+
+BRANCH P-CODE:
+P0: (unique, 0x1400, 1) BOOL_NEGATE (register, 0x101, 1)
+P1:  ---  CBRANCH (ram, 0x1033e4, 8) , (unique, 0x1400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.ne
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001033ec
+INSTRUCTION: cbnz w0,0x001034a4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001033cc : ldr w2,[x0]
+  001033d0 : ldr x1,[x20, #0x8]
+  001033d4 : cmp w2,#0x7
+  001033d8 : b.ne 0x001033e4
+  001033dc : ldrb w0,[x0, #0x8]
+  001033e0 : strb w0,[x1, #0x68]
+  001033e4 : ldrb w0,[x1, #0x3d]
+  001033e8 : mov w21,#0xff
+>> 001033ec : cbnz w0,0x001034a4
+  001033f0 : ldr x0,[x19, #0x9e0]
+  001033f4 : ldrb w22,[x1, #0x68]
+  001033f8 : add x0,x0,#0x30
+
+POSSIBLE CONDITION PRODUCERS:
+001033d4 : cmp w2,#0x7
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001034a4
+
+FALLTHROUGH:
+001033f0
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x1034a4, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00103400
+INSTRUCTION: b.eq 0x00103518
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001033e0 : strb w0,[x1, #0x68]
+  001033e4 : ldrb w0,[x1, #0x3d]
+  001033e8 : mov w21,#0xff
+  001033ec : cbnz w0,0x001034a4
+  001033f0 : ldr x0,[x19, #0x9e0]
+  001033f4 : ldrb w22,[x1, #0x68]
+  001033f8 : add x0,x0,#0x30
+  001033fc : cmp w22,#0x1
+>> 00103400 : b.eq 0x00103518
+  00103404 : str x23,[sp, #0x30]
+  00103408 : bl 0x0010e188
+  0010340c : ldr x0,[x20, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+001033fc : cmp w22,#0x1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00103518
+
+FALLTHROUGH:
+00103404
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x103518, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103408
+INSTRUCTION: bl 0x0010e188
+CALL TARGET[0]: 0010e188
+TARGET FUNCTION: rt_spin_lock
+TARGET ENTRY: 0010e188
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103408, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e188, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00103414
+INSTRUCTION: cbz x23,0x001034b8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001033f4 : ldrb w22,[x1, #0x68]
+  001033f8 : add x0,x0,#0x30
+  001033fc : cmp w22,#0x1
+  00103400 : b.eq 0x00103518
+  00103404 : str x23,[sp, #0x30]
+  00103408 : bl 0x0010e188
+  0010340c : ldr x0,[x20, #0x8]
+  00103410 : ldr x23,[x0, #0x20]
+>> 00103414 : cbz x23,0x001034b8
+  00103418 : ldr x3,[x23]
+  0010341c : mov x1,#0x1f
+  00103420 : ldr x2,[x0, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+001033fc : cmp w22,#0x1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001034b8
+
+FALLTHROUGH:
+00103418
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x40b8, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x1034b8, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103440
+INSTRUCTION: bl 0x0010e130
+CALL TARGET[0]: 0010e130
+TARGET FUNCTION: usb_gadgetcore_ep_align_maybe
+TARGET ENTRY: 0010e130
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103440, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e130, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010346c
+INSTRUCTION: cbnz w0,0x001034f0
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  0010344c : adrp x1,0x103000
+  00103450 : ldr x3,[x20, #0x8]
+  00103454 : add x1,x1,#0x384
+  00103458 : and w2,w2,#0xfffffff1
+  0010345c : str xzr,[x22, #0x10]
+  00103460 : strb w2,[x22, #0x2a]
+  00103464 : str x1,[x22, #0x30]
+  00103468 : ldrb w0,[x3, #0x3c]
+>> 0010346c : cbnz w0,0x001034f0
+  00103470 : ldr w0,[x3, #0x68]
+  00103474 : tst w0,#0xffff00
+  00103478 : b.ne 0x001034f0
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001034f0
+
+FALLTHROUGH:
+00103470
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x1034f0, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00103478
+INSTRUCTION: b.ne 0x001034f0
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00103458 : and w2,w2,#0xfffffff1
+  0010345c : str xzr,[x22, #0x10]
+  00103460 : strb w2,[x22, #0x2a]
+  00103464 : str x1,[x22, #0x30]
+  00103468 : ldrb w0,[x3, #0x3c]
+  0010346c : cbnz w0,0x001034f0
+  00103470 : ldr w0,[x3, #0x68]
+  00103474 : tst w0,#0xffff00
+>> 00103478 : b.ne 0x001034f0
+  0010347c : mov x1,x22
+  00103480 : mov x0,x23
+  00103484 : mov w2,#0xa20
+
+POSSIBLE CONDITION PRODUCERS:
+00103474 : tst w0,#0xffff00
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001034f0
+
+FALLTHROUGH:
+0010347c
+
+BRANCH P-CODE:
+P0: (unique, 0x1400, 1) BOOL_NEGATE (register, 0x101, 1)
+P1:  ---  CBRANCH (ram, 0x1034f0, 8) , (unique, 0x1400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.ne
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103488
+INSTRUCTION: bl 0x0010e1e0
+CALL TARGET[0]: 0010e1e0
+TARGET FUNCTION: usb_ep_queue
+TARGET ENTRY: 0010e1e0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103488, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e1e0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010348c
+INSTRUCTION: cbnz w0,0x00103558
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  0010346c : cbnz w0,0x001034f0
+  00103470 : ldr w0,[x3, #0x68]
+  00103474 : tst w0,#0xffff00
+  00103478 : b.ne 0x001034f0
+  0010347c : mov x1,x22
+  00103480 : mov x0,x23
+  00103484 : mov w2,#0xa20
+  00103488 : bl 0x0010e1e0
+>> 0010348c : cbnz w0,0x00103558
+  00103490 : ldr x0,[x19, #0x9e0]
+  00103494 : mov w21,#0xd
+  00103498 : add x0,x0,#0x30
+
+POSSIBLE CONDITION PRODUCERS:
+00103474 : tst w0,#0xffff00
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00103558
+
+FALLTHROUGH:
+00103490
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x103558, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010349c
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10349c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001034c4
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1034c4, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001034c8
+INSTRUCTION: bl 0x001029f0
+CALL TARGET[0]: 001029f0
+TARGET FUNCTION: FUN_001029f0
+TARGET ENTRY: 001029f0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1034c8, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x1029f0, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001034d4
+INSTRUCTION: bl 0x00106b88
+CALL TARGET[0]: 00106b88
+TARGET FUNCTION: storage_drvcnt_stopDrvCnt
+TARGET ENTRY: 00106b88
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1034d4, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x106b88, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001034fc
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1034fc, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103518
+INSTRUCTION: bl 0x0010e188
+CALL TARGET[0]: 0010e188
+TARGET FUNCTION: rt_spin_lock
+TARGET ENTRY: 0010e188
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103518, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e188, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103544
+INSTRUCTION: bl 0x0010e110
+CALL TARGET[0]: 0010e110
+TARGET FUNCTION: add_timer
+TARGET ENTRY: 0010e110
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103544, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e110, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103550
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103550, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103560
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103560, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 7
+CALL INSTRUCTIONS: 12
+TOTAL INSTRUCTIONS: 110
+
+##################################################
+TARGET 0x104044
+##################################################
+FUNCTION NAME: FUN_00104044
+FUNCTION ENTRY: 00104044
+FUNCTION BODY: [[00104044, 0010434b]]
+INSTRUCTION COUNT: 194
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+00104044 : stp x29,x30,[sp, #-0x50]!
+00104048 : mov x29,sp
+0010404c : stp x19,x20,[sp, #0x10]
+00104050 : adrp x20,0x10d000
+00104054 : mov x19,x0
+00104058 : ldr x1,[x20, #0x9e0]
+0010405c : stp x23,x24,[sp, #0x30]
+00104060 : add x24,x20,#0x9e0
+00104064 : add x0,x1,#0x30
+00104068 : stp x21,x22,[sp, #0x20]
+0010406c : bl 0x0010e188
+00104070 : ldr x0,[x24, #0x8]
+00104074 : ldp x22,x23,[x0, #0x10]
+00104078 : cbz x23,0x0010423c
+0010407c : ldr x1,[x23]
+00104080 : ldrb w0,[x19, #0xc]
+00104084 : ldr x1,[x1]
+00104088 : cmp w0,#0x1
+0010408c : ldr x21,[x1]
+00104090 : b.eq 0x001040a4
+00104094 : cmp w0,#0x3
+00104098 : b.eq 0x00104150
+0010409c : cbz w0,0x001040d4
+001040a0 : mov w0,#0x2
+001040a4 : strb w0,[x22, #0xc]
+001040a8 : ldr w1,[x19, #0x8]
+001040ac : ldr x0,[x20, #0x9e0]
+001040b0 : str w1,[x22, #0x8]
+001040b4 : add x0,x0,#0x30
+001040b8 : bl 0x0010e180
+001040bc : bl 0x0010325c
+001040c0 : ldp x19,x20,[sp, #0x10]
+001040c4 : ldp x21,x22,[sp, #0x20]
+001040c8 : ldp x23,x24,[sp, #0x30]
+001040cc : ldp x29,x30,[sp], #0x50
+001040d0 : ret
+001040d4 : str x25,[sp, #0x40]
+001040d8 : strb wzr,[x22, #0xc]
+001040dc : ldr x0,[x19, #0x10]
+001040e0 : str x0,[x21]
+001040e4 : ldr w1,[x19, #0x8]
+001040e8 : ldr w25,[x22, #0x8]
+001040ec : sub w25,w25,w1
+001040f0 : str w25,[x21, #0x8]
+001040f4 : cbz x0,0x001041e8
+001040f8 : mov x2,#0x8000000000
+001040fc : add x3,x0,x2
+00104100 : orr x1,xzr,#0x3fffffffff
+00104104 : cmp x3,x1
+00104108 : b.hi 0x00104270
+0010410c : adrp x1,0x10e000
+00104110 : ldr x1,[x1, #0x120]
+00104114 : add x1,x1,x2
+00104118 : add x1,x0,x1
+0010411c : str x1,[x21, #0x10]
+00104120 : bl 0x0010e038
+00104124 : cmp w0,#0x11
+00104128 : b.eq 0x001042c4
+0010412c : ldrb w0,[x21, #0x2a]
+00104130 : adrp x1,0x103000
+00104134 : add x1,x1,#0xf28
+00104138 : str x1,[x21, #0x30]
+0010413c : and w0,w0,#0xfffffff1
+00104140 : strb w0,[x21, #0x2a]
+00104144 : cbnz w25,0x001041f0
+00104148 : ldr x25,[sp, #0x40]
+0010414c : b 0x001040a8
+00104150 : str x25,[sp, #0x40]
+00104154 : mov w1,#0x80000
+00104158 : ldr x0,[x19, #0x10]
+0010415c : str x0,[x21]
+00104160 : ldr w25,[x22, #0x8]
+00104164 : cmp w25,w1
+00104168 : csel w1,w25,w1,ls
+0010416c : str w1,[x21, #0x8]
+00104170 : cbz x0,0x001041e0
+00104174 : mov x2,#0x8000000000
+00104178 : add x3,x0,x2
+0010417c : orr x1,xzr,#0x3fffffffff
+00104180 : cmp x3,x1
+00104184 : b.hi 0x00104280
+00104188 : adrp x1,0x10e000
+0010418c : ldr x1,[x1, #0x120]
+00104190 : add x1,x1,x2
+00104194 : add x1,x0,x1
+00104198 : str x1,[x21, #0x10]
+0010419c : bl 0x0010e038
+001041a0 : cmp w0,#0x11
+001041a4 : b.eq 0x001042a4
+001041a8 : ldrb w0,[x21, #0x2a]
+001041ac : adrp x1,0x104000
+001041b0 : add x1,x1,#0x20
+001041b4 : str x1,[x21, #0x30]
+001041b8 : and w0,w0,#0xfffffff1
+001041bc : strb w0,[x21, #0x2a]
+001041c0 : cbnz w25,0x001041f0
+001041c4 : ldr w1,[x19, #0x8]
+001041c8 : ldr x0,[x20, #0x9e0]
+001041cc : str w1,[x22, #0x8]
+001041d0 : add x0,x0,#0x30
+001041d4 : bl 0x0010e180
+001041d8 : ldr x25,[sp, #0x40]
+001041dc : b 0x001040bc
+001041e0 : str xzr,[x21, #0x10]
+001041e4 : b 0x001041a8
+001041e8 : str xzr,[x21, #0x10]
+001041ec : b 0x0010412c
+001041f0 : ldr x0,[x24, #0x8]
+001041f4 : ldrb w0,[x0, #0x3c]
+001041f8 : cbz w0,0x00104290
+001041fc : ldr w1,[x19, #0x8]
+00104200 : ldr x0,[x20, #0x9e0]
+00104204 : str w1,[x22, #0x8]
+00104208 : add x0,x0,#0x30
+0010420c : bl 0x0010e180
+00104210 : ldrb w0,[x19, #0xc]
+00104214 : cbz w0,0x00104220
+00104218 : cmp w0,#0x3
+0010421c : b.ne 0x001041d8
+00104220 : mov w0,#0x11
+00104224 : ldp x19,x20,[sp, #0x10]
+00104228 : ldp x21,x22,[sp, #0x20]
+0010422c : ldp x23,x24,[sp, #0x30]
+00104230 : ldr x25,[sp, #0x40]
+00104234 : ldp x29,x30,[sp], #0x50
+00104238 : ret
+0010423c : ldr x0,[x20, #0x9e0]
+00104240 : add x0,x0,#0x30
+00104244 : bl 0x0010e180
+00104248 : bl 0x001029f0
+0010424c : adrp x0,0x103000
+00104250 : add x0,x0,#0xc
+00104254 : bl 0x00106b88
+00104258 : mov w0,#0x7
+0010425c : ldp x19,x20,[sp, #0x10]
+00104260 : ldp x21,x22,[sp, #0x20]
+00104264 : ldp x23,x24,[sp, #0x30]
+00104268 : ldp x29,x30,[sp], #0x50
+0010426c : ret
+00104270 : adrp x1,0x10e000
+00104274 : ldr x1,[x1, #0x118]
+00104278 : sub x1,x0,x1
+0010427c : b 0x0010411c
+00104280 : adrp x1,0x10e000
+00104284 : ldr x1,[x1, #0x118]
+00104288 : sub x1,x0,x1
+0010428c : b 0x00104198
+00104290 : mov x1,x21
+00104294 : mov x0,x23
+00104298 : mov w2,#0xa20
+0010429c : bl 0x0010e1e0
+001042a0 : b 0x001041fc
+001042a4 : ldr x0,[x21]
+001042a8 : ldr w1,[x21, #0x8]
+001042ac : cmp x0,#0x0
+001042b0 : ccmp x1,#0x0,#0x4,ne
+001042b4 : b.eq 0x001042e4
+001042b8 : mov w2,#0x1
+001042bc : bl 0x0010e0c0
+001042c0 : b 0x001041a8
+001042c4 : ldr x0,[x21]
+001042c8 : ldr w1,[x21, #0x8]
+001042cc : cmp x0,#0x0
+001042d0 : ccmp x1,#0x0,#0x4,ne
+001042d4 : b.eq 0x00104318
+001042d8 : mov w2,#0x1
+001042dc : bl 0x0010e0c0
+001042e0 : b 0x0010412c
+001042e4 : adrp x2,0x10e000
+001042e8 : ldr w2,[x2, #0x148]
+001042ec : cbz w2,0x001041a8
+001042f0 : adrp x2,0x10b000
+001042f4 : add x2,x2,#0x7c8
+001042f8 : mov x4,x1
+001042fc : mov x3,x0
+00104300 : add x1,x2,#0x28
+00104304 : adrp x0,0x10c000
+00104308 : mov w2,#0x2d
+0010430c : add x0,x0,#0xa10
+00104310 : bl 0x0010e098
+00104314 : b 0x001041a8
+00104318 : adrp x2,0x10e000
+0010431c : ldr w2,[x2, #0x148]
+00104320 : cbz w2,0x0010412c
+00104324 : adrp x2,0x10b000
+00104328 : add x2,x2,#0x7c8
+0010432c : mov x4,x1
+00104330 : mov x3,x0
+00104334 : add x1,x2,#0x28
+00104338 : adrp x0,0x10c000
+0010433c : mov w2,#0x2d
+00104340 : add x0,x0,#0xa10
+00104344 : bl 0x0010e098
+00104348 : b 0x0010412c
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010406c
+INSTRUCTION: bl 0x0010e188
+CALL TARGET[0]: 0010e188
+TARGET FUNCTION: rt_spin_lock
+TARGET ENTRY: 0010e188
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10406c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e188, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104078
+INSTRUCTION: cbz x23,0x0010423c
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104058 : ldr x1,[x20, #0x9e0]
+  0010405c : stp x23,x24,[sp, #0x30]
+  00104060 : add x24,x20,#0x9e0
+  00104064 : add x0,x1,#0x30
+  00104068 : stp x21,x22,[sp, #0x20]
+  0010406c : bl 0x0010e188
+  00104070 : ldr x0,[x24, #0x8]
+  00104074 : ldp x22,x23,[x0, #0x10]
+>> 00104078 : cbz x23,0x0010423c
+  0010407c : ldr x1,[x23]
+  00104080 : ldrb w0,[x19, #0xc]
+  00104084 : ldr x1,[x1]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 0010423c
+
+FALLTHROUGH:
+0010407c
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x40b8, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x10423c, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104090
+INSTRUCTION: b.eq 0x001040a4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104070 : ldr x0,[x24, #0x8]
+  00104074 : ldp x22,x23,[x0, #0x10]
+  00104078 : cbz x23,0x0010423c
+  0010407c : ldr x1,[x23]
+  00104080 : ldrb w0,[x19, #0xc]
+  00104084 : ldr x1,[x1]
+  00104088 : cmp w0,#0x1
+  0010408c : ldr x21,[x1]
+>> 00104090 : b.eq 0x001040a4
+  00104094 : cmp w0,#0x3
+  00104098 : b.eq 0x00104150
+  0010409c : cbz w0,0x001040d4
+
+POSSIBLE CONDITION PRODUCERS:
+00104088 : cmp w0,#0x1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001040a4
+
+FALLTHROUGH:
+00104094
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x1040a4, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104098
+INSTRUCTION: b.eq 0x00104150
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104078 : cbz x23,0x0010423c
+  0010407c : ldr x1,[x23]
+  00104080 : ldrb w0,[x19, #0xc]
+  00104084 : ldr x1,[x1]
+  00104088 : cmp w0,#0x1
+  0010408c : ldr x21,[x1]
+  00104090 : b.eq 0x001040a4
+  00104094 : cmp w0,#0x3
+>> 00104098 : b.eq 0x00104150
+  0010409c : cbz w0,0x001040d4
+  001040a0 : mov w0,#0x2
+  001040a4 : strb w0,[x22, #0xc]
+
+POSSIBLE CONDITION PRODUCERS:
+00104088 : cmp w0,#0x1
+00104094 : cmp w0,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104150
+
+FALLTHROUGH:
+0010409c
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x104150, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010409c
+INSTRUCTION: cbz w0,0x001040d4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  0010407c : ldr x1,[x23]
+  00104080 : ldrb w0,[x19, #0xc]
+  00104084 : ldr x1,[x1]
+  00104088 : cmp w0,#0x1
+  0010408c : ldr x21,[x1]
+  00104090 : b.eq 0x001040a4
+  00104094 : cmp w0,#0x3
+  00104098 : b.eq 0x00104150
+>> 0010409c : cbz w0,0x001040d4
+  001040a0 : mov w0,#0x2
+  001040a4 : strb w0,[x22, #0xc]
+  001040a8 : ldr w1,[x19, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+00104088 : cmp w0,#0x1
+00104094 : cmp w0,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001040d4
+
+FALLTHROUGH:
+001040a0
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x1040d4, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001040b8
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1040b8, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001040bc
+INSTRUCTION: bl 0x0010325c
+CALL TARGET[0]: 0010325c
+TARGET FUNCTION: FUN_0010325c
+TARGET ENTRY: 0010325c
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1040bc, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10325c, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001040f4
+INSTRUCTION: cbz x0,0x001041e8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001040d4 : str x25,[sp, #0x40]
+  001040d8 : strb wzr,[x22, #0xc]
+  001040dc : ldr x0,[x19, #0x10]
+  001040e0 : str x0,[x21]
+  001040e4 : ldr w1,[x19, #0x8]
+  001040e8 : ldr w25,[x22, #0x8]
+  001040ec : sub w25,w25,w1
+  001040f0 : str w25,[x21, #0x8]
+>> 001040f4 : cbz x0,0x001041e8
+  001040f8 : mov x2,#0x8000000000
+  001040fc : add x3,x0,x2
+  00104100 : orr x1,xzr,#0x3fffffffff
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001041e8
+
+FALLTHROUGH:
+001040f8
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x4000, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x1041e8, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104108
+INSTRUCTION: b.hi 0x00104270
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001040e8 : ldr w25,[x22, #0x8]
+  001040ec : sub w25,w25,w1
+  001040f0 : str w25,[x21, #0x8]
+  001040f4 : cbz x0,0x001041e8
+  001040f8 : mov x2,#0x8000000000
+  001040fc : add x3,x0,x2
+  00104100 : orr x1,xzr,#0x3fffffffff
+  00104104 : cmp x3,x1
+>> 00104108 : b.hi 0x00104270
+  0010410c : adrp x1,0x10e000
+  00104110 : ldr x1,[x1, #0x120]
+  00104114 : add x1,x1,x2
+
+POSSIBLE CONDITION PRODUCERS:
+00104104 : cmp x3,x1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104270
+
+FALLTHROUGH:
+0010410c
+
+BRANCH P-CODE:
+P0: (unique, 0x1b00, 1) BOOL_NEGATE (register, 0x101, 1)
+P1: (unique, 0x1d00, 1) BOOL_AND (register, 0x102, 1) , (unique, 0x1b00, 1)
+P2:  ---  CBRANCH (ram, 0x104270, 8) , (unique, 0x1d00, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.hi
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104120
+INSTRUCTION: bl 0x0010e038
+CALL TARGET[0]: 0010e038
+TARGET FUNCTION: arch_va_to_cachetype
+TARGET ENTRY: 0010e038
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104120, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e038, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104128
+INSTRUCTION: b.eq 0x001042c4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104108 : b.hi 0x00104270
+  0010410c : adrp x1,0x10e000
+  00104110 : ldr x1,[x1, #0x120]
+  00104114 : add x1,x1,x2
+  00104118 : add x1,x0,x1
+  0010411c : str x1,[x21, #0x10]
+  00104120 : bl 0x0010e038
+  00104124 : cmp w0,#0x11
+>> 00104128 : b.eq 0x001042c4
+  0010412c : ldrb w0,[x21, #0x2a]
+  00104130 : adrp x1,0x103000
+  00104134 : add x1,x1,#0xf28
+
+POSSIBLE CONDITION PRODUCERS:
+00104124 : cmp w0,#0x11
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001042c4
+
+FALLTHROUGH:
+0010412c
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x1042c4, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104144
+INSTRUCTION: cbnz w25,0x001041f0
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104124 : cmp w0,#0x11
+  00104128 : b.eq 0x001042c4
+  0010412c : ldrb w0,[x21, #0x2a]
+  00104130 : adrp x1,0x103000
+  00104134 : add x1,x1,#0xf28
+  00104138 : str x1,[x21, #0x30]
+  0010413c : and w0,w0,#0xfffffff1
+  00104140 : strb w0,[x21, #0x2a]
+>> 00104144 : cbnz w25,0x001041f0
+  00104148 : ldr x25,[sp, #0x40]
+  0010414c : b 0x001040a8
+  00104150 : str x25,[sp, #0x40]
+
+POSSIBLE CONDITION PRODUCERS:
+00104124 : cmp w0,#0x11
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001041f0
+
+FALLTHROUGH:
+00104148
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x40c8, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x1041f0, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104170
+INSTRUCTION: cbz x0,0x001041e0
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104150 : str x25,[sp, #0x40]
+  00104154 : mov w1,#0x80000
+  00104158 : ldr x0,[x19, #0x10]
+  0010415c : str x0,[x21]
+  00104160 : ldr w25,[x22, #0x8]
+  00104164 : cmp w25,w1
+  00104168 : csel w1,w25,w1,ls
+  0010416c : str w1,[x21, #0x8]
+>> 00104170 : cbz x0,0x001041e0
+  00104174 : mov x2,#0x8000000000
+  00104178 : add x3,x0,x2
+  0010417c : orr x1,xzr,#0x3fffffffff
+
+POSSIBLE CONDITION PRODUCERS:
+00104164 : cmp w25,w1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001041e0
+
+FALLTHROUGH:
+00104174
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x4000, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x1041e0, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104184
+INSTRUCTION: b.hi 0x00104280
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104164 : cmp w25,w1
+  00104168 : csel w1,w25,w1,ls
+  0010416c : str w1,[x21, #0x8]
+  00104170 : cbz x0,0x001041e0
+  00104174 : mov x2,#0x8000000000
+  00104178 : add x3,x0,x2
+  0010417c : orr x1,xzr,#0x3fffffffff
+  00104180 : cmp x3,x1
+>> 00104184 : b.hi 0x00104280
+  00104188 : adrp x1,0x10e000
+  0010418c : ldr x1,[x1, #0x120]
+  00104190 : add x1,x1,x2
+
+POSSIBLE CONDITION PRODUCERS:
+00104164 : cmp w25,w1
+00104180 : cmp x3,x1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104280
+
+FALLTHROUGH:
+00104188
+
+BRANCH P-CODE:
+P0: (unique, 0x1b00, 1) BOOL_NEGATE (register, 0x101, 1)
+P1: (unique, 0x1d00, 1) BOOL_AND (register, 0x102, 1) , (unique, 0x1b00, 1)
+P2:  ---  CBRANCH (ram, 0x104280, 8) , (unique, 0x1d00, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.hi
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010419c
+INSTRUCTION: bl 0x0010e038
+CALL TARGET[0]: 0010e038
+TARGET FUNCTION: arch_va_to_cachetype
+TARGET ENTRY: 0010e038
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10419c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e038, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001041a4
+INSTRUCTION: b.eq 0x001042a4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104184 : b.hi 0x00104280
+  00104188 : adrp x1,0x10e000
+  0010418c : ldr x1,[x1, #0x120]
+  00104190 : add x1,x1,x2
+  00104194 : add x1,x0,x1
+  00104198 : str x1,[x21, #0x10]
+  0010419c : bl 0x0010e038
+  001041a0 : cmp w0,#0x11
+>> 001041a4 : b.eq 0x001042a4
+  001041a8 : ldrb w0,[x21, #0x2a]
+  001041ac : adrp x1,0x104000
+  001041b0 : add x1,x1,#0x20
+
+POSSIBLE CONDITION PRODUCERS:
+001041a0 : cmp w0,#0x11
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001042a4
+
+FALLTHROUGH:
+001041a8
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x1042a4, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001041c0
+INSTRUCTION: cbnz w25,0x001041f0
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001041a0 : cmp w0,#0x11
+  001041a4 : b.eq 0x001042a4
+  001041a8 : ldrb w0,[x21, #0x2a]
+  001041ac : adrp x1,0x104000
+  001041b0 : add x1,x1,#0x20
+  001041b4 : str x1,[x21, #0x30]
+  001041b8 : and w0,w0,#0xfffffff1
+  001041bc : strb w0,[x21, #0x2a]
+>> 001041c0 : cbnz w25,0x001041f0
+  001041c4 : ldr w1,[x19, #0x8]
+  001041c8 : ldr x0,[x20, #0x9e0]
+  001041cc : str w1,[x22, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+001041a0 : cmp w0,#0x11
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001041f0
+
+FALLTHROUGH:
+001041c4
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x40c8, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x1041f0, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001041d4
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1041d4, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001041f8
+INSTRUCTION: cbz w0,0x00104290
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001041d8 : ldr x25,[sp, #0x40]
+  001041dc : b 0x001040bc
+  001041e0 : str xzr,[x21, #0x10]
+  001041e4 : b 0x001041a8
+  001041e8 : str xzr,[x21, #0x10]
+  001041ec : b 0x0010412c
+  001041f0 : ldr x0,[x24, #0x8]
+  001041f4 : ldrb w0,[x0, #0x3c]
+>> 001041f8 : cbz w0,0x00104290
+  001041fc : ldr w1,[x19, #0x8]
+  00104200 : ldr x0,[x20, #0x9e0]
+  00104204 : str w1,[x22, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104290
+
+FALLTHROUGH:
+001041fc
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104290, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010420c
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10420c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104214
+INSTRUCTION: cbz w0,0x00104220
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001041f4 : ldrb w0,[x0, #0x3c]
+  001041f8 : cbz w0,0x00104290
+  001041fc : ldr w1,[x19, #0x8]
+  00104200 : ldr x0,[x20, #0x9e0]
+  00104204 : str w1,[x22, #0x8]
+  00104208 : add x0,x0,#0x30
+  0010420c : bl 0x0010e180
+  00104210 : ldrb w0,[x19, #0xc]
+>> 00104214 : cbz w0,0x00104220
+  00104218 : cmp w0,#0x3
+  0010421c : b.ne 0x001041d8
+  00104220 : mov w0,#0x11
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104220
+
+FALLTHROUGH:
+00104218
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104220, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010421c
+INSTRUCTION: b.ne 0x001041d8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001041fc : ldr w1,[x19, #0x8]
+  00104200 : ldr x0,[x20, #0x9e0]
+  00104204 : str w1,[x22, #0x8]
+  00104208 : add x0,x0,#0x30
+  0010420c : bl 0x0010e180
+  00104210 : ldrb w0,[x19, #0xc]
+  00104214 : cbz w0,0x00104220
+  00104218 : cmp w0,#0x3
+>> 0010421c : b.ne 0x001041d8
+  00104220 : mov w0,#0x11
+  00104224 : ldp x19,x20,[sp, #0x10]
+  00104228 : ldp x21,x22,[sp, #0x20]
+
+POSSIBLE CONDITION PRODUCERS:
+00104218 : cmp w0,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001041d8
+
+FALLTHROUGH:
+00104220
+
+BRANCH P-CODE:
+P0: (unique, 0x1400, 1) BOOL_NEGATE (register, 0x101, 1)
+P1:  ---  CBRANCH (ram, 0x1041d8, 8) , (unique, 0x1400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.ne
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104244
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104244, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104248
+INSTRUCTION: bl 0x001029f0
+CALL TARGET[0]: 001029f0
+TARGET FUNCTION: FUN_001029f0
+TARGET ENTRY: 001029f0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104248, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x1029f0, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104254
+INSTRUCTION: bl 0x00106b88
+CALL TARGET[0]: 00106b88
+TARGET FUNCTION: storage_drvcnt_stopDrvCnt
+TARGET ENTRY: 00106b88
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104254, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x106b88, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010429c
+INSTRUCTION: bl 0x0010e1e0
+CALL TARGET[0]: 0010e1e0
+TARGET FUNCTION: usb_ep_queue
+TARGET ENTRY: 0010e1e0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10429c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e1e0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001042b4
+INSTRUCTION: b.eq 0x001042e4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104294 : mov x0,x23
+  00104298 : mov w2,#0xa20
+  0010429c : bl 0x0010e1e0
+  001042a0 : b 0x001041fc
+  001042a4 : ldr x0,[x21]
+  001042a8 : ldr w1,[x21, #0x8]
+  001042ac : cmp x0,#0x0
+  001042b0 : ccmp x1,#0x0,#0x4,ne
+>> 001042b4 : b.eq 0x001042e4
+  001042b8 : mov w2,#0x1
+  001042bc : bl 0x0010e0c0
+  001042c0 : b 0x001041a8
+
+POSSIBLE CONDITION PRODUCERS:
+001042ac : cmp x0,#0x0
+001042b0 : ccmp x1,#0x0,#0x4,ne
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001042e4
+
+FALLTHROUGH:
+001042b8
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x1042e4, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001042bc
+INSTRUCTION: bl 0x0010e0c0
+CALL TARGET[0]: 0010e0c0
+TARGET FUNCTION: __udif_cache_ctrl
+TARGET ENTRY: 0010e0c0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1042bc, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e0c0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001042d4
+INSTRUCTION: b.eq 0x00104318
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001042b4 : b.eq 0x001042e4
+  001042b8 : mov w2,#0x1
+  001042bc : bl 0x0010e0c0
+  001042c0 : b 0x001041a8
+  001042c4 : ldr x0,[x21]
+  001042c8 : ldr w1,[x21, #0x8]
+  001042cc : cmp x0,#0x0
+  001042d0 : ccmp x1,#0x0,#0x4,ne
+>> 001042d4 : b.eq 0x00104318
+  001042d8 : mov w2,#0x1
+  001042dc : bl 0x0010e0c0
+  001042e0 : b 0x0010412c
+
+POSSIBLE CONDITION PRODUCERS:
+001042cc : cmp x0,#0x0
+001042d0 : ccmp x1,#0x0,#0x4,ne
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104318
+
+FALLTHROUGH:
+001042d8
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x104318, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001042dc
+INSTRUCTION: bl 0x0010e0c0
+CALL TARGET[0]: 0010e0c0
+TARGET FUNCTION: __udif_cache_ctrl
+TARGET ENTRY: 0010e0c0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1042dc, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e0c0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001042ec
+INSTRUCTION: cbz w2,0x001041a8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001042cc : cmp x0,#0x0
+  001042d0 : ccmp x1,#0x0,#0x4,ne
+  001042d4 : b.eq 0x00104318
+  001042d8 : mov w2,#0x1
+  001042dc : bl 0x0010e0c0
+  001042e0 : b 0x0010412c
+  001042e4 : adrp x2,0x10e000
+  001042e8 : ldr w2,[x2, #0x148]
+>> 001042ec : cbz w2,0x001041a8
+  001042f0 : adrp x2,0x10b000
+  001042f4 : add x2,x2,#0x7c8
+  001042f8 : mov x4,x1
+
+POSSIBLE CONDITION PRODUCERS:
+001042cc : cmp x0,#0x0
+001042d0 : ccmp x1,#0x0,#0x4,ne
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001041a8
+
+FALLTHROUGH:
+001042f0
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4010, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x1041a8, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104310
+INSTRUCTION: bl 0x0010e098
+CALL TARGET[0]: 0010e098
+TARGET FUNCTION: _printk
+TARGET ENTRY: 0010e098
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104310, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e098, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104320
+INSTRUCTION: cbz w2,0x0010412c
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104300 : add x1,x2,#0x28
+  00104304 : adrp x0,0x10c000
+  00104308 : mov w2,#0x2d
+  0010430c : add x0,x0,#0xa10
+  00104310 : bl 0x0010e098
+  00104314 : b 0x001041a8
+  00104318 : adrp x2,0x10e000
+  0010431c : ldr w2,[x2, #0x148]
+>> 00104320 : cbz w2,0x0010412c
+  00104324 : adrp x2,0x10b000
+  00104328 : add x2,x2,#0x7c8
+  0010432c : mov x4,x1
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 0010412c
+
+FALLTHROUGH:
+00104324
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4010, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x10412c, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104344
+INSTRUCTION: bl 0x0010e098
+CALL TARGET[0]: 0010e098
+TARGET FUNCTION: _printk
+TARGET ENTRY: 0010e098
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104344, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e098, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 19
+CALL INSTRUCTIONS: 15
+TOTAL INSTRUCTIONS: 194
+
+##################################################
+TARGET 0x10434C
+##################################################
+FUNCTION NAME: FUN_0010434c
+FUNCTION ENTRY: 0010434c
+FUNCTION BODY: [[0010434c, 001046a3]]
+INSTRUCTION COUNT: 214
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+0010434c : stp x29,x30,[sp, #-0x40]!
+00104350 : mov x29,sp
+00104354 : stp x19,x20,[sp, #0x10]
+00104358 : mov x19,x0
+0010435c : stp x21,x22,[sp, #0x20]
+00104360 : adrp x21,0x10d000
+00104364 : add x20,x21,#0x9e0
+00104368 : ldr w1,[x0, #0x8]
+0010436c : ldr x2,[x20, #0x8]
+00104370 : ldr x0,[x2, #0x10]
+00104374 : str w1,[x0, #0x8]
+00104378 : ldrb w1,[x19, #0xc]
+0010437c : cmp w1,#0x3
+00104380 : b.eq 0x001044c8
+00104384 : ldrb w3,[x0, #0xc]
+00104388 : cmp w3,#0x3
+0010438c : b.eq 0x00104488
+00104390 : ldr w0,[x2, #0x38]
+00104394 : cbz w0,0x00104468
+00104398 : ldr x0,[x21, #0x9e0]
+0010439c : str x23,[sp, #0x30]
+001043a0 : add x0,x0,#0x30
+001043a4 : bl 0x0010e188
+001043a8 : ldr x1,[x20, #0x8]
+001043ac : ldr x23,[x1, #0x20]
+001043b0 : cbz x23,0x001045a0
+001043b4 : ldr x2,[x23]
+001043b8 : mov w3,#0x10000
+001043bc : ldr x0,[x19, #0x10]
+001043c0 : ldr x2,[x2]
+001043c4 : ldr x22,[x2]
+001043c8 : str x0,[x22]
+001043cc : ldr w2,[x1, #0x38]
+001043d0 : cmp w2,w3
+001043d4 : csel w2,w2,w3,ls
+001043d8 : str w2,[x22, #0x8]
+001043dc : cbz x0,0x00104598
+001043e0 : mov x2,#0x8000000000
+001043e4 : add x3,x0,x2
+001043e8 : orr x1,xzr,#0x3fffffffff
+001043ec : cmp x3,x1
+001043f0 : b.hi 0x001045c4
+001043f4 : adrp x1,0x10e000
+001043f8 : ldr x1,[x1, #0x120]
+001043fc : add x1,x1,x2
+00104400 : add x1,x0,x1
+00104404 : str x1,[x22, #0x10]
+00104408 : bl 0x0010e038
+0010440c : cmp w0,#0x11
+00104410 : b.eq 0x001045e8
+00104414 : ldr x1,[x20, #0x8]
+00104418 : adrp x2,0x103000
+0010441c : ldrb w0,[x22, #0x2a]
+00104420 : add x2,x2,#0xb0
+00104424 : str x2,[x22, #0x30]
+00104428 : and w0,w0,#0xfffffff1
+0010442c : strb w0,[x22, #0x2a]
+00104430 : ldrb w0,[x1, #0x3c]
+00104434 : cbz w0,0x00104574
+00104438 : mov w22,#0xff
+0010443c : ldr x0,[x21, #0x9e0]
+00104440 : add x0,x0,#0x30
+00104444 : bl 0x0010e180
+00104448 : ldrb w0,[x19, #0xc]
+0010444c : cmp w0,#0x3
+00104450 : b.eq 0x00104614
+00104454 : ldr x0,[x20, #0x8]
+00104458 : ldr x23,[sp, #0x30]
+0010445c : ldr w0,[x0, #0x38]
+00104460 : cbnz w0,0x00104474
+00104464 : nop
+00104468 : mov x0,x19
+0010446c : bl 0x00103700
+00104470 : mov w22,w0
+00104474 : mov w0,w22
+00104478 : ldp x19,x20,[sp, #0x10]
+0010447c : ldp x21,x22,[sp, #0x20]
+00104480 : ldp x29,x30,[sp], #0x40
+00104484 : ret
+00104488 : cbz w1,0x00104590
+0010448c : cmp w1,#0x1
+00104490 : mov w3,#0x2
+00104494 : csel w1,w1,w3,eq
+00104498 : strb w1,[x0, #0xc]
+0010449c : ldr w0,[x2, #0x38]
+001044a0 : cbnz w0,0x00104398
+001044a4 : ldrb w0,[x19, #0xc]
+001044a8 : mov w22,#0xff
+001044ac : cmp w0,#0x3
+001044b0 : b.ne 0x00104468
+001044b4 : mov w0,w22
+001044b8 : ldp x19,x20,[sp, #0x10]
+001044bc : ldp x21,x22,[sp, #0x20]
+001044c0 : ldp x29,x30,[sp], #0x40
+001044c4 : ret
+001044c8 : ldr x0,[x21, #0x9e0]
+001044cc : str x23,[sp, #0x30]
+001044d0 : add x0,x0,#0x30
+001044d4 : bl 0x0010e188
+001044d8 : ldr x0,[x20, #0x8]
+001044dc : ldr x23,[x0, #0x20]
+001044e0 : cbz x23,0x001045a0
+001044e4 : ldr x3,[x23]
+001044e8 : mov w4,#0x10000
+001044ec : ldr w1,[x19, #0x8]
+001044f0 : mov x0,x23
+001044f4 : ldr x2,[x19, #0x10]
+001044f8 : cmp w1,w4
+001044fc : ldr x3,[x3]
+00104500 : csel w1,w1,w4,ls
+00104504 : ldr x22,[x3]
+00104508 : str x2,[x22]
+0010450c : bl 0x0010e130
+00104510 : str w0,[x22, #0x8]
+00104514 : ldr x1,[x22]
+00104518 : cbz x1,0x0010460c
+0010451c : mov x2,#0x8000000000
+00104520 : add x3,x1,x2
+00104524 : orr x0,xzr,#0x3fffffffff
+00104528 : cmp x3,x0
+0010452c : b.ls 0x001045d4
+00104530 : adrp x0,0x10e000
+00104534 : ldr x0,[x0, #0x118]
+00104538 : sub x0,x1,x0
+0010453c : str x0,[x22, #0x10]
+00104540 : mov x0,x1
+00104544 : bl 0x0010e038
+00104548 : cmp w0,#0x11
+0010454c : b.eq 0x0010461c
+00104550 : ldrb w0,[x22, #0x2a]
+00104554 : adrp x1,0x103000
+00104558 : ldr x2,[x20, #0x8]
+0010455c : and w0,w0,#0xfffffff1
+00104560 : add x1,x1,#0xb0
+00104564 : strb w0,[x22, #0x2a]
+00104568 : str x1,[x22, #0x30]
+0010456c : ldrb w0,[x2, #0x3c]
+00104570 : cbnz w0,0x00104438
+00104574 : mov x1,x22
+00104578 : mov x0,x23
+0010457c : mov w2,#0xa20
+00104580 : mov w22,#0x14
+00104584 : bl 0x0010e1e0
+00104588 : cbz w0,0x0010443c
+0010458c : b 0x00104438
+00104590 : strb wzr,[x0, #0xc]
+00104594 : b 0x0010449c
+00104598 : str xzr,[x22, #0x10]
+0010459c : b 0x00104418
+001045a0 : ldr x0,[x21, #0x9e0]
+001045a4 : mov w22,#0x7
+001045a8 : add x0,x0,#0x30
+001045ac : bl 0x0010e180
+001045b0 : bl 0x001029f0
+001045b4 : adrp x0,0x103000
+001045b8 : add x0,x0,#0xc
+001045bc : bl 0x00106b88
+001045c0 : b 0x00104448
+001045c4 : adrp x1,0x10e000
+001045c8 : ldr x1,[x1, #0x118]
+001045cc : sub x1,x0,x1
+001045d0 : b 0x00104404
+001045d4 : adrp x0,0x10e000
+001045d8 : ldr x0,[x0, #0x120]
+001045dc : add x0,x0,x2
+001045e0 : add x0,x1,x0
+001045e4 : b 0x0010453c
+001045e8 : ldr x0,[x22]
+001045ec : ldr w1,[x22, #0x8]
+001045f0 : cmp x0,#0x0
+001045f4 : ccmp x1,#0x0,#0x4,ne
+001045f8 : b.eq 0x0010463c
+001045fc : mov w2,#0x2
+00104600 : bl 0x0010e0c0
+00104604 : ldr x1,[x20, #0x8]
+00104608 : b 0x00104418
+0010460c : str xzr,[x22, #0x10]
+00104610 : b 0x00104550
+00104614 : ldr x23,[sp, #0x30]
+00104618 : b 0x00104474
+0010461c : ldr x0,[x22]
+00104620 : ldr w1,[x22, #0x8]
+00104624 : cmp x0,#0x0
+00104628 : ccmp x1,#0x0,#0x4,ne
+0010462c : b.eq 0x00104670
+00104630 : mov w2,#0x2
+00104634 : bl 0x0010e0c0
+00104638 : b 0x00104550
+0010463c : adrp x2,0x10e000
+00104640 : ldr w2,[x2, #0x148]
+00104644 : cbz w2,0x00104414
+00104648 : adrp x2,0x10b000
+0010464c : add x2,x2,#0x7c8
+00104650 : mov x4,x1
+00104654 : mov x3,x0
+00104658 : add x1,x2,#0x28
+0010465c : adrp x0,0x10c000
+00104660 : mov w2,#0x2d
+00104664 : add x0,x0,#0xa10
+00104668 : bl 0x0010e098
+0010466c : b 0x00104414
+00104670 : adrp x2,0x10e000
+00104674 : ldr w2,[x2, #0x148]
+00104678 : cbz w2,0x00104550
+0010467c : adrp x2,0x10b000
+00104680 : add x2,x2,#0x7c8
+00104684 : mov x4,x1
+00104688 : mov x3,x0
+0010468c : add x1,x2,#0x28
+00104690 : adrp x0,0x10c000
+00104694 : mov w2,#0x2d
+00104698 : add x0,x0,#0xa10
+0010469c : bl 0x0010e098
+001046a0 : b 0x00104550
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104380
+INSTRUCTION: b.eq 0x001044c8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104360 : adrp x21,0x10d000
+  00104364 : add x20,x21,#0x9e0
+  00104368 : ldr w1,[x0, #0x8]
+  0010436c : ldr x2,[x20, #0x8]
+  00104370 : ldr x0,[x2, #0x10]
+  00104374 : str w1,[x0, #0x8]
+  00104378 : ldrb w1,[x19, #0xc]
+  0010437c : cmp w1,#0x3
+>> 00104380 : b.eq 0x001044c8
+  00104384 : ldrb w3,[x0, #0xc]
+  00104388 : cmp w3,#0x3
+  0010438c : b.eq 0x00104488
+
+POSSIBLE CONDITION PRODUCERS:
+0010437c : cmp w1,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001044c8
+
+FALLTHROUGH:
+00104384
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x1044c8, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010438c
+INSTRUCTION: b.eq 0x00104488
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  0010436c : ldr x2,[x20, #0x8]
+  00104370 : ldr x0,[x2, #0x10]
+  00104374 : str w1,[x0, #0x8]
+  00104378 : ldrb w1,[x19, #0xc]
+  0010437c : cmp w1,#0x3
+  00104380 : b.eq 0x001044c8
+  00104384 : ldrb w3,[x0, #0xc]
+  00104388 : cmp w3,#0x3
+>> 0010438c : b.eq 0x00104488
+  00104390 : ldr w0,[x2, #0x38]
+  00104394 : cbz w0,0x00104468
+  00104398 : ldr x0,[x21, #0x9e0]
+
+POSSIBLE CONDITION PRODUCERS:
+0010437c : cmp w1,#0x3
+00104388 : cmp w3,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104488
+
+FALLTHROUGH:
+00104390
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x104488, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104394
+INSTRUCTION: cbz w0,0x00104468
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104374 : str w1,[x0, #0x8]
+  00104378 : ldrb w1,[x19, #0xc]
+  0010437c : cmp w1,#0x3
+  00104380 : b.eq 0x001044c8
+  00104384 : ldrb w3,[x0, #0xc]
+  00104388 : cmp w3,#0x3
+  0010438c : b.eq 0x00104488
+  00104390 : ldr w0,[x2, #0x38]
+>> 00104394 : cbz w0,0x00104468
+  00104398 : ldr x0,[x21, #0x9e0]
+  0010439c : str x23,[sp, #0x30]
+  001043a0 : add x0,x0,#0x30
+
+POSSIBLE CONDITION PRODUCERS:
+0010437c : cmp w1,#0x3
+00104388 : cmp w3,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104468
+
+FALLTHROUGH:
+00104398
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104468, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001043a4
+INSTRUCTION: bl 0x0010e188
+CALL TARGET[0]: 0010e188
+TARGET FUNCTION: rt_spin_lock
+TARGET ENTRY: 0010e188
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1043a4, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e188, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001043b0
+INSTRUCTION: cbz x23,0x001045a0
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104390 : ldr w0,[x2, #0x38]
+  00104394 : cbz w0,0x00104468
+  00104398 : ldr x0,[x21, #0x9e0]
+  0010439c : str x23,[sp, #0x30]
+  001043a0 : add x0,x0,#0x30
+  001043a4 : bl 0x0010e188
+  001043a8 : ldr x1,[x20, #0x8]
+  001043ac : ldr x23,[x1, #0x20]
+>> 001043b0 : cbz x23,0x001045a0
+  001043b4 : ldr x2,[x23]
+  001043b8 : mov w3,#0x10000
+  001043bc : ldr x0,[x19, #0x10]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001045a0
+
+FALLTHROUGH:
+001043b4
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x40b8, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x1045a0, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001043dc
+INSTRUCTION: cbz x0,0x00104598
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001043bc : ldr x0,[x19, #0x10]
+  001043c0 : ldr x2,[x2]
+  001043c4 : ldr x22,[x2]
+  001043c8 : str x0,[x22]
+  001043cc : ldr w2,[x1, #0x38]
+  001043d0 : cmp w2,w3
+  001043d4 : csel w2,w2,w3,ls
+  001043d8 : str w2,[x22, #0x8]
+>> 001043dc : cbz x0,0x00104598
+  001043e0 : mov x2,#0x8000000000
+  001043e4 : add x3,x0,x2
+  001043e8 : orr x1,xzr,#0x3fffffffff
+
+POSSIBLE CONDITION PRODUCERS:
+001043d0 : cmp w2,w3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104598
+
+FALLTHROUGH:
+001043e0
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x4000, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x104598, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001043f0
+INSTRUCTION: b.hi 0x001045c4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001043d0 : cmp w2,w3
+  001043d4 : csel w2,w2,w3,ls
+  001043d8 : str w2,[x22, #0x8]
+  001043dc : cbz x0,0x00104598
+  001043e0 : mov x2,#0x8000000000
+  001043e4 : add x3,x0,x2
+  001043e8 : orr x1,xzr,#0x3fffffffff
+  001043ec : cmp x3,x1
+>> 001043f0 : b.hi 0x001045c4
+  001043f4 : adrp x1,0x10e000
+  001043f8 : ldr x1,[x1, #0x120]
+  001043fc : add x1,x1,x2
+
+POSSIBLE CONDITION PRODUCERS:
+001043d0 : cmp w2,w3
+001043ec : cmp x3,x1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001045c4
+
+FALLTHROUGH:
+001043f4
+
+BRANCH P-CODE:
+P0: (unique, 0x1b00, 1) BOOL_NEGATE (register, 0x101, 1)
+P1: (unique, 0x1d00, 1) BOOL_AND (register, 0x102, 1) , (unique, 0x1b00, 1)
+P2:  ---  CBRANCH (ram, 0x1045c4, 8) , (unique, 0x1d00, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.hi
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104408
+INSTRUCTION: bl 0x0010e038
+CALL TARGET[0]: 0010e038
+TARGET FUNCTION: arch_va_to_cachetype
+TARGET ENTRY: 0010e038
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104408, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e038, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104410
+INSTRUCTION: b.eq 0x001045e8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001043f0 : b.hi 0x001045c4
+  001043f4 : adrp x1,0x10e000
+  001043f8 : ldr x1,[x1, #0x120]
+  001043fc : add x1,x1,x2
+  00104400 : add x1,x0,x1
+  00104404 : str x1,[x22, #0x10]
+  00104408 : bl 0x0010e038
+  0010440c : cmp w0,#0x11
+>> 00104410 : b.eq 0x001045e8
+  00104414 : ldr x1,[x20, #0x8]
+  00104418 : adrp x2,0x103000
+  0010441c : ldrb w0,[x22, #0x2a]
+
+POSSIBLE CONDITION PRODUCERS:
+0010440c : cmp w0,#0x11
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001045e8
+
+FALLTHROUGH:
+00104414
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x1045e8, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104434
+INSTRUCTION: cbz w0,0x00104574
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104414 : ldr x1,[x20, #0x8]
+  00104418 : adrp x2,0x103000
+  0010441c : ldrb w0,[x22, #0x2a]
+  00104420 : add x2,x2,#0xb0
+  00104424 : str x2,[x22, #0x30]
+  00104428 : and w0,w0,#0xfffffff1
+  0010442c : strb w0,[x22, #0x2a]
+  00104430 : ldrb w0,[x1, #0x3c]
+>> 00104434 : cbz w0,0x00104574
+  00104438 : mov w22,#0xff
+  0010443c : ldr x0,[x21, #0x9e0]
+  00104440 : add x0,x0,#0x30
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104574
+
+FALLTHROUGH:
+00104438
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104574, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104444
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104444, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104450
+INSTRUCTION: b.eq 0x00104614
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104430 : ldrb w0,[x1, #0x3c]
+  00104434 : cbz w0,0x00104574
+  00104438 : mov w22,#0xff
+  0010443c : ldr x0,[x21, #0x9e0]
+  00104440 : add x0,x0,#0x30
+  00104444 : bl 0x0010e180
+  00104448 : ldrb w0,[x19, #0xc]
+  0010444c : cmp w0,#0x3
+>> 00104450 : b.eq 0x00104614
+  00104454 : ldr x0,[x20, #0x8]
+  00104458 : ldr x23,[sp, #0x30]
+  0010445c : ldr w0,[x0, #0x38]
+
+POSSIBLE CONDITION PRODUCERS:
+0010444c : cmp w0,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104614
+
+FALLTHROUGH:
+00104454
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x104614, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104460
+INSTRUCTION: cbnz w0,0x00104474
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104440 : add x0,x0,#0x30
+  00104444 : bl 0x0010e180
+  00104448 : ldrb w0,[x19, #0xc]
+  0010444c : cmp w0,#0x3
+  00104450 : b.eq 0x00104614
+  00104454 : ldr x0,[x20, #0x8]
+  00104458 : ldr x23,[sp, #0x30]
+  0010445c : ldr w0,[x0, #0x38]
+>> 00104460 : cbnz w0,0x00104474
+  00104464 : nop
+  00104468 : mov x0,x19
+  0010446c : bl 0x00103700
+
+POSSIBLE CONDITION PRODUCERS:
+0010444c : cmp w0,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104474
+
+FALLTHROUGH:
+00104464
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104474, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010446c
+INSTRUCTION: bl 0x00103700
+CALL TARGET[0]: 00103700
+TARGET FUNCTION: FUN_00103700
+TARGET ENTRY: 00103700
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10446c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x103700, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104488
+INSTRUCTION: cbz w1,0x00104590
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104468 : mov x0,x19
+  0010446c : bl 0x00103700
+  00104470 : mov w22,w0
+  00104474 : mov w0,w22
+  00104478 : ldp x19,x20,[sp, #0x10]
+  0010447c : ldp x21,x22,[sp, #0x20]
+  00104480 : ldp x29,x30,[sp], #0x40
+  00104484 : ret
+>> 00104488 : cbz w1,0x00104590
+  0010448c : cmp w1,#0x1
+  00104490 : mov w3,#0x2
+  00104494 : csel w1,w1,w3,eq
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104590
+
+FALLTHROUGH:
+0010448c
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4008, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104590, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001044a0
+INSTRUCTION: cbnz w0,0x00104398
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104480 : ldp x29,x30,[sp], #0x40
+  00104484 : ret
+  00104488 : cbz w1,0x00104590
+  0010448c : cmp w1,#0x1
+  00104490 : mov w3,#0x2
+  00104494 : csel w1,w1,w3,eq
+  00104498 : strb w1,[x0, #0xc]
+  0010449c : ldr w0,[x2, #0x38]
+>> 001044a0 : cbnz w0,0x00104398
+  001044a4 : ldrb w0,[x19, #0xc]
+  001044a8 : mov w22,#0xff
+  001044ac : cmp w0,#0x3
+
+POSSIBLE CONDITION PRODUCERS:
+0010448c : cmp w1,#0x1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104398
+
+FALLTHROUGH:
+001044a4
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104398, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001044b0
+INSTRUCTION: b.ne 0x00104468
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104490 : mov w3,#0x2
+  00104494 : csel w1,w1,w3,eq
+  00104498 : strb w1,[x0, #0xc]
+  0010449c : ldr w0,[x2, #0x38]
+  001044a0 : cbnz w0,0x00104398
+  001044a4 : ldrb w0,[x19, #0xc]
+  001044a8 : mov w22,#0xff
+  001044ac : cmp w0,#0x3
+>> 001044b0 : b.ne 0x00104468
+  001044b4 : mov w0,w22
+  001044b8 : ldp x19,x20,[sp, #0x10]
+  001044bc : ldp x21,x22,[sp, #0x20]
+
+POSSIBLE CONDITION PRODUCERS:
+001044ac : cmp w0,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104468
+
+FALLTHROUGH:
+001044b4
+
+BRANCH P-CODE:
+P0: (unique, 0x1400, 1) BOOL_NEGATE (register, 0x101, 1)
+P1:  ---  CBRANCH (ram, 0x104468, 8) , (unique, 0x1400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.ne
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001044d4
+INSTRUCTION: bl 0x0010e188
+CALL TARGET[0]: 0010e188
+TARGET FUNCTION: rt_spin_lock
+TARGET ENTRY: 0010e188
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1044d4, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e188, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001044e0
+INSTRUCTION: cbz x23,0x001045a0
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001044c0 : ldp x29,x30,[sp], #0x40
+  001044c4 : ret
+  001044c8 : ldr x0,[x21, #0x9e0]
+  001044cc : str x23,[sp, #0x30]
+  001044d0 : add x0,x0,#0x30
+  001044d4 : bl 0x0010e188
+  001044d8 : ldr x0,[x20, #0x8]
+  001044dc : ldr x23,[x0, #0x20]
+>> 001044e0 : cbz x23,0x001045a0
+  001044e4 : ldr x3,[x23]
+  001044e8 : mov w4,#0x10000
+  001044ec : ldr w1,[x19, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001045a0
+
+FALLTHROUGH:
+001044e4
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x40b8, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x1045a0, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010450c
+INSTRUCTION: bl 0x0010e130
+CALL TARGET[0]: 0010e130
+TARGET FUNCTION: usb_gadgetcore_ep_align_maybe
+TARGET ENTRY: 0010e130
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10450c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e130, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104518
+INSTRUCTION: cbz x1,0x0010460c
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001044f8 : cmp w1,w4
+  001044fc : ldr x3,[x3]
+  00104500 : csel w1,w1,w4,ls
+  00104504 : ldr x22,[x3]
+  00104508 : str x2,[x22]
+  0010450c : bl 0x0010e130
+  00104510 : str w0,[x22, #0x8]
+  00104514 : ldr x1,[x22]
+>> 00104518 : cbz x1,0x0010460c
+  0010451c : mov x2,#0x8000000000
+  00104520 : add x3,x1,x2
+  00104524 : orr x0,xzr,#0x3fffffffff
+
+POSSIBLE CONDITION PRODUCERS:
+001044f8 : cmp w1,w4
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 0010460c
+
+FALLTHROUGH:
+0010451c
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x4008, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x10460c, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010452c
+INSTRUCTION: b.ls 0x001045d4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  0010450c : bl 0x0010e130
+  00104510 : str w0,[x22, #0x8]
+  00104514 : ldr x1,[x22]
+  00104518 : cbz x1,0x0010460c
+  0010451c : mov x2,#0x8000000000
+  00104520 : add x3,x1,x2
+  00104524 : orr x0,xzr,#0x3fffffffff
+  00104528 : cmp x3,x0
+>> 0010452c : b.ls 0x001045d4
+  00104530 : adrp x0,0x10e000
+  00104534 : ldr x0,[x0, #0x118]
+  00104538 : sub x0,x1,x0
+
+POSSIBLE CONDITION PRODUCERS:
+00104528 : cmp x3,x0
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001045d4
+
+FALLTHROUGH:
+00104530
+
+BRANCH P-CODE:
+P0: (unique, 0x1e00, 1) BOOL_NEGATE (register, 0x102, 1)
+P1: (unique, 0x2000, 1) BOOL_OR (unique, 0x1e00, 1) , (register, 0x101, 1)
+P2:  ---  CBRANCH (ram, 0x1045d4, 8) , (unique, 0x2000, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.ls
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104544
+INSTRUCTION: bl 0x0010e038
+CALL TARGET[0]: 0010e038
+TARGET FUNCTION: arch_va_to_cachetype
+TARGET ENTRY: 0010e038
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104544, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e038, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010454c
+INSTRUCTION: b.eq 0x0010461c
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  0010452c : b.ls 0x001045d4
+  00104530 : adrp x0,0x10e000
+  00104534 : ldr x0,[x0, #0x118]
+  00104538 : sub x0,x1,x0
+  0010453c : str x0,[x22, #0x10]
+  00104540 : mov x0,x1
+  00104544 : bl 0x0010e038
+  00104548 : cmp w0,#0x11
+>> 0010454c : b.eq 0x0010461c
+  00104550 : ldrb w0,[x22, #0x2a]
+  00104554 : adrp x1,0x103000
+  00104558 : ldr x2,[x20, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+00104548 : cmp w0,#0x11
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 0010461c
+
+FALLTHROUGH:
+00104550
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x10461c, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104570
+INSTRUCTION: cbnz w0,0x00104438
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104550 : ldrb w0,[x22, #0x2a]
+  00104554 : adrp x1,0x103000
+  00104558 : ldr x2,[x20, #0x8]
+  0010455c : and w0,w0,#0xfffffff1
+  00104560 : add x1,x1,#0xb0
+  00104564 : strb w0,[x22, #0x2a]
+  00104568 : str x1,[x22, #0x30]
+  0010456c : ldrb w0,[x2, #0x3c]
+>> 00104570 : cbnz w0,0x00104438
+  00104574 : mov x1,x22
+  00104578 : mov x0,x23
+  0010457c : mov w2,#0xa20
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104438
+
+FALLTHROUGH:
+00104574
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104438, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104584
+INSTRUCTION: bl 0x0010e1e0
+CALL TARGET[0]: 0010e1e0
+TARGET FUNCTION: usb_ep_queue
+TARGET ENTRY: 0010e1e0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104584, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e1e0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104588
+INSTRUCTION: cbz w0,0x0010443c
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104568 : str x1,[x22, #0x30]
+  0010456c : ldrb w0,[x2, #0x3c]
+  00104570 : cbnz w0,0x00104438
+  00104574 : mov x1,x22
+  00104578 : mov x0,x23
+  0010457c : mov w2,#0xa20
+  00104580 : mov w22,#0x14
+  00104584 : bl 0x0010e1e0
+>> 00104588 : cbz w0,0x0010443c
+  0010458c : b 0x00104438
+  00104590 : strb wzr,[x0, #0xc]
+  00104594 : b 0x0010449c
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 0010443c
+
+FALLTHROUGH:
+0010458c
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x10443c, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001045ac
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1045ac, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001045b0
+INSTRUCTION: bl 0x001029f0
+CALL TARGET[0]: 001029f0
+TARGET FUNCTION: FUN_001029f0
+TARGET ENTRY: 001029f0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1045b0, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x1029f0, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001045bc
+INSTRUCTION: bl 0x00106b88
+CALL TARGET[0]: 00106b88
+TARGET FUNCTION: storage_drvcnt_stopDrvCnt
+TARGET ENTRY: 00106b88
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1045bc, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x106b88, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001045f8
+INSTRUCTION: b.eq 0x0010463c
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001045d8 : ldr x0,[x0, #0x120]
+  001045dc : add x0,x0,x2
+  001045e0 : add x0,x1,x0
+  001045e4 : b 0x0010453c
+  001045e8 : ldr x0,[x22]
+  001045ec : ldr w1,[x22, #0x8]
+  001045f0 : cmp x0,#0x0
+  001045f4 : ccmp x1,#0x0,#0x4,ne
+>> 001045f8 : b.eq 0x0010463c
+  001045fc : mov w2,#0x2
+  00104600 : bl 0x0010e0c0
+  00104604 : ldr x1,[x20, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+001045f0 : cmp x0,#0x0
+001045f4 : ccmp x1,#0x0,#0x4,ne
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 0010463c
+
+FALLTHROUGH:
+001045fc
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x10463c, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104600
+INSTRUCTION: bl 0x0010e0c0
+CALL TARGET[0]: 0010e0c0
+TARGET FUNCTION: __udif_cache_ctrl
+TARGET ENTRY: 0010e0c0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104600, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e0c0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010462c
+INSTRUCTION: b.eq 0x00104670
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  0010460c : str xzr,[x22, #0x10]
+  00104610 : b 0x00104550
+  00104614 : ldr x23,[sp, #0x30]
+  00104618 : b 0x00104474
+  0010461c : ldr x0,[x22]
+  00104620 : ldr w1,[x22, #0x8]
+  00104624 : cmp x0,#0x0
+  00104628 : ccmp x1,#0x0,#0x4,ne
+>> 0010462c : b.eq 0x00104670
+  00104630 : mov w2,#0x2
+  00104634 : bl 0x0010e0c0
+  00104638 : b 0x00104550
+
+POSSIBLE CONDITION PRODUCERS:
+00104624 : cmp x0,#0x0
+00104628 : ccmp x1,#0x0,#0x4,ne
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104670
+
+FALLTHROUGH:
+00104630
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x104670, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104634
+INSTRUCTION: bl 0x0010e0c0
+CALL TARGET[0]: 0010e0c0
+TARGET FUNCTION: __udif_cache_ctrl
+TARGET ENTRY: 0010e0c0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104634, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e0c0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104644
+INSTRUCTION: cbz w2,0x00104414
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104624 : cmp x0,#0x0
+  00104628 : ccmp x1,#0x0,#0x4,ne
+  0010462c : b.eq 0x00104670
+  00104630 : mov w2,#0x2
+  00104634 : bl 0x0010e0c0
+  00104638 : b 0x00104550
+  0010463c : adrp x2,0x10e000
+  00104640 : ldr w2,[x2, #0x148]
+>> 00104644 : cbz w2,0x00104414
+  00104648 : adrp x2,0x10b000
+  0010464c : add x2,x2,#0x7c8
+  00104650 : mov x4,x1
+
+POSSIBLE CONDITION PRODUCERS:
+00104624 : cmp x0,#0x0
+00104628 : ccmp x1,#0x0,#0x4,ne
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104414
+
+FALLTHROUGH:
+00104648
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4010, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104414, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00104668
+INSTRUCTION: bl 0x0010e098
+CALL TARGET[0]: 0010e098
+TARGET FUNCTION: _printk
+TARGET ENTRY: 0010e098
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x104668, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e098, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00104678
+INSTRUCTION: cbz w2,0x00104550
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00104658 : add x1,x2,#0x28
+  0010465c : adrp x0,0x10c000
+  00104660 : mov w2,#0x2d
+  00104664 : add x0,x0,#0xa10
+  00104668 : bl 0x0010e098
+  0010466c : b 0x00104414
+  00104670 : adrp x2,0x10e000
+  00104674 : ldr w2,[x2, #0x148]
+>> 00104678 : cbz w2,0x00104550
+  0010467c : adrp x2,0x10b000
+  00104680 : add x2,x2,#0x7c8
+  00104684 : mov x4,x1
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00104550
+
+FALLTHROUGH:
+0010467c
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4010, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x104550, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010469c
+INSTRUCTION: bl 0x0010e098
+CALL TARGET[0]: 0010e098
+TARGET FUNCTION: _printk
+TARGET ENTRY: 0010e098
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10469c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e098, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 23
+CALL INSTRUCTIONS: 15
+TOTAL INSTRUCTIONS: 214
+
+##################################################
+TARGET 0x103700
+##################################################
+FUNCTION NAME: FUN_00103700
+FUNCTION ENTRY: 00103700
+FUNCTION BODY: [[00103700, 001037cf]]
+INSTRUCTION COUNT: 52
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+00103700 : stp x29,x30,[sp, #-0x20]!
+00103704 : mov x29,sp
+00103708 : stp x19,x20,[sp, #0x10]
+0010370c : adrp x19,0x10d000
+00103710 : add x20,x19,#0x9e0
+00103714 : ldr x0,[x19, #0x9e0]
+00103718 : add x0,x0,#0x30
+0010371c : bl 0x0010e188
+00103720 : ldr x2,[x20, #0x8]
+00103724 : ldr x0,[x2, #0x18]
+00103728 : cbz x0,0x001037ac
+0010372c : ldr x1,[x0]
+00103730 : mov w4,#0x5355
+00103734 : ldr x5,[x2, #0x10]
+00103738 : movk w4,#0x5342, LSL #16
+0010373c : ldr x1,[x1]
+00103740 : mov w6,#0xd
+00103744 : adrp x3,0x103000
+00103748 : add x3,x3,#0x6dc
+0010374c : ldr x1,[x1]
+00103750 : str w4,[x5]
+00103754 : ldrb w4,[x1, #0x2a]
+00103758 : str x5,[x1]
+0010375c : and w4,w4,#0xfffffff1
+00103760 : str w6,[x1, #0x8]
+00103764 : str xzr,[x1, #0x10]
+00103768 : strb w4,[x1, #0x2a]
+0010376c : str x3,[x1, #0x30]
+00103770 : ldrb w2,[x2, #0x3c]
+00103774 : cbz w2,0x00103798
+00103778 : mov w20,#0xff
+0010377c : ldr x0,[x19, #0x9e0]
+00103780 : add x0,x0,#0x30
+00103784 : bl 0x0010e180
+00103788 : mov w0,w20
+0010378c : ldp x19,x20,[sp, #0x10]
+00103790 : ldp x29,x30,[sp], #0x20
+00103794 : ret
+00103798 : mov w2,#0xa20
+0010379c : mov w20,#0xe
+001037a0 : bl 0x0010e1e0
+001037a4 : cbz w0,0x0010377c
+001037a8 : b 0x00103778
+001037ac : ldr x0,[x19, #0x9e0]
+001037b0 : mov w20,#0x7
+001037b4 : add x0,x0,#0x30
+001037b8 : bl 0x0010e180
+001037bc : bl 0x001029f0
+001037c0 : adrp x0,0x103000
+001037c4 : add x0,x0,#0xc
+001037c8 : bl 0x00106b88
+001037cc : b 0x00103788
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010371c
+INSTRUCTION: bl 0x0010e188
+CALL TARGET[0]: 0010e188
+TARGET FUNCTION: rt_spin_lock
+TARGET ENTRY: 0010e188
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10371c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e188, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00103728
+INSTRUCTION: cbz x0,0x001037ac
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00103708 : stp x19,x20,[sp, #0x10]
+  0010370c : adrp x19,0x10d000
+  00103710 : add x20,x19,#0x9e0
+  00103714 : ldr x0,[x19, #0x9e0]
+  00103718 : add x0,x0,#0x30
+  0010371c : bl 0x0010e188
+  00103720 : ldr x2,[x20, #0x8]
+  00103724 : ldr x0,[x2, #0x18]
+>> 00103728 : cbz x0,0x001037ac
+  0010372c : ldr x1,[x0]
+  00103730 : mov w4,#0x5355
+  00103734 : ldr x5,[x2, #0x10]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001037ac
+
+FALLTHROUGH:
+0010372c
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x4000, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x1037ac, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00103774
+INSTRUCTION: cbz w2,0x00103798
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00103754 : ldrb w4,[x1, #0x2a]
+  00103758 : str x5,[x1]
+  0010375c : and w4,w4,#0xfffffff1
+  00103760 : str w6,[x1, #0x8]
+  00103764 : str xzr,[x1, #0x10]
+  00103768 : strb w4,[x1, #0x2a]
+  0010376c : str x3,[x1, #0x30]
+  00103770 : ldrb w2,[x2, #0x3c]
+>> 00103774 : cbz w2,0x00103798
+  00103778 : mov w20,#0xff
+  0010377c : ldr x0,[x19, #0x9e0]
+  00103780 : add x0,x0,#0x30
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00103798
+
+FALLTHROUGH:
+00103778
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4010, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x103798, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103784
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103784, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001037a0
+INSTRUCTION: bl 0x0010e1e0
+CALL TARGET[0]: 0010e1e0
+TARGET FUNCTION: usb_ep_queue
+TARGET ENTRY: 0010e1e0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1037a0, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e1e0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001037a4
+INSTRUCTION: cbz w0,0x0010377c
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00103784 : bl 0x0010e180
+  00103788 : mov w0,w20
+  0010378c : ldp x19,x20,[sp, #0x10]
+  00103790 : ldp x29,x30,[sp], #0x20
+  00103794 : ret
+  00103798 : mov w2,#0xa20
+  0010379c : mov w20,#0xe
+  001037a0 : bl 0x0010e1e0
+>> 001037a4 : cbz w0,0x0010377c
+  001037a8 : b 0x00103778
+  001037ac : ldr x0,[x19, #0x9e0]
+  001037b0 : mov w20,#0x7
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 0010377c
+
+FALLTHROUGH:
+001037a8
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x10377c, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001037b8
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1037b8, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001037bc
+INSTRUCTION: bl 0x001029f0
+CALL TARGET[0]: 001029f0
+TARGET FUNCTION: FUN_001029f0
+TARGET ENTRY: 001029f0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1037bc, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x1029f0, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001037c8
+INSTRUCTION: bl 0x00106b88
+CALL TARGET[0]: 00106b88
+TARGET FUNCTION: storage_drvcnt_stopDrvCnt
+TARGET ENTRY: 00106b88
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1037c8, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x106b88, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 3
+CALL INSTRUCTIONS: 6
+TOTAL INSTRUCTIONS: 52
+
+##################################################
+TARGET 0x1038CC
+##################################################
+FUNCTION NAME: FUN_001038cc
+FUNCTION ENTRY: 001038cc
+FUNCTION BODY: [[001038cc, 00103943]]
+INSTRUCTION COUNT: 30
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+001038cc : stp x29,x30,[sp, #-0x10]!
+001038d0 : adrp x3,0x10d000
+001038d4 : mov w8,#0x10000
+001038d8 : mov x29,sp
+001038dc : ldr x3,[x3, #0x9e8]
+001038e0 : ldr w5,[x0, #0x10]
+001038e4 : ldr x7,[x3, #0x10]
+001038e8 : ldr w6,[x3, #0x38]
+001038ec : ldr w1,[x7, #0x8]
+001038f0 : sub w4,w6,w5
+001038f4 : cmp w1,w8
+001038f8 : csel w1,w1,w8,ls
+001038fc : cmp w6,w5
+00103900 : csel w4,w4,wzr,cs
+00103904 : str w4,[x3, #0x38]
+00103908 : ldr w2,[x0, #0x10]
+0010390c : cmp w2,w1
+00103910 : b.eq 0x00103928
+00103914 : mov w1,#0x2
+00103918 : strb w1,[x7, #0xc]
+0010391c : bl 0x00103700
+00103920 : ldp x29,x30,[sp], #0x10
+00103924 : ret
+00103928 : ldr x1,[x3, #0x30]
+0010392c : adrp x0,0x102000
+00103930 : add x0,x0,#0xef4
+00103934 : bl 0x00106e18
+00103938 : mov w0,#0x15
+0010393c : ldp x29,x30,[sp], #0x10
+00103940 : ret
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00103910
+INSTRUCTION: b.eq 0x00103928
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001038f0 : sub w4,w6,w5
+  001038f4 : cmp w1,w8
+  001038f8 : csel w1,w1,w8,ls
+  001038fc : cmp w6,w5
+  00103900 : csel w4,w4,wzr,cs
+  00103904 : str w4,[x3, #0x38]
+  00103908 : ldr w2,[x0, #0x10]
+  0010390c : cmp w2,w1
+>> 00103910 : b.eq 0x00103928
+  00103914 : mov w1,#0x2
+  00103918 : strb w1,[x7, #0xc]
+  0010391c : bl 0x00103700
+
+POSSIBLE CONDITION PRODUCERS:
+001038f4 : cmp w1,w8
+001038fc : cmp w6,w5
+0010390c : cmp w2,w1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00103928
+
+FALLTHROUGH:
+00103914
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x103928, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010391c
+INSTRUCTION: bl 0x00103700
+CALL TARGET[0]: 00103700
+TARGET FUNCTION: FUN_00103700
+TARGET ENTRY: 00103700
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10391c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x103700, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103934
+INSTRUCTION: bl 0x00106e18
+CALL TARGET[0]: 00106e18
+TARGET FUNCTION: storage_drvcnt_sndCmdPacket
+TARGET ENTRY: 00106e18
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103934, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x106e18, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 1
+CALL INSTRUCTIONS: 2
+TOTAL INSTRUCTIONS: 30
+
+##################################################
+TARGET 0x1037D0
+##################################################
+FUNCTION NAME: FUN_001037d0
+FUNCTION ENTRY: 001037d0
+FUNCTION BODY: [[001037d0, 001038cb]]
+INSTRUCTION COUNT: 63
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+001037d0 : stp x29,x30,[sp, #-0x20]!
+001037d4 : adrp x2,0x10d000
+001037d8 : mov w7,#0x10000
+001037dc : mov x29,sp
+001037e0 : ldr x2,[x2, #0x9e8]
+001037e4 : stp x19,x20,[sp, #0x10]
+001037e8 : ldr w5,[x0, #0x10]
+001037ec : ldp x8,x19,[x2, #0x8]
+001037f0 : ldr w6,[x2, #0x38]
+001037f4 : sub w4,w6,w5
+001037f8 : ldr w1,[x19, #0x8]
+001037fc : cmp w1,w7
+00103800 : csel w1,w1,w7,ls
+00103804 : cmp w6,w5
+00103808 : csel w4,w4,wzr,cs
+0010380c : str w4,[x2, #0x38]
+00103810 : ldrb w20,[x19, #0xc]
+00103814 : ldr w2,[x0, #0x10]
+00103818 : cmp w20,#0x3
+0010381c : b.eq 0x00103868
+00103820 : cmp w2,w1
+00103824 : b.eq 0x00103838
+00103828 : bl 0x00103700
+0010382c : ldp x19,x20,[sp, #0x10]
+00103830 : ldp x29,x30,[sp], #0x20
+00103834 : ret
+00103838 : cbnz w20,0x00103888
+0010383c : ldrb w0,[x8, #0xd]
+00103840 : bl 0x00106a48
+00103844 : mov x3,x0
+00103848 : ldr w1,[x19, #0x8]
+0010384c : mov w0,#0x0
+00103850 : mov w2,w20
+00103854 : bl 0x00102ef4
+00103858 : mov w0,#0x15
+0010385c : ldp x19,x20,[sp, #0x10]
+00103860 : ldp x29,x30,[sp], #0x20
+00103864 : ret
+00103868 : cmp w2,w1
+0010386c : b.eq 0x001038b8
+00103870 : mov w1,#0x2
+00103874 : strb w1,[x19, #0xc]
+00103878 : bl 0x00103700
+0010387c : ldp x19,x20,[sp, #0x10]
+00103880 : ldp x29,x30,[sp], #0x20
+00103884 : ret
+00103888 : cmp w20,#0x1
+0010388c : mov w0,#0x2
+00103890 : csel w20,w20,w0,eq
+00103894 : ldrb w0,[x8, #0xd]
+00103898 : bl 0x00106a48
+0010389c : mov x3,x0
+001038a0 : ldr w1,[x19, #0x8]
+001038a4 : mov w0,#0x0
+001038a8 : mov w2,w20
+001038ac : bl 0x00102ef4
+001038b0 : mov w0,#0x15
+001038b4 : b 0x0010385c
+001038b8 : adrp x0,0x102000
+001038bc : add x0,x0,#0xef4
+001038c0 : bl 0x00106e88
+001038c4 : mov w0,#0x15
+001038c8 : b 0x0010382c
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010381c
+INSTRUCTION: b.eq 0x00103868
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001037fc : cmp w1,w7
+  00103800 : csel w1,w1,w7,ls
+  00103804 : cmp w6,w5
+  00103808 : csel w4,w4,wzr,cs
+  0010380c : str w4,[x2, #0x38]
+  00103810 : ldrb w20,[x19, #0xc]
+  00103814 : ldr w2,[x0, #0x10]
+  00103818 : cmp w20,#0x3
+>> 0010381c : b.eq 0x00103868
+  00103820 : cmp w2,w1
+  00103824 : b.eq 0x00103838
+  00103828 : bl 0x00103700
+
+POSSIBLE CONDITION PRODUCERS:
+001037fc : cmp w1,w7
+00103804 : cmp w6,w5
+00103818 : cmp w20,#0x3
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00103868
+
+FALLTHROUGH:
+00103820
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x103868, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00103824
+INSTRUCTION: b.eq 0x00103838
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00103804 : cmp w6,w5
+  00103808 : csel w4,w4,wzr,cs
+  0010380c : str w4,[x2, #0x38]
+  00103810 : ldrb w20,[x19, #0xc]
+  00103814 : ldr w2,[x0, #0x10]
+  00103818 : cmp w20,#0x3
+  0010381c : b.eq 0x00103868
+  00103820 : cmp w2,w1
+>> 00103824 : b.eq 0x00103838
+  00103828 : bl 0x00103700
+  0010382c : ldp x19,x20,[sp, #0x10]
+  00103830 : ldp x29,x30,[sp], #0x20
+
+POSSIBLE CONDITION PRODUCERS:
+00103804 : cmp w6,w5
+00103818 : cmp w20,#0x3
+00103820 : cmp w2,w1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00103838
+
+FALLTHROUGH:
+00103828
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x103838, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103828
+INSTRUCTION: bl 0x00103700
+CALL TARGET[0]: 00103700
+TARGET FUNCTION: FUN_00103700
+TARGET ENTRY: 00103700
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103828, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x103700, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00103838
+INSTRUCTION: cbnz w20,0x00103888
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00103818 : cmp w20,#0x3
+  0010381c : b.eq 0x00103868
+  00103820 : cmp w2,w1
+  00103824 : b.eq 0x00103838
+  00103828 : bl 0x00103700
+  0010382c : ldp x19,x20,[sp, #0x10]
+  00103830 : ldp x29,x30,[sp], #0x20
+  00103834 : ret
+>> 00103838 : cbnz w20,0x00103888
+  0010383c : ldrb w0,[x8, #0xd]
+  00103840 : bl 0x00106a48
+  00103844 : mov x3,x0
+
+POSSIBLE CONDITION PRODUCERS:
+00103818 : cmp w20,#0x3
+00103820 : cmp w2,w1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00103888
+
+FALLTHROUGH:
+0010383c
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x40a0, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x103888, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103840
+INSTRUCTION: bl 0x00106a48
+CALL TARGET[0]: 00106a48
+TARGET FUNCTION: storage_drvcnt_getReceiveBufP
+TARGET ENTRY: 00106a48
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103840, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x106a48, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103854
+INSTRUCTION: bl 0x00102ef4
+CALL TARGET[0]: 00102ef4
+TARGET FUNCTION: FUN_00102ef4
+TARGET ENTRY: 00102ef4
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103854, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x102ef4, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010386c
+INSTRUCTION: b.eq 0x001038b8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  0010384c : mov w0,#0x0
+  00103850 : mov w2,w20
+  00103854 : bl 0x00102ef4
+  00103858 : mov w0,#0x15
+  0010385c : ldp x19,x20,[sp, #0x10]
+  00103860 : ldp x29,x30,[sp], #0x20
+  00103864 : ret
+  00103868 : cmp w2,w1
+>> 0010386c : b.eq 0x001038b8
+  00103870 : mov w1,#0x2
+  00103874 : strb w1,[x19, #0xc]
+  00103878 : bl 0x00103700
+
+POSSIBLE CONDITION PRODUCERS:
+00103868 : cmp w2,w1
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001038b8
+
+FALLTHROUGH:
+00103870
+
+BRANCH P-CODE:
+P0:  ---  CBRANCH (ram, 0x1038b8, 8) , (register, 0x101, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.eq
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103878
+INSTRUCTION: bl 0x00103700
+CALL TARGET[0]: 00103700
+TARGET FUNCTION: FUN_00103700
+TARGET ENTRY: 00103700
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103878, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x103700, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103898
+INSTRUCTION: bl 0x00106a48
+CALL TARGET[0]: 00106a48
+TARGET FUNCTION: storage_drvcnt_getReceiveBufP
+TARGET ENTRY: 00106a48
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103898, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x106a48, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001038ac
+INSTRUCTION: bl 0x00102ef4
+CALL TARGET[0]: 00102ef4
+TARGET FUNCTION: FUN_00102ef4
+TARGET ENTRY: 00102ef4
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1038ac, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x102ef4, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001038c0
+INSTRUCTION: bl 0x00106e88
+CALL TARGET[0]: 00106e88
+TARGET FUNCTION: storage_drvcnt_sndCmdContinue
+TARGET ENTRY: 00106e88
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1038c0, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x106e88, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 4
+CALL INSTRUCTIONS: 7
+TOTAL INSTRUCTIONS: 63
+
+##################################################
+TARGET 0x103944
+##################################################
+FUNCTION NAME: FUN_00103944
+FUNCTION ENTRY: 00103944
+FUNCTION BODY: [[00103944, 00103973]]
+INSTRUCTION COUNT: 12
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+00103944 : stp x29,x30,[sp, #-0x10]!
+00103948 : adrp x2,0x10d000
+0010394c : mov x29,sp
+00103950 : ldr x2,[x2, #0x9e8]
+00103954 : ldr w3,[x0, #0x8]
+00103958 : ldr x2,[x2, #0x10]
+0010395c : str w3,[x2, #0x8]
+00103960 : ldrb w1,[x0, #0xc]
+00103964 : strb w1,[x2, #0xc]
+00103968 : bl 0x00103700
+0010396c : ldp x29,x30,[sp], #0x10
+00103970 : ret
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103968
+INSTRUCTION: bl 0x00103700
+CALL TARGET[0]: 00103700
+TARGET FUNCTION: FUN_00103700
+TARGET ENTRY: 00103700
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103968, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x103700, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 0
+CALL INSTRUCTIONS: 1
+TOTAL INSTRUCTIONS: 12
+
+##################################################
+TARGET 0x103974
+##################################################
+FUNCTION NAME: FUN_00103974
+FUNCTION ENTRY: 00103974
+FUNCTION BODY: [[00103974, 001039b7]]
+INSTRUCTION COUNT: 17
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+00103974 : stp x29,x30,[sp, #-0x20]!
+00103978 : adrp x1,0x10d000
+0010397c : mov x29,sp
+00103980 : ldr x1,[x1, #0x9e8]
+00103984 : ldr x1,[x1, #0x10]
+00103988 : ldr w1,[x1, #0x8]
+0010398c : cbnz w1,0x0010399c
+00103990 : bl 0x00103700
+00103994 : ldp x29,x30,[sp], #0x20
+00103998 : ret
+0010399c : mov w0,#0x3
+001039a0 : bl 0x0010e208
+001039a4 : bl 0x0010325c
+001039a8 : str w0,[sp, #0x1c]
+001039ac : mov w0,w0
+001039b0 : ldp x29,x30,[sp], #0x20
+001039b4 : ret
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010398c
+INSTRUCTION: cbnz w1,0x0010399c
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00103974 : stp x29,x30,[sp, #-0x20]!
+  00103978 : adrp x1,0x10d000
+  0010397c : mov x29,sp
+  00103980 : ldr x1,[x1, #0x9e8]
+  00103984 : ldr x1,[x1, #0x10]
+  00103988 : ldr w1,[x1, #0x8]
+>> 0010398c : cbnz w1,0x0010399c
+  00103990 : bl 0x00103700
+  00103994 : ldp x29,x30,[sp], #0x20
+  00103998 : ret
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 0010399c
+
+FALLTHROUGH:
+00103990
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x4008, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x10399c, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103990
+INSTRUCTION: bl 0x00103700
+CALL TARGET[0]: 00103700
+TARGET FUNCTION: FUN_00103700
+TARGET ENTRY: 00103700
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103990, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x103700, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001039a0
+INSTRUCTION: bl 0x0010e208
+CALL TARGET[0]: 0010e208
+TARGET FUNCTION: msleep
+TARGET ENTRY: 0010e208
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1039a0, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e208, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001039a4
+INSTRUCTION: bl 0x0010325c
+CALL TARGET[0]: 0010325c
+TARGET FUNCTION: FUN_0010325c
+TARGET ENTRY: 0010325c
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1039a4, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10325c, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 1
+CALL INSTRUCTIONS: 3
+TOTAL INSTRUCTIONS: 17
+
+##################################################
+TARGET 0x102AFC
+##################################################
+FUNCTION NAME: FUN_00102afc
+FUNCTION ENTRY: 00102afc
+FUNCTION BODY: [[00102afc, 00102c07]]
+INSTRUCTION COUNT: 67
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+00102afc : stp x29,x30,[sp, #-0x30]!
+00102b00 : mov x29,sp
+00102b04 : stp x19,x20,[sp, #0x10]
+00102b08 : adrp x19,0x10d000
+00102b0c : ldr x0,[x19, #0x9e0]
+00102b10 : stp x21,x22,[sp, #0x20]
+00102b14 : add x22,x19,#0x9e0
+00102b18 : add x0,x0,#0x30
+00102b1c : bl 0x0010e188
+00102b20 : ldr x0,[x22, #0x8]
+00102b24 : ldr x21,[x0, #0x20]
+00102b28 : cbz x21,0x00102bd8
+00102b2c : ldr x3,[x21]
+00102b30 : mov x1,#0x1f
+00102b34 : ldr x2,[x0, #0x8]
+00102b38 : mov x0,x21
+00102b3c : ldr x3,[x3]
+00102b40 : ldr x20,[x3]
+00102b44 : str xzr,[x2]
+00102b48 : str wzr,[x2, #0x8]
+00102b4c : strb wzr,[x2, #0xc]
+00102b50 : str x2,[x20]
+00102b54 : bl 0x0010e130
+00102b58 : str w0,[x20, #0x8]
+00102b5c : ldrb w2,[x20, #0x2a]
+00102b60 : adrp x1,0x103000
+00102b64 : ldr x3,[x22, #0x8]
+00102b68 : add x1,x1,#0x384
+00102b6c : and w2,w2,#0xfffffff1
+00102b70 : str xzr,[x20, #0x10]
+00102b74 : strb w2,[x20, #0x2a]
+00102b78 : str x1,[x20, #0x30]
+00102b7c : ldrb w0,[x3, #0x3c]
+00102b80 : cbz w0,0x00102ba4
+00102b84 : ldr x0,[x19, #0x9e0]
+00102b88 : add x0,x0,#0x30
+00102b8c : bl 0x0010e180
+00102b90 : mov w0,#0xff
+00102b94 : ldp x19,x20,[sp, #0x10]
+00102b98 : ldp x21,x22,[sp, #0x20]
+00102b9c : ldp x29,x30,[sp], #0x30
+00102ba0 : ret
+00102ba4 : ldr w0,[x3, #0x68]
+00102ba8 : tst w0,#0xffff00
+00102bac : b.ne 0x00102b84
+00102bb0 : mov x0,x21
+00102bb4 : mov x1,x20
+00102bb8 : mov w2,#0xa20
+00102bbc : bl 0x0010e1e0
+00102bc0 : cbnz w0,0x00102b84
+00102bc4 : ldr x0,[x19, #0x9e0]
+00102bc8 : add x0,x0,#0x30
+00102bcc : bl 0x0010e180
+00102bd0 : mov w0,#0xd
+00102bd4 : b 0x00102b94
+00102bd8 : ldr x0,[x19, #0x9e0]
+00102bdc : add x0,x0,#0x30
+00102be0 : bl 0x0010e180
+00102be4 : bl 0x001029f0
+00102be8 : adrp x0,0x103000
+00102bec : add x0,x0,#0xc
+00102bf0 : bl 0x00106b88
+00102bf4 : mov w0,#0x7
+00102bf8 : ldp x19,x20,[sp, #0x10]
+00102bfc : ldp x21,x22,[sp, #0x20]
+00102c00 : ldp x29,x30,[sp], #0x30
+00102c04 : ret
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102b1c
+INSTRUCTION: bl 0x0010e188
+CALL TARGET[0]: 0010e188
+TARGET FUNCTION: rt_spin_lock
+TARGET ENTRY: 0010e188
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102b1c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e188, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00102b28
+INSTRUCTION: cbz x21,0x00102bd8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00102b08 : adrp x19,0x10d000
+  00102b0c : ldr x0,[x19, #0x9e0]
+  00102b10 : stp x21,x22,[sp, #0x20]
+  00102b14 : add x22,x19,#0x9e0
+  00102b18 : add x0,x0,#0x30
+  00102b1c : bl 0x0010e188
+  00102b20 : ldr x0,[x22, #0x8]
+  00102b24 : ldr x21,[x0, #0x20]
+>> 00102b28 : cbz x21,0x00102bd8
+  00102b2c : ldr x3,[x21]
+  00102b30 : mov x1,#0x1f
+  00102b34 : ldr x2,[x0, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00102bd8
+
+FALLTHROUGH:
+00102b2c
+
+BRANCH P-CODE:
+P0: (unique, 0x31700, 1) INT_EQUAL (register, 0x40a8, 8) , (const, 0x0, 8)
+P1:  ---  CBRANCH (ram, 0x102bd8, 8) , (unique, 0x31700, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102b54
+INSTRUCTION: bl 0x0010e130
+CALL TARGET[0]: 0010e130
+TARGET FUNCTION: usb_gadgetcore_ep_align_maybe
+TARGET ENTRY: 0010e130
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102b54, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e130, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00102b80
+INSTRUCTION: cbz w0,0x00102ba4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00102b60 : adrp x1,0x103000
+  00102b64 : ldr x3,[x22, #0x8]
+  00102b68 : add x1,x1,#0x384
+  00102b6c : and w2,w2,#0xfffffff1
+  00102b70 : str xzr,[x20, #0x10]
+  00102b74 : strb w2,[x20, #0x2a]
+  00102b78 : str x1,[x20, #0x30]
+  00102b7c : ldrb w0,[x3, #0x3c]
+>> 00102b80 : cbz w0,0x00102ba4
+  00102b84 : ldr x0,[x19, #0x9e0]
+  00102b88 : add x0,x0,#0x30
+  00102b8c : bl 0x0010e180
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00102ba4
+
+FALLTHROUGH:
+00102b84
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x102ba4, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102b8c
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102b8c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00102bac
+INSTRUCTION: b.ne 0x00102b84
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00102b8c : bl 0x0010e180
+  00102b90 : mov w0,#0xff
+  00102b94 : ldp x19,x20,[sp, #0x10]
+  00102b98 : ldp x21,x22,[sp, #0x20]
+  00102b9c : ldp x29,x30,[sp], #0x30
+  00102ba0 : ret
+  00102ba4 : ldr w0,[x3, #0x68]
+  00102ba8 : tst w0,#0xffff00
+>> 00102bac : b.ne 0x00102b84
+  00102bb0 : mov x0,x21
+  00102bb4 : mov x1,x20
+  00102bb8 : mov w2,#0xa20
+
+POSSIBLE CONDITION PRODUCERS:
+00102ba8 : tst w0,#0xffff00
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00102b84
+
+FALLTHROUGH:
+00102bb0
+
+BRANCH P-CODE:
+P0: (unique, 0x1400, 1) BOOL_NEGATE (register, 0x101, 1)
+P1:  ---  CBRANCH (ram, 0x102b84, 8) , (unique, 0x1400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.ne
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102bbc
+INSTRUCTION: bl 0x0010e1e0
+CALL TARGET[0]: 0010e1e0
+TARGET FUNCTION: usb_ep_queue
+TARGET ENTRY: 0010e1e0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102bbc, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e1e0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00102bc0
+INSTRUCTION: cbnz w0,0x00102b84
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00102ba0 : ret
+  00102ba4 : ldr w0,[x3, #0x68]
+  00102ba8 : tst w0,#0xffff00
+  00102bac : b.ne 0x00102b84
+  00102bb0 : mov x0,x21
+  00102bb4 : mov x1,x20
+  00102bb8 : mov w2,#0xa20
+  00102bbc : bl 0x0010e1e0
+>> 00102bc0 : cbnz w0,0x00102b84
+  00102bc4 : ldr x0,[x19, #0x9e0]
+  00102bc8 : add x0,x0,#0x30
+  00102bcc : bl 0x0010e180
+
+POSSIBLE CONDITION PRODUCERS:
+00102ba8 : tst w0,#0xffff00
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00102b84
+
+FALLTHROUGH:
+00102bc4
+
+BRANCH P-CODE:
+P0: (unique, 0x31400, 1) INT_NOTEQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x102b84, 8) , (unique, 0x31400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbnz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102bcc
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102bcc, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102be0
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102be0, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102be4
+INSTRUCTION: bl 0x001029f0
+CALL TARGET[0]: 001029f0
+TARGET FUNCTION: FUN_001029f0
+TARGET ENTRY: 001029f0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102be4, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x1029f0, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102bf0
+INSTRUCTION: bl 0x00106b88
+CALL TARGET[0]: 00106b88
+TARGET FUNCTION: storage_drvcnt_stopDrvCnt
+TARGET ENTRY: 00106b88
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102bf0, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x106b88, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 4
+CALL INSTRUCTIONS: 8
+TOTAL INSTRUCTIONS: 67
+
+##################################################
+TARGET 0x1029E8
+##################################################
+FUNCTION NOT DEFINED
+TRYING LINEAR INSTRUCTION INSPECTION
+
+LINEAR INSTRUCTION WINDOW
+START: 001029e8
+001029e8 : mov w0,#0x13
+001029ec : ret
+RET INSTRUCTION FOUND
+LINEAR INSTRUCTIONS PRINTED: 2
+NOTE: This is not a CFG traversal.
+
+##################################################
+TARGET 0x1029F0
+##################################################
+FUNCTION NAME: FUN_001029f0
+FUNCTION ENTRY: 001029f0
+FUNCTION BODY: [[001029f0, 00102a2f]]
+INSTRUCTION COUNT: 16
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+001029f0 : stp x29,x30,[sp, #-0x20]!
+001029f4 : mov x29,sp
+001029f8 : stp x19,x20,[sp, #0x10]
+001029fc : adrp x19,0x10d000
+00102a00 : add x20,x19,#0x9e0
+00102a04 : ldr x0,[x19, #0x9e0]
+00102a08 : add x0,x0,#0x30
+00102a0c : bl 0x0010e188
+00102a10 : ldr x1,[x20, #0x8]
+00102a14 : ldr x0,[x19, #0x9e0]
+00102a18 : strb wzr,[x1, #0x3c]
+00102a1c : add x0,x0,#0x30
+00102a20 : bl 0x0010e180
+00102a24 : ldp x19,x20,[sp, #0x10]
+00102a28 : ldp x29,x30,[sp], #0x20
+00102a2c : ret
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102a0c
+INSTRUCTION: bl 0x0010e188
+CALL TARGET[0]: 0010e188
+TARGET FUNCTION: rt_spin_lock
+TARGET ENTRY: 0010e188
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102a0c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e188, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00102a20
+INSTRUCTION: bl 0x0010e180
+CALL TARGET[0]: 0010e180
+TARGET FUNCTION: rt_spin_unlock
+TARGET ENTRY: 0010e180
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x102a20, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e180, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 0
+CALL INSTRUCTIONS: 2
+TOTAL INSTRUCTIONS: 16
+
+##################################################
+TARGET 0x10356C
+##################################################
+FUNCTION NOT DEFINED
+TRYING LINEAR INSTRUCTION INSPECTION
+
+LINEAR INSTRUCTION WINDOW
+START: 0010356c
+NO INSTRUCTION AT 0010356c
+LINEAR INSTRUCTIONS PRINTED: 1
+NOTE: This is not a CFG traversal.
+
+##################################################
+TARGET 0x1035D4
+##################################################
+FUNCTION NOT DEFINED
+TRYING LINEAR INSTRUCTION INSPECTION
+
+LINEAR INSTRUCTION WINDOW
+START: 001035d4
+001035d4 : stp x29,x30,[sp, #-0x30]!
+001035d8 : mov x29,sp
+001035dc : stp x19,x20,[sp, #0x10]
+001035e0 : mov x19,x0
+001035e4 : adrp x20,0x10d000
+001035e8 : str x21,[sp, #0x20]
+001035ec : add x21,x20,#0x9e0
+001035f0 : ldr w0,[x0, #0x4]
+001035f4 : ldr w1,[x19, #0xc]
+001035f8 : bl 0x00102750
+001035fc : ldr x1,[x21, #0x8]
+00103600 : ldrb w2,[x19, #0x8]
+00103604 : ldr x0,[x20, #0x9e0]
+00103608 : strb w2,[x1, #0x68]
+0010360c : add x0,x0,#0x30
+00103610 : bl 0x0010e188
+00103614 : ldr x0,[x21, #0x8]
+00103618 : ldrb w1,[x0, #0x3d]
+0010361c : cmp w1,#0x1
+00103620 : b.eq 0x00103644
+00103624 : ldr x0,[x20, #0x9e0]
+00103628 : add x0,x0,#0x30
+0010362c : bl 0x0010e180
+00103630 : mov w0,#0xff
+00103634 : ldp x19,x20,[sp, #0x10]
+00103638 : ldr x21,[sp, #0x20]
+0010363c : ldp x29,x30,[sp], #0x30
+00103640 : ret
+RET INSTRUCTION FOUND
+LINEAR INSTRUCTIONS PRINTED: 28
+NOTE: This is not a CFG traversal.
+
+##################################################
+TARGET 0x1031B0
+##################################################
+FUNCTION NAME: FUN_001031b0
+FUNCTION ENTRY: 001031b0
+FUNCTION BODY: [[001031b0, 0010325b]]
+INSTRUCTION COUNT: 43
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+001031b0 : stp x29,x30,[sp, #-0xc0]!
+001031b4 : adrp x1,0x10d000
+001031b8 : mov x29,sp
+001031bc : stp x19,x20,[sp, #0x10]
+001031c0 : add x19,x1,#0x9e0
+001031c4 : mov w20,#0x0
+001031c8 : stp x21,x22,[sp, #0x20]
+001031cc : mrs x22,sp_el0
+001031d0 : adrp x21,0x10d000
+001031d4 : add x21,x21,#0x590
+001031d8 : ldr x3,[x22, #0x448]
+001031dc : str x3,[sp, #0xb8]
+001031e0 : mov x3,#0x0
+001031e4 : str x0,[x1, #0x9e0]
+001031e8 : ldr x0,[x19, #0x10]
+001031ec : add x1,sp,#0x30
+001031f0 : bl 0x00100208
+001031f4 : cmp w0,#0x0
+001031f8 : cbz w0,0x001031e8
+001031fc : b.lt 0x00103254
+00103200 : mov w1,w20
+00103204 : mov x2,x21
+00103208 : add x0,sp,#0x30
+0010320c : bl 0x00102688
+00103210 : ldr x1,[x19]
+00103214 : mov w20,w0
+00103218 : ldr w0,[x1, #0x70]
+0010321c : cbz w0,0x001031e8
+00103220 : bl 0x001026ec
+00103224 : add x22,x22,#0x448
+00103228 : ldr x0,[sp, #0xb8]
+0010322c : ldr x1,[x22]
+00103230 : subs x0,x0,x1
+00103234 : mov x1,#0x0
+00103238 : b.ne 0x00103250
+0010323c : mov w0,#0x0
+00103240 : ldp x19,x20,[sp, #0x10]
+00103244 : ldp x21,x22,[sp, #0x20]
+00103248 : ldp x29,x30,[sp], #0xc0
+0010324c : ret
+00103250 : bl 0x0010e0b0
+00103254 : bl 0x0010b634
+00103258 : b 0x00103224
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001031f0
+INSTRUCTION: bl 0x00100208
+CALL TARGET[0]: 00100208
+TARGET FUNCTION: rcv_mbf
+TARGET ENTRY: 00100208
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x1031f0, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x100208, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001031f8
+INSTRUCTION: cbz w0,0x001031e8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001031d8 : ldr x3,[x22, #0x448]
+  001031dc : str x3,[sp, #0xb8]
+  001031e0 : mov x3,#0x0
+  001031e4 : str x0,[x1, #0x9e0]
+  001031e8 : ldr x0,[x19, #0x10]
+  001031ec : add x1,sp,#0x30
+  001031f0 : bl 0x00100208
+  001031f4 : cmp w0,#0x0
+>> 001031f8 : cbz w0,0x001031e8
+  001031fc : b.lt 0x00103254
+  00103200 : mov w1,w20
+  00103204 : mov x2,x21
+
+POSSIBLE CONDITION PRODUCERS:
+001031f4 : cmp w0,#0x0
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001031e8
+
+FALLTHROUGH:
+001031fc
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x1031e8, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001031fc
+INSTRUCTION: b.lt 0x00103254
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001031dc : str x3,[sp, #0xb8]
+  001031e0 : mov x3,#0x0
+  001031e4 : str x0,[x1, #0x9e0]
+  001031e8 : ldr x0,[x19, #0x10]
+  001031ec : add x1,sp,#0x30
+  001031f0 : bl 0x00100208
+  001031f4 : cmp w0,#0x0
+  001031f8 : cbz w0,0x001031e8
+>> 001031fc : b.lt 0x00103254
+  00103200 : mov w1,w20
+  00103204 : mov x2,x21
+  00103208 : add x0,sp,#0x30
+
+POSSIBLE CONDITION PRODUCERS:
+001031f4 : cmp w0,#0x0
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00103254
+
+FALLTHROUGH:
+00103200
+
+BRANCH P-CODE:
+P0: (unique, 0x2400, 1) INT_NOTEQUAL (register, 0x100, 1) , (register, 0x103, 1)
+P1:  ---  CBRANCH (ram, 0x103254, 8) , (unique, 0x2400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.lt
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 0010320c
+INSTRUCTION: bl 0x00102688
+CALL TARGET[0]: 00102688
+TARGET FUNCTION: storage_execFunc
+TARGET ENTRY: 00102688
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x10320c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x102688, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 0010321c
+INSTRUCTION: cbz w0,0x001031e8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  001031fc : b.lt 0x00103254
+  00103200 : mov w1,w20
+  00103204 : mov x2,x21
+  00103208 : add x0,sp,#0x30
+  0010320c : bl 0x00102688
+  00103210 : ldr x1,[x19]
+  00103214 : mov w20,w0
+  00103218 : ldr w0,[x1, #0x70]
+>> 0010321c : cbz w0,0x001031e8
+  00103220 : bl 0x001026ec
+  00103224 : add x22,x22,#0x448
+  00103228 : ldr x0,[sp, #0xb8]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001031e8
+
+FALLTHROUGH:
+00103220
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x1031e8, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103220
+INSTRUCTION: bl 0x001026ec
+CALL TARGET[0]: 001026ec
+TARGET FUNCTION: storage_exec_remove
+TARGET ENTRY: 001026ec
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103220, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x1026ec, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00103238
+INSTRUCTION: b.ne 0x00103250
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00103218 : ldr w0,[x1, #0x70]
+  0010321c : cbz w0,0x001031e8
+  00103220 : bl 0x001026ec
+  00103224 : add x22,x22,#0x448
+  00103228 : ldr x0,[sp, #0xb8]
+  0010322c : ldr x1,[x22]
+  00103230 : subs x0,x0,x1
+  00103234 : mov x1,#0x0
+>> 00103238 : b.ne 0x00103250
+  0010323c : mov w0,#0x0
+  00103240 : ldp x19,x20,[sp, #0x10]
+  00103244 : ldp x21,x22,[sp, #0x20]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00103250
+
+FALLTHROUGH:
+0010323c
+
+BRANCH P-CODE:
+P0: (unique, 0x1400, 1) BOOL_NEGATE (register, 0x101, 1)
+P1:  ---  CBRANCH (ram, 0x103250, 8) , (unique, 0x1400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.ne
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103250
+INSTRUCTION: bl 0x0010e0b0
+CALL TARGET[0]: 0010e0b0
+TARGET FUNCTION: __stack_chk_fail
+TARGET ENTRY: 0010e0b0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103250, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e0b0, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00103254
+INSTRUCTION: bl 0x0010b634
+CALL TARGET[0]: 0010b634
+TARGET FUNCTION: FUN_0010b634
+TARGET ENTRY: 0010b634
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x103254, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10b634, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 4
+CALL INSTRUCTIONS: 5
+TOTAL INSTRUCTIONS: 43
+
+##################################################
+TARGET 0x105B70
+##################################################
+FUNCTION NAME: FUN_00105b70
+FUNCTION ENTRY: 00105b70
+FUNCTION BODY: [[00105b70, 00105c23]]
+INSTRUCTION COUNT: 45
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+00105b70 : stp x29,x30,[sp, #-0xc0]!
+00105b74 : adrp x1,0x10d000
+00105b78 : mov x29,sp
+00105b7c : stp x19,x20,[sp, #0x10]
+00105b80 : add x19,x1,#0x9f8
+00105b84 : mov w20,#0x0
+00105b88 : stp x21,x22,[sp, #0x20]
+00105b8c : mrs x22,sp_el0
+00105b90 : adrp x21,0x10d000
+00105b94 : add x21,x21,#0x648
+00105b98 : ldr x3,[x22, #0x448]
+00105b9c : str x3,[sp, #0xb8]
+00105ba0 : mov x3,#0x0
+00105ba4 : str x0,[x1, #0x9f8]
+00105ba8 : ldr x0,[x19, #0x10]
+00105bac : add x1,sp,#0x30
+00105bb0 : bl 0x00100208
+00105bb4 : cmp w0,#0x0
+00105bb8 : cbz w0,0x00105ba8
+00105bbc : b.lt 0x00105c1c
+00105bc0 : mov w1,w20
+00105bc4 : mov x2,x21
+00105bc8 : add x0,sp,#0x30
+00105bcc : bl 0x00102688
+00105bd0 : ldr x1,[x19]
+00105bd4 : mov w20,w0
+00105bd8 : ldr w0,[x1, #0x70]
+00105bdc : cbz w0,0x00105ba8
+00105be0 : ldr x1,[sp, #0x38]
+00105be4 : mov w0,#0x0
+00105be8 : blr x1
+00105bec : add x22,x22,#0x448
+00105bf0 : ldr x0,[sp, #0xb8]
+00105bf4 : ldr x1,[x22]
+00105bf8 : subs x0,x0,x1
+00105bfc : mov x1,#0x0
+00105c00 : b.ne 0x00105c18
+00105c04 : mov w0,#0x0
+00105c08 : ldp x19,x20,[sp, #0x10]
+00105c0c : ldp x21,x22,[sp, #0x20]
+00105c10 : ldp x29,x30,[sp], #0xc0
+00105c14 : ret
+00105c18 : bl 0x0010e0b0
+00105c1c : bl 0x0010b668
+00105c20 : b 0x00105bec
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00105bb0
+INSTRUCTION: bl 0x00100208
+CALL TARGET[0]: 00100208
+TARGET FUNCTION: rcv_mbf
+TARGET ENTRY: 00100208
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x105bb0, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x100208, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00105bb8
+INSTRUCTION: cbz w0,0x00105ba8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00105b98 : ldr x3,[x22, #0x448]
+  00105b9c : str x3,[sp, #0xb8]
+  00105ba0 : mov x3,#0x0
+  00105ba4 : str x0,[x1, #0x9f8]
+  00105ba8 : ldr x0,[x19, #0x10]
+  00105bac : add x1,sp,#0x30
+  00105bb0 : bl 0x00100208
+  00105bb4 : cmp w0,#0x0
+>> 00105bb8 : cbz w0,0x00105ba8
+  00105bbc : b.lt 0x00105c1c
+  00105bc0 : mov w1,w20
+  00105bc4 : mov x2,x21
+
+POSSIBLE CONDITION PRODUCERS:
+00105bb4 : cmp w0,#0x0
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00105ba8
+
+FALLTHROUGH:
+00105bbc
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x105ba8, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00105bbc
+INSTRUCTION: b.lt 0x00105c1c
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00105b9c : str x3,[sp, #0xb8]
+  00105ba0 : mov x3,#0x0
+  00105ba4 : str x0,[x1, #0x9f8]
+  00105ba8 : ldr x0,[x19, #0x10]
+  00105bac : add x1,sp,#0x30
+  00105bb0 : bl 0x00100208
+  00105bb4 : cmp w0,#0x0
+  00105bb8 : cbz w0,0x00105ba8
+>> 00105bbc : b.lt 0x00105c1c
+  00105bc0 : mov w1,w20
+  00105bc4 : mov x2,x21
+  00105bc8 : add x0,sp,#0x30
+
+POSSIBLE CONDITION PRODUCERS:
+00105bb4 : cmp w0,#0x0
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00105c1c
+
+FALLTHROUGH:
+00105bc0
+
+BRANCH P-CODE:
+P0: (unique, 0x2400, 1) INT_NOTEQUAL (register, 0x100, 1) , (register, 0x103, 1)
+P1:  ---  CBRANCH (ram, 0x105c1c, 8) , (unique, 0x2400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.lt
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00105bcc
+INSTRUCTION: bl 0x00102688
+CALL TARGET[0]: 00102688
+TARGET FUNCTION: storage_execFunc
+TARGET ENTRY: 00102688
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x105bcc, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x102688, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00105bdc
+INSTRUCTION: cbz w0,0x00105ba8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00105bbc : b.lt 0x00105c1c
+  00105bc0 : mov w1,w20
+  00105bc4 : mov x2,x21
+  00105bc8 : add x0,sp,#0x30
+  00105bcc : bl 0x00102688
+  00105bd0 : ldr x1,[x19]
+  00105bd4 : mov w20,w0
+  00105bd8 : ldr w0,[x1, #0x70]
+>> 00105bdc : cbz w0,0x00105ba8
+  00105be0 : ldr x1,[sp, #0x38]
+  00105be4 : mov w0,#0x0
+  00105be8 : blr x1
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00105ba8
+
+FALLTHROUGH:
+00105be0
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4000, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x105ba8, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00105be8
+INSTRUCTION: blr x1
+CALL P-CODE:
+P0: (register, 0x0, 8) COPY (register, 0x4008, 8)
+P1: (register, 0x40f0, 8) INT_ADD (const, 0x105be8, 8) , (const, 0x4, 8)
+P2:  ---  CALLIND (register, 0x0, 8)
+NOTE: Call return values are not inferred here.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 00105c00
+INSTRUCTION: b.ne 0x00105c18
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00105be0 : ldr x1,[sp, #0x38]
+  00105be4 : mov w0,#0x0
+  00105be8 : blr x1
+  00105bec : add x22,x22,#0x448
+  00105bf0 : ldr x0,[sp, #0xb8]
+  00105bf4 : ldr x1,[x22]
+  00105bf8 : subs x0,x0,x1
+  00105bfc : mov x1,#0x0
+>> 00105c00 : b.ne 0x00105c18
+  00105c04 : mov w0,#0x0
+  00105c08 : ldp x19,x20,[sp, #0x10]
+  00105c0c : ldp x21,x22,[sp, #0x20]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 00105c18
+
+FALLTHROUGH:
+00105c04
+
+BRANCH P-CODE:
+P0: (unique, 0x1400, 1) BOOL_NEGATE (register, 0x101, 1)
+P1:  ---  CBRANCH (ram, 0x105c18, 8) , (unique, 0x1400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.ne
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00105c18
+INSTRUCTION: bl 0x0010e0b0
+CALL TARGET[0]: 0010e0b0
+TARGET FUNCTION: __stack_chk_fail
+TARGET ENTRY: 0010e0b0
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x105c18, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10e0b0, 8)
+NOTE: Call return values are not inferred here.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 00105c1c
+INSTRUCTION: bl 0x0010b668
+CALL TARGET[0]: 0010b668
+TARGET FUNCTION: FUN_0010b668
+TARGET ENTRY: 0010b668
+CALL P-CODE:
+P0: (register, 0x40f0, 8) INT_ADD (const, 0x105c1c, 8) , (const, 0x4, 8)
+P1:  ---  CALL (ram, 0x10b668, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 4
+CALL INSTRUCTIONS: 5
+TOTAL INSTRUCTIONS: 45
+
+##################################################
+TARGET 0x102688
+##################################################
+FUNCTION NAME: storage_execFunc
+FUNCTION ENTRY: 00102688
+FUNCTION BODY: [[00102688, 001026eb]]
+INSTRUCTION COUNT: 25
+
+----------------------------------------------
+COMPLETE FUNCTION INSTRUCTION LIST
+----------------------------------------------
+00102688 : stp x29,x30,[sp, #-0x20]!
+0010268c : mov x29,sp
+00102690 : str x19,[sp, #0x10]
+00102694 : mov w19,w1
+00102698 : ldr w4,[x0]
+0010269c : ldr x3,[x2, w19, UXTW #0x3]
+001026a0 : ldr w2,[x3]
+001026a4 : b 0x001026b0
+001026a8 : ldr w2,[x3, #0x10]!
+001026ac : cbz w2,0x001026d4
+001026b0 : cmp w4,w2
+001026b4 : b.ne 0x001026a8
+001026b8 : ldr x1,[x3, #0x8]
+001026bc : blr x1
+001026c0 : cmp w0,#0xff
+001026c4 : csel w0,w0,w19,ne
+001026c8 : ldr x19,[sp, #0x10]
+001026cc : ldp x29,x30,[sp], #0x20
+001026d0 : ret
+001026d4 : mov w0,w19
+001026d8 : cmp w0,#0xff
+001026dc : csel w0,w0,w19,ne
+001026e0 : ldr x19,[sp, #0x10]
+001026e4 : ldp x29,x30,[sp], #0x20
+001026e8 : ret
+
+----------------------------------------------
+BRANCH AND CONDITION AUDIT
+----------------------------------------------
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001026ac
+INSTRUCTION: cbz w2,0x001026d4
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  0010268c : mov x29,sp
+  00102690 : str x19,[sp, #0x10]
+  00102694 : mov w19,w1
+  00102698 : ldr w4,[x0]
+  0010269c : ldr x3,[x2, w19, UXTW #0x3]
+  001026a0 : ldr w2,[x3]
+  001026a4 : b 0x001026b0
+  001026a8 : ldr w2,[x3, #0x10]!
+>> 001026ac : cbz w2,0x001026d4
+  001026b0 : cmp w4,w2
+  001026b4 : b.ne 0x001026a8
+  001026b8 : ldr x1,[x3, #0x8]
+
+POSSIBLE CONDITION PRODUCERS:
+No CMP/TST instruction found in previous 8 instructions.
+Flags may have been produced earlier or by another instruction.
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001026d4
+
+FALLTHROUGH:
+001026b0
+
+BRANCH P-CODE:
+P0: (unique, 0x31600, 1) INT_EQUAL (register, 0x4010, 4) , (const, 0x0, 4)
+P1:  ---  CBRANCH (ram, 0x1026d4, 8) , (unique, 0x31600, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: cbz
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+==============================================
+CONDITIONAL BRANCH
+==============================================
+ADDRESS: 001026b4
+INSTRUCTION: b.ne 0x001026a8
+
+PRECEDING AND FOLLOWING INSTRUCTIONS:
+  00102694 : mov w19,w1
+  00102698 : ldr w4,[x0]
+  0010269c : ldr x3,[x2, w19, UXTW #0x3]
+  001026a0 : ldr w2,[x3]
+  001026a4 : b 0x001026b0
+  001026a8 : ldr w2,[x3, #0x10]!
+  001026ac : cbz w2,0x001026d4
+  001026b0 : cmp w4,w2
+>> 001026b4 : b.ne 0x001026a8
+  001026b8 : ldr x1,[x3, #0x8]
+  001026bc : blr x1
+  001026c0 : cmp w0,#0xff
+
+POSSIBLE CONDITION PRODUCERS:
+001026b0 : cmp w4,w2
+
+BRANCH FLOW TYPE:
+CONDITIONAL_JUMP
+
+BRANCH TARGETS:
+TARGET[0]: 001026a8
+
+FALLTHROUGH:
+001026b8
+
+BRANCH P-CODE:
+P0: (unique, 0x1400, 1) BOOL_NEGATE (register, 0x101, 1)
+P1:  ---  CBRANCH (ram, 0x1026a8, 8) , (unique, 0x1400, 1)
+
+BRANCH CONDITION INTERPRETATION:
+Mnemonic: b.ne
+Condition is NOT evaluated by this script.
+Both taken and not-taken paths must be checked manually.
+
+----------------------------------------------
+CALL INSTRUCTION
+----------------------------------------------
+ADDRESS: 001026bc
+INSTRUCTION: blr x1
+CALL P-CODE:
+P0: (register, 0x0, 8) COPY (register, 0x4008, 8)
+P1: (register, 0x40f0, 8) INT_ADD (const, 0x1026bc, 8) , (const, 0x4, 8)
+P2:  ---  CALLIND (register, 0x0, 8)
+NOTE: Call return values are not inferred here.
+
+FUNCTION BRANCH SUMMARY
+CONDITIONAL BRANCHES: 2
+CALL INSTRUCTIONS: 1
+TOTAL INSTRUCTIONS: 25
+
+==================================================
+GLOBAL AUDIT SUMMARY
+==================================================
+TARGETS ANALYZED: 16
+STATE SLOTS INSPECTED: 25
+
+IMPORTANT INTERPRETATION:
+1. A conditional branch has multiple possible outcomes.
+2. CMP/TST context helps identify the tested condition.
+3. P-code exposes the underlying operations.
+4. A branch destination does not prove that the branch is taken.
+5. Runtime values and message payloads must be verified.
+6. A valid state table does not prove state reachability.
+7. Helper call results require interprocedural analysis.
+
+NEXT ANALYSIS:
+Correlate branch conditions with message payload fields.
+Trace values used by CMP/TST back to their definitions.
+Then verify each candidate return path.
+
+END OF REPORT
+==================================================
