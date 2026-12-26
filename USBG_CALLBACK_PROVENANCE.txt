@@ -1,0 +1,5357 @@
+
+
+==================================================
+SONY USBG CALLBACK PROVENANCE
+==================================================
+PROGRAM: usbg_storage.ko
+IMAGE BASE: 00100000
+LANGUAGE: AARCH64:LE:64:v8A
+OUTPUT: C:\1\USBG_CALLBACK_PROVENANCE.txt
+
+
+==================================================
+PROGRAM INFORMATION
+==================================================
+PROGRAM: usbg_storage.ko
+IMAGE BASE: 00100000
+BLOCK: .note.gnu.build-id | START=00100000 | END=00100023 | SIZE=36 | READ=true | WRITE=false | EXEC=false | INIT=true
+BLOCK: .note.Linux | START=00100024 | END=00100053 | SIZE=48 | READ=true | WRITE=false | EXEC=false | INIT=true
+BLOCK: .text | START=00100058 | END=0010b503 | SIZE=46252 | READ=true | WRITE=false | EXEC=true | INIT=true
+BLOCK: .init.text | START=0010b504 | END=0010b5ff | SIZE=252 | READ=true | WRITE=false | EXEC=true | INIT=true
+BLOCK: .exit.text | START=0010b600 | END=0010b633 | SIZE=52 | READ=true | WRITE=false | EXEC=true | INIT=true
+BLOCK: .text.unlikely | START=0010b634 | END=0010b69b | SIZE=104 | READ=true | WRITE=false | EXEC=true | INIT=true
+BLOCK: .rodata | START=0010b6a0 | END=0010c0c4 | SIZE=2597 | READ=true | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rodata.str1.8 | START=0010c0c8 | END=0010cfdb | SIZE=3860 | READ=true | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rodata.str | START=0010cfdc | END=0010d013 | SIZE=56 | READ=true | WRITE=false | EXEC=false | INIT=true
+BLOCK: .modinfo | START=0010d014 | END=0010d116 | SIZE=259 | READ=true | WRITE=false | EXEC=false | INIT=true
+BLOCK: __bug_table | START=0010d118 | END=0010d12f | SIZE=24 | READ=true | WRITE=true | EXEC=false | INIT=true
+BLOCK: .data | START=0010d130 | END=0010d657 | SIZE=1320 | READ=true | WRITE=true | EXEC=false | INIT=true
+BLOCK: .gnu.linkonce.this_module | START=0010d680 | END=0010d9bf | SIZE=832 | READ=true | WRITE=true | EXEC=false | INIT=true
+BLOCK: .plt | START=0010d9c0 | END=0010d9c0 | SIZE=1 | READ=true | WRITE=true | EXEC=false | INIT=true
+BLOCK: .init.plt | START=0010d9c1 | END=0010d9c1 | SIZE=1 | READ=true | WRITE=true | EXEC=false | INIT=true
+BLOCK: .text.ftrace_trampoline | START=0010d9c2 | END=0010d9c2 | SIZE=1 | READ=true | WRITE=true | EXEC=false | INIT=true
+BLOCK: .bss | START=0010d9c8 | END=0010da47 | SIZE=128 | READ=true | WRITE=true | EXEC=false | INIT=false
+BLOCK: EXTERNAL | START=0010e000 | END=0010e23f | SIZE=576 | READ=true | WRITE=true | EXEC=false | INIT=false
+BLOCK: .comment | START=.comment::00000000 | END=.comment::00000116 | SIZE=279 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rela.data | START=.rela.data::00000000 | END=.rela.data::000002ff | SIZE=768 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rela.exit.text | START=.rela.exit.text::00000000 | END=.rela.exit.text::000000a7 | SIZE=168 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rela.gnu.linkonce.this_module | START=.rela.gnu.linkonce.this_module::00000000 | END=.rela.gnu.linkonce.this_module::0000002f | SIZE=48 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rela.init.text | START=.rela.init.text::00000000 | END=.rela.init.text::0000026f | SIZE=624 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rela.rodata | START=.rela.rodata::00000000 | END=.rela.rodata::0000095f | SIZE=2400 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rela.text | START=.rela.text::00000000 | END=.rela.text::00009aaf | SIZE=39600 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rela.text.unlikely | START=.rela.text.unlikely::00000000 | END=.rela.text.unlikely::0000014f | SIZE=336 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .rela__bug_table | START=.rela__bug_table::00000000 | END=.rela__bug_table::0000005f | SIZE=96 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .shstrtab | START=.shstrtab::00000000 | END=.shstrtab::00000124 | SIZE=293 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .strtab | START=.strtab::00000000 | END=.strtab::00000e3c | SIZE=3645 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: .symtab | START=.symtab::00000000 | END=.symtab::00001877 | SIZE=6264 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: _elfHeader | START=_elfHeader::00000000 | END=_elfHeader::0000003f | SIZE=64 | READ=false | WRITE=false | EXEC=false | INIT=true
+BLOCK: _elfSectionHeaders | START=_elfSectionHeaders::00000000 | END=_elfSectionHeaders::000007ff | SIZE=2048 | READ=false | WRITE=false | EXEC=false | INIT=true
+TOTAL FUNCTIONS: 274
+
+
+==================================================
+TARGET FUNCTION PROVENANCE
+==================================================
+
+
+==================================================
+TARGET ADDRESS: 00105b70
+==================================================
+NAME: FUN_00105b70
+ENTRY: 00105b70
+SIZE: 180
+SIGNATURE: undefined FUN_00105b70(void)
+
+
+==================================================
+REFERENCES TO FUNCTION
+==================================================
+00106ff0 | PARAM | FROM storage_drvcnt_allocThread | TO 00105b70
+REFERENCE COUNT: 1
+
+
+==================================================
+FULL FUNCTION DISASSEMBLY
+==================================================
+00105b70 | FD 7B B4 A9 | stp x29,x30,[sp, #-0xc0]!  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0xc0]
+00105b74 | 41 00 00 90 | adrp x1,0x10d000
+00105b78 | FD 03 00 91 | mov x29,sp
+00105b7c | F3 53 01 A9 | stp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0xb0]
+00105b80 | 33 E0 27 91 | add x19,x1,#0x9f8
+00105b84 | 14 00 80 52 | mov w20,#0x0
+00105b88 | F5 5B 02 A9 | stp x21,x22,[sp, #0x20]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0xa0]
+00105b8c | 16 41 38 D5 | mrs x22,sp_el0
+00105b90 | 55 00 00 90 | adrp x21,0x10d000
+00105b94 | B5 22 19 91 | add x21,x21,#0x648
+00105b98 | C3 26 42 F9 | ldr x3,[x22, #0x448]
+00105b9c | E3 5F 00 F9 | str x3,[sp, #0xb8]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x8]
+00105ba0 | 03 00 80 D2 | mov x3,#0x0
+00105ba4 | 20 FC 04 F9 | str x0,[x1, #0x9f8]
+    REF WRITE -> 0010d9f8
+00105ba8 | 60 0A 40 F9 | ldr x0,[x19, #0x10]
+    REF READ -> 0010da08
+00105bac | E1 C3 00 91 | add x1,sp,#0x30
+00105bb0 | 96 E9 FF 97 | bl 0x00100208
+    REF UNCONDITIONAL_CALL -> 00100208
+00105bb4 | 1F 00 00 71 | cmp w0,#0x0
+00105bb8 | 80 FF FF 34 | cbz w0,0x00105ba8
+    REF CONDITIONAL_JUMP -> 00105ba8
+00105bbc | 0B 03 00 54 | b.lt 0x00105c1c
+    REF CONDITIONAL_JUMP -> 00105c1c
+00105bc0 | E1 03 14 2A | mov w1,w20
+00105bc4 | E2 03 15 AA | mov x2,x21
+    REF PARAM -> 0010d648
+00105bc8 | E0 C3 00 91 | add x0,sp,#0x30
+00105bcc | AF F2 FF 97 | bl 0x00102688
+    REF UNCONDITIONAL_CALL -> 00102688
+00105bd0 | 61 02 40 F9 | ldr x1,[x19]
+    REF READ -> 0010d9f8
+00105bd4 | F4 03 00 2A | mov w20,w0
+00105bd8 | 20 70 40 B9 | ldr w0,[x1, #0x70]
+00105bdc | 60 FE FF 34 | cbz w0,0x00105ba8
+    REF CONDITIONAL_JUMP -> 00105ba8
+00105be0 | E1 1F 40 F9 | ldr x1,[sp, #0x38]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x88]
+00105be4 | 00 00 80 52 | mov w0,#0x0
+00105be8 | 20 00 3F D6 | blr x1  <INDIRECT CALL>
+00105bec | D6 22 11 91 | add x22,x22,#0x448
+00105bf0 | E0 5F 40 F9 | ldr x0,[sp, #0xb8]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x8]
+00105bf4 | C1 02 40 F9 | ldr x1,[x22]
+00105bf8 | 00 00 01 EB | subs x0,x0,x1
+00105bfc | 01 00 80 D2 | mov x1,#0x0
+00105c00 | C1 00 00 54 | b.ne 0x00105c18
+    REF CONDITIONAL_JUMP -> 00105c18
+00105c04 | 00 00 80 52 | mov w0,#0x0
+00105c08 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0xb0]
+00105c0c | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0xa0]
+00105c10 | FD 7B CC A8 | ldp x29,x30,[sp], #0xc0  <PROVENANCE CANDIDATE>
+    REF DATA -> Stack[-0xc0]
+00105c14 | C0 03 5F D6 | ret
+00105c18 | 26 21 00 94 | bl 0x0010e0b0
+    REF UNCONDITIONAL_CALL -> 0010e0b0
+00105c1c | 93 16 00 94 | bl 0x0010b668
+    REF UNCONDITIONAL_CALL -> 0010b668
+00105c20 | F3 FF FF 17 | b 0x00105bec
+    REF UNCONDITIONAL_JUMP -> 00105bec
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00105b70(long param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_90 [8];
+  code *local_88;
+  long local_8;
+  
+  uVar3 = 0;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  DAT_0010d9f8 = param_1;
+  while( true ) {
+    do {
+      iVar2 = rcv_mbf(DAT_0010da08,auStack_90);
+    } while (iVar2 == 0);
+    if (iVar2 < 0) break;
+    uVar3 = storage_execFunc(auStack_90,uVar3,&PTR_DAT_0010d648);
+    if (*(int *)(DAT_0010d9f8 + 0x70) != 0) {
+      (*local_88)(0);
+LAB_00105bec:
+      lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+      if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail(lVar1,0);
+      }
+      return 0;
+    }
+  }
+  FUN_0010b668();
+  goto LAB_00105bec;
+}
+
+
+
+
+==================================================
+DIRECT CALLERS
+==================================================
+CALLER COUNT: 0
+
+
+==================================================
+TARGET ADDRESS: 00104f48
+==================================================
+NAME: FUN_00104f48
+ENTRY: 00104f48
+SIZE: 244
+SIGNATURE: undefined FUN_00104f48(void)
+
+
+==================================================
+REFERENCES TO FUNCTION
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+FULL FUNCTION DISASSEMBLY
+==================================================
+00104f48 | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x20]
+00104f4c | FD 03 00 91 | mov x29,sp
+00104f50 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x10]
+00104f54 | F3 03 00 AA | mov x19,x0
+00104f58 | 54 00 00 B0 | adrp x20,0x10d000
+00104f5c | 94 E2 27 91 | add x20,x20,#0x9f8
+00104f60 | 00 0C 40 F9 | ldr x0,[x0, #0x18]
+00104f64 | 81 06 40 F9 | ldr x1,[x20, #0x8]
+    REF READ -> 0010da00
+00104f68 | 00 34 40 39 | ldrb w0,[x0, #0xd]
+00104f6c | 22 24 40 F9 | ldr x2,[x1, #0x48]
+00104f70 | 20 0C 00 8B | add x0,x1,x0, LSL #0x3
+00104f74 | 00 04 40 F9 | ldr x0,[x0, #0x8]
+00104f78 | 40 00 00 F9 | str x0,[x2]
+00104f7c | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104f80 | 62 0E 40 F9 | ldr x2,[x19, #0x18]
+00104f84 | 02 04 00 F9 | str x2,[x0, #0x8]
+00104f88 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104f8c | 62 12 40 F9 | ldr x2,[x19, #0x20]
+00104f90 | 02 08 00 F9 | str x2,[x0, #0x10]
+00104f94 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104f98 | 62 A2 40 39 | ldrb w2,[x19, #0x28]
+00104f9c | 02 18 00 B9 | str w2,[x0, #0x18]
+00104fa0 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104fa4 | 62 2E 40 B9 | ldr w2,[x19, #0x2c]
+00104fa8 | 02 1C 00 B9 | str w2,[x0, #0x1c]
+00104fac | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104fb0 | 62 12 40 B9 | ldr w2,[x19, #0x10]
+00104fb4 | 02 20 00 B9 | str w2,[x0, #0x20]
+00104fb8 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104fbc | 02 00 40 F9 | ldr x2,[x0]
+00104fc0 | 42 04 40 F9 | ldr x2,[x2, #0x8]
+00104fc4 | 02 14 00 F9 | str x2,[x0, #0x28]
+00104fc8 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104fcc | 1F C0 00 39 | strb wzr,[x0, #0x30]
+00104fd0 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104fd4 | 1F 34 00 B9 | str wzr,[x0, #0x34]
+00104fd8 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104fdc | 1F 1C 00 F9 | str xzr,[x0, #0x38]
+00104fe0 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104fe4 | 1F 20 00 F9 | str xzr,[x0, #0x40]
+00104fe8 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+00104fec | DA 13 00 94 | bl 0x00109f54
+    REF UNCONDITIONAL_CALL -> 00109f54
+00104ff0 | 81 06 40 F9 | ldr x1,[x20, #0x8]
+    REF READ -> 0010da00
+00104ff4 | 65 06 40 F9 | ldr x5,[x19, #0x8]
+00104ff8 | 24 24 40 F9 | ldr x4,[x1, #0x48]
+00104ffc | 86 20 40 B9 | ldr w6,[x4, #0x20]
+00105000 | 82 C0 40 39 | ldrb w2,[x4, #0x30]
+00105004 | 83 14 40 F9 | ldr x3,[x4, #0x28]
+00105008 | 81 34 40 B9 | ldr w1,[x4, #0x34]
+0010500c | C1 00 01 4B | sub w1,w6,w1
+00105010 | A0 00 3F D6 | blr x5  <INDIRECT CALL>
+00105014 | 80 06 40 F9 | ldr x0,[x20, #0x8]
+    REF READ -> 0010da00
+00105018 | 00 24 40 F9 | ldr x0,[x0, #0x48]
+0010501c | 01 1C 40 F9 | ldr x1,[x0, #0x38]
+00105020 | 61 00 00 B4 | cbz x1,0x0010502c
+    REF CONDITIONAL_JUMP -> 0010502c
+00105024 | 00 20 40 F9 | ldr x0,[x0, #0x40]
+00105028 | 20 00 3F D6 | blr x1  <INDIRECT CALL>
+0010502c | E0 1F 80 52 | mov w0,#0xff
+00105030 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x10]
+00105034 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20  <PROVENANCE CANDIDATE>
+    REF DATA -> Stack[-0x20]
+00105038 | C0 03 5F D6 | ret
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00104f48(long param_1)
+
+{
+  undefined8 uVar1;
+  code *pcVar2;
+  long lVar3;
+  
+  lVar3 = DAT_0010da00;
+  **(undefined8 **)(DAT_0010da00 + 0x48) =
+       *(undefined8 *)(DAT_0010da00 + (ulong)*(byte *)(*(long *)(param_1 + 0x18) + 0xd) * 8 + 8);
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 8) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 0x10) = *(undefined8 *)(param_1 + 0x20);
+  *(uint *)(*(long *)(lVar3 + 0x48) + 0x18) = (uint)*(byte *)(param_1 + 0x28);
+  *(undefined4 *)(*(long *)(lVar3 + 0x48) + 0x1c) = *(undefined4 *)(param_1 + 0x2c);
+  *(undefined4 *)(*(long *)(lVar3 + 0x48) + 0x20) = *(undefined4 *)(param_1 + 0x10);
+  (*(long **)(lVar3 + 0x48))[5] = *(long *)(**(long **)(lVar3 + 0x48) + 8);
+  *(undefined1 *)(*(long *)(lVar3 + 0x48) + 0x30) = 0;
+  *(undefined4 *)(*(long *)(lVar3 + 0x48) + 0x34) = 0;
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 0x38) = 0;
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 0x40) = 0;
+  uVar1 = storage_cmd_cmdPacket(*(undefined8 *)(lVar3 + 0x48));
+  lVar3 = *(long *)(DAT_0010da00 + 0x48);
+  (**(code **)(param_1 + 8))
+            (uVar1,*(int *)(lVar3 + 0x20) - *(int *)(lVar3 + 0x34),*(undefined1 *)(lVar3 + 0x30),
+             *(undefined8 *)(lVar3 + 0x28));
+  pcVar2 = *(code **)(*(long *)(DAT_0010da00 + 0x48) + 0x38);
+  if (pcVar2 != (code *)0x0) {
+    (*pcVar2)(*(undefined8 *)(*(long *)(DAT_0010da00 + 0x48) + 0x40));
+  }
+  return 0xff;
+}
+
+
+
+
+==================================================
+DIRECT CALLERS
+==================================================
+CALLER COUNT: 0
+
+
+==================================================
+TARGET ADDRESS: 00104ed8
+==================================================
+NAME: FUN_00104ed8
+ENTRY: 00104ed8
+SIZE: 112
+SIGNATURE: undefined FUN_00104ed8(void)
+
+
+==================================================
+REFERENCES TO FUNCTION
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+FULL FUNCTION DISASSEMBLY
+==================================================
+00104ed8 | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x20]
+00104edc | FD 03 00 91 | mov x29,sp
+00104ee0 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x10]
+00104ee4 | 53 00 00 B0 | adrp x19,0x10d000
+00104ee8 | 73 E2 27 91 | add x19,x19,#0x9f8
+00104eec | F4 03 00 AA | mov x20,x0
+00104ef0 | 60 06 40 F9 | ldr x0,[x19, #0x8]
+    REF READ -> 0010da00
+00104ef4 | 00 24 40 F9 | ldr x0,[x0, #0x48]
+00104ef8 | B2 08 00 94 | bl 0x001071c0
+    REF UNCONDITIONAL_CALL -> 001071c0
+00104efc | 61 06 40 F9 | ldr x1,[x19, #0x8]
+    REF READ -> 0010da00
+00104f00 | 85 06 40 F9 | ldr x5,[x20, #0x8]
+00104f04 | 24 24 40 F9 | ldr x4,[x1, #0x48]
+00104f08 | 86 20 40 B9 | ldr w6,[x4, #0x20]
+00104f0c | 82 C0 40 39 | ldrb w2,[x4, #0x30]
+00104f10 | 83 14 40 F9 | ldr x3,[x4, #0x28]
+00104f14 | 81 34 40 B9 | ldr w1,[x4, #0x34]
+00104f18 | C1 00 01 4B | sub w1,w6,w1
+00104f1c | A0 00 3F D6 | blr x5  <INDIRECT CALL>
+00104f20 | 60 06 40 F9 | ldr x0,[x19, #0x8]
+    REF READ -> 0010da00
+00104f24 | 00 24 40 F9 | ldr x0,[x0, #0x48]
+00104f28 | 01 1C 40 F9 | ldr x1,[x0, #0x38]
+00104f2c | 61 00 00 B4 | cbz x1,0x00104f38
+    REF CONDITIONAL_JUMP -> 00104f38
+00104f30 | 00 20 40 F9 | ldr x0,[x0, #0x40]
+00104f34 | 20 00 3F D6 | blr x1  <INDIRECT CALL>
+00104f38 | E0 1F 80 52 | mov w0,#0xff
+00104f3c | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x10]
+00104f40 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20  <PROVENANCE CANDIDATE>
+    REF DATA -> Stack[-0x20]
+00104f44 | C0 03 5F D6 | ret
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00104ed8(long param_1)
+
+{
+  undefined8 uVar1;
+  code *pcVar2;
+  long lVar3;
+  
+  uVar1 = storage_cmd_cmdContinue(*(undefined8 *)(DAT_0010da00 + 0x48));
+  lVar3 = *(long *)(DAT_0010da00 + 0x48);
+  (**(code **)(param_1 + 8))
+            (uVar1,*(int *)(lVar3 + 0x20) - *(int *)(lVar3 + 0x34),*(undefined1 *)(lVar3 + 0x30),
+             *(undefined8 *)(lVar3 + 0x28));
+  pcVar2 = *(code **)(*(long *)(DAT_0010da00 + 0x48) + 0x38);
+  if (pcVar2 != (code *)0x0) {
+    (*pcVar2)(*(undefined8 *)(*(long *)(DAT_0010da00 + 0x48) + 0x40));
+  }
+  return 0xff;
+}
+
+
+
+
+==================================================
+DIRECT CALLERS
+==================================================
+CALLER COUNT: 0
+
+
+==================================================
+TARGET ADDRESS: 0010589c
+==================================================
+NAME: FUN_0010589c
+ENTRY: 0010589c
+SIZE: 160
+SIGNATURE: undefined FUN_0010589c(void)
+
+
+==================================================
+REFERENCES TO FUNCTION
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+FULL FUNCTION DISASSEMBLY
+==================================================
+0010589c | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x20]
+001058a0 | FD 03 00 91 | mov x29,sp
+001058a4 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x10]
+001058a8 | 54 00 00 90 | adrp x20,0x10d000
+001058ac | 94 E2 27 91 | add x20,x20,#0x9f8
+001058b0 | 01 10 80 B9 | ldrsw x1,[x0, #0x10]
+001058b4 | F3 03 00 AA | mov x19,x0
+001058b8 | 00 00 80 52 | mov w0,#0x0
+001058bc | 84 06 40 F9 | ldr x4,[x20, #0x8]
+    REF READ -> 0010da00
+001058c0 | 81 0C 01 8B | add x1,x4,x1, LSL #0x3
+001058c4 | 21 04 40 F9 | ldr x1,[x1, #0x8]
+001058c8 | 21 14 40 F9 | ldr x1,[x1, #0x28]
+001058cc | 21 08 40 B9 | ldr w1,[x1, #0x8]
+001058d0 | 3F 10 00 71 | cmp w1,#0x4
+001058d4 | 80 00 00 54 | b.eq 0x001058e4
+    REF CONDITIONAL_JUMP -> 001058e4
+001058d8 | 60 42 00 91 | add x0,x19,#0x10
+001058dc | D8 FD FF 97 | bl 0x0010503c
+    REF UNCONDITIONAL_CALL -> 0010503c
+001058e0 | 84 06 40 F9 | ldr x4,[x20, #0x8]
+    REF READ -> 0010da00
+001058e4 | 01 00 80 52 | mov w1,#0x0
+001058e8 | 85 00 40 B9 | ldr w5,[x4]
+001058ec | 02 00 00 14 | b 0x001058f4
+    REF UNCONDITIONAL_JUMP -> 001058f4
+001058f0 | 23 02 00 54 | b.cc 0x00105934
+    REF CONDITIONAL_JUMP -> 00105934
+001058f4 | 83 CC 21 8B | add x3,x4,w1, SXTW  #0x3
+001058f8 | 22 04 00 11 | add w2,w1,#0x1
+001058fc | 41 1C 00 12 | and w1,w2,#0xff
+00105900 | BF 00 22 6B | cmp w5,w2, UXTB 
+00105904 | 62 04 40 F9 | ldr x2,[x3, #0x8]
+00105908 | 42 4C 40 B9 | ldr w2,[x2, #0x4c]
+0010590c | 22 FF FF 35 | cbnz w2,0x001058f0
+    REF CONDITIONAL_JUMP -> 001058f0
+00105910 | 21 00 80 52 | mov w1,#0x1
+00105914 | 63 06 40 F9 | ldr x3,[x19, #0x8]
+00105918 | 63 00 00 B4 | cbz x3,0x00105924
+    REF CONDITIONAL_JUMP -> 00105924
+0010591c | 62 12 40 B9 | ldr w2,[x19, #0x10]
+00105920 | 60 00 3F D6 | blr x3  <INDIRECT CALL>
+00105924 | E0 1F 80 52 | mov w0,#0xff
+00105928 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x10]
+0010592c | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20  <PROVENANCE CANDIDATE>
+    REF DATA -> Stack[-0x20]
+00105930 | C0 03 5F D6 | ret
+00105934 | 01 00 80 52 | mov w1,#0x0
+00105938 | F7 FF FF 17 | b 0x00105914
+    REF UNCONDITIONAL_JUMP -> 00105914
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_0010589c(long param_1)
+
+{
+  long lVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  uint uVar4;
+  undefined8 uVar5;
+  
+  uVar3 = 0;
+  if (*(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)*(int *)(param_1 + 0x10) * 2 + 2) + 0x28) +
+              8) != 4) {
+    uVar3 = FUN_0010503c(param_1 + 0x10);
+  }
+  uVar4 = 0;
+  do {
+    lVar1 = (long)(int)uVar4;
+    uVar2 = uVar4 + 1;
+    uVar4 = uVar2 & 0xff;
+    if (*(int *)(*(long *)(DAT_0010da00 + lVar1 * 2 + 2) + 0x4c) == 0) {
+      uVar5 = 1;
+      goto LAB_00105914;
+    }
+  } while ((uVar2 & 0xff) <= *DAT_0010da00);
+  uVar5 = 0;
+LAB_00105914:
+  if (*(code **)(param_1 + 8) != (code *)0x0) {
+    (**(code **)(param_1 + 8))(uVar3,uVar5,*(undefined4 *)(param_1 + 0x10));
+  }
+  return 0xff;
+}
+
+
+
+
+==================================================
+DIRECT CALLERS
+==================================================
+CALLER COUNT: 0
+
+
+==================================================
+TARGET ADDRESS: 0010503c
+==================================================
+NAME: FUN_0010503c
+ENTRY: 0010503c
+SIZE: 2144
+SIGNATURE: undefined FUN_0010503c(void)
+
+
+==================================================
+REFERENCES TO FUNCTION
+==================================================
+001058dc | UNCONDITIONAL_CALL | FROM FUN_0010589c | TO 0010503c
+REFERENCE COUNT: 1
+
+
+==================================================
+FULL FUNCTION DISASSEMBLY
+==================================================
+0010503c | FD 7B BA A9 | stp x29,x30,[sp, #-0x60]!  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x60]
+00105040 | FD 03 00 91 | mov x29,sp
+00105044 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x50]
+00105048 | F3 03 00 AA | mov x19,x0
+0010504c | F5 5B 02 A9 | stp x21,x22,[sp, #0x20]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x40]
+00105050 | 15 41 38 D5 | mrs x21,sp_el0
+00105054 | 00 50 40 29 | ldp w0,w20,[x0]
+00105058 | A1 26 42 F9 | ldr x1,[x21, #0x448]
+0010505c | E1 2F 00 F9 | str x1,[sp, #0x58]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x8]
+00105060 | 01 00 80 D2 | mov x1,#0x0
+00105064 | 9F 06 00 71 | cmp w20,#0x1
+00105068 | 40 0D 00 54 | b.eq 0x00105210
+    REF CONDITIONAL_JUMP -> 00105210
+0010506c | 0C 07 00 54 | b.gt 0x0010514c
+    REF CONDITIONAL_JUMP -> 0010514c
+00105070 | D4 0C 00 35 | cbnz w20,0x00105208
+    REF CONDITIONAL_JUMP -> 00105208
+00105074 | F7 63 03 A9 | stp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x30]
+00105078 | 57 00 00 90 | adrp x23,0x10d000
+0010507c | F7 E2 27 91 | add x23,x23,#0x9f8
+00105080 | 13 7C 7D 93 | sbfiz x19,x0,#0x3,#0x20
+00105084 | 16 7C 40 93 | sxtw x22,w0
+00105088 | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+0010508c | 40 00 13 8B | add x0,x2,x19
+00105090 | 01 04 40 F9 | ldr x1,[x0, #0x8]
+00105094 | 23 80 42 A9 | ldp x3,x0,[x1, #0x28]
+00105098 | 64 8C 40 39 | ldrb w4,[x3, #0x23]
+0010509c | E4 01 00 34 | cbz w4,0x001050d8
+    REF CONDITIONAL_JUMP -> 001050d8
+001050a0 | 63 08 40 B9 | ldr w3,[x3, #0x8]
+001050a4 | 7F 08 00 71 | cmp w3,#0x2
+001050a8 | C8 27 00 54 | b.hi 0x001055a0
+    REF CONDITIONAL_JUMP -> 001055a0
+001050ac | 63 01 00 34 | cbz w3,0x001050d8
+    REF CONDITIONAL_JUMP -> 001050d8
+001050b0 | 85 11 00 94 | bl 0x001096c4
+    REF UNCONDITIONAL_CALL -> 001096c4
+001050b4 | E0 06 40 F9 | ldr x0,[x23, #0x8]
+    REF READ -> 0010da00
+001050b8 | 00 00 13 8B | add x0,x0,x19
+001050bc | 00 04 40 F9 | ldr x0,[x0, #0x8]
+001050c0 | 00 18 40 F9 | ldr x0,[x0, #0x30]
+001050c4 | 34 11 00 94 | bl 0x00109594
+    REF UNCONDITIONAL_CALL -> 00109594
+001050c8 | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+001050cc | 53 00 13 8B | add x19,x2,x19
+001050d0 | 61 06 40 F9 | ldr x1,[x19, #0x8]
+001050d4 | 20 18 40 F9 | ldr x0,[x1, #0x30]
+001050d8 | C0 00 00 B4 | cbz x0,0x001050f0
+    REF CONDITIONAL_JUMP -> 001050f0
+001050dc | 01 00 80 D2 | mov x1,#0x0
+001050e0 | 38 24 00 94 | bl 0x0010e1c0
+    REF UNCONDITIONAL_CALL -> 0010e1c0
+001050e4 | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+001050e8 | 40 0C 16 8B | add x0,x2,x22, LSL #0x3
+001050ec | 01 04 40 F9 | ldr x1,[x0, #0x8]
+001050f0 | 40 0C 16 8B | add x0,x2,x22, LSL #0x3
+001050f4 | 3F 18 00 F9 | str xzr,[x1, #0x30]
+001050f8 | 01 04 40 F9 | ldr x1,[x0, #0x8]
+001050fc | 20 14 40 F9 | ldr x0,[x1, #0x28]
+00105100 | 00 08 40 B9 | ldr w0,[x0, #0x8]
+00105104 | 1F 10 00 71 | cmp w0,#0x4
+00105108 | 89 00 00 54 | b.ls 0x00105118
+    REF CONDITIONAL_JUMP -> 00105118
+0010510c | 00 18 00 51 | sub w0,w0,#0x6
+00105110 | 1F 0C 00 71 | cmp w0,#0x3
+00105114 | E8 3A 00 54 | b.hi 0x00105870
+    REF CONDITIONAL_JUMP -> 00105870
+00105118 | 3F 4C 00 B9 | str wzr,[x1, #0x4c]
+0010511c | 00 00 80 52 | mov w0,#0x0
+00105120 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+00105124 | A1 22 11 91 | add x1,x21,#0x448
+00105128 | E2 2F 40 F9 | ldr x2,[sp, #0x58]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x8]
+0010512c | 23 00 40 F9 | ldr x3,[x1]
+00105130 | 42 00 03 EB | subs x2,x2,x3
+00105134 | 03 00 80 D2 | mov x3,#0x0
+00105138 | 61 32 00 54 | b.ne 0x00105784
+    REF CONDITIONAL_JUMP -> 00105784
+0010513c | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x50]
+00105140 | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x40]
+00105144 | FD 7B C6 A8 | ldp x29,x30,[sp], #0x60  <PROVENANCE CANDIDATE>
+    REF DATA -> Stack[-0x60]
+00105148 | C0 03 5F D6 | ret
+0010514c | 81 0A 00 51 | sub w1,w20,#0x2
+00105150 | 3F 04 00 71 | cmp w1,#0x1
+00105154 | A8 05 00 54 | b.hi 0x00105208
+    REF CONDITIONAL_JUMP -> 00105208
+00105158 | F7 63 03 A9 | stp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x30]
+0010515c | 57 00 00 90 | adrp x23,0x10d000
+00105160 | F7 E2 27 91 | add x23,x23,#0x9f8
+00105164 | 13 7C 7D 93 | sbfiz x19,x0,#0x3,#0x20
+00105168 | 16 7C 40 93 | sxtw x22,w0
+0010516c | E1 06 40 F9 | ldr x1,[x23, #0x8]
+    REF READ -> 0010da00
+00105170 | 20 00 13 8B | add x0,x1,x19
+00105174 | 02 04 40 F9 | ldr x2,[x0, #0x8]
+00105178 | 43 80 42 A9 | ldp x3,x0,[x2, #0x28]
+0010517c | 63 08 40 B9 | ldr w3,[x3, #0x8]
+00105180 | 63 04 00 51 | sub w3,w3,#0x1
+00105184 | 7F 04 00 71 | cmp w3,#0x1
+00105188 | E9 1F 00 54 | b.ls 0x00105584
+    REF CONDITIONAL_JUMP -> 00105584
+0010518c | C0 00 00 B4 | cbz x0,0x001051a4
+    REF CONDITIONAL_JUMP -> 001051a4
+00105190 | 01 00 80 D2 | mov x1,#0x0
+00105194 | 0B 24 00 94 | bl 0x0010e1c0
+    REF UNCONDITIONAL_CALL -> 0010e1c0
+00105198 | E1 06 40 F9 | ldr x1,[x23, #0x8]
+    REF READ -> 0010da00
+0010519c | 20 0C 16 8B | add x0,x1,x22, LSL #0x3
+001051a0 | 02 04 40 F9 | ldr x2,[x0, #0x8]
+001051a4 | 40 14 40 F9 | ldr x0,[x2, #0x28]
+001051a8 | 00 08 40 B9 | ldr w0,[x0, #0x8]
+001051ac | 1F 10 00 71 | cmp w0,#0x4
+001051b0 | 80 02 00 54 | b.eq 0x00105200
+    REF CONDITIONAL_JUMP -> 00105200
+001051b4 | 89 00 00 54 | b.ls 0x001051c4
+    REF CONDITIONAL_JUMP -> 001051c4
+001051b8 | 00 18 00 51 | sub w0,w0,#0x6
+001051bc | 1F 0C 00 71 | cmp w0,#0x3
+001051c0 | 08 33 00 54 | b.hi 0x00105820
+    REF CONDITIONAL_JUMP -> 00105820
+001051c4 | 20 0C 16 8B | add x0,x1,x22, LSL #0x3
+001051c8 | 5F 18 00 F9 | str xzr,[x2, #0x30]
+001051cc | 01 04 40 F9 | ldr x1,[x0, #0x8]
+001051d0 | 22 50 40 B9 | ldr w2,[x1, #0x50]
+001051d4 | 5F 08 00 71 | cmp w2,#0x2
+001051d8 | C0 00 00 54 | b.eq 0x001051f0
+    REF CONDITIONAL_JUMP -> 001051f0
+001051dc | 22 4C 40 B9 | ldr w2,[x1, #0x4c]
+001051e0 | 5F 04 00 71 | cmp w2,#0x1
+001051e4 | 61 00 00 54 | b.ne 0x001051f0
+    REF CONDITIONAL_JUMP -> 001051f0
+001051e8 | 22 54 00 B9 | str w2,[x1, #0x54]
+001051ec | 01 04 40 F9 | ldr x1,[x0, #0x8]
+001051f0 | 34 4C 00 B9 | str w20,[x1, #0x4c]
+001051f4 | 00 00 80 52 | mov w0,#0x0
+001051f8 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+001051fc | CA FF FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+00105200 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+00105204 | 1F 20 03 D5 | nop
+00105208 | 00 00 80 52 | mov w0,#0x0
+0010520c | C6 FF FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+00105210 | F7 63 03 A9 | stp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x30]
+00105214 | 57 00 00 90 | adrp x23,0x10d000
+00105218 | F7 E2 27 91 | add x23,x23,#0x9f8
+0010521c | 18 7C 7D 93 | sbfiz x24,x0,#0x3,#0x20
+00105220 | 16 7C 40 93 | sxtw x22,w0
+00105224 | F9 23 00 F9 | str x25,[sp, #0x40]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x20]
+00105228 | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+0010522c | 40 00 18 8B | add x0,x2,x24
+00105230 | 14 04 40 F9 | ldr x20,[x0, #0x8]
+00105234 | 80 E6 42 A9 | ldp x0,x25,[x20, #0x28]
+00105238 | 01 08 40 B9 | ldr w1,[x0, #0x8]
+0010523c | 59 18 00 B4 | cbz x25,0x00105544
+    REF CONDITIONAL_JUMP -> 00105544
+00105240 | 3F 10 00 71 | cmp w1,#0x4
+00105244 | 20 14 00 54 | b.eq 0x001054c8
+    REF CONDITIONAL_JUMP -> 001054c8
+00105248 | E9 0A 00 54 | b.ls 0x001053a4
+    REF CONDITIONAL_JUMP -> 001053a4
+0010524c | 3F 18 00 71 | cmp w1,#0x6
+00105250 | C0 0A 00 54 | b.eq 0x001053a8
+    REF CONDITIONAL_JUMP -> 001053a8
+00105254 | 21 1C 00 51 | sub w1,w1,#0x7
+00105258 | 3F 08 00 71 | cmp w1,#0x2
+0010525c | A8 2C 00 54 | b.hi 0x001057f0
+    REF CONDITIONAL_JUMP -> 001057f0
+00105260 | 3F 07 40 B1 | cmn x25,#0x1, LSL #12
+00105264 | 48 2F 00 54 | b.hi 0x0010584c
+    REF CONDITIONAL_JUMP -> 0010584c
+00105268 | 20 0F 40 F9 | ldr x0,[x25, #0x18]
+0010526c | 20 29 00 B4 | cbz x0,0x00105790
+    REF CONDITIONAL_JUMP -> 00105790
+00105270 | D8 F2 7D D3 | lsl x24,x22,#0x3
+00105274 | 9F 46 00 B9 | str wzr,[x20, #0x44]
+00105278 | 42 00 18 8B | add x2,x2,x24
+0010527c | 41 04 40 F9 | ldr x1,[x2, #0x8]
+00105280 | 20 14 40 F9 | ldr x0,[x1, #0x28]
+00105284 | 00 08 40 B9 | ldr w0,[x0, #0x8]
+00105288 | 1F 1C 00 71 | cmp w0,#0x7
+0010528c | 60 1E 00 54 | b.eq 0x00105658
+    REF CONDITIONAL_JUMP -> 00105658
+00105290 | 1F 20 00 71 | cmp w0,#0x8
+00105294 | C0 1C 00 54 | b.eq 0x0010562c
+    REF CONDITIONAL_JUMP -> 0010562c
+00105298 | 1F 24 00 71 | cmp w0,#0x9
+0010529c | A0 20 00 54 | b.eq 0x001056b0
+    REF CONDITIONAL_JUMP -> 001056b0
+001052a0 | 20 8F 40 F9 | ldr x0,[x25, #0x118]
+001052a4 | 00 00 40 F9 | ldr x0,[x0]
+001052a8 | 6E 23 00 94 | bl 0x0010e060
+    REF UNCONDITIONAL_CALL -> 0010e060
+001052ac | E1 06 40 F9 | ldr x1,[x23, #0x8]
+    REF READ -> 0010da00
+001052b0 | 36 0C 16 8B | add x22,x1,x22, LSL #0x3
+001052b4 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+001052b8 | 22 14 40 F9 | ldr x2,[x1, #0x28]
+001052bc | 42 1C 40 B9 | ldr w2,[x2, #0x1c]
+001052c0 | 22 3C 00 B9 | str w2,[x1, #0x3c]
+001052c4 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+001052c8 | 22 14 40 F9 | ldr x2,[x1, #0x28]
+001052cc | 42 08 40 B9 | ldr w2,[x2, #0x8]
+001052d0 | 5F 20 00 71 | cmp w2,#0x8
+001052d4 | 80 1C 00 54 | b.eq 0x00105664
+    REF CONDITIONAL_JUMP -> 00105664
+001052d8 | 02 14 40 F9 | ldr x2,[x0, #0x28]
+001052dc | 20 3C 40 B9 | ldr w0,[x1, #0x3c]
+001052e0 | 42 1C 40 F9 | ldr x2,[x2, #0x38]
+001052e4 | 42 0C C0 9A | sdiv x2,x2,x0
+001052e8 | 22 40 00 B9 | str w2,[x1, #0x40]
+001052ec | C2 06 40 F9 | ldr x2,[x22, #0x8]
+001052f0 | 41 40 40 B9 | ldr w1,[x2, #0x40]
+001052f4 | 21 04 00 51 | sub w1,w1,#0x1
+001052f8 | 41 38 00 B9 | str w1,[x2, #0x38]
+001052fc | C0 06 40 F9 | ldr x0,[x22, #0x8]
+00105300 | 1F 48 00 B9 | str wzr,[x0, #0x48]
+00105304 | C2 06 40 F9 | ldr x2,[x22, #0x8]
+00105308 | 43 04 47 29 | ldp w3,w1,[x2, #0x38]
+0010530c | 63 08 C0 5A | rev w3,w3
+00105310 | 43 60 00 B9 | str w3,[x2, #0x60]
+00105314 | 21 08 C0 5A | rev w1,w1
+00105318 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+0010531c | 01 64 00 B9 | str w1,[x0, #0x64]
+00105320 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105324 | 20 50 40 B9 | ldr w0,[x1, #0x50]
+00105328 | 1F 08 00 71 | cmp w0,#0x2
+0010532c | A0 18 00 54 | b.eq 0x00105640
+    REF CONDITIONAL_JUMP -> 00105640
+00105330 | 22 4C 40 B9 | ldr w2,[x1, #0x4c]
+00105334 | 42 08 00 51 | sub w2,w2,#0x2
+00105338 | 5F 04 00 71 | cmp w2,#0x1
+0010533c | 69 18 00 54 | b.ls 0x00105648
+    REF CONDITIONAL_JUMP -> 00105648
+00105340 | 20 00 80 52 | mov w0,#0x1
+00105344 | 20 4C 00 B9 | str w0,[x1, #0x4c]
+00105348 | 00 00 80 52 | mov w0,#0x0
+0010534c | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105350 | 3F 50 00 B9 | str wzr,[x1, #0x50]
+00105354 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105358 | 22 0C 40 F9 | ldr x2,[x1, #0x18]
+0010535c | 22 58 00 F9 | str x2,[x1, #0xb0]
+00105360 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105364 | 3F 5C 00 F9 | str xzr,[x1, #0xb8]
+00105368 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+0010536c | 3F 60 00 F9 | str xzr,[x1, #0xc0]
+00105370 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105374 | 3F 64 00 F9 | str xzr,[x1, #0xc8]
+00105378 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+0010537c | 3F 68 00 F9 | str xzr,[x1, #0xd0]
+00105380 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105384 | 3F D8 00 B9 | str wzr,[x1, #0xd8]
+00105388 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+0010538c | 3F DC 00 B9 | str wzr,[x1, #0xdc]
+00105390 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105394 | 3F E0 00 B9 | str wzr,[x1, #0xe0]
+00105398 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+0010539c | F9 23 40 F9 | ldr x25,[sp, #0x40]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x20]
+001053a0 | 61 FF FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+001053a4 | E1 F5 FF 35 | cbnz w1,0x00105260
+    REF CONDITIONAL_JUMP -> 00105260
+001053a8 | 56 0C 16 8B | add x22,x2,x22, LSL #0x3
+001053ac | D3 10 00 B4 | cbz x19,0x001055c4
+    REF CONDITIONAL_JUMP -> 001055c4
+001053b0 | 00 40 80 52 | mov w0,#0x200
+001053b4 | 80 3E 00 B9 | str w0,[x20, #0x3c]
+001053b8 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+001053bc | 62 0E 40 B9 | ldr w2,[x19, #0xc]
+001053c0 | 02 40 00 B9 | str w2,[x0, #0x40]
+001053c4 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+001053c8 | 62 0A 40 B9 | ldr w2,[x19, #0x8]
+001053cc | 02 38 00 B9 | str w2,[x0, #0x38]
+001053d0 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+001053d4 | 62 12 40 B9 | ldr w2,[x19, #0x10]
+001053d8 | 02 44 00 B9 | str w2,[x0, #0x44]
+001053dc | C0 06 40 F9 | ldr x0,[x22, #0x8]
+001053e0 | 62 8E 41 A9 | ldp x2,x3,[x19, #0x18]
+001053e4 | 00 2C 40 F9 | ldr x0,[x0, #0x58]
+001053e8 | 02 0C 00 A9 | stp x2,x3,[x0]
+001053ec | 62 8E 42 A9 | ldp x2,x3,[x19, #0x28]
+001053f0 | 02 0C 01 A9 | stp x2,x3,[x0, #0x10]
+001053f4 | 62 8E 43 A9 | ldp x2,x3,[x19, #0x38]
+001053f8 | 02 0C 02 A9 | stp x2,x3,[x0, #0x20]
+001053fc | 62 8E 44 A9 | ldp x2,x3,[x19, #0x48]
+00105400 | 02 0C 03 A9 | stp x2,x3,[x0, #0x30]
+00105404 | 62 8E 45 A9 | ldp x2,x3,[x19, #0x58]
+00105408 | 02 0C 04 A9 | stp x2,x3,[x0, #0x40]
+0010540c | 62 8E 46 A9 | ldp x2,x3,[x19, #0x68]
+00105410 | 02 0C 05 A9 | stp x2,x3,[x0, #0x50]
+00105414 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+00105418 | 61 16 40 B9 | ldr w1,[x19, #0x14]
+0010541c | 01 48 00 B9 | str w1,[x0, #0x48]
+00105420 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105424 | 22 00 47 29 | ldp w2,w0,[x1, #0x38]
+00105428 | 42 08 C0 5A | rev w2,w2
+0010542c | 22 60 00 B9 | str w2,[x1, #0x60]
+00105430 | 00 08 C0 5A | rev w0,w0
+00105434 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105438 | 20 64 00 B9 | str w0,[x1, #0x64]
+0010543c | C0 06 40 F9 | ldr x0,[x22, #0x8]
+00105440 | 01 50 40 B9 | ldr w1,[x0, #0x50]
+00105444 | 3F 08 00 71 | cmp w1,#0x2
+00105448 | 01 4C 40 B9 | ldr w1,[x0, #0x4c]
+0010544c | 80 12 00 54 | b.eq 0x0010569c
+    REF CONDITIONAL_JUMP -> 0010569c
+00105450 | 21 08 00 51 | sub w1,w1,#0x2
+00105454 | 3F 04 00 71 | cmp w1,#0x1
+00105458 | 49 12 00 54 | b.ls 0x001056a0
+    REF CONDITIONAL_JUMP -> 001056a0
+0010545c | 21 00 80 52 | mov w1,#0x1
+00105460 | 01 4C 00 B9 | str w1,[x0, #0x4c]
+00105464 | 00 00 80 52 | mov w0,#0x0
+00105468 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+0010546c | 3F 50 00 B9 | str wzr,[x1, #0x50]
+00105470 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105474 | 22 0C 40 F9 | ldr x2,[x1, #0x18]
+00105478 | 22 58 00 F9 | str x2,[x1, #0xb0]
+0010547c | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105480 | 3F 5C 00 F9 | str xzr,[x1, #0xb8]
+00105484 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105488 | 3F 60 00 F9 | str xzr,[x1, #0xc0]
+0010548c | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105490 | 3F 64 00 F9 | str xzr,[x1, #0xc8]
+00105494 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105498 | 3F 68 00 F9 | str xzr,[x1, #0xd0]
+0010549c | C1 06 40 F9 | ldr x1,[x22, #0x8]
+001054a0 | 3F D8 00 B9 | str wzr,[x1, #0xd8]
+001054a4 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+001054a8 | 3F DC 00 B9 | str wzr,[x1, #0xdc]
+001054ac | C1 06 40 F9 | ldr x1,[x22, #0x8]
+001054b0 | 3F E0 00 B9 | str wzr,[x1, #0xe0]
+001054b4 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+001054b8 | 3F A0 03 39 | strb wzr,[x1, #0xe8]
+001054bc | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+001054c0 | F9 23 40 F9 | ldr x25,[sp, #0x40]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x20]
+001054c4 | 18 FF FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+001054c8 | 3F 07 40 B1 | cmn x25,#0x1, LSL #12
+001054cc | 68 12 00 54 | b.hi 0x00105718
+    REF CONDITIONAL_JUMP -> 00105718
+001054d0 | E0 03 19 AA | mov x0,x25
+001054d4 | 4B 15 00 94 | bl 0x0010aa00
+    REF UNCONDITIONAL_CALL -> 0010aa00
+001054d8 | E0 03 19 AA | mov x0,x25
+001054dc | 65 15 00 94 | bl 0x0010aa70
+    REF UNCONDITIONAL_CALL -> 0010aa70
+001054e0 | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+001054e4 | D3 F2 7D D3 | lsl x19,x22,#0x3
+001054e8 | 40 00 13 8B | add x0,x2,x19
+001054ec | 03 04 40 F9 | ldr x3,[x0, #0x8]
+001054f0 | 60 14 40 F9 | ldr x0,[x3, #0x28]
+001054f4 | 00 80 40 39 | ldrb w0,[x0, #0x20]
+001054f8 | 60 0C 00 35 | cbnz w0,0x00105684
+    REF CONDITIONAL_JUMP -> 00105684
+001054fc | 41 0C 16 8B | add x1,x2,x22, LSL #0x3
+00105500 | 7F 64 00 F9 | str xzr,[x3, #0xc8]
+00105504 | 00 00 80 52 | mov w0,#0x0
+00105508 | 23 04 40 F9 | ldr x3,[x1, #0x8]
+0010550c | 7F 68 00 F9 | str xzr,[x3, #0xd0]
+00105510 | 23 04 40 F9 | ldr x3,[x1, #0x8]
+00105514 | 7F D8 00 B9 | str wzr,[x3, #0xd8]
+00105518 | 23 04 40 F9 | ldr x3,[x1, #0x8]
+0010551c | 7F DC 00 B9 | str wzr,[x3, #0xdc]
+00105520 | 21 04 40 F9 | ldr x1,[x1, #0x8]
+00105524 | 3F E0 00 B9 | str wzr,[x1, #0xe0]
+00105528 | 56 0C 16 8B | add x22,x2,x22, LSL #0x3
+0010552c | 22 00 80 52 | mov w2,#0x1
+00105530 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105534 | 22 4C 00 B9 | str w2,[x1, #0x4c]
+00105538 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+0010553c | F9 23 40 F9 | ldr x25,[sp, #0x40]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x20]
+00105540 | F9 FE FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+00105544 | 3F 10 00 71 | cmp w1,#0x4
+00105548 | 02 00 80 52 | mov w2,#0x0
+0010554c | 00 00 40 F9 | ldr x0,[x0]
+00105550 | E0 05 00 54 | b.eq 0x0010560c
+    REF CONDITIONAL_JUMP -> 0010560c
+00105554 | 41 00 80 52 | mov w1,#0x2
+00105558 | AA 22 00 94 | bl 0x0010e000
+    REF UNCONDITIONAL_CALL -> 0010e000
+0010555c | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+00105560 | 80 1A 00 F9 | str x0,[x20, #0x30]
+00105564 | 40 00 18 8B | add x0,x2,x24
+00105568 | 14 04 40 F9 | ldr x20,[x0, #0x8]
+0010556c | 99 1A 40 F9 | ldr x25,[x20, #0x30]
+00105570 | 3F 7B 00 B1 | cmn x25,#0x1e
+00105574 | C0 0B 00 54 | b.eq 0x001056ec
+    REF CONDITIONAL_JUMP -> 001056ec
+00105578 | 80 16 40 F9 | ldr x0,[x20, #0x28]
+0010557c | 01 08 40 B9 | ldr w1,[x0, #0x8]
+00105580 | 30 FF FF 17 | b 0x00105240
+    REF UNCONDITIONAL_JUMP -> 00105240
+00105584 | 04 10 00 94 | bl 0x00109594
+    REF UNCONDITIONAL_CALL -> 00109594
+00105588 | E1 06 40 F9 | ldr x1,[x23, #0x8]
+    REF READ -> 0010da00
+0010558c | 33 00 13 8B | add x19,x1,x19
+00105590 | 62 06 40 F9 | ldr x2,[x19, #0x8]
+00105594 | 40 18 40 F9 | ldr x0,[x2, #0x30]
+00105598 | C0 DF FF B5 | cbnz x0,0x00105190
+    REF CONDITIONAL_JUMP -> 00105190
+0010559c | 02 FF FF 17 | b 0x001051a4
+    REF UNCONDITIONAL_JUMP -> 001051a4
+001055a0 | 7F 10 00 71 | cmp w3,#0x4
+001055a4 | A1 D9 FF 54 | b.ne 0x001050d8
+    REF CONDITIONAL_JUMP -> 001050d8
+001055a8 | EA 14 00 94 | bl 0x0010a950
+    REF UNCONDITIONAL_CALL -> 0010a950
+001055ac | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+001055b0 | 53 00 13 8B | add x19,x2,x19
+001055b4 | 61 06 40 F9 | ldr x1,[x19, #0x8]
+001055b8 | 20 18 40 F9 | ldr x0,[x1, #0x30]
+001055bc | 00 D9 FF B5 | cbnz x0,0x001050dc
+    REF CONDITIONAL_JUMP -> 001050dc
+001055c0 | CC FE FF 17 | b 0x001050f0
+    REF UNCONDITIONAL_JUMP -> 001050f0
+001055c4 | 9F 1A 00 F9 | str xzr,[x20, #0x30]
+001055c8 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+001055cc | 20 50 40 B9 | ldr w0,[x1, #0x50]
+001055d0 | 1F 08 00 71 | cmp w0,#0x2
+001055d4 | C0 00 00 54 | b.eq 0x001055ec
+    REF CONDITIONAL_JUMP -> 001055ec
+001055d8 | 20 4C 40 B9 | ldr w0,[x1, #0x4c]
+001055dc | 1F 04 00 71 | cmp w0,#0x1
+001055e0 | 61 00 00 54 | b.ne 0x001055ec
+    REF CONDITIONAL_JUMP -> 001055ec
+001055e4 | 20 54 00 B9 | str w0,[x1, #0x54]
+001055e8 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+001055ec | 60 00 80 52 | mov w0,#0x3
+001055f0 | 20 4C 00 B9 | str w0,[x1, #0x4c]
+001055f4 | 00 00 80 52 | mov w0,#0x0
+001055f8 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+001055fc | 3F 50 00 B9 | str wzr,[x1, #0x50]
+00105600 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+00105604 | F9 23 40 F9 | ldr x25,[sp, #0x40]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x20]
+00105608 | C7 FE FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+0010560c | 41 00 81 52 | mov w1,#0x802
+00105610 | 7C 22 00 94 | bl 0x0010e000
+    REF UNCONDITIONAL_CALL -> 0010e000
+00105614 | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+00105618 | 80 1A 00 F9 | str x0,[x20, #0x30]
+0010561c | 58 00 18 8B | add x24,x2,x24
+00105620 | 14 07 40 F9 | ldr x20,[x24, #0x8]
+00105624 | 99 1A 40 F9 | ldr x25,[x20, #0x30]
+00105628 | D4 FF FF 17 | b 0x00105578
+    REF UNCONDITIONAL_JUMP -> 00105578
+0010562c | 20 67 40 B9 | ldr w0,[x25, #0x64]
+00105630 | 1F 00 00 71 | cmp w0,#0x0
+00105634 | E0 A7 9F 1A | cset w0,lt
+00105638 | 20 44 00 B9 | str w0,[x1, #0x44]
+0010563c | 19 FF FF 17 | b 0x001052a0
+    REF UNCONDITIONAL_JUMP -> 001052a0
+00105640 | 20 4C 40 B9 | ldr w0,[x1, #0x4c]
+00105644 | E0 E7 FF 34 | cbz w0,0x00105340
+    REF CONDITIONAL_JUMP -> 00105340
+00105648 | 20 00 80 52 | mov w0,#0x1
+0010564c | 20 54 00 B9 | str w0,[x1, #0x54]
+00105650 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105654 | 3B FF FF 17 | b 0x00105340
+    REF UNCONDITIONAL_JUMP -> 00105340
+00105658 | 60 12 40 B9 | ldr w0,[x19, #0x10]
+0010565c | 20 44 00 B9 | str w0,[x1, #0x44]
+00105660 | 10 FF FF 17 | b 0x001052a0
+    REF UNCONDITIONAL_JUMP -> 001052a0
+00105664 | 22 0F 40 F9 | ldr x2,[x25, #0x18]
+00105668 | 20 3C 40 B9 | ldr w0,[x1, #0x3c]
+0010566c | 42 20 40 F9 | ldr x2,[x2, #0x40]
+00105670 | 42 10 40 F9 | ldr x2,[x2, #0x20]
+00105674 | 42 00 40 F9 | ldr x2,[x2]
+00105678 | 42 1C 40 F9 | ldr x2,[x2, #0x38]
+0010567c | 42 0C C0 9A | sdiv x2,x2,x0
+00105680 | 1A FF FF 17 | b 0x001052e8
+    REF UNCONDITIONAL_JUMP -> 001052e8
+00105684 | E1 03 19 AA | mov x1,x25
+00105688 | 83 14 00 94 | bl 0x0010a894
+    REF UNCONDITIONAL_CALL -> 0010a894
+0010568c | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+00105690 | 53 00 13 8B | add x19,x2,x19
+00105694 | 63 06 40 F9 | ldr x3,[x19, #0x8]
+00105698 | 99 FF FF 17 | b 0x001054fc
+    REF UNCONDITIONAL_JUMP -> 001054fc
+0010569c | 01 EE FF 34 | cbz w1,0x0010545c
+    REF CONDITIONAL_JUMP -> 0010545c
+001056a0 | 21 00 80 52 | mov w1,#0x1
+001056a4 | 01 54 00 B9 | str w1,[x0, #0x54]
+001056a8 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+001056ac | 6C FF FF 17 | b 0x0010545c
+    REF UNCONDITIONAL_JUMP -> 0010545c
+001056b0 | 20 17 40 F9 | ldr x0,[x25, #0x28]
+001056b4 | 03 28 40 F9 | ldr x3,[x0, #0x50]
+001056b8 | 43 08 00 B4 | cbz x3,0x001057c0
+    REF CONDITIONAL_JUMP -> 001057c0
+001056bc | E2 53 01 91 | add x2,sp,#0x54
+001056c0 | E0 03 19 AA | mov x0,x25
+001056c4 | C1 4B 82 52 | mov w1,#0x125e
+001056c8 | 60 00 3F D6 | blr x3  <INDIRECT CALL>
+001056cc | C0 02 00 35 | cbnz w0,0x00105724
+    REF CONDITIONAL_JUMP -> 00105724
+001056d0 | E1 06 40 F9 | ldr x1,[x23, #0x8]
+    REF READ -> 0010da00
+001056d4 | E0 57 40 B9 | ldr w0,[sp, #0x54]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0xc]
+001056d8 | 38 00 18 8B | add x24,x1,x24
+001056dc | 00 00 00 12 | and w0,w0,#0x1
+001056e0 | 01 07 40 F9 | ldr x1,[x24, #0x8]
+001056e4 | 20 44 00 B9 | str w0,[x1, #0x44]
+001056e8 | EE FE FF 17 | b 0x001052a0
+    REF UNCONDITIONAL_JUMP -> 001052a0
+001056ec | 80 16 40 F9 | ldr x0,[x20, #0x28]
+001056f0 | 02 00 80 52 | mov w2,#0x0
+001056f4 | 01 00 80 52 | mov w1,#0x0
+001056f8 | 00 00 40 F9 | ldr x0,[x0]
+001056fc | 41 22 00 94 | bl 0x0010e000
+    REF UNCONDITIONAL_CALL -> 0010e000
+00105700 | 80 1A 00 F9 | str x0,[x20, #0x30]
+00105704 | E2 06 40 F9 | ldr x2,[x23, #0x8]
+    REF READ -> 0010da00
+00105708 | 58 00 18 8B | add x24,x2,x24
+0010570c | 14 07 40 F9 | ldr x20,[x24, #0x8]
+00105710 | 99 1A 40 F9 | ldr x25,[x20, #0x30]
+00105714 | 99 FF FF 17 | b 0x00105578
+    REF UNCONDITIONAL_JUMP -> 00105578
+00105718 | 20 00 80 52 | mov w0,#0x1
+0010571c | 9F 1A 00 F9 | str xzr,[x20, #0x30]
+00105720 | 82 FF FF 17 | b 0x00105528
+    REF UNCONDITIONAL_JUMP -> 00105528
+00105724 | E0 03 19 AA | mov x0,x25
+00105728 | 01 00 80 D2 | mov x1,#0x0
+0010572c | A5 22 00 94 | bl 0x0010e1c0
+    REF UNCONDITIONAL_CALL -> 0010e1c0
+00105730 | E0 06 40 F9 | ldr x0,[x23, #0x8]
+    REF READ -> 0010da00
+00105734 | 16 0C 16 8B | add x22,x0,x22, LSL #0x3
+00105738 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+0010573c | 1F 18 00 F9 | str xzr,[x0, #0x30]
+00105740 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+00105744 | 01 50 40 B9 | ldr w1,[x0, #0x50]
+00105748 | 3F 08 00 71 | cmp w1,#0x2
+0010574c | C0 00 00 54 | b.eq 0x00105764
+    REF CONDITIONAL_JUMP -> 00105764
+00105750 | 01 4C 40 B9 | ldr w1,[x0, #0x4c]
+00105754 | 3F 04 00 71 | cmp w1,#0x1
+00105758 | 61 00 00 54 | b.ne 0x00105764
+    REF CONDITIONAL_JUMP -> 00105764
+0010575c | 01 54 00 B9 | str w1,[x0, #0x54]
+00105760 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+00105764 | 61 00 80 52 | mov w1,#0x3
+00105768 | 01 4C 00 B9 | str w1,[x0, #0x4c]
+0010576c | 20 00 80 52 | mov w0,#0x1
+00105770 | C1 06 40 F9 | ldr x1,[x22, #0x8]
+00105774 | 3F 50 00 B9 | str wzr,[x1, #0x50]
+00105778 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+0010577c | F9 23 40 F9 | ldr x25,[sp, #0x40]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x20]
+00105780 | 69 FE FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+00105784 | F7 63 03 A9 | stp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x30]
+00105788 | F9 23 00 F9 | str x25,[sp, #0x40]  <PROVENANCE CANDIDATE>
+    REF WRITE -> Stack[-0x20]
+0010578c | 49 22 00 94 | bl 0x0010e0b0
+    REF UNCONDITIONAL_CALL -> 0010e0b0
+00105790 | E0 03 19 AA | mov x0,x25
+00105794 | 01 00 80 D2 | mov x1,#0x0
+00105798 | 8A 22 00 94 | bl 0x0010e1c0
+    REF UNCONDITIONAL_CALL -> 0010e1c0
+0010579c | 23 00 00 D0 | adrp x3,0x10b000
+001057a0 | 21 00 00 F0 | adrp x1,0x10c000
+001057a4 | 63 00 3E 91 | add x3,x3,#0xf80
+    REF PARAM -> 0010bf80
+001057a8 | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+001057ac | 20 00 00 F0 | adrp x0,0x10c000
+001057b0 | 62 7C 80 52 | mov w2,#0x3e3
+001057b4 | 00 C0 2E 91 | add x0,x0,#0xbb0
+    REF PARAM -> 0010cbb0
+001057b8 | 38 22 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+001057bc | DD FF FF 17 | b 0x00105730
+    REF UNCONDITIONAL_JUMP -> 00105730
+001057c0 | E0 03 19 AA | mov x0,x25
+001057c4 | 01 00 80 D2 | mov x1,#0x0
+001057c8 | 7E 22 00 94 | bl 0x0010e1c0
+    REF UNCONDITIONAL_CALL -> 0010e1c0
+001057cc | 23 00 00 D0 | adrp x3,0x10b000
+001057d0 | 21 00 00 F0 | adrp x1,0x10c000
+001057d4 | 63 00 3E 91 | add x3,x3,#0xf80
+    REF PARAM -> 0010bf80
+001057d8 | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+001057dc | 20 00 00 F0 | adrp x0,0x10c000
+001057e0 | 42 82 80 52 | mov w2,#0x412
+001057e4 | 00 80 2F 91 | add x0,x0,#0xbe0
+    REF PARAM -> 0010cbe0
+001057e8 | 2C 22 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+001057ec | D1 FF FF 17 | b 0x00105730
+    REF UNCONDITIONAL_JUMP -> 00105730
+001057f0 | 23 00 00 D0 | adrp x3,0x10b000
+001057f4 | 21 00 00 F0 | adrp x1,0x10c000
+001057f8 | 63 00 3E 91 | add x3,x3,#0xf80
+    REF PARAM -> 0010bf80
+001057fc | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+00105800 | 20 00 00 F0 | adrp x0,0x10c000
+00105804 | E2 90 80 52 | mov w2,#0x487
+00105808 | 00 40 30 91 | add x0,x0,#0xc10
+    REF PARAM -> 0010cc10
+0010580c | 23 22 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+00105810 | 00 00 80 52 | mov w0,#0x0
+00105814 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+00105818 | F9 23 40 F9 | ldr x25,[sp, #0x40]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x20]
+0010581c | 42 FE FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+00105820 | 23 00 00 D0 | adrp x3,0x10b000
+00105824 | 21 00 00 F0 | adrp x1,0x10c000
+00105828 | 63 00 3E 91 | add x3,x3,#0xf80
+    REF PARAM -> 0010bf80
+0010582c | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+00105830 | 20 00 00 F0 | adrp x0,0x10c000
+00105834 | 82 96 80 52 | mov w2,#0x4b4
+00105838 | 00 40 30 91 | add x0,x0,#0xc10
+    REF PARAM -> 0010cc10
+0010583c | 17 22 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+00105840 | 00 00 80 52 | mov w0,#0x0
+00105844 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+00105848 | 37 FE FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+0010584c | 23 00 00 D0 | adrp x3,0x10b000
+00105850 | 21 00 00 F0 | adrp x1,0x10c000
+00105854 | 63 00 3E 91 | add x3,x3,#0xf80
+    REF PARAM -> 0010bf80
+00105858 | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+0010585c | 20 00 00 F0 | adrp x0,0x10c000
+00105860 | A2 7B 80 52 | mov w2,#0x3dd
+00105864 | 00 20 2E 91 | add x0,x0,#0xb88
+    REF PARAM -> 0010cb88
+00105868 | 0C 22 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+0010586c | B1 FF FF 17 | b 0x00105730
+    REF UNCONDITIONAL_JUMP -> 00105730
+00105870 | 23 00 00 D0 | adrp x3,0x10b000
+00105874 | 21 00 00 F0 | adrp x1,0x10c000
+00105878 | 63 00 3E 91 | add x3,x3,#0xf80
+    REF PARAM -> 0010bf80
+0010587c | 21 E0 2D 91 | add x1,x1,#0xb78
+    REF PARAM -> 0010cb78
+00105880 | 20 00 00 F0 | adrp x0,0x10c000
+00105884 | 22 9C 80 52 | mov w2,#0x4e1
+00105888 | 00 40 30 91 | add x0,x0,#0xc10
+    REF PARAM -> 0010cc10
+0010588c | 03 22 00 94 | bl 0x0010e098
+    REF UNCONDITIONAL_CALL -> 0010e098
+00105890 | 00 00 80 52 | mov w0,#0x0
+00105894 | F7 63 43 A9 | ldp x23,x24,[sp, #0x30]  <PROVENANCE CANDIDATE>
+    REF READ -> Stack[-0x30]
+00105898 | 23 FE FF 17 | b 0x00105124
+    REF UNCONDITIONAL_JUMP -> 00105124
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void FUN_0010503c(uint *param_1)
+
+{
+  long lVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  char cVar5;
+  long lVar6;
+  int iVar7;
+  long lVar8;
+  undefined8 uVar9;
+  undefined8 *puVar10;
+  long lVar11;
+  undefined4 uVar12;
+  code *pcVar13;
+  ulong uVar14;
+  long lVar15;
+  ulong uVar16;
+  uint local_c;
+  long local_8;
+  
+  lVar6 = sp_el0;
+  uVar2 = *param_1;
+  uVar14 = (ulong)uVar2;
+  uVar3 = param_1[1];
+  local_8 = *(long *)(lVar6 + 0x448);
+  if (uVar3 != 1) {
+    if ((int)uVar3 < 2) {
+      if (uVar3 == 0) {
+        uVar14 = -(ulong)(uVar2 >> 0x1f) & 0xfffffff800000000 | uVar14 << 3;
+        lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+        lVar8 = *(long *)(lVar11 + 0x30);
+        if (*(char *)(*(long *)(lVar11 + 0x28) + 0x23) != '\0') {
+          uVar3 = *(uint *)(*(long *)(lVar11 + 0x28) + 8);
+          if (uVar3 < 3) {
+            if (uVar3 != 0) {
+              storage_ata_flushCache();
+              storage_ata_standbyImmediate
+                        (*(undefined8 *)(*(long *)(DAT_0010da00 + uVar14 + 8) + 0x30));
+              lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+              lVar8 = *(long *)(lVar11 + 0x30);
+            }
+          }
+          else if (uVar3 == 4) {
+            atapi_dvd_synchronize_cache();
+            lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+            lVar8 = *(long *)(lVar11 + 0x30);
+          }
+        }
+        if (lVar8 != 0) {
+          filp_close(lVar8,0);
+          lVar11 = *(long *)(DAT_0010da00 + (long)(int)uVar2 * 8 + 8);
+        }
+        lVar8 = DAT_0010da00 + (long)(int)uVar2 * 8;
+        *(undefined8 *)(lVar11 + 0x30) = 0;
+        lVar8 = *(long *)(lVar8 + 8);
+        uVar2 = *(uint *)(*(long *)(lVar8 + 0x28) + 8);
+        if ((uVar2 < 5) || (uVar2 - 6 < 4)) {
+          *(undefined4 *)(lVar8 + 0x4c) = 0;
+          uVar9 = 0;
+        }
+        else {
+          _printk("ERR [%s:L%d]%s() :: non supported media\n","usbg_storage",0x4e1,"setMediaStatus")
+          ;
+          uVar9 = 0;
+        }
+        goto LAB_00105124;
+      }
+    }
+    else if (uVar3 - 2 < 2) {
+      uVar14 = -(ulong)(uVar2 >> 0x1f) & 0xfffffff800000000 | uVar14 << 3;
+      lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+      lVar8 = *(long *)(lVar11 + 0x30);
+      if (*(int *)(*(long *)(lVar11 + 0x28) + 8) - 1U < 2) {
+        storage_ata_standbyImmediate();
+        lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+        lVar8 = *(long *)(lVar11 + 0x30);
+      }
+      if (lVar8 != 0) {
+        filp_close(lVar8,0);
+        lVar11 = *(long *)(DAT_0010da00 + (long)(int)uVar2 * 8 + 8);
+      }
+      uVar4 = *(uint *)(*(long *)(lVar11 + 0x28) + 8);
+      if (uVar4 != 4) {
+        if ((uVar4 < 5) || (uVar4 - 6 < 4)) {
+          lVar8 = DAT_0010da00 + (long)(int)uVar2 * 8;
+          *(undefined8 *)(lVar11 + 0x30) = 0;
+          lVar11 = *(long *)(lVar8 + 8);
+          if ((*(int *)(lVar11 + 0x50) != 2) && (*(int *)(lVar11 + 0x4c) == 1)) {
+            *(undefined4 *)(lVar11 + 0x54) = 1;
+            lVar11 = *(long *)(lVar8 + 8);
+          }
+          *(uint *)(lVar11 + 0x4c) = uVar3;
+          uVar9 = 0;
+        }
+        else {
+          _printk("ERR [%s:L%d]%s() :: non supported media\n","usbg_storage",0x4b4,"setMediaStatus")
+          ;
+          uVar9 = 0;
+        }
+        goto LAB_00105124;
+      }
+    }
+    uVar9 = 0;
+    goto LAB_00105124;
+  }
+  uVar16 = -(ulong)(uVar2 >> 0x1f) & 0xfffffff800000000 | uVar14 << 3;
+  lVar15 = (long)(int)uVar2;
+  lVar11 = *(long *)(DAT_0010da00 + uVar16 + 8);
+  uVar14 = *(ulong *)(lVar11 + 0x30);
+  uVar2 = *(uint *)(*(undefined8 **)(lVar11 + 0x28) + 1);
+  lVar8 = DAT_0010da00;
+  if (uVar14 == 0) {
+    uVar9 = **(undefined8 **)(lVar11 + 0x28);
+    if (uVar2 == 4) {
+      uVar9 = filp_open(uVar9,0x802,0);
+      lVar8 = DAT_0010da00;
+      *(undefined8 *)(lVar11 + 0x30) = uVar9;
+      lVar11 = *(long *)(lVar8 + uVar16 + 8);
+      uVar14 = *(ulong *)(lVar11 + 0x30);
+    }
+    else {
+      uVar9 = filp_open(uVar9,2,0);
+      lVar8 = DAT_0010da00;
+      *(undefined8 *)(lVar11 + 0x30) = uVar9;
+      lVar11 = *(long *)(lVar8 + uVar16 + 8);
+      uVar14 = *(ulong *)(lVar11 + 0x30);
+      if (uVar14 == 0xffffffffffffffe2) {
+        uVar9 = filp_open(**(undefined8 **)(lVar11 + 0x28),0,0);
+        *(undefined8 *)(lVar11 + 0x30) = uVar9;
+        lVar11 = *(long *)(DAT_0010da00 + uVar16 + 8);
+        uVar14 = *(ulong *)(lVar11 + 0x30);
+        lVar8 = DAT_0010da00;
+      }
+    }
+    uVar2 = *(uint *)(*(long *)(lVar11 + 0x28) + 8);
+  }
+  if (uVar2 == 4) {
+    if (uVar14 < 0xfffffffffffff001) {
+      atapi_dvd_reset(uVar14);
+      atapi_dvd_set_dma(uVar14);
+      lVar11 = *(long *)(DAT_0010da00 + lVar15 * 8 + 8);
+      cVar5 = *(char *)(*(long *)(lVar11 + 0x28) + 0x20);
+      if (cVar5 != '\0') {
+        atapi_dvd_set_write_protect(cVar5,uVar14);
+        lVar11 = *(long *)(DAT_0010da00 + lVar15 * 8 + 8);
+      }
+      lVar8 = DAT_0010da00;
+      lVar1 = DAT_0010da00 + lVar15 * 8;
+      *(undefined8 *)(lVar11 + 200) = 0;
+      uVar9 = 0;
+      *(undefined8 *)(*(long *)(lVar1 + 8) + 0xd0) = 0;
+      *(undefined4 *)(*(long *)(lVar1 + 8) + 0xd8) = 0;
+      *(undefined4 *)(*(long *)(lVar1 + 8) + 0xdc) = 0;
+      *(undefined4 *)(*(long *)(lVar1 + 8) + 0xe0) = 0;
+    }
+    else {
+      uVar9 = 1;
+      *(undefined8 *)(lVar11 + 0x30) = 0;
+    }
+    *(undefined4 *)(*(long *)(lVar8 + lVar15 * 8 + 8) + 0x4c) = 1;
+    goto LAB_00105124;
+  }
+  if (uVar2 < 5) {
+    if (uVar2 == 0) goto LAB_001053a8;
+  }
+  else {
+    if (uVar2 == 6) {
+LAB_001053a8:
+      lVar8 = lVar8 + lVar15 * 8;
+      if (param_1 == (uint *)0x0) {
+        *(undefined8 *)(lVar11 + 0x30) = 0;
+        lVar11 = *(long *)(lVar8 + 8);
+        if ((*(int *)(lVar11 + 0x50) != 2) && (*(int *)(lVar11 + 0x4c) == 1)) {
+          *(undefined4 *)(lVar11 + 0x54) = 1;
+          lVar11 = *(long *)(lVar8 + 8);
+        }
+        *(undefined4 *)(lVar11 + 0x4c) = 3;
+        uVar9 = 0;
+        *(undefined4 *)(*(long *)(lVar8 + 8) + 0x50) = 0;
+        goto LAB_00105124;
+      }
+      *(undefined4 *)(lVar11 + 0x3c) = 0x200;
+      *(uint *)(*(long *)(lVar8 + 8) + 0x40) = param_1[3];
+      *(uint *)(*(long *)(lVar8 + 8) + 0x38) = param_1[2];
+      *(uint *)(*(long *)(lVar8 + 8) + 0x44) = param_1[4];
+      uVar9 = *(undefined8 *)(param_1 + 8);
+      puVar10 = *(undefined8 **)(*(long *)(lVar8 + 8) + 0x58);
+      *puVar10 = *(undefined8 *)(param_1 + 6);
+      puVar10[1] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0xc);
+      puVar10[2] = *(undefined8 *)(param_1 + 10);
+      puVar10[3] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0x10);
+      puVar10[4] = *(undefined8 *)(param_1 + 0xe);
+      puVar10[5] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0x14);
+      puVar10[6] = *(undefined8 *)(param_1 + 0x12);
+      puVar10[7] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0x18);
+      puVar10[8] = *(undefined8 *)(param_1 + 0x16);
+      puVar10[9] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0x1c);
+      puVar10[10] = *(undefined8 *)(param_1 + 0x1a);
+      puVar10[0xb] = uVar9;
+      *(uint *)(*(long *)(lVar8 + 8) + 0x48) = param_1[5];
+      lVar11 = *(long *)(lVar8 + 8);
+      uVar2 = (*(uint *)(lVar11 + 0x38) & 0xff00ff00) >> 8 |
+              (*(uint *)(lVar11 + 0x38) & 0xff00ff) << 8;
+      *(uint *)(lVar11 + 0x60) = uVar2 >> 0x10 | uVar2 << 0x10;
+      uVar2 = (*(uint *)(lVar11 + 0x3c) & 0xff00ff00) >> 8 |
+              (*(uint *)(lVar11 + 0x3c) & 0xff00ff) << 8;
+      *(uint *)(*(long *)(lVar8 + 8) + 100) = uVar2 >> 0x10 | uVar2 << 0x10;
+      lVar11 = *(long *)(lVar8 + 8);
+      if (*(int *)(lVar11 + 0x50) == 2) {
+        if (*(int *)(lVar11 + 0x4c) != 0) goto LAB_001056a0;
+      }
+      else if (*(int *)(lVar11 + 0x4c) - 2U < 2) {
+LAB_001056a0:
+        *(undefined4 *)(lVar11 + 0x54) = 1;
+        lVar11 = *(long *)(lVar8 + 8);
+      }
+      *(undefined4 *)(lVar11 + 0x4c) = 1;
+      uVar9 = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0x50) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xb0) = *(undefined8 *)(*(long *)(lVar8 + 8) + 0x18);
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xb8) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xc0) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 200) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xd0) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xd8) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xdc) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xe0) = 0;
+      *(undefined1 *)(*(long *)(lVar8 + 8) + 0xe8) = 0;
+      goto LAB_00105124;
+    }
+    if (2 < uVar2 - 7) {
+      _printk("ERR [%s:L%d]%s() :: non supported media\n","usbg_storage",0x487,"setMediaStatus");
+      uVar9 = 0;
+      goto LAB_00105124;
+    }
+  }
+  if (uVar14 < 0xfffffffffffff001) {
+    if (*(long *)(uVar14 + 0x18) != 0) {
+      *(undefined4 *)(lVar11 + 0x44) = 0;
+      lVar8 = *(long *)(lVar8 + lVar15 * 8 + 8);
+      iVar7 = *(int *)(*(long *)(lVar8 + 0x28) + 8);
+      if (iVar7 == 7) {
+        *(uint *)(lVar8 + 0x44) = param_1[4];
+      }
+      else if (iVar7 == 8) {
+        *(uint *)(lVar8 + 0x44) = (uint)(*(int *)(uVar14 + 100) < 0);
+      }
+      else if (iVar7 == 9) {
+        pcVar13 = *(code **)(*(long *)(uVar14 + 0x28) + 0x50);
+        if (pcVar13 == (code *)0x0) {
+          filp_close(uVar14,0);
+          _printk("ERR [%s:L%d]%s() :: ioctl pointer error (MS)\n","usbg_storage",0x412,
+                  "setMediaStatus");
+        }
+        else {
+          iVar7 = (*pcVar13)(uVar14,0x125e,&local_c);
+          if (iVar7 == 0) {
+            *(uint *)(*(long *)(DAT_0010da00 + lVar15 * 8 + 8) + 0x44) = local_c & 1;
+            goto LAB_001052a0;
+          }
+          filp_close(uVar14,0);
+        }
+        goto LAB_00105730;
+      }
+LAB_001052a0:
+      lVar11 = I_BDEV(**(undefined8 **)(uVar14 + 0x118));
+      lVar8 = DAT_0010da00 + lVar15 * 8;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0x3c) =
+           *(undefined4 *)(*(long *)(*(long *)(lVar8 + 8) + 0x28) + 0x1c);
+      lVar15 = *(long *)(lVar8 + 8);
+      if (*(int *)(*(long *)(lVar15 + 0x28) + 8) == 8) {
+        uVar12 = 0;
+        if ((ulong)*(uint *)(lVar15 + 0x3c) != 0) {
+          uVar12 = (undefined4)
+                   (*(long *)(**(long **)(*(long *)(*(long *)(uVar14 + 0x18) + 0x40) + 0x20) + 0x38)
+                   / (long)(ulong)*(uint *)(lVar15 + 0x3c));
+        }
+      }
+      else {
+        uVar12 = 0;
+        if ((ulong)*(uint *)(lVar15 + 0x3c) != 0) {
+          uVar12 = (undefined4)
+                   (*(long *)(*(long *)(lVar11 + 0x28) + 0x38) /
+                   (long)(ulong)*(uint *)(lVar15 + 0x3c));
+        }
+      }
+      *(undefined4 *)(lVar15 + 0x40) = uVar12;
+      *(int *)(*(long *)(lVar8 + 8) + 0x38) = *(int *)(*(long *)(lVar8 + 8) + 0x40) + -1;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0x48) = 0;
+      lVar11 = *(long *)(lVar8 + 8);
+      uVar2 = (*(uint *)(lVar11 + 0x38) & 0xff00ff00) >> 8 |
+              (*(uint *)(lVar11 + 0x38) & 0xff00ff) << 8;
+      *(uint *)(lVar11 + 0x60) = uVar2 >> 0x10 | uVar2 << 0x10;
+      uVar2 = (*(uint *)(lVar11 + 0x3c) & 0xff00ff00) >> 8 |
+              (*(uint *)(lVar11 + 0x3c) & 0xff00ff) << 8;
+      *(uint *)(*(long *)(lVar8 + 8) + 100) = uVar2 >> 0x10 | uVar2 << 0x10;
+      lVar11 = *(long *)(lVar8 + 8);
+      if (*(int *)(lVar11 + 0x50) == 2) {
+        if (*(int *)(lVar11 + 0x4c) != 0) goto LAB_00105648;
+      }
+      else if (*(int *)(lVar11 + 0x4c) - 2U < 2) {
+LAB_00105648:
+        *(undefined4 *)(lVar11 + 0x54) = 1;
+        lVar11 = *(long *)(lVar8 + 8);
+      }
+      *(undefined4 *)(lVar11 + 0x4c) = 1;
+      uVar9 = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0x50) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xb0) = *(undefined8 *)(*(long *)(lVar8 + 8) + 0x18);
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xb8) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xc0) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 200) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xd0) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xd8) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xdc) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xe0) = 0;
+      goto LAB_00105124;
+    }
+    filp_close(uVar14,0);
+    _printk("ERR [%s:L%d]%s() :: f_dentry error (IDE)\n","usbg_storage",0x3e3,"setMediaStatus");
+  }
+  else {
+    _printk("ERR [%s:L%d]%s() :: open error (IDE)\n","usbg_storage",0x3dd,"setMediaStatus");
+  }
+LAB_00105730:
+  lVar8 = DAT_0010da00 + lVar15 * 8;
+  *(undefined8 *)(*(long *)(lVar8 + 8) + 0x30) = 0;
+  lVar11 = *(long *)(lVar8 + 8);
+  if ((*(int *)(lVar11 + 0x50) != 2) && (*(int *)(lVar11 + 0x4c) == 1)) {
+    *(undefined4 *)(lVar11 + 0x54) = 1;
+    lVar11 = *(long *)(lVar8 + 8);
+  }
+  *(undefined4 *)(lVar11 + 0x4c) = 3;
+  uVar9 = 1;
+  *(undefined4 *)(*(long *)(lVar8 + 8) + 0x50) = 0;
+LAB_00105124:
+  lVar8 = local_8 - *(long *)(lVar6 + 0x448);
+  if (lVar8 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar9,(long *)(lVar6 + 0x448),lVar8,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+DIRECT CALLERS
+==================================================
+FUN_0010589c @ 0010589c -> 001058dc
+CALLER COUNT: 1
+
+
+==================================================
+TARGET ADDRESS: 001059e8
+==================================================
+FUNCTION NOT DEFINED
+
+
+==================================================
+RAW MEMORY
+==================================================
+001059e8 : FD 7B B4 A9 FD 03 00 91 F7 63 03 A9 57 00 00 90 
+001059f8 : F7 E2 27 91 F3 53 01 A9 14 00 80 52 F5 5B 02 A9 
+
+
+==================================================
+TARGET ADDRESS: 00104ec0
+==================================================
+FUNCTION NOT DEFINED
+
+
+==================================================
+RAW MEMORY
+==================================================
+00104ec0 : 41 00 00 B0 22 00 80 52 E0 1F 80 52 21 FC 44 F9 
+00104ed0 : 22 70 00 B9 C0 03 5F D6 FD 7B BE A9 FD 03 00 91 
+
+
+==================================================
+TARGET ADDRESS: 0010593c
+==================================================
+FUNCTION NOT DEFINED
+
+
+==================================================
+RAW MEMORY
+==================================================
+0010593c : FD 7B B5 A9 FD 03 00 91 F3 53 01 A9 54 00 00 90 
+0010594c : 94 E2 27 91 F5 5B 02 A9 15 41 38 D5 F6 03 00 AA 
+
+
+==================================================
+ALL INDIRECT CALLS AND BRANCHES
+==================================================
+
+
+==================================================
+INDIRECT INSTRUCTION 1
+==================================================
+FUNCTION: FUN_001012f8
+FUNCTION ENTRY: 001012f8
+ADDRESS: 00101c64
+INSTRUCTION: brk #0x800
+BYTES: 00 00 21 D4
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 00101c34 | 22 4F 80 52 | mov w2,#0x279
+BEFORE | 00101c38 | 7F 03 00 F9 | str xzr,[x27]
+BEFORE | 00101c3c | 15 00 80 D2 | mov x21,#0x0
+BEFORE | 00101c40 | 7F 0B 00 F9 | str xzr,[x27, #0x10]
+BEFORE | 00101c44 | 14 00 80 D2 | mov x20,#0x0
+BEFORE | 00101c48 | 13 00 80 D2 | mov x19,#0x0
+BEFORE | 00101c4c | FF 37 00 F9 | str xzr,[sp, #0x68]
+BEFORE | 00101c50 | 12 31 00 94 | bl 0x0010e098
+BEFORE | 00101c54 | C1 00 00 14 | b 0x00101f58
+BEFORE | 00101c58 | E1 03 05 AA | mov x1,x5
+BEFORE | 00101c5c | FB 30 00 94 | bl 0x0010e048
+BEFORE | 00101c60 | AC FE FF 17 | b 0x00101710
+TARGET | 00101c64 | 00 00 21 D4 | brk #0x800
+AFTER | 00101c68 | E0 03 14 AA | mov x0,x20
+AFTER | 00101c6c | F9 30 00 94 | bl 0x0010e050
+AFTER | 00101c70 | E0 03 13 AA | mov x0,x19
+AFTER | 00101c74 | F7 30 00 94 | bl 0x0010e050
+AFTER | 00101c78 | 43 00 00 D0 | adrp x3,0x10b000
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int FUN_001012f8(long param_1,uint *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  long lVar3;
+  undefined8 *puVar4;
+  undefined8 *puVar5;
+  code *pcVar6;
+  bool bVar7;
+  uint uVar8;
+  int iVar9;
+  int iVar10;
+  uint *puVar11;
+  undefined8 *puVar12;
+  long lVar13;
+  void *pvVar14;
+  ulong uVar15;
+  long *plVar16;
+  long *plVar17;
+  ulong uVar18;
+  ulong *puVar19;
+  undefined1 *puVar20;
+  long lVar21;
+  uint *puVar22;
+  ulong *puVar23;
+  char *pcVar24;
+  long *plVar25;
+  ulong uVar26;
+  uint uVar27;
+  undefined1 *puVar28;
+  undefined8 uVar29;
+  void *pvVar30;
+  void *pvVar31;
+  undefined8 *puVar32;
+  ulong uVar33;
+  undefined1 *puVar34;
+  long lVar35;
+  long *plVar36;
+  ulong *puVar37;
+  void *local_78;
+  uint local_60;
+  ulong *local_30 [5];
+  long local_8;
+  
+  lVar3 = sp_el0;
+  local_8 = *(long *)(lVar3 + 0x448);
+  uVar1 = *param_2;
+  uVar27 = uVar1 >> 8 & 0xff;
+  lVar35 = **(long **)(param_1 + 8);
+  puVar32 = *(undefined8 **)(param_2 + 2);
+  if (uVar27 == 0xe0) {
+    if (2 < (uVar1 & 0xff)) {
+      iVar9 = -0x19;
+      _printk("ERR [%s:L%d]%s() :: invalid ioctl seq. number\n","usbg_storage",0x152,
+              "storage_ioctl_common");
+      goto LAB_00101978;
+    }
+    if (uVar1 == 0xe001) {
+      lVar13 = *(long *)(DAT_0010d9d8 + 0xe);
+      storage_reqRemoveMassStorage();
+      if (DAT_0010d9d8[1] == 0) {
+        init_wait_entry(local_30,0);
+        while (lVar21 = prepare_to_wait_event(DAT_0010d9d8 + 2,local_30,1), DAT_0010d9d8[1] == 0) {
+          if (lVar21 != 0) goto LAB_00101a00;
+          schedule();
+        }
+        finish_wait(DAT_0010d9d8 + 2,local_30);
+      }
+LAB_00101a00:
+      DAT_0010d9d8[1] = 0;
+      if (*(char *)(lVar13 + 0x58) != '\0') {
+        usb_gadgetcore_unregister_driver(lVar13 + 0xe8);
+      }
+      usb_gadgetcore_unregister_driver(lVar13 + 0x70);
+      usbg_cmn_clear_probe_info(lVar13);
+      iVar9 = 0;
+      storage_maincnt_clearInitInfo();
+      storage_drvcnt_clearInitInfo();
+      storage_maincnt_freeThread();
+      storage_drvcnt_freeThread();
+      DAT_0010d9d0 = 0;
+      kfree(DAT_0010d9d8);
+      goto LAB_00101978;
+    }
+    if (uVar1 == 0x4070e000) {
+      *(long *)(DAT_0010d9d8 + 0xe) = lVar35;
+      iVar9 = usbg_cmn_copy_probe_info(lVar35,puVar32);
+      if (iVar9 == 0) {
+        *(char **)(lVar35 + 0x70) = "USB Gadget Mass Storage";
+        *(long *)(lVar35 + 0x90) = lVar35;
+        *(undefined1 *)(lVar35 + 0x78) = **(undefined1 **)(lVar35 + 0x48);
+        *(undefined1 *)(lVar35 + 0x79) = (*(undefined1 **)(lVar35 + 0x48))[1];
+        *(code **)(lVar35 + 0xa0) = FUN_00100bfc;
+        *(code **)(lVar35 + 0xa8) = FUN_00100b78;
+        *(code **)(lVar35 + 0xb0) = FUN_00100b28;
+        *(code **)(lVar35 + 0xb8) = FUN_001009ec;
+        *(undefined8 *)(lVar35 + 0xc0) = 0;
+        *(undefined8 *)(lVar35 + 200) = 0;
+        *(code **)(lVar35 + 0xd8) = FUN_00100f6c;
+        *(undefined8 *)(lVar35 + 0xe0) = 0;
+        iVar9 = usb_gadgetcore_register_driver((void *)(lVar35 + 0x70));
+        if (iVar9 == 0) {
+          puVar34 = *(undefined1 **)(lVar35 + 0x50);
+          *(undefined1 *)(lVar35 + 0x58) = 0;
+          if (puVar34 != (undefined1 *)0x0) {
+            *(undefined1 *)(lVar35 + 0x58) = 1;
+            pvVar30 = memcpy((void *)(lVar35 + 0xe8),(void *)(lVar35 + 0x70),0x78);
+            *(undefined1 *)(lVar35 + 0xf0) = *puVar34;
+            *(undefined1 *)(lVar35 + 0xf1) = puVar34[1];
+            iVar9 = usb_gadgetcore_register_driver(pvVar30);
+            if (iVar9 != 0) {
+              _printk("ERR [%s:L%d]%s() :: usb_gadgetcore_register_driver()\n","usbg_storage",0x1cc,
+                      "storage_ioctl_probe");
+              goto LAB_00101ffc;
+            }
+          }
+          iVar9 = storage_maincnt_allocThread();
+          if (iVar9 == 0) {
+            iVar9 = storage_drvcnt_allocThread();
+            if (iVar9 == 0) {
+              DAT_0010d9d0 = 1;
+              storage_probeMassStorage();
+              iVar9 = 0;
+              goto LAB_00101978;
+            }
+            iVar9 = -0x69;
+            _printk("ERR [%s:L%d]%s() :: storage_drvcnt_allocThread()\n","usbg_storage",0x1de,
+                    "storage_ioctl_probe");
+          }
+          else {
+            iVar9 = -0x69;
+            _printk("ERR [%s:L%d]%s() :: storage_maincnt_allocThread()\n","usbg_storage",0x1d8,
+                    "storage_ioctl_probe");
+          }
+        }
+        else {
+          _printk("ERR [%s:L%d]%s() :: usb_gadgetcore_register_driver()\n","usbg_storage",0x1b2,
+                  "storage_ioctl_probe");
+        }
+      }
+      else {
+        iVar9 = -0x69;
+      }
+    }
+    else {
+      iVar9 = -0x19;
+    }
+LAB_00101ffc:
+    _printk("ERR [%s:L%d]%s() :: err=%d\n","usbg_storage",0x163,"storage_ioctl_common",iVar9);
+    goto LAB_00101978;
+  }
+  if (uVar27 != 0xe4) {
+    iVar9 = -0x19;
+    _printk("ERR [%s:L%d]%s() :: invalid ioctl magic number\n","usbg_storage",0x13f,"storage_ioctl")
+    ;
+    goto LAB_00101978;
+  }
+  if ((uVar1 & 0xfc) != 0) {
+    iVar9 = -0x19;
+    _printk("ERR [%s:L%d]%s() :: invalid ioctl seq. number\n","usbg_storage",0x174,
+            "storage_ioctl_specific");
+    goto LAB_00101978;
+  }
+  if (uVar1 == 0x4010e401) {
+    iVar9 = FUN_001011a0(puVar32);
+joined_r0x001019c0:
+    if (iVar9 == 0) goto LAB_00101978;
+  }
+  else {
+    if (uVar1 == 0x4010e402) {
+      storage_drvcnt_checkMediaAccess(local_30);
+      puVar19 = (ulong *)sp_el0;
+      if (((uint)((undefined8 *)0x7fffffffff < puVar32) & (uint)*puVar19 >> 0x1b) == 0) {
+        if (((*(uint *)((long)puVar19 + 0x34) >> 0x15 & 1) != 0) ||
+           (puVar12 = puVar32, (*puVar19 & 0x4000000) != 0)) {
+          puVar12 = (undefined8 *)(((long)puVar32 << 8) >> 8 & (ulong)puVar32);
+        }
+        bVar7 = (undefined8 *)0xfffffffffffffffe < puVar12;
+        uVar33 = (long)puVar12 + 1;
+        uVar15 = 0;
+        if (!bVar7 || uVar33 == 0) {
+          uVar15 = 0x7fffffffff;
+        }
+        if (bVar7) {
+          uVar33 = 0xffffffffffffffff;
+        }
+        if ((CARRY8(uVar33,~uVar15) || CARRY8(uVar33 + ~uVar15,(ulong)bVar7)) &&
+            uVar33 != uVar15 + !bVar7) {
+          iVar9 = 0;
+        }
+        else {
+          if ((((long)puVar32 << 8) >> 8 & (ulong)puVar32 & 0xffffff8000000000) != 0) {
+            puVar32 = (undefined8 *)0x0;
+          }
+          iVar9 = 0;
+          __arch_copy_to_user(puVar32,local_30,1);
+        }
+      }
+      else {
+        iVar9 = 0;
+        *(undefined1 *)puVar32 = local_30[0]._0_1_;
+      }
+      goto LAB_00101978;
+    }
+    if (uVar1 == 0x4010e400) {
+      local_30[0] = (ulong *)0x0;
+      puVar11 = (uint *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x70);
+      kmalloc_add_trace(puVar11,0x70,0xa20);
+      if (puVar11 == (uint *)0x0) {
+        _printk("ERR [%s:L%d]%s() :: kmalloc(pInfo)\n","usbg_storage",0x252,
+                "storage_ioctl_setInitInfo");
+LAB_001022d8:
+        if (local_30[0] == (ulong *)0x0) {
+          iVar9 = -0x69;
+          goto LAB_0010194c;
+        }
+        iVar9 = -0x69;
+        uVar33 = 0;
+        local_78 = (void *)0x0;
+LAB_00101ec0:
+        kfree(local_30[0]);
+      }
+      else {
+        puVar19 = (ulong *)sp_el0;
+        if (((uint)((undefined8 *)0x7fffffffff < puVar32) & (uint)*puVar19 >> 0x1b) == 0) {
+          if (((*(uint *)((long)puVar19 + 0x34) >> 0x15 & 1) != 0) ||
+             (puVar12 = puVar32, (*puVar19 & 0x4000000) != 0)) {
+            puVar12 = (undefined8 *)(((long)puVar32 << 8) >> 8 & (ulong)puVar32);
+          }
+          bVar7 = (undefined8 *)0xffffffffffffff8f < puVar12;
+          puVar12 = puVar12 + 0xe;
+          uVar33 = 0;
+          if (!bVar7 || puVar12 == (undefined8 *)0x0) {
+            uVar33 = 0x7fffffffff;
+          }
+          if (bVar7) {
+            puVar12 = (undefined8 *)0xffffffffffffffff;
+          }
+          if ((CARRY8((ulong)puVar12,~uVar33) || CARRY8((long)puVar12 + ~uVar33,(ulong)bVar7)) &&
+              puVar12 != (undefined8 *)(uVar33 + !bVar7)) {
+            puVar11[0] = 0;
+            puVar11[1] = 0;
+            puVar11[2] = 0;
+            puVar11[3] = 0;
+            puVar11[4] = 0;
+            puVar11[5] = 0;
+            puVar11[6] = 0;
+            puVar11[7] = 0;
+            puVar11[8] = 0;
+            puVar11[9] = 0;
+            puVar11[10] = 0;
+            puVar11[0xb] = 0;
+            puVar11[0xc] = 0;
+            puVar11[0xd] = 0;
+            puVar11[0xe] = 0;
+            puVar11[0xf] = 0;
+            puVar11[0x10] = 0;
+            puVar11[0x11] = 0;
+            puVar11[0x12] = 0;
+            puVar11[0x13] = 0;
+            puVar11[0x14] = 0;
+            puVar11[0x15] = 0;
+            puVar11[0x16] = 0;
+            puVar11[0x17] = 0;
+            puVar11[0x18] = 0;
+            puVar11[0x19] = 0;
+            puVar11[0x1a] = 0;
+            puVar11[0x1b] = 0;
+          }
+          else {
+            if ((((long)puVar32 << 8) >> 8 & (ulong)puVar32 & 0xffffff8000000000) != 0) {
+              puVar32 = (undefined8 *)0x0;
+            }
+            lVar13 = __arch_copy_from_user(puVar11,puVar32,0x70);
+            if ((lVar13 == 0) ||
+               (memset((long)puVar11 + (0x70 - lVar13),0,lVar13), (int)lVar13 == 0))
+            goto LAB_00101488;
+          }
+          _printk("ERR [%s:L%d]%s() :: copy_from_user(pInfo)\n","usbg_storage",600,
+                  "storage_ioctl_setInitInfo");
+LAB_001022d0:
+          kfree(puVar11);
+          goto LAB_001022d8;
+        }
+        uVar29 = puVar32[1];
+        *(undefined8 *)puVar11 = *puVar32;
+        *(undefined8 *)(puVar11 + 2) = uVar29;
+        uVar29 = puVar32[3];
+        *(undefined8 *)(puVar11 + 4) = puVar32[2];
+        *(undefined8 *)(puVar11 + 6) = uVar29;
+        uVar29 = puVar32[5];
+        *(undefined8 *)(puVar11 + 8) = puVar32[4];
+        *(undefined8 *)(puVar11 + 10) = uVar29;
+        uVar29 = puVar32[7];
+        *(undefined8 *)(puVar11 + 0xc) = puVar32[6];
+        *(undefined8 *)(puVar11 + 0xe) = uVar29;
+        uVar29 = puVar32[9];
+        *(undefined8 *)(puVar11 + 0x10) = puVar32[8];
+        *(undefined8 *)(puVar11 + 0x12) = uVar29;
+        uVar29 = puVar32[0xb];
+        *(undefined8 *)(puVar11 + 0x14) = puVar32[10];
+        *(undefined8 *)(puVar11 + 0x16) = uVar29;
+        uVar29 = puVar32[0xd];
+        *(undefined8 *)(puVar11 + 0x18) = puVar32[0xc];
+        *(undefined8 *)(puVar11 + 0x1a) = uVar29;
+LAB_00101488:
+        uVar1 = *puVar11;
+        uVar33 = -(ulong)(uVar1 >> 0x1f) & 0xfffffff800000000 | (ulong)uVar1 << 3;
+        uVar27 = uVar1 - 1;
+        *DAT_0010d9d8 = uVar27;
+        puVar32 = (undefined8 *)__kmalloc(uVar33,0xa20);
+        if (puVar32 == (undefined8 *)0x0) {
+          _printk("ERR [%s:L%d]%s() :: kmalloc(ppInfoDrv)\n","usbg_storage",0x263,
+                  "storage_ioctl_setInitInfo");
+          goto LAB_001022d0;
+        }
+        pvVar30 = *(void **)(puVar11 + 2);
+        if (0x7fffffff < uVar33) {
+                    /* WARNING: Does not return */
+          pcVar6 = (code *)SoftwareBreakpoint(0x800,0x1020d8);
+          (*pcVar6)();
+        }
+        puVar19 = (ulong *)sp_el0;
+        if (((*puVar19 & 0x8000000) == 0) || (pvVar30 < (void *)0x8000000000)) {
+          puVar19 = (ulong *)sp_el0;
+          if (((*(uint *)((long)puVar19 + 0x34) >> 0x15 & 1) != 0) ||
+             (pvVar14 = pvVar30, (*puVar19 & 0x4000000) != 0)) {
+            pvVar14 = (void *)((ulong)pvVar30 & ((long)pvVar30 << 8) >> 8);
+          }
+          bVar7 = CARRY8((ulong)pvVar14,uVar33);
+          uVar15 = (long)pvVar14 + uVar33;
+          uVar26 = 0;
+          if (!bVar7 || uVar15 == 0) {
+            uVar26 = 0x7fffffffff;
+          }
+          if (bVar7) {
+            uVar15 = 0xffffffffffffffff;
+          }
+          if ((CARRY8(uVar15,~uVar26) || CARRY8(uVar15 + ~uVar26,(ulong)bVar7)) &&
+              uVar15 != uVar26 + !bVar7) {
+            uVar15 = uVar33;
+          }
+          else {
+            if (((ulong)pvVar30 & ((long)pvVar30 << 8) >> 8 & 0xffffff8000000000) != 0) {
+              pvVar30 = (void *)0x0;
+            }
+            uVar15 = __arch_copy_from_user(puVar32,pvVar30,uVar33);
+          }
+          if ((uVar15 == 0) || (memset((long)puVar32 + (uVar33 - uVar15),0), (int)uVar15 == 0))
+          goto LAB_00101554;
+          _printk("ERR [%s:L%d]%s() :: copy_from_user(ppInfoDrv)\n","usbg_storage",0x269,
+                  "storage_ioctl_setInitInfo");
+LAB_001023a4:
+          local_78 = (void *)0x0;
+          kfree(puVar11);
+          iVar9 = -0x69;
+          uVar33 = 0;
+          kfree(puVar32);
+        }
+        else {
+          memcpy(puVar32,pvVar30,uVar33);
+LAB_00101554:
+          plVar16 = (long *)__kmalloc((long)(int)uVar1 * 0x38,0xa20);
+          if (plVar16 == (long *)0x0) {
+            _printk("ERR [%s:L%d]%s() :: kmalloc(pInfoDrv)\n","usbg_storage",0x270,
+                    "storage_ioctl_setInitInfo");
+            goto LAB_001023a4;
+          }
+          if (0 < (int)uVar1) {
+            puVar4 = (undefined8 *)sp_el0;
+            puVar12 = puVar32;
+            plVar36 = plVar16;
+            do {
+              plVar17 = (long *)*puVar12;
+              if ((((uint)*puVar4 >> 0x1b & 1) == 0) || (plVar17 < (long *)0x8000000000)) {
+                if (((*(uint *)((long)puVar4 + 0x34) >> 0x15 & 1) != 0) ||
+                   (plVar25 = plVar17, ((uint)*puVar4 >> 0x1a & 1) != 0)) {
+                  plVar25 = (long *)((ulong)plVar17 & ((long)plVar17 << 8) >> 8);
+                }
+                bVar7 = (long *)0xffffffffffffffc7 < plVar25;
+                plVar25 = plVar25 + 7;
+                uVar33 = 0;
+                if (!bVar7 || plVar25 == (long *)0x0) {
+                  uVar33 = 0x7fffffffff;
+                }
+                if (bVar7) {
+                  plVar25 = (long *)0xffffffffffffffff;
+                }
+                if ((CARRY8((ulong)plVar25,~uVar33) || CARRY8((long)plVar25 + ~uVar33,(ulong)bVar7))
+                    && plVar25 != (long *)(uVar33 + !bVar7)) {
+                  plVar36[1] = 0;
+                  plVar36[2] = 0;
+                  plVar36[3] = 0;
+                  plVar36[4] = 0;
+                  plVar36[5] = 0;
+                  plVar36[6] = 0;
+                }
+                else {
+                  if (((ulong)plVar17 & ((long)plVar17 << 8) >> 8 & 0xffffff8000000000) != 0) {
+                    plVar17 = (long *)0x0;
+                  }
+                  lVar13 = __arch_copy_from_user(plVar36,plVar17,0x38);
+                  if ((lVar13 == 0) ||
+                     (memset((long)plVar36 + (0x38 - lVar13),0,lVar13), (int)lVar13 == 0))
+                  goto LAB_00101620;
+                }
+                pcVar24 = "ERR [%s:L%d]%s() :: copy_from_user(pInfoDrv)\n";
+                uVar29 = 0x279;
+LAB_00101c38:
+                *plVar36 = 0;
+                uVar33 = 0;
+                plVar36[2] = 0;
+                puVar22 = (uint *)0x0;
+                puVar19 = (ulong *)0x0;
+                local_78 = (void *)0x0;
+                _printk(pcVar24,"usbg_storage",uVar29,"storage_ioctl_setInitInfo");
+                goto LAB_00101f58;
+              }
+              lVar13 = plVar17[1];
+              *plVar36 = *plVar17;
+              plVar36[1] = lVar13;
+              lVar13 = plVar17[3];
+              plVar36[2] = plVar17[2];
+              plVar36[3] = lVar13;
+              lVar13 = plVar17[5];
+              plVar36[4] = plVar17[4];
+              plVar36[5] = lVar13;
+              plVar36[6] = plVar17[6];
+LAB_00101620:
+              lVar13 = kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x11);
+              kmalloc_add_trace(lVar13,0x11,0xa20);
+              if (lVar13 == 0) {
+                *plVar36 = 0;
+                plVar36[2] = 0;
+                uVar33 = 0;
+                puVar19 = (ulong *)0x0;
+                local_78 = (void *)0x0;
+                _printk("ERR [%s:L%d]%s() :: kmalloc(pDevNode)\n","usbg_storage",0x285,
+                        "storage_ioctl_setInitInfo");
+                puVar22 = (uint *)0x0;
+                goto LAB_00101f58;
+              }
+              uVar8 = strncpy_from_user(lVar13,*plVar36,0x11);
+              if (0x10 < uVar8) {
+                kfree(lVar13);
+                pcVar24 = "ERR [%s:L%d]%s() :: strncpy_from_user(pDevNode)\n";
+                uVar29 = 0x28f;
+                goto LAB_00101c38;
+              }
+              *plVar36 = lVar13;
+              if (*(int *)((long)plVar36 + 0xc) == 0) {
+                plVar36[2] = 0;
+              }
+              else {
+                pvVar30 = (void *)__kmalloc(*(int *)((long)plVar36 + 0xc),0xa20);
+                if (pvVar30 == (void *)0x0) {
+                  kfree(lVar13);
+                  *plVar36 = 0;
+                  plVar36[2] = 0;
+                  uVar33 = 0;
+                  puVar22 = (uint *)0x0;
+                  local_78 = (void *)0x0;
+                  _printk("ERR [%s:L%d]%s() :: kmalloc(pInquiryData)\n","usbg_storage",0x29d,
+                          "storage_ioctl_setInitInfo");
+                  puVar19 = (ulong *)0x0;
+                  goto LAB_00101f58;
+                }
+                uVar33 = (ulong)*(uint *)((long)plVar36 + 0xc);
+                pvVar14 = (void *)plVar36[2];
+                if (0x7fffffff < uVar33) {
+                    /* WARNING: Does not return */
+                  pcVar6 = (code *)SoftwareBreakpoint(0x800,0x101c68);
+                  (*pcVar6)();
+                }
+                puVar5 = (undefined8 *)sp_el0;
+                if ((((uint)*puVar5 >> 0x1b & 1) == 0) || (pvVar14 < (void *)0x8000000000)) {
+                  puVar5 = (undefined8 *)sp_el0;
+                  if (((*(uint *)((long)puVar5 + 0x34) >> 0x15 & 1) != 0) ||
+                     (pvVar31 = pvVar14, ((uint)*puVar5 >> 0x1a & 1) != 0)) {
+                    pvVar31 = (void *)((ulong)pvVar14 & ((long)pvVar14 << 8) >> 8);
+                  }
+                  bVar7 = CARRY8((ulong)pvVar31,uVar33);
+                  uVar15 = (long)pvVar31 + uVar33;
+                  uVar26 = 0;
+                  if (!bVar7 || uVar15 == 0) {
+                    uVar26 = 0x7fffffffff;
+                  }
+                  if (bVar7) {
+                    uVar15 = 0xffffffffffffffff;
+                  }
+                  uVar18 = uVar33;
+                  if (!CARRY8(uVar15,~uVar26) && !CARRY8(uVar15 + ~uVar26,(ulong)bVar7) ||
+                      uVar15 == uVar26 + !bVar7) {
+                    if (((ulong)pvVar14 & ((long)pvVar14 << 8) >> 8 & 0xffffff8000000000) != 0) {
+                      pvVar14 = (void *)0x0;
+                    }
+                    uVar18 = __arch_copy_from_user(pvVar30,pvVar14);
+                  }
+                  if ((uVar18 != 0) &&
+                     (memset((long)pvVar30 + (uVar33 - uVar18),0,uVar18), (int)uVar18 != 0)) {
+                    kfree(lVar13);
+                    kfree(pvVar30);
+                    pcVar24 = "ERR [%s:L%d]%s() :: copy_from_user(pInquiryData)\n";
+                    uVar29 = 0x2a9;
+                    goto LAB_00101c38;
+                  }
+                }
+                else {
+                  memcpy(pvVar30,pvVar14,uVar33);
+                }
+                plVar36[2] = (long)pvVar30;
+              }
+              puVar12 = puVar12 + 1;
+              plVar36 = plVar36 + 7;
+            } while (puVar12 != puVar32 + (ulong)uVar27 + 1);
+          }
+          puVar19 = (ulong *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x20);
+          kmalloc_add_trace(puVar19,0x20,0xa20);
+          iVar9 = _udif_perr_enable;
+          if (puVar19 == (ulong *)0x0) {
+            pcVar24 = "ERR [%s:L%d]%s() :: kmalloc(pInfoCmn)\n";
+            uVar29 = 699;
+LAB_00102130:
+            uVar33 = 0;
+            puVar22 = (uint *)0x0;
+            iVar9 = -0x69;
+            local_78 = (void *)0x0;
+            _printk(pcVar24,"usbg_storage",uVar29,"storage_ioctl_setInitInfo");
+          }
+          else {
+            uVar33 = *(ulong *)(puVar11 + 10);
+            if (*(ulong *)(puVar11 + 8) < _memstart_addr) {
+              uVar15 = uVar33 - _memstart_addr | 0xffffff8000000000;
+              if (uVar33 < _memstart_addr) {
+                uVar15 = 0;
+              }
+              *puVar19 = 0;
+              puVar19[1] = uVar15;
+              if (iVar9 != 0) {
+                _printk(&DAT_0010c6d0,"udif_cache_ctrl",0x2d,0,0x10000);
+                goto LAB_0010178c;
+              }
+              if (uVar15 != 0) goto LAB_00101794;
+LAB_00102110:
+              pcVar24 = "ERR [%s:L%d]%s() :: kmalloc(pSendBuf,pReceiveBuf)\n";
+              uVar29 = 0x2cd;
+              goto LAB_00102130;
+            }
+            uVar15 = uVar33 - _memstart_addr | 0xffffff8000000000;
+            if (uVar33 < _memstart_addr) {
+              uVar15 = 0;
+            }
+            uVar33 = *(ulong *)(puVar11 + 8) - _memstart_addr | 0xffffff8000000000;
+            *puVar19 = uVar33;
+            puVar19[1] = uVar15;
+            __udif_cache_ctrl(uVar33,0x10000,2);
+LAB_0010178c:
+            uVar15 = puVar19[1];
+            if (uVar15 == 0) {
+              if (_udif_perr_enable == 0) goto LAB_00102110;
+              _printk(&DAT_0010c6d0,"udif_cache_ctrl",0x2d,0,0x10000);
+            }
+            else {
+LAB_00101794:
+              __udif_cache_ctrl(uVar15,0x10000,2);
+            }
+            if ((*puVar19 == 0) || (puVar19[1] == 0)) goto LAB_00102110;
+            uVar2 = puVar11[4];
+            *(uint *)(puVar19 + 2) = uVar2;
+            uVar8 = uVar2 & 0xff;
+            if (uVar8 == 0) {
+              uVar33 = 0;
+              puVar19[3] = 0;
+              local_78 = (void *)0x0;
+LAB_00101d04:
+              puVar22 = (uint *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,4);
+              kmalloc_add_trace(puVar22,4,0xa20);
+              if (puVar22 == (uint *)0x0) {
+                iVar9 = -0x69;
+                _printk("ERR [%s:L%d]%s() :: kmalloc(pInfoMainCnt)\n","usbg_storage",0x2fb,
+                        "storage_ioctl_setInitInfo");
+              }
+              else {
+                *puVar22 = uVar27;
+                puVar23 = (ulong *)__kmalloc((long)(int)uVar1 * 0x18,0xa20);
+                local_30[0] = puVar23;
+                if (puVar23 == (ulong *)0x0) {
+                  iVar9 = -0x69;
+                  _printk("ERR [%s:L%d]%s() :: kmalloc(pInfoLun)\n","usbg_storage",0x306,
+                          "storage_ioctl_setInitInfo");
+                }
+                else {
+                  if (0 < (int)uVar1) {
+                    puVar37 = (ulong *)(puVar11 + 0xc);
+                    plVar36 = plVar16;
+                    do {
+                      uVar15 = _memstart_addr;
+                      uVar26 = puVar37[4];
+                      if (*puVar37 < _memstart_addr) {
+                        *puVar23 = 0;
+                        iVar9 = _udif_perr_enable;
+                        if (uVar15 <= uVar26) {
+                          uVar15 = uVar26 - uVar15 | 0xffffff8000000000;
+                          puVar23[1] = uVar15;
+                          if (iVar9 != 0) goto LAB_00101f08;
+                          goto LAB_00101ddc;
+                        }
+                        puVar23[1] = 0;
+                        if (iVar9 != 0) {
+LAB_00101f08:
+                          _printk(&DAT_0010c6d0,"udif_cache_ctrl",0x2d,0,0x10000);
+                          goto LAB_00101dd4;
+                        }
+LAB_00101f34:
+                        _printk("ERR [%s:L%d]%s() :: kmalloc(pSendReadBuf)\n","usbg_storage",0x31a,
+                                "storage_ioctl_setInitInfo");
+LAB_00101f58:
+                        kfree(puVar11);
+                        iVar9 = -0x69;
+                        kfree(puVar32);
+                        goto LAB_00101e54;
+                      }
+                      uVar15 = uVar26 - _memstart_addr | 0xffffff8000000000;
+                      uVar18 = *puVar37 - _memstart_addr | 0xffffff8000000000;
+                      if (uVar26 < _memstart_addr) {
+                        uVar15 = 0;
+                      }
+                      *puVar23 = uVar18;
+                      puVar23[1] = uVar15;
+                      __udif_cache_ctrl(uVar18,0x10000,2);
+LAB_00101dd4:
+                      uVar15 = puVar23[1];
+                      if (uVar15 == 0) {
+                        if (_udif_perr_enable == 0) goto LAB_00101f34;
+                        _printk(&DAT_0010c6d0,"udif_cache_ctrl",0x2d,0,0x10000);
+                      }
+                      else {
+LAB_00101ddc:
+                        __udif_cache_ctrl(uVar15,0x10000,2);
+                      }
+                      if ((*puVar23 == 0) || (puVar23[1] == 0)) goto LAB_00101f34;
+                      puVar23[2] = (ulong)plVar36;
+                      puVar37 = puVar37 + 1;
+                      plVar36 = plVar36 + 7;
+                      puVar23 = puVar23 + 3;
+                    } while ((ulong *)(puVar11 + (ulong)uVar27 * 2 + 0xe) != puVar37);
+                  }
+                  iVar9 = storage_maincnt_setInitInfo(puVar22);
+                  if (iVar9 == 0) {
+                    iVar10 = storage_drvcnt_setInitInfo(uVar27,puVar19,local_30);
+                    iVar9 = 0;
+                    if (iVar10 != 0) {
+                      storage_maincnt_clearInitInfo();
+                      iVar9 = -0x69;
+                      _printk("ERR [%s:L%d]%s() :: storage_drvcnt_setInitInfo() error\n",
+                              "usbg_storage",0x32e,"storage_ioctl_setInitInfo");
+                    }
+                  }
+                  else {
+                    iVar9 = -0x69;
+                    _printk("ERR [%s:L%d]%s() :: storage_maincnt_setInitInfo() error\n",
+                            "usbg_storage",0x327,"storage_ioctl_setInitInfo");
+                  }
+                }
+              }
+            }
+            else {
+              uVar33 = (ulong)uVar8 * 8;
+              local_78 = (void *)__kmalloc(uVar33,0xa20);
+              if (local_78 == (void *)0x0) {
+                uVar33 = 0;
+                puVar22 = (uint *)0x0;
+                iVar9 = -0x69;
+                _printk("ERR [%s:L%d]%s() :: kmalloc(ppInfoExtCmd)\n","usbg_storage",0x2d7,
+                        "storage_ioctl_setInitInfo");
+              }
+              else {
+                puVar23 = (ulong *)sp_el0;
+                pvVar30 = *(void **)(puVar11 + 6);
+                if (((*puVar23 & 0x8000000) == 0) || (pvVar30 < (void *)0x8000000000)) {
+                  puVar23 = (ulong *)sp_el0;
+                  if (((*(uint *)((long)puVar23 + 0x34) >> 0x15 & 1) != 0) ||
+                     (pvVar14 = pvVar30, (*puVar23 & 0x4000000) != 0)) {
+                    pvVar14 = (void *)((ulong)pvVar30 & ((long)pvVar30 << 8) >> 8);
+                  }
+                  bVar7 = CARRY8((ulong)pvVar14,uVar33);
+                  pvVar14 = (void *)((long)pvVar14 + uVar33);
+                  uVar15 = 0;
+                  if (!bVar7 || pvVar14 == (void *)0x0) {
+                    uVar15 = 0x7fffffffff;
+                  }
+                  if (bVar7) {
+                    pvVar14 = (void *)0xffffffffffffffff;
+                  }
+                  if ((CARRY8((ulong)pvVar14,~uVar15) ||
+                      CARRY8((long)pvVar14 + ~uVar15,(ulong)bVar7)) &&
+                      pvVar14 != (void *)(uVar15 + !bVar7)) {
+                    memset(local_78,0,uVar33);
+                  }
+                  else {
+                    if (((ulong)pvVar30 & ((long)pvVar30 << 8) >> 8 & 0xffffff8000000000) != 0) {
+                      pvVar30 = (void *)0x0;
+                    }
+                    lVar13 = __arch_copy_from_user(local_78,pvVar30,uVar33);
+                    if ((lVar13 == 0) ||
+                       (memset((long)local_78 + (uVar33 - lVar13),0,lVar13), (int)lVar13 == 0))
+                    goto LAB_00101860;
+                  }
+                  uVar33 = 0;
+                  puVar22 = (uint *)0x0;
+                  iVar9 = -0x69;
+                  _printk("ERR [%s:L%d]%s() :: copy_from_user(ppInfoExtCmd)\n","usbg_storage",0x2dd,
+                          "storage_ioctl_setInitInfo");
+                }
+                else {
+                  memcpy(local_78,pvVar30,uVar33);
+LAB_00101860:
+                  uVar33 = __kmalloc((ulong)uVar8,0xa20);
+                  if (uVar33 != 0) {
+                    local_60 = uVar2 & 0xff;
+                    lVar13 = 0;
+                    if ((uVar2 & 0xff) != 0) {
+                      puVar12 = (undefined8 *)sp_el0;
+                      do {
+                        while( true ) {
+                          puVar34 = (undefined1 *)(uVar33 + lVar13);
+                          puVar28 = *(undefined1 **)((long)local_78 + lVar13 * 8);
+                          if ((((uint)*puVar12 >> 0x1b & 1) == 0) ||
+                             (puVar28 < (undefined1 *)0x8000000000)) break;
+                          *(undefined1 *)(uVar33 + lVar13) = *puVar28;
+                          lVar13 = lVar13 + 1;
+                          if ((int)local_60 <= (int)lVar13) goto LAB_00101940;
+                        }
+                        if (((*(uint *)((long)puVar12 + 0x34) >> 0x15 & 1) != 0) ||
+                           (puVar20 = puVar28, ((uint)*puVar12 >> 0x1a & 1) != 0)) {
+                          puVar20 = (undefined1 *)((ulong)puVar28 & ((long)puVar28 << 8) >> 8);
+                        }
+                        bVar7 = (undefined1 *)0xfffffffffffffffe < puVar20;
+                        puVar20 = puVar20 + 1;
+                        uVar15 = 0;
+                        if (!bVar7 || puVar20 == (undefined1 *)0x0) {
+                          uVar15 = 0x7fffffffff;
+                        }
+                        if (bVar7) {
+                          puVar20 = (undefined1 *)0xffffffffffffffff;
+                        }
+                        if ((CARRY8((ulong)puVar20,~uVar15) ||
+                            CARRY8((ulong)(puVar20 + ~uVar15),(ulong)bVar7)) &&
+                            puVar20 != (undefined1 *)(uVar15 + !bVar7)) {
+                          *puVar34 = 0;
+LAB_00101cc8:
+                          puVar22 = (uint *)0x0;
+                          iVar9 = -0x69;
+                          _printk("ERR [%s:L%d]%s() :: copy_from_user(pInfoExtCmd)\n","usbg_storage"
+                                  ,0x2ec,"storage_ioctl_setInitInfo");
+                          goto LAB_00101e38;
+                        }
+                        if (((ulong)puVar28 & ((long)puVar28 << 8) >> 8 & 0xffffff8000000000) != 0)
+                        {
+                          puVar28 = (undefined1 *)0x0;
+                        }
+                        lVar21 = __arch_copy_from_user(puVar34,puVar28,1);
+                        if ((lVar21 != 0) && (memset(puVar34 + (1 - lVar21),0), (int)lVar21 != 0))
+                        goto LAB_00101cc8;
+                        lVar13 = lVar13 + 1;
+                      } while ((int)lVar13 < (int)local_60);
+                    }
+LAB_00101940:
+                    puVar19[3] = uVar33;
+                    goto LAB_00101d04;
+                  }
+                  puVar22 = (uint *)0x0;
+                  iVar9 = -0x69;
+                  _printk("ERR [%s:L%d]%s() :: kmalloc(pInfoExtCmd)\n","usbg_storage",0x2e5,
+                          "storage_ioctl_setInitInfo");
+                }
+              }
+            }
+          }
+LAB_00101e38:
+          kfree(puVar11);
+          kfree(puVar32);
+          if (0 < (int)uVar1) {
+LAB_00101e54:
+            plVar36 = plVar16;
+            do {
+              if ((*plVar36 == 0) || (kfree(), plVar36[2] == 0)) break;
+              plVar36 = plVar36 + 7;
+              kfree();
+            } while (plVar36 != plVar16 + ((ulong)uVar27 + 1) * 7);
+          }
+          kfree(plVar16);
+          if (puVar19 != (ulong *)0x0) {
+            kfree(puVar19);
+          }
+          if (puVar22 != (uint *)0x0) {
+            kfree(puVar22);
+          }
+        }
+        if (local_30[0] != (ulong *)0x0) goto LAB_00101ec0;
+      }
+      if (local_78 != (void *)0x0) {
+        kfree();
+      }
+      if (uVar33 != 0) {
+        kfree(uVar33);
+      }
+      goto joined_r0x001019c0;
+    }
+    iVar9 = -0x19;
+  }
+LAB_0010194c:
+  _printk("ERR [%s:L%d]%s() :: err=%d\n","usbg_storage",0x188,"storage_ioctl_specific",iVar9);
+LAB_00101978:
+  **(long **)(param_1 + 8) = lVar35;
+  lVar3 = local_8 - *(long *)(lVar3 + 0x448);
+  if (lVar3 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar3,0);
+  }
+  return iVar9;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 2
+==================================================
+FUNCTION: FUN_001012f8
+FUNCTION ENTRY: 001012f8
+ADDRESS: 001020d4
+INSTRUCTION: brk #0x800
+BYTES: 00 00 21 D4
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 001020a4 | 40 07 03 A9 | stp x0,x1,[x26, #0x30]
+BEFORE | 001020a8 | 60 06 44 A9 | ldp x0,x1,[x19, #0x40]
+BEFORE | 001020ac | 40 07 04 A9 | stp x0,x1,[x26, #0x40]
+BEFORE | 001020b0 | 60 06 45 A9 | ldp x0,x1,[x19, #0x50]
+BEFORE | 001020b4 | 40 07 05 A9 | stp x0,x1,[x26, #0x50]
+BEFORE | 001020b8 | 60 06 46 A9 | ldp x0,x1,[x19, #0x60]
+BEFORE | 001020bc | 40 07 06 A9 | stp x0,x1,[x26, #0x60]
+BEFORE | 001020c0 | F2 FC FF 17 | b 0x00101488
+BEFORE | 001020c4 | E2 03 13 AA | mov x2,x19
+BEFORE | 001020c8 | E1 03 03 AA | mov x1,x3
+BEFORE | 001020cc | DF 2F 00 94 | bl 0x0010e048
+BEFORE | 001020d0 | 21 FD FF 17 | b 0x00101554
+TARGET | 001020d4 | 00 00 21 D4 | brk #0x800
+AFTER | 001020dc | 43 00 00 B0 | adrp x3,0x10b000
+AFTER | 001020e0 | 63 C0 1B 91 | add x3,x3,#0x6f0
+AFTER | 001020e4 | 63 20 02 91 | add x3,x3,#0x88
+AFTER | 001020e8 | 41 00 00 D0 | adrp x1,0x10c000
+AFTER | 001020ec | 40 00 00 D0 | adrp x0,0x10c000
+
+
+==================================================
+INDIRECT INSTRUCTION 3
+==================================================
+FUNCTION: storage_execFunc
+FUNCTION ENTRY: 00102688
+ADDRESS: 001026bc
+INSTRUCTION: blr x1
+BYTES: 20 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010268c | FD 03 00 91 | mov x29,sp
+BEFORE | 00102690 | F3 0B 00 F9 | str x19,[sp, #0x10]
+BEFORE | 00102694 | F3 03 01 2A | mov w19,w1
+BEFORE | 00102698 | 04 00 40 B9 | ldr w4,[x0]
+BEFORE | 0010269c | 43 58 73 F8 | ldr x3,[x2, w19, UXTW #0x3]
+BEFORE | 001026a0 | 62 00 40 B9 | ldr w2,[x3]
+BEFORE | 001026a4 | 03 00 00 14 | b 0x001026b0
+BEFORE | 001026a8 | 62 0C 41 B8 | ldr w2,[x3, #0x10]!
+BEFORE | 001026ac | 42 01 00 34 | cbz w2,0x001026d4
+BEFORE | 001026b0 | 9F 00 02 6B | cmp w4,w2
+BEFORE | 001026b4 | A1 FF FF 54 | b.ne 0x001026a8
+BEFORE | 001026b8 | 61 04 40 F9 | ldr x1,[x3, #0x8]
+TARGET | 001026bc | 20 00 3F D6 | blr x1
+AFTER | 001026c0 | 1F FC 03 71 | cmp w0,#0xff
+AFTER | 001026c4 | 00 10 93 1A | csel w0,w0,w19,ne
+AFTER | 001026c8 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+AFTER | 001026cc | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+AFTER | 001026d0 | C0 03 5F D6 | ret
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+uint storage_execFunc(int *param_1,uint param_2,long param_3)
+
+{
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  
+  piVar3 = *(int **)(param_3 + (ulong)param_2 * 8);
+  iVar1 = *piVar3;
+  do {
+    if (*param_1 == iVar1) {
+      uVar2 = (**(code **)(piVar3 + 2))();
+      if (uVar2 == 0xff) {
+        uVar2 = param_2;
+      }
+      return uVar2;
+    }
+    piVar3 = piVar3 + 4;
+    iVar1 = *piVar3;
+  } while (iVar1 != 0);
+  return param_2;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 4
+==================================================
+FUNCTION: FUN_00104ed8
+FUNCTION ENTRY: 00104ed8
+ADDRESS: 00104f1c
+INSTRUCTION: blr x5
+BYTES: A0 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 00104eec | F4 03 00 AA | mov x20,x0
+BEFORE | 00104ef0 | 60 06 40 F9 | ldr x0,[x19, #0x8]
+BEFORE | 00104ef4 | 00 24 40 F9 | ldr x0,[x0, #0x48]
+BEFORE | 00104ef8 | B2 08 00 94 | bl 0x001071c0
+BEFORE | 00104efc | 61 06 40 F9 | ldr x1,[x19, #0x8]
+BEFORE | 00104f00 | 85 06 40 F9 | ldr x5,[x20, #0x8]
+BEFORE | 00104f04 | 24 24 40 F9 | ldr x4,[x1, #0x48]
+BEFORE | 00104f08 | 86 20 40 B9 | ldr w6,[x4, #0x20]
+BEFORE | 00104f0c | 82 C0 40 39 | ldrb w2,[x4, #0x30]
+BEFORE | 00104f10 | 83 14 40 F9 | ldr x3,[x4, #0x28]
+BEFORE | 00104f14 | 81 34 40 B9 | ldr w1,[x4, #0x34]
+BEFORE | 00104f18 | C1 00 01 4B | sub w1,w6,w1
+TARGET | 00104f1c | A0 00 3F D6 | blr x5
+AFTER | 00104f20 | 60 06 40 F9 | ldr x0,[x19, #0x8]
+AFTER | 00104f24 | 00 24 40 F9 | ldr x0,[x0, #0x48]
+AFTER | 00104f28 | 01 1C 40 F9 | ldr x1,[x0, #0x38]
+AFTER | 00104f2c | 61 00 00 B4 | cbz x1,0x00104f38
+AFTER | 00104f30 | 00 20 40 F9 | ldr x0,[x0, #0x40]
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00104ed8(long param_1)
+
+{
+  undefined8 uVar1;
+  code *pcVar2;
+  long lVar3;
+  
+  uVar1 = storage_cmd_cmdContinue(*(undefined8 *)(DAT_0010da00 + 0x48));
+  lVar3 = *(long *)(DAT_0010da00 + 0x48);
+  (**(code **)(param_1 + 8))
+            (uVar1,*(int *)(lVar3 + 0x20) - *(int *)(lVar3 + 0x34),*(undefined1 *)(lVar3 + 0x30),
+             *(undefined8 *)(lVar3 + 0x28));
+  pcVar2 = *(code **)(*(long *)(DAT_0010da00 + 0x48) + 0x38);
+  if (pcVar2 != (code *)0x0) {
+    (*pcVar2)(*(undefined8 *)(*(long *)(DAT_0010da00 + 0x48) + 0x40));
+  }
+  return 0xff;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 5
+==================================================
+FUNCTION: FUN_00104ed8
+FUNCTION ENTRY: 00104ed8
+ADDRESS: 00104f34
+INSTRUCTION: blr x1
+BYTES: 20 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 00104f04 | 24 24 40 F9 | ldr x4,[x1, #0x48]
+BEFORE | 00104f08 | 86 20 40 B9 | ldr w6,[x4, #0x20]
+BEFORE | 00104f0c | 82 C0 40 39 | ldrb w2,[x4, #0x30]
+BEFORE | 00104f10 | 83 14 40 F9 | ldr x3,[x4, #0x28]
+BEFORE | 00104f14 | 81 34 40 B9 | ldr w1,[x4, #0x34]
+BEFORE | 00104f18 | C1 00 01 4B | sub w1,w6,w1
+BEFORE | 00104f1c | A0 00 3F D6 | blr x5
+BEFORE | 00104f20 | 60 06 40 F9 | ldr x0,[x19, #0x8]
+BEFORE | 00104f24 | 00 24 40 F9 | ldr x0,[x0, #0x48]
+BEFORE | 00104f28 | 01 1C 40 F9 | ldr x1,[x0, #0x38]
+BEFORE | 00104f2c | 61 00 00 B4 | cbz x1,0x00104f38
+BEFORE | 00104f30 | 00 20 40 F9 | ldr x0,[x0, #0x40]
+TARGET | 00104f34 | 20 00 3F D6 | blr x1
+AFTER | 00104f38 | E0 1F 80 52 | mov w0,#0xff
+AFTER | 00104f3c | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+AFTER | 00104f40 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+AFTER | 00104f44 | C0 03 5F D6 | ret
+AFTER | 00104f48 | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!
+
+
+==================================================
+INDIRECT INSTRUCTION 6
+==================================================
+FUNCTION: FUN_00104f48
+FUNCTION ENTRY: 00104f48
+ADDRESS: 00105010
+INSTRUCTION: blr x5
+BYTES: A0 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 00104fe0 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+BEFORE | 00104fe4 | 1F 20 00 F9 | str xzr,[x0, #0x40]
+BEFORE | 00104fe8 | 20 24 40 F9 | ldr x0,[x1, #0x48]
+BEFORE | 00104fec | DA 13 00 94 | bl 0x00109f54
+BEFORE | 00104ff0 | 81 06 40 F9 | ldr x1,[x20, #0x8]
+BEFORE | 00104ff4 | 65 06 40 F9 | ldr x5,[x19, #0x8]
+BEFORE | 00104ff8 | 24 24 40 F9 | ldr x4,[x1, #0x48]
+BEFORE | 00104ffc | 86 20 40 B9 | ldr w6,[x4, #0x20]
+BEFORE | 00105000 | 82 C0 40 39 | ldrb w2,[x4, #0x30]
+BEFORE | 00105004 | 83 14 40 F9 | ldr x3,[x4, #0x28]
+BEFORE | 00105008 | 81 34 40 B9 | ldr w1,[x4, #0x34]
+BEFORE | 0010500c | C1 00 01 4B | sub w1,w6,w1
+TARGET | 00105010 | A0 00 3F D6 | blr x5
+AFTER | 00105014 | 80 06 40 F9 | ldr x0,[x20, #0x8]
+AFTER | 00105018 | 00 24 40 F9 | ldr x0,[x0, #0x48]
+AFTER | 0010501c | 01 1C 40 F9 | ldr x1,[x0, #0x38]
+AFTER | 00105020 | 61 00 00 B4 | cbz x1,0x0010502c
+AFTER | 00105024 | 00 20 40 F9 | ldr x0,[x0, #0x40]
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00104f48(long param_1)
+
+{
+  undefined8 uVar1;
+  code *pcVar2;
+  long lVar3;
+  
+  lVar3 = DAT_0010da00;
+  **(undefined8 **)(DAT_0010da00 + 0x48) =
+       *(undefined8 *)(DAT_0010da00 + (ulong)*(byte *)(*(long *)(param_1 + 0x18) + 0xd) * 8 + 8);
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 8) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 0x10) = *(undefined8 *)(param_1 + 0x20);
+  *(uint *)(*(long *)(lVar3 + 0x48) + 0x18) = (uint)*(byte *)(param_1 + 0x28);
+  *(undefined4 *)(*(long *)(lVar3 + 0x48) + 0x1c) = *(undefined4 *)(param_1 + 0x2c);
+  *(undefined4 *)(*(long *)(lVar3 + 0x48) + 0x20) = *(undefined4 *)(param_1 + 0x10);
+  (*(long **)(lVar3 + 0x48))[5] = *(long *)(**(long **)(lVar3 + 0x48) + 8);
+  *(undefined1 *)(*(long *)(lVar3 + 0x48) + 0x30) = 0;
+  *(undefined4 *)(*(long *)(lVar3 + 0x48) + 0x34) = 0;
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 0x38) = 0;
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 0x40) = 0;
+  uVar1 = storage_cmd_cmdPacket(*(undefined8 *)(lVar3 + 0x48));
+  lVar3 = *(long *)(DAT_0010da00 + 0x48);
+  (**(code **)(param_1 + 8))
+            (uVar1,*(int *)(lVar3 + 0x20) - *(int *)(lVar3 + 0x34),*(undefined1 *)(lVar3 + 0x30),
+             *(undefined8 *)(lVar3 + 0x28));
+  pcVar2 = *(code **)(*(long *)(DAT_0010da00 + 0x48) + 0x38);
+  if (pcVar2 != (code *)0x0) {
+    (*pcVar2)(*(undefined8 *)(*(long *)(DAT_0010da00 + 0x48) + 0x40));
+  }
+  return 0xff;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 7
+==================================================
+FUNCTION: FUN_00104f48
+FUNCTION ENTRY: 00104f48
+ADDRESS: 00105028
+INSTRUCTION: blr x1
+BYTES: 20 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 00104ff8 | 24 24 40 F9 | ldr x4,[x1, #0x48]
+BEFORE | 00104ffc | 86 20 40 B9 | ldr w6,[x4, #0x20]
+BEFORE | 00105000 | 82 C0 40 39 | ldrb w2,[x4, #0x30]
+BEFORE | 00105004 | 83 14 40 F9 | ldr x3,[x4, #0x28]
+BEFORE | 00105008 | 81 34 40 B9 | ldr w1,[x4, #0x34]
+BEFORE | 0010500c | C1 00 01 4B | sub w1,w6,w1
+BEFORE | 00105010 | A0 00 3F D6 | blr x5
+BEFORE | 00105014 | 80 06 40 F9 | ldr x0,[x20, #0x8]
+BEFORE | 00105018 | 00 24 40 F9 | ldr x0,[x0, #0x48]
+BEFORE | 0010501c | 01 1C 40 F9 | ldr x1,[x0, #0x38]
+BEFORE | 00105020 | 61 00 00 B4 | cbz x1,0x0010502c
+BEFORE | 00105024 | 00 20 40 F9 | ldr x0,[x0, #0x40]
+TARGET | 00105028 | 20 00 3F D6 | blr x1
+AFTER | 0010502c | E0 1F 80 52 | mov w0,#0xff
+AFTER | 00105030 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+AFTER | 00105034 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+AFTER | 00105038 | C0 03 5F D6 | ret
+AFTER | 0010503c | FD 7B BA A9 | stp x29,x30,[sp, #-0x60]!
+
+
+==================================================
+INDIRECT INSTRUCTION 8
+==================================================
+FUNCTION: FUN_0010503c
+FUNCTION ENTRY: 0010503c
+ADDRESS: 001056c8
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 00105698 | 99 FF FF 17 | b 0x001054fc
+BEFORE | 0010569c | 01 EE FF 34 | cbz w1,0x0010545c
+BEFORE | 001056a0 | 21 00 80 52 | mov w1,#0x1
+BEFORE | 001056a4 | 01 54 00 B9 | str w1,[x0, #0x54]
+BEFORE | 001056a8 | C0 06 40 F9 | ldr x0,[x22, #0x8]
+BEFORE | 001056ac | 6C FF FF 17 | b 0x0010545c
+BEFORE | 001056b0 | 20 17 40 F9 | ldr x0,[x25, #0x28]
+BEFORE | 001056b4 | 03 28 40 F9 | ldr x3,[x0, #0x50]
+BEFORE | 001056b8 | 43 08 00 B4 | cbz x3,0x001057c0
+BEFORE | 001056bc | E2 53 01 91 | add x2,sp,#0x54
+BEFORE | 001056c0 | E0 03 19 AA | mov x0,x25
+BEFORE | 001056c4 | C1 4B 82 52 | mov w1,#0x125e
+TARGET | 001056c8 | 60 00 3F D6 | blr x3
+AFTER | 001056cc | C0 02 00 35 | cbnz w0,0x00105724
+AFTER | 001056d0 | E1 06 40 F9 | ldr x1,[x23, #0x8]
+AFTER | 001056d4 | E0 57 40 B9 | ldr w0,[sp, #0x54]
+AFTER | 001056d8 | 38 00 18 8B | add x24,x1,x24
+AFTER | 001056dc | 00 00 00 12 | and w0,w0,#0x1
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void FUN_0010503c(uint *param_1)
+
+{
+  long lVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  char cVar5;
+  long lVar6;
+  int iVar7;
+  long lVar8;
+  undefined8 uVar9;
+  undefined8 *puVar10;
+  long lVar11;
+  undefined4 uVar12;
+  code *pcVar13;
+  ulong uVar14;
+  long lVar15;
+  ulong uVar16;
+  uint local_c;
+  long local_8;
+  
+  lVar6 = sp_el0;
+  uVar2 = *param_1;
+  uVar14 = (ulong)uVar2;
+  uVar3 = param_1[1];
+  local_8 = *(long *)(lVar6 + 0x448);
+  if (uVar3 != 1) {
+    if ((int)uVar3 < 2) {
+      if (uVar3 == 0) {
+        uVar14 = -(ulong)(uVar2 >> 0x1f) & 0xfffffff800000000 | uVar14 << 3;
+        lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+        lVar8 = *(long *)(lVar11 + 0x30);
+        if (*(char *)(*(long *)(lVar11 + 0x28) + 0x23) != '\0') {
+          uVar3 = *(uint *)(*(long *)(lVar11 + 0x28) + 8);
+          if (uVar3 < 3) {
+            if (uVar3 != 0) {
+              storage_ata_flushCache();
+              storage_ata_standbyImmediate
+                        (*(undefined8 *)(*(long *)(DAT_0010da00 + uVar14 + 8) + 0x30));
+              lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+              lVar8 = *(long *)(lVar11 + 0x30);
+            }
+          }
+          else if (uVar3 == 4) {
+            atapi_dvd_synchronize_cache();
+            lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+            lVar8 = *(long *)(lVar11 + 0x30);
+          }
+        }
+        if (lVar8 != 0) {
+          filp_close(lVar8,0);
+          lVar11 = *(long *)(DAT_0010da00 + (long)(int)uVar2 * 8 + 8);
+        }
+        lVar8 = DAT_0010da00 + (long)(int)uVar2 * 8;
+        *(undefined8 *)(lVar11 + 0x30) = 0;
+        lVar8 = *(long *)(lVar8 + 8);
+        uVar2 = *(uint *)(*(long *)(lVar8 + 0x28) + 8);
+        if ((uVar2 < 5) || (uVar2 - 6 < 4)) {
+          *(undefined4 *)(lVar8 + 0x4c) = 0;
+          uVar9 = 0;
+        }
+        else {
+          _printk("ERR [%s:L%d]%s() :: non supported media\n","usbg_storage",0x4e1,"setMediaStatus")
+          ;
+          uVar9 = 0;
+        }
+        goto LAB_00105124;
+      }
+    }
+    else if (uVar3 - 2 < 2) {
+      uVar14 = -(ulong)(uVar2 >> 0x1f) & 0xfffffff800000000 | uVar14 << 3;
+      lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+      lVar8 = *(long *)(lVar11 + 0x30);
+      if (*(int *)(*(long *)(lVar11 + 0x28) + 8) - 1U < 2) {
+        storage_ata_standbyImmediate();
+        lVar11 = *(long *)(DAT_0010da00 + uVar14 + 8);
+        lVar8 = *(long *)(lVar11 + 0x30);
+      }
+      if (lVar8 != 0) {
+        filp_close(lVar8,0);
+        lVar11 = *(long *)(DAT_0010da00 + (long)(int)uVar2 * 8 + 8);
+      }
+      uVar4 = *(uint *)(*(long *)(lVar11 + 0x28) + 8);
+      if (uVar4 != 4) {
+        if ((uVar4 < 5) || (uVar4 - 6 < 4)) {
+          lVar8 = DAT_0010da00 + (long)(int)uVar2 * 8;
+          *(undefined8 *)(lVar11 + 0x30) = 0;
+          lVar11 = *(long *)(lVar8 + 8);
+          if ((*(int *)(lVar11 + 0x50) != 2) && (*(int *)(lVar11 + 0x4c) == 1)) {
+            *(undefined4 *)(lVar11 + 0x54) = 1;
+            lVar11 = *(long *)(lVar8 + 8);
+          }
+          *(uint *)(lVar11 + 0x4c) = uVar3;
+          uVar9 = 0;
+        }
+        else {
+          _printk("ERR [%s:L%d]%s() :: non supported media\n","usbg_storage",0x4b4,"setMediaStatus")
+          ;
+          uVar9 = 0;
+        }
+        goto LAB_00105124;
+      }
+    }
+    uVar9 = 0;
+    goto LAB_00105124;
+  }
+  uVar16 = -(ulong)(uVar2 >> 0x1f) & 0xfffffff800000000 | uVar14 << 3;
+  lVar15 = (long)(int)uVar2;
+  lVar11 = *(long *)(DAT_0010da00 + uVar16 + 8);
+  uVar14 = *(ulong *)(lVar11 + 0x30);
+  uVar2 = *(uint *)(*(undefined8 **)(lVar11 + 0x28) + 1);
+  lVar8 = DAT_0010da00;
+  if (uVar14 == 0) {
+    uVar9 = **(undefined8 **)(lVar11 + 0x28);
+    if (uVar2 == 4) {
+      uVar9 = filp_open(uVar9,0x802,0);
+      lVar8 = DAT_0010da00;
+      *(undefined8 *)(lVar11 + 0x30) = uVar9;
+      lVar11 = *(long *)(lVar8 + uVar16 + 8);
+      uVar14 = *(ulong *)(lVar11 + 0x30);
+    }
+    else {
+      uVar9 = filp_open(uVar9,2,0);
+      lVar8 = DAT_0010da00;
+      *(undefined8 *)(lVar11 + 0x30) = uVar9;
+      lVar11 = *(long *)(lVar8 + uVar16 + 8);
+      uVar14 = *(ulong *)(lVar11 + 0x30);
+      if (uVar14 == 0xffffffffffffffe2) {
+        uVar9 = filp_open(**(undefined8 **)(lVar11 + 0x28),0,0);
+        *(undefined8 *)(lVar11 + 0x30) = uVar9;
+        lVar11 = *(long *)(DAT_0010da00 + uVar16 + 8);
+        uVar14 = *(ulong *)(lVar11 + 0x30);
+        lVar8 = DAT_0010da00;
+      }
+    }
+    uVar2 = *(uint *)(*(long *)(lVar11 + 0x28) + 8);
+  }
+  if (uVar2 == 4) {
+    if (uVar14 < 0xfffffffffffff001) {
+      atapi_dvd_reset(uVar14);
+      atapi_dvd_set_dma(uVar14);
+      lVar11 = *(long *)(DAT_0010da00 + lVar15 * 8 + 8);
+      cVar5 = *(char *)(*(long *)(lVar11 + 0x28) + 0x20);
+      if (cVar5 != '\0') {
+        atapi_dvd_set_write_protect(cVar5,uVar14);
+        lVar11 = *(long *)(DAT_0010da00 + lVar15 * 8 + 8);
+      }
+      lVar8 = DAT_0010da00;
+      lVar1 = DAT_0010da00 + lVar15 * 8;
+      *(undefined8 *)(lVar11 + 200) = 0;
+      uVar9 = 0;
+      *(undefined8 *)(*(long *)(lVar1 + 8) + 0xd0) = 0;
+      *(undefined4 *)(*(long *)(lVar1 + 8) + 0xd8) = 0;
+      *(undefined4 *)(*(long *)(lVar1 + 8) + 0xdc) = 0;
+      *(undefined4 *)(*(long *)(lVar1 + 8) + 0xe0) = 0;
+    }
+    else {
+      uVar9 = 1;
+      *(undefined8 *)(lVar11 + 0x30) = 0;
+    }
+    *(undefined4 *)(*(long *)(lVar8 + lVar15 * 8 + 8) + 0x4c) = 1;
+    goto LAB_00105124;
+  }
+  if (uVar2 < 5) {
+    if (uVar2 == 0) goto LAB_001053a8;
+  }
+  else {
+    if (uVar2 == 6) {
+LAB_001053a8:
+      lVar8 = lVar8 + lVar15 * 8;
+      if (param_1 == (uint *)0x0) {
+        *(undefined8 *)(lVar11 + 0x30) = 0;
+        lVar11 = *(long *)(lVar8 + 8);
+        if ((*(int *)(lVar11 + 0x50) != 2) && (*(int *)(lVar11 + 0x4c) == 1)) {
+          *(undefined4 *)(lVar11 + 0x54) = 1;
+          lVar11 = *(long *)(lVar8 + 8);
+        }
+        *(undefined4 *)(lVar11 + 0x4c) = 3;
+        uVar9 = 0;
+        *(undefined4 *)(*(long *)(lVar8 + 8) + 0x50) = 0;
+        goto LAB_00105124;
+      }
+      *(undefined4 *)(lVar11 + 0x3c) = 0x200;
+      *(uint *)(*(long *)(lVar8 + 8) + 0x40) = param_1[3];
+      *(uint *)(*(long *)(lVar8 + 8) + 0x38) = param_1[2];
+      *(uint *)(*(long *)(lVar8 + 8) + 0x44) = param_1[4];
+      uVar9 = *(undefined8 *)(param_1 + 8);
+      puVar10 = *(undefined8 **)(*(long *)(lVar8 + 8) + 0x58);
+      *puVar10 = *(undefined8 *)(param_1 + 6);
+      puVar10[1] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0xc);
+      puVar10[2] = *(undefined8 *)(param_1 + 10);
+      puVar10[3] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0x10);
+      puVar10[4] = *(undefined8 *)(param_1 + 0xe);
+      puVar10[5] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0x14);
+      puVar10[6] = *(undefined8 *)(param_1 + 0x12);
+      puVar10[7] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0x18);
+      puVar10[8] = *(undefined8 *)(param_1 + 0x16);
+      puVar10[9] = uVar9;
+      uVar9 = *(undefined8 *)(param_1 + 0x1c);
+      puVar10[10] = *(undefined8 *)(param_1 + 0x1a);
+      puVar10[0xb] = uVar9;
+      *(uint *)(*(long *)(lVar8 + 8) + 0x48) = param_1[5];
+      lVar11 = *(long *)(lVar8 + 8);
+      uVar2 = (*(uint *)(lVar11 + 0x38) & 0xff00ff00) >> 8 |
+              (*(uint *)(lVar11 + 0x38) & 0xff00ff) << 8;
+      *(uint *)(lVar11 + 0x60) = uVar2 >> 0x10 | uVar2 << 0x10;
+      uVar2 = (*(uint *)(lVar11 + 0x3c) & 0xff00ff00) >> 8 |
+              (*(uint *)(lVar11 + 0x3c) & 0xff00ff) << 8;
+      *(uint *)(*(long *)(lVar8 + 8) + 100) = uVar2 >> 0x10 | uVar2 << 0x10;
+      lVar11 = *(long *)(lVar8 + 8);
+      if (*(int *)(lVar11 + 0x50) == 2) {
+        if (*(int *)(lVar11 + 0x4c) != 0) goto LAB_001056a0;
+      }
+      else if (*(int *)(lVar11 + 0x4c) - 2U < 2) {
+LAB_001056a0:
+        *(undefined4 *)(lVar11 + 0x54) = 1;
+        lVar11 = *(long *)(lVar8 + 8);
+      }
+      *(undefined4 *)(lVar11 + 0x4c) = 1;
+      uVar9 = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0x50) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xb0) = *(undefined8 *)(*(long *)(lVar8 + 8) + 0x18);
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xb8) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xc0) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 200) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xd0) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xd8) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xdc) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xe0) = 0;
+      *(undefined1 *)(*(long *)(lVar8 + 8) + 0xe8) = 0;
+      goto LAB_00105124;
+    }
+    if (2 < uVar2 - 7) {
+      _printk("ERR [%s:L%d]%s() :: non supported media\n","usbg_storage",0x487,"setMediaStatus");
+      uVar9 = 0;
+      goto LAB_00105124;
+    }
+  }
+  if (uVar14 < 0xfffffffffffff001) {
+    if (*(long *)(uVar14 + 0x18) != 0) {
+      *(undefined4 *)(lVar11 + 0x44) = 0;
+      lVar8 = *(long *)(lVar8 + lVar15 * 8 + 8);
+      iVar7 = *(int *)(*(long *)(lVar8 + 0x28) + 8);
+      if (iVar7 == 7) {
+        *(uint *)(lVar8 + 0x44) = param_1[4];
+      }
+      else if (iVar7 == 8) {
+        *(uint *)(lVar8 + 0x44) = (uint)(*(int *)(uVar14 + 100) < 0);
+      }
+      else if (iVar7 == 9) {
+        pcVar13 = *(code **)(*(long *)(uVar14 + 0x28) + 0x50);
+        if (pcVar13 == (code *)0x0) {
+          filp_close(uVar14,0);
+          _printk("ERR [%s:L%d]%s() :: ioctl pointer error (MS)\n","usbg_storage",0x412,
+                  "setMediaStatus");
+        }
+        else {
+          iVar7 = (*pcVar13)(uVar14,0x125e,&local_c);
+          if (iVar7 == 0) {
+            *(uint *)(*(long *)(DAT_0010da00 + lVar15 * 8 + 8) + 0x44) = local_c & 1;
+            goto LAB_001052a0;
+          }
+          filp_close(uVar14,0);
+        }
+        goto LAB_00105730;
+      }
+LAB_001052a0:
+      lVar11 = I_BDEV(**(undefined8 **)(uVar14 + 0x118));
+      lVar8 = DAT_0010da00 + lVar15 * 8;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0x3c) =
+           *(undefined4 *)(*(long *)(*(long *)(lVar8 + 8) + 0x28) + 0x1c);
+      lVar15 = *(long *)(lVar8 + 8);
+      if (*(int *)(*(long *)(lVar15 + 0x28) + 8) == 8) {
+        uVar12 = 0;
+        if ((ulong)*(uint *)(lVar15 + 0x3c) != 0) {
+          uVar12 = (undefined4)
+                   (*(long *)(**(long **)(*(long *)(*(long *)(uVar14 + 0x18) + 0x40) + 0x20) + 0x38)
+                   / (long)(ulong)*(uint *)(lVar15 + 0x3c));
+        }
+      }
+      else {
+        uVar12 = 0;
+        if ((ulong)*(uint *)(lVar15 + 0x3c) != 0) {
+          uVar12 = (undefined4)
+                   (*(long *)(*(long *)(lVar11 + 0x28) + 0x38) /
+                   (long)(ulong)*(uint *)(lVar15 + 0x3c));
+        }
+      }
+      *(undefined4 *)(lVar15 + 0x40) = uVar12;
+      *(int *)(*(long *)(lVar8 + 8) + 0x38) = *(int *)(*(long *)(lVar8 + 8) + 0x40) + -1;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0x48) = 0;
+      lVar11 = *(long *)(lVar8 + 8);
+      uVar2 = (*(uint *)(lVar11 + 0x38) & 0xff00ff00) >> 8 |
+              (*(uint *)(lVar11 + 0x38) & 0xff00ff) << 8;
+      *(uint *)(lVar11 + 0x60) = uVar2 >> 0x10 | uVar2 << 0x10;
+      uVar2 = (*(uint *)(lVar11 + 0x3c) & 0xff00ff00) >> 8 |
+              (*(uint *)(lVar11 + 0x3c) & 0xff00ff) << 8;
+      *(uint *)(*(long *)(lVar8 + 8) + 100) = uVar2 >> 0x10 | uVar2 << 0x10;
+      lVar11 = *(long *)(lVar8 + 8);
+      if (*(int *)(lVar11 + 0x50) == 2) {
+        if (*(int *)(lVar11 + 0x4c) != 0) goto LAB_00105648;
+      }
+      else if (*(int *)(lVar11 + 0x4c) - 2U < 2) {
+LAB_00105648:
+        *(undefined4 *)(lVar11 + 0x54) = 1;
+        lVar11 = *(long *)(lVar8 + 8);
+      }
+      *(undefined4 *)(lVar11 + 0x4c) = 1;
+      uVar9 = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0x50) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xb0) = *(undefined8 *)(*(long *)(lVar8 + 8) + 0x18);
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xb8) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xc0) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 200) = 0;
+      *(undefined8 *)(*(long *)(lVar8 + 8) + 0xd0) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xd8) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xdc) = 0;
+      *(undefined4 *)(*(long *)(lVar8 + 8) + 0xe0) = 0;
+      goto LAB_00105124;
+    }
+    filp_close(uVar14,0);
+    _printk("ERR [%s:L%d]%s() :: f_dentry error (IDE)\n","usbg_storage",0x3e3,"setMediaStatus");
+  }
+  else {
+    _printk("ERR [%s:L%d]%s() :: open error (IDE)\n","usbg_storage",0x3dd,"setMediaStatus");
+  }
+LAB_00105730:
+  lVar8 = DAT_0010da00 + lVar15 * 8;
+  *(undefined8 *)(*(long *)(lVar8 + 8) + 0x30) = 0;
+  lVar11 = *(long *)(lVar8 + 8);
+  if ((*(int *)(lVar11 + 0x50) != 2) && (*(int *)(lVar11 + 0x4c) == 1)) {
+    *(undefined4 *)(lVar11 + 0x54) = 1;
+    lVar11 = *(long *)(lVar8 + 8);
+  }
+  *(undefined4 *)(lVar11 + 0x4c) = 3;
+  uVar9 = 1;
+  *(undefined4 *)(*(long *)(lVar8 + 8) + 0x50) = 0;
+LAB_00105124:
+  lVar8 = local_8 - *(long *)(lVar6 + 0x448);
+  if (lVar8 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar9,(long *)(lVar6 + 0x448),lVar8,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 9
+==================================================
+FUNCTION: FUN_0010589c
+FUNCTION ENTRY: 0010589c
+ADDRESS: 00105920
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 001058f0 | 23 02 00 54 | b.cc 0x00105934
+BEFORE | 001058f4 | 83 CC 21 8B | add x3,x4,w1, SXTW  #0x3
+BEFORE | 001058f8 | 22 04 00 11 | add w2,w1,#0x1
+BEFORE | 001058fc | 41 1C 00 12 | and w1,w2,#0xff
+BEFORE | 00105900 | BF 00 22 6B | cmp w5,w2, UXTB 
+BEFORE | 00105904 | 62 04 40 F9 | ldr x2,[x3, #0x8]
+BEFORE | 00105908 | 42 4C 40 B9 | ldr w2,[x2, #0x4c]
+BEFORE | 0010590c | 22 FF FF 35 | cbnz w2,0x001058f0
+BEFORE | 00105910 | 21 00 80 52 | mov w1,#0x1
+BEFORE | 00105914 | 63 06 40 F9 | ldr x3,[x19, #0x8]
+BEFORE | 00105918 | 63 00 00 B4 | cbz x3,0x00105924
+BEFORE | 0010591c | 62 12 40 B9 | ldr w2,[x19, #0x10]
+TARGET | 00105920 | 60 00 3F D6 | blr x3
+AFTER | 00105924 | E0 1F 80 52 | mov w0,#0xff
+AFTER | 00105928 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+AFTER | 0010592c | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+AFTER | 00105930 | C0 03 5F D6 | ret
+AFTER | 00105934 | 01 00 80 52 | mov w1,#0x0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_0010589c(long param_1)
+
+{
+  long lVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  uint uVar4;
+  undefined8 uVar5;
+  
+  uVar3 = 0;
+  if (*(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)*(int *)(param_1 + 0x10) * 2 + 2) + 0x28) +
+              8) != 4) {
+    uVar3 = FUN_0010503c(param_1 + 0x10);
+  }
+  uVar4 = 0;
+  do {
+    lVar1 = (long)(int)uVar4;
+    uVar2 = uVar4 + 1;
+    uVar4 = uVar2 & 0xff;
+    if (*(int *)(*(long *)(DAT_0010da00 + lVar1 * 2 + 2) + 0x4c) == 0) {
+      uVar5 = 1;
+      goto LAB_00105914;
+    }
+  } while ((uVar2 & 0xff) <= *DAT_0010da00);
+  uVar5 = 0;
+LAB_00105914:
+  if (*(code **)(param_1 + 8) != (code *)0x0) {
+    (**(code **)(param_1 + 8))(uVar3,uVar5,*(undefined4 *)(param_1 + 0x10));
+  }
+  return 0xff;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 10
+==================================================
+FUNCTION: FUN_00105b70
+FUNCTION ENTRY: 00105b70
+ADDRESS: 00105be8
+INSTRUCTION: blr x1
+BYTES: 20 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 00105bb8 | 80 FF FF 34 | cbz w0,0x00105ba8
+BEFORE | 00105bbc | 0B 03 00 54 | b.lt 0x00105c1c
+BEFORE | 00105bc0 | E1 03 14 2A | mov w1,w20
+BEFORE | 00105bc4 | E2 03 15 AA | mov x2,x21
+BEFORE | 00105bc8 | E0 C3 00 91 | add x0,sp,#0x30
+BEFORE | 00105bcc | AF F2 FF 97 | bl 0x00102688
+BEFORE | 00105bd0 | 61 02 40 F9 | ldr x1,[x19]
+BEFORE | 00105bd4 | F4 03 00 2A | mov w20,w0
+BEFORE | 00105bd8 | 20 70 40 B9 | ldr w0,[x1, #0x70]
+BEFORE | 00105bdc | 60 FE FF 34 | cbz w0,0x00105ba8
+BEFORE | 00105be0 | E1 1F 40 F9 | ldr x1,[sp, #0x38]
+BEFORE | 00105be4 | 00 00 80 52 | mov w0,#0x0
+TARGET | 00105be8 | 20 00 3F D6 | blr x1
+AFTER | 00105bec | D6 22 11 91 | add x22,x22,#0x448
+AFTER | 00105bf0 | E0 5F 40 F9 | ldr x0,[sp, #0xb8]
+AFTER | 00105bf4 | C1 02 40 F9 | ldr x1,[x22]
+AFTER | 00105bf8 | 00 00 01 EB | subs x0,x0,x1
+AFTER | 00105bfc | 01 00 80 D2 | mov x1,#0x0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00105b70(long param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_90 [8];
+  code *local_88;
+  long local_8;
+  
+  uVar3 = 0;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  DAT_0010d9f8 = param_1;
+  while( true ) {
+    do {
+      iVar2 = rcv_mbf(DAT_0010da08,auStack_90);
+    } while (iVar2 == 0);
+    if (iVar2 < 0) break;
+    uVar3 = storage_execFunc(auStack_90,uVar3,&PTR_DAT_0010d648);
+    if (*(int *)(DAT_0010d9f8 + 0x70) != 0) {
+      (*local_88)(0);
+LAB_00105bec:
+      lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+      if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail(lVar1,0);
+      }
+      return 0;
+    }
+  }
+  FUN_0010b668();
+  goto LAB_00105bec;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 11
+==================================================
+FUNCTION: FUN_001070d8
+FUNCTION ENTRY: 001070d8
+ADDRESS: 00107118
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 001070e8 | 13 41 38 D5 | mrs x19,sp_el0
+BEFORE | 001070ec | 02 14 40 F9 | ldr x2,[x0, #0x28]
+BEFORE | 001070f0 | 63 26 42 F9 | ldr x3,[x19, #0x448]
+BEFORE | 001070f4 | E3 17 00 F9 | str x3,[sp, #0x28]
+BEFORE | 001070f8 | 03 00 80 D2 | mov x3,#0x0
+BEFORE | 001070fc | 22 01 00 B4 | cbz x2,0x00107120
+BEFORE | 00107100 | 43 28 40 F9 | ldr x3,[x2, #0x50]
+BEFORE | 00107104 | E3 00 00 B4 | cbz x3,0x00107120
+BEFORE | 00107108 | 01 1C 80 52 | mov w1,#0xe0
+BEFORE | 0010710c | E1 27 00 B9 | str w1,[sp, #0x24]
+BEFORE | 00107110 | E1 63 80 52 | mov w1,#0x31f
+BEFORE | 00107114 | E2 93 00 91 | add x2,sp,#0x24
+TARGET | 00107118 | 60 00 3F D6 | blr x3
+AFTER | 0010711c | E1 03 00 2A | mov w1,w0
+AFTER | 00107120 | 73 22 11 91 | add x19,x19,#0x448
+AFTER | 00107124 | E0 17 40 F9 | ldr x0,[sp, #0x28]
+AFTER | 00107128 | 62 02 40 F9 | ldr x2,[x19]
+AFTER | 0010712c | 00 00 02 EB | subs x0,x0,x2
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined4 FUN_001070d8(long param_1)
+
+{
+  long lVar1;
+  undefined4 uVar2;
+  code *pcVar3;
+  undefined4 local_c;
+  long local_8;
+  
+  uVar2 = 0;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  if ((*(long *)(param_1 + 0x28) != 0) &&
+     (pcVar3 = *(code **)(*(long *)(param_1 + 0x28) + 0x50), pcVar3 != (code *)0x0)) {
+    local_c = 0xe0;
+    uVar2 = (*pcVar3)(param_1,799,&local_c);
+  }
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,uVar2,0);
+  }
+  return uVar2;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 12
+==================================================
+FUNCTION: FUN_0010714c
+FUNCTION ENTRY: 0010714c
+ADDRESS: 0010718c
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010715c | 13 41 38 D5 | mrs x19,sp_el0
+BEFORE | 00107160 | 02 14 40 F9 | ldr x2,[x0, #0x28]
+BEFORE | 00107164 | 63 26 42 F9 | ldr x3,[x19, #0x448]
+BEFORE | 00107168 | E3 17 00 F9 | str x3,[sp, #0x28]
+BEFORE | 0010716c | 03 00 80 D2 | mov x3,#0x0
+BEFORE | 00107170 | 22 01 00 B4 | cbz x2,0x00107194
+BEFORE | 00107174 | 43 28 40 F9 | ldr x3,[x2, #0x50]
+BEFORE | 00107178 | E3 00 00 B4 | cbz x3,0x00107194
+BEFORE | 0010717c | 21 1C 80 52 | mov w1,#0xe1
+BEFORE | 00107180 | E1 27 00 B9 | str w1,[sp, #0x24]
+BEFORE | 00107184 | E1 63 80 52 | mov w1,#0x31f
+BEFORE | 00107188 | E2 93 00 91 | add x2,sp,#0x24
+TARGET | 0010718c | 60 00 3F D6 | blr x3
+AFTER | 00107190 | E1 03 00 2A | mov w1,w0
+AFTER | 00107194 | 73 22 11 91 | add x19,x19,#0x448
+AFTER | 00107198 | E0 17 40 F9 | ldr x0,[sp, #0x28]
+AFTER | 0010719c | 62 02 40 F9 | ldr x2,[x19]
+AFTER | 001071a0 | 00 00 02 EB | subs x0,x0,x2
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined4 FUN_0010714c(long param_1)
+
+{
+  long lVar1;
+  undefined4 uVar2;
+  code *pcVar3;
+  undefined4 local_c;
+  long local_8;
+  
+  uVar2 = 0;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  if ((*(long *)(param_1 + 0x28) != 0) &&
+     (pcVar3 = *(code **)(*(long *)(param_1 + 0x28) + 0x50), pcVar3 != (code *)0x0)) {
+    local_c = 0xe1;
+    uVar2 = (*pcVar3)(param_1,799,&local_c);
+  }
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,uVar2,0);
+  }
+  return uVar2;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 13
+==================================================
+FUNCTION: storage_cmd_cmdContinue
+FUNCTION ENTRY: 001071c0
+ADDRESS: 00107224
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 001071f4 | 22 C0 00 39 | strb w2,[x1, #0x30]
+BEFORE | 001071f8 | A0 02 00 54 | b.eq 0x0010724c
+BEFORE | 001071fc | 1F D0 00 79 | strh wzr,[x0, #0x68]
+BEFORE | 00107200 | 1F A8 01 39 | strb wzr,[x0, #0x6a]
+BEFORE | 00107204 | 00 00 80 52 | mov w0,#0x0
+BEFORE | 00107208 | 3F 1C 00 F9 | str xzr,[x1, #0x38]
+BEFORE | 0010720c | C0 03 5F D6 | ret
+BEFORE | 00107210 | 03 64 40 F9 | ldr x3,[x0, #0xc8]
+BEFORE | 00107214 | 63 FE FF B4 | cbz x3,0x001071e0
+BEFORE | 00107218 | FD 7B BF A9 | stp x29,x30,[sp, #-0x10]!
+BEFORE | 0010721c | E0 03 01 AA | mov x0,x1
+BEFORE | 00107220 | FD 03 00 91 | mov x29,sp
+TARGET | 00107224 | 60 00 3F D6 | blr x3
+AFTER | 00107228 | FD 7B C1 A8 | ldp x29,x30,[sp], #0x10
+AFTER | 0010722c | C0 03 5F D6 | ret
+AFTER | 00107230 | 23 C0 00 39 | strb w3,[x1, #0x30]
+AFTER | 00107234 | C2 00 85 52 | mov w2,#0x2806
+AFTER | 00107238 | 02 D0 00 79 | strh w2,[x0, #0x68]
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 storage_cmd_cmdContinue(long *param_1)
+
+{
+  int iVar1;
+  long lVar2;
+  undefined8 uVar3;
+  
+  lVar2 = *param_1;
+  iVar1 = *(int *)(lVar2 + 0x4c);
+  if (((iVar1 == 1) || (*(char *)(lVar2 + 0xe4) == '\x01')) &&
+     (*(code **)(lVar2 + 200) != (code *)0x0)) {
+    uVar3 = (**(code **)(lVar2 + 200))(param_1);
+    return uVar3;
+  }
+  if (*(int *)(lVar2 + 0x54) == 1) {
+    *(undefined1 *)(param_1 + 6) = 1;
+    *(undefined2 *)(lVar2 + 0x68) = 0x2806;
+    *(undefined1 *)(lVar2 + 0x6a) = 0;
+    param_1[7] = 0;
+    return 0;
+  }
+  *(undefined1 *)(param_1 + 6) = 1;
+  if (iVar1 == 2) {
+    *(undefined2 *)(lVar2 + 0x68) = 0x3a02;
+    *(undefined1 *)(lVar2 + 0x6a) = 0;
+    param_1[7] = 0;
+    return 0;
+  }
+  *(undefined2 *)(lVar2 + 0x68) = 0;
+  *(undefined1 *)(lVar2 + 0x6a) = 0;
+  param_1[7] = 0;
+  return 0;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 14
+==================================================
+FUNCTION: storage_ata_flushCache
+FUNCTION ENTRY: 001096c4
+ADDRESS: 001096f8
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 001096c8 | E1 1C 80 52 | mov w1,#0xe7
+BEFORE | 001096cc | FD 03 00 91 | mov x29,sp
+BEFORE | 001096d0 | F3 0B 00 F9 | str x19,[sp, #0x10]
+BEFORE | 001096d4 | 13 41 38 D5 | mrs x19,sp_el0
+BEFORE | 001096d8 | 03 14 40 F9 | ldr x3,[x0, #0x28]
+BEFORE | 001096dc | 62 26 42 F9 | ldr x2,[x19, #0x448]
+BEFORE | 001096e0 | E2 17 00 F9 | str x2,[sp, #0x28]
+BEFORE | 001096e4 | 02 00 80 D2 | mov x2,#0x0
+BEFORE | 001096e8 | E1 27 00 B9 | str w1,[sp, #0x24]
+BEFORE | 001096ec | E1 63 80 52 | mov w1,#0x31f
+BEFORE | 001096f0 | E2 93 00 91 | add x2,sp,#0x24
+BEFORE | 001096f4 | 63 28 40 F9 | ldr x3,[x3, #0x50]
+TARGET | 001096f8 | 60 00 3F D6 | blr x3
+AFTER | 001096fc | E0 17 40 F9 | ldr x0,[sp, #0x28]
+AFTER | 00109700 | 61 26 42 F9 | ldr x1,[x19, #0x448]
+AFTER | 00109704 | 00 00 01 EB | subs x0,x0,x1
+AFTER | 00109708 | 01 00 80 D2 | mov x1,#0x0
+AFTER | 0010970c | 81 00 00 54 | b.ne 0x0010971c
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void storage_ata_flushCache(long param_1)
+
+{
+  long lVar1;
+  undefined4 local_c;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_c = 0xe7;
+  (**(code **)(*(long *)(param_1 + 0x28) + 0x50))(param_1,799,&local_c);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 15
+==================================================
+FUNCTION: flushCache_ata_cmn
+FUNCTION ENTRY: 00109720
+ADDRESS: 00109798
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 00109768 | 02 00 80 D2 | mov x2,#0x0
+BEFORE | 0010976c | A1 01 00 54 | b.ne 0x001097a0
+BEFORE | 00109770 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+BEFORE | 00109774 | FD 7B C3 A8 | ldp x29,x30,[sp], #0x30
+BEFORE | 00109778 | C0 03 5F D6 | ret
+BEFORE | 0010977c | 23 14 40 F9 | ldr x3,[x1, #0x28]
+BEFORE | 00109780 | E0 1C 80 52 | mov w0,#0xe7
+BEFORE | 00109784 | E0 27 00 B9 | str w0,[sp, #0x24]
+BEFORE | 00109788 | E2 93 00 91 | add x2,sp,#0x24
+BEFORE | 0010978c | E0 03 01 AA | mov x0,x1
+BEFORE | 00109790 | E1 63 80 52 | mov w1,#0x31f
+BEFORE | 00109794 | 63 28 40 F9 | ldr x3,[x3, #0x50]
+TARGET | 00109798 | 60 00 3F D6 | blr x3
+AFTER | 0010979c | EF FF FF 17 | b 0x00109758
+AFTER | 001097a0 | 44 12 00 94 | bl 0x0010e0b0
+AFTER | 001097a4 | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!
+AFTER | 001097a8 | FD 03 00 91 | mov x29,sp
+AFTER | 001097ac | F3 0B 00 F9 | str x19,[sp, #0x10]
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void flushCache_ata_cmn(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  undefined8 uVar3;
+  undefined4 local_c;
+  long local_8;
+  
+  lVar2 = sp_el0;
+  local_8 = *(long *)(lVar2 + 0x448);
+  uVar3 = 0;
+  iVar1 = *(int *)(*(long *)(param_1 + 0x28) + 8);
+  if (2 < iVar1 - 7U && iVar1 != 3) {
+    local_c = 0xe7;
+    uVar3 = (**(code **)(*(long *)(param_2 + 0x28) + 0x50))(param_2,799,&local_c);
+  }
+  lVar2 = local_8 - *(long *)(lVar2 + 0x448);
+  if (lVar2 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar3,lVar2,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 16
+==================================================
+FUNCTION: flushCache_ata
+FUNCTION ENTRY: 00109ff0
+ADDRESS: 0010a024
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 00109ff4 | E1 1C 80 52 | mov w1,#0xe7
+BEFORE | 00109ff8 | FD 03 00 91 | mov x29,sp
+BEFORE | 00109ffc | F3 0B 00 F9 | str x19,[sp, #0x10]
+BEFORE | 0010a000 | 13 41 38 D5 | mrs x19,sp_el0
+BEFORE | 0010a004 | 03 14 40 F9 | ldr x3,[x0, #0x28]
+BEFORE | 0010a008 | 62 26 42 F9 | ldr x2,[x19, #0x448]
+BEFORE | 0010a00c | E2 17 00 F9 | str x2,[sp, #0x28]
+BEFORE | 0010a010 | 02 00 80 D2 | mov x2,#0x0
+BEFORE | 0010a014 | E1 27 00 B9 | str w1,[sp, #0x24]
+BEFORE | 0010a018 | E2 93 00 91 | add x2,sp,#0x24
+BEFORE | 0010a01c | E1 63 80 52 | mov w1,#0x31f
+BEFORE | 0010a020 | 63 28 40 F9 | ldr x3,[x3, #0x50]
+TARGET | 0010a024 | 60 00 3F D6 | blr x3
+AFTER | 0010a028 | E1 17 40 F9 | ldr x1,[sp, #0x28]
+AFTER | 0010a02c | 62 26 42 F9 | ldr x2,[x19, #0x448]
+AFTER | 0010a030 | 21 00 02 EB | subs x1,x1,x2
+AFTER | 0010a034 | 02 00 80 D2 | mov x2,#0x0
+AFTER | 0010a038 | 81 00 00 54 | b.ne 0x0010a048
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void flushCache_ata(long param_1)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  undefined4 local_c;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_c = 0xe7;
+  uVar2 = (**(code **)(*(long *)(param_1 + 0x28) + 0x50))(param_1,799,&local_c);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar2,lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 17
+==================================================
+FUNCTION: atapi_dvd_cmn
+FUNCTION ENTRY: 0010a0dc
+ADDRESS: 0010a1fc
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010a1cc | 63 00 A0 72 | movk w3,#0x3, LSL #16
+BEFORE | 0010a1d0 | 42 00 83 1A | csel w2,w2,w3,eq
+BEFORE | 0010a1d4 | E2 6B 00 B9 | str w2,[sp, #0x68]
+BEFORE | 0010a1d8 | 40 04 00 B4 | cbz x0,0x0010a260
+BEFORE | 0010a1dc | 1F 04 40 B1 | cmn x0,#0x1, LSL #12
+BEFORE | 0010a1e0 | 08 04 00 54 | b.hi 0x0010a260
+BEFORE | 0010a1e4 | 02 14 40 F9 | ldr x2,[x0, #0x28]
+BEFORE | 0010a1e8 | C2 03 00 B4 | cbz x2,0x0010a260
+BEFORE | 0010a1ec | 43 28 40 F9 | ldr x3,[x2, #0x50]
+BEFORE | 0010a1f0 | 83 03 00 B4 | cbz x3,0x0010a260
+BEFORE | 0010a1f4 | 61 72 8A 52 | mov w1,#0x5393
+BEFORE | 0010a1f8 | E2 E3 00 91 | add x2,sp,#0x38
+TARGET | 0010a1fc | 60 00 3F D6 | blr x3
+AFTER | 0010a200 | 1F 14 00 31 | cmn w0,#0x5
+AFTER | 0010a204 | E1 27 40 F9 | ldr x1,[sp, #0x48]
+AFTER | 0010a208 | 61 16 00 F9 | str x1,[x19, #0x28]
+AFTER | 0010a20c | 60 08 00 54 | b.eq 0x0010a318
+AFTER | 0010a210 | 1F 10 00 31 | cmn w0,#0x4
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 atapi_dvd_cmn(long *param_1,long param_2,uint param_3)
+
+{
+  uint uVar1;
+  long lVar2;
+  int iVar3;
+  ulong uVar4;
+  byte bVar5;
+  undefined1 uVar6;
+  code *pcVar7;
+  long lVar8;
+  undefined8 local_48;
+  ulong local_40;
+  long local_38;
+  undefined8 local_30;
+  undefined8 *local_28;
+  ulong local_20;
+  ulong local_18;
+  undefined8 uStack_10;
+  long local_8;
+  
+  lVar2 = sp_el0;
+  local_8 = *(long *)(lVar2 + 0x448);
+  *(undefined1 *)(*param_1 + 0xac) = 0;
+  lVar8 = *param_1;
+  uVar4 = *(ulong *)(lVar8 + 0x30);
+  uStack_10 = 0;
+  local_48 = *(undefined8 *)param_1[2];
+  local_40 = (ulong)*(uint *)((undefined8 *)param_1[2] + 1);
+  if ((byte)local_48 == 0x3c) {
+LAB_0010a2d0:
+    if (0x80000 < param_3) {
+      param_3 = 0x80000;
+    }
+  }
+  else {
+    if ((byte)local_48 < 0x3d) {
+      if ((((byte)local_48 != 0x2a) && ((byte)local_48 != 0x3b)) && ((byte)local_48 == 0x28))
+      goto LAB_0010a2d0;
+    }
+    else if ((byte)local_48 == 0xa8) goto LAB_0010a2d0;
+    if (0x10000 < param_3) {
+      param_3 = 0x10000;
+    }
+  }
+  local_30 = (ulong)param_3;
+  local_28 = (undefined8 *)(lVar8 + 0x6c);
+  *local_28 = 0;
+  *(undefined8 *)(lVar8 + 0x74) = 0;
+  *(undefined8 *)(lVar8 + 0x7c) = 0;
+  *(undefined8 *)(lVar8 + 0x84) = 0;
+  *(undefined8 *)(lVar8 + 0x8c) = 0;
+  *(undefined8 *)(lVar8 + 0x94) = 0;
+  *(undefined8 *)(lVar8 + 0x9c) = 0;
+  *(undefined8 *)(lVar8 + 0xa4) = 0;
+  *(undefined1 *)(lVar8 + 0x6c) = 0x70;
+  *(undefined1 *)(lVar8 + 0x6e) = 0;
+  *(undefined1 *)(lVar8 + 0x73) = 10;
+  if (*(int *)((long)param_1 + 0x1c) == 1) {
+    local_20 = 2;
+  }
+  else {
+    bVar5 = 3;
+    if (*(int *)((long)param_1 + 0x1c) == 2) {
+      bVar5 = 1;
+    }
+    local_20 = (ulong)bVar5;
+  }
+  uVar1 = 20000;
+  if (((byte)local_48 & 0x7d) != 0x28) {
+    uVar1 = 240000;
+  }
+  local_18 = (ulong)uVar1;
+  local_38 = param_2;
+  if (((uVar4 == 0) || (0xfffffffffffff000 < uVar4)) ||
+     ((*(long *)(uVar4 + 0x28) == 0 ||
+      (pcVar7 = *(code **)(*(long *)(uVar4 + 0x28) + 0x50), pcVar7 == (code *)0x0)))) {
+    lVar8 = *param_1;
+    param_1[5] = param_2;
+    *(undefined1 *)(param_1 + 6) = 1;
+    *(undefined4 *)((long)param_1 + 0x34) = 0;
+    *(undefined8 *)(lVar8 + 0x6c) = 0;
+    *(undefined8 *)(lVar8 + 0x74) = 0;
+    *(undefined8 *)(lVar8 + 0x7c) = 0;
+    *(undefined8 *)(lVar8 + 0x84) = 0;
+    *(undefined8 *)(lVar8 + 0x8c) = 0;
+    *(undefined8 *)(lVar8 + 0x94) = 0;
+    *(undefined8 *)(lVar8 + 0x9c) = 0;
+    *(undefined8 *)(lVar8 + 0xa4) = 0;
+    *(undefined1 *)(lVar8 + 0x6c) = 0x70;
+    *(undefined1 *)(lVar8 + 0x6e) = 0;
+    *(undefined1 *)(lVar8 + 0x73) = 10;
+    goto LAB_0010a29c;
+  }
+  iVar3 = (*pcVar7)(uVar4,0x5393,&local_48);
+  param_1[5] = local_38;
+  if (iVar3 == -5) {
+    *(undefined1 *)(param_1 + 6) = 1;
+    if (local_30._4_4_ == 0) {
+      lVar8 = *param_1;
+      *(undefined8 *)(lVar8 + 0x6c) = 0;
+      *(undefined8 *)(lVar8 + 0x74) = 0;
+      *(undefined8 *)(lVar8 + 0x7c) = 0;
+      *(undefined8 *)(lVar8 + 0x84) = 0;
+      *(undefined8 *)(lVar8 + 0x8c) = 0;
+      *(undefined8 *)(lVar8 + 0x94) = 0;
+      *(undefined8 *)(lVar8 + 0x9c) = 0;
+      *(undefined8 *)(lVar8 + 0xa4) = 0;
+      *(undefined1 *)(lVar8 + 0x6c) = 0x70;
+      *(undefined1 *)(lVar8 + 0x6e) = 0;
+      *(undefined1 *)(lVar8 + 0x73) = 10;
+    }
+    goto LAB_0010a29c;
+  }
+  if (iVar3 < -4) {
+    if ((iVar3 != -0x16) && (iVar3 != -0x10)) goto LAB_0010a228;
+    uVar6 = 2;
+    lVar8 = *param_1;
+  }
+  else {
+    if (iVar3 == 0) {
+      *(bool *)(param_1 + 6) = local_30._4_4_ != 0;
+      *(uint *)((long)param_1 + 0x34) = (*(int *)((long)param_1 + 0x34) - (int)local_30) + param_3;
+      goto LAB_0010a29c;
+    }
+LAB_0010a228:
+    lVar8 = *param_1;
+    uVar6 = 1;
+  }
+  *(undefined8 *)(lVar8 + 0x6c) = 0;
+  *(undefined8 *)(lVar8 + 0x74) = 0;
+  *(undefined8 *)(lVar8 + 0x7c) = 0;
+  *(undefined8 *)(lVar8 + 0x84) = 0;
+  *(undefined8 *)(lVar8 + 0x8c) = 0;
+  *(undefined8 *)(lVar8 + 0x94) = 0;
+  *(undefined8 *)(lVar8 + 0x9c) = 0;
+  *(undefined8 *)(lVar8 + 0xa4) = 0;
+  *(undefined1 *)(lVar8 + 0x6c) = 0x70;
+  *(undefined1 *)(lVar8 + 0x6e) = 0;
+  *(undefined1 *)(lVar8 + 0x73) = 10;
+  *(undefined1 *)(param_1 + 6) = uVar6;
+LAB_0010a29c:
+  lVar2 = local_8 - *(long *)(lVar2 + 0x448);
+  if (lVar2 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar2,0);
+  }
+  return 0;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 18
+==================================================
+FUNCTION: atapi_dvd_set_write_protect
+FUNCTION ENTRY: 0010a894
+ADDRESS: 0010a924
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010a8f4 | FF FF 08 A9 | stp xzr,xzr,[sp, #0x88]
+BEFORE | 0010a8f8 | FF FF 09 A9 | stp xzr,xzr,[sp, #0x98]
+BEFORE | 0010a8fc | 61 01 00 B4 | cbz x1,0x0010a928
+BEFORE | 0010a900 | E0 03 01 AA | mov x0,x1
+BEFORE | 0010a904 | 3F 04 40 B1 | cmn x1,#0x1, LSL #12
+BEFORE | 0010a908 | 08 01 00 54 | b.hi 0x0010a928
+BEFORE | 0010a90c | 21 14 40 F9 | ldr x1,[x1, #0x28]
+BEFORE | 0010a910 | C1 00 00 B4 | cbz x1,0x0010a928
+BEFORE | 0010a914 | 23 28 40 F9 | ldr x3,[x1, #0x50]
+BEFORE | 0010a918 | 83 00 00 B4 | cbz x3,0x0010a928
+BEFORE | 0010a91c | E2 A3 00 91 | add x2,sp,#0x28
+BEFORE | 0010a920 | 61 72 8A 52 | mov w1,#0x5393
+TARGET | 0010a924 | 60 00 3F D6 | blr x3
+AFTER | 0010a928 | 73 22 11 91 | add x19,x19,#0x448
+AFTER | 0010a92c | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+AFTER | 0010a930 | 61 02 40 F9 | ldr x1,[x19]
+AFTER | 0010a934 | 00 00 01 EB | subs x0,x0,x1
+AFTER | 0010a938 | 01 00 80 D2 | mov x1,#0x0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void atapi_dvd_set_write_protect(byte param_1,ulong param_2)
+
+{
+  long lVar1;
+  code *pcVar2;
+  undefined8 local_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 *local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  undefined8 local_18;
+  undefined8 uStack_10;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_68 = &local_48;
+  local_8 = *(long *)(lVar1 + 0x448);
+  uStack_80 = 0;
+  uStack_50 = 0;
+  local_88 = (ulong)CONCAT12(param_1 & 1,0x13db);
+  local_78 = 0;
+  uStack_70 = 0;
+  local_60 = 3;
+  local_58 = 240000;
+  local_48 = 0;
+  uStack_40 = 0;
+  local_38 = 0;
+  uStack_30 = 0;
+  local_28 = 0;
+  uStack_20 = 0;
+  local_18 = 0;
+  uStack_10 = 0;
+  if ((((param_2 != 0) && (param_2 < 0xfffffffffffff001)) && (*(long *)(param_2 + 0x28) != 0)) &&
+     (pcVar2 = *(code **)(*(long *)(param_2 + 0x28) + 0x50), pcVar2 != (code *)0x0)) {
+    (*pcVar2)(param_2,0x5393,&local_88);
+  }
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 19
+==================================================
+FUNCTION: atapi_dvd_synchronize_cache
+FUNCTION ENTRY: 0010a950
+ADDRESS: 0010a9d4
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010a9a4 | FF FF 07 A9 | stp xzr,xzr,[sp, #0x78]
+BEFORE | 0010a9a8 | FF FF 08 A9 | stp xzr,xzr,[sp, #0x88]
+BEFORE | 0010a9ac | FF FF 09 A9 | stp xzr,xzr,[sp, #0x98]
+BEFORE | 0010a9b0 | 40 01 00 B4 | cbz x0,0x0010a9d8
+BEFORE | 0010a9b4 | 1F 04 40 B1 | cmn x0,#0x1, LSL #12
+BEFORE | 0010a9b8 | 08 01 00 54 | b.hi 0x0010a9d8
+BEFORE | 0010a9bc | 01 14 40 F9 | ldr x1,[x0, #0x28]
+BEFORE | 0010a9c0 | C1 00 00 B4 | cbz x1,0x0010a9d8
+BEFORE | 0010a9c4 | 23 28 40 F9 | ldr x3,[x1, #0x50]
+BEFORE | 0010a9c8 | 83 00 00 B4 | cbz x3,0x0010a9d8
+BEFORE | 0010a9cc | E2 A3 00 91 | add x2,sp,#0x28
+BEFORE | 0010a9d0 | 61 72 8A 52 | mov w1,#0x5393
+TARGET | 0010a9d4 | 60 00 3F D6 | blr x3
+AFTER | 0010a9d8 | 73 22 11 91 | add x19,x19,#0x448
+AFTER | 0010a9dc | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+AFTER | 0010a9e0 | 61 02 40 F9 | ldr x1,[x19]
+AFTER | 0010a9e4 | 00 00 01 EB | subs x0,x0,x1
+AFTER | 0010a9e8 | 01 00 80 D2 | mov x1,#0x0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void atapi_dvd_synchronize_cache(ulong param_1)
+
+{
+  long lVar1;
+  code *pcVar2;
+  undefined8 local_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 *local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  undefined8 local_18;
+  undefined8 uStack_10;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_68 = &local_48;
+  local_8 = *(long *)(lVar1 + 0x448);
+  uStack_80 = 0;
+  uStack_50 = 0;
+  local_88 = 0x35;
+  local_78 = 0;
+  uStack_70 = 0;
+  local_60 = 3;
+  local_58 = 240000;
+  local_48 = 0;
+  uStack_40 = 0;
+  local_38 = 0;
+  uStack_30 = 0;
+  local_28 = 0;
+  uStack_20 = 0;
+  local_18 = 0;
+  uStack_10 = 0;
+  if ((((param_1 != 0) && (param_1 < 0xfffffffffffff001)) && (*(long *)(param_1 + 0x28) != 0)) &&
+     (pcVar2 = *(code **)(*(long *)(param_1 + 0x28) + 0x50), pcVar2 != (code *)0x0)) {
+    (*pcVar2)(param_1,0x5393,&local_88);
+  }
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 20
+==================================================
+FUNCTION: atapi_dvd_reset
+FUNCTION ENTRY: 0010aa00
+ADDRESS: 0010aa44
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010aa14 | E3 17 00 F9 | str x3,[sp, #0x28]
+BEFORE | 0010aa18 | 03 00 80 D2 | mov x3,#0x0
+BEFORE | 0010aa1c | FF 27 00 B9 | str wzr,[sp, #0x24]
+BEFORE | 0010aa20 | 40 01 00 B4 | cbz x0,0x0010aa48
+BEFORE | 0010aa24 | 1F 04 40 B1 | cmn x0,#0x1, LSL #12
+BEFORE | 0010aa28 | 08 01 00 54 | b.hi 0x0010aa48
+BEFORE | 0010aa2c | 01 14 40 F9 | ldr x1,[x0, #0x28]
+BEFORE | 0010aa30 | C1 00 00 B4 | cbz x1,0x0010aa48
+BEFORE | 0010aa34 | 23 28 40 F9 | ldr x3,[x1, #0x50]
+BEFORE | 0010aa38 | 83 00 00 B4 | cbz x3,0x0010aa48
+BEFORE | 0010aa3c | E2 93 00 91 | add x2,sp,#0x24
+BEFORE | 0010aa40 | 81 63 80 52 | mov w1,#0x31c
+TARGET | 0010aa44 | 60 00 3F D6 | blr x3
+AFTER | 0010aa48 | 73 22 11 91 | add x19,x19,#0x448
+AFTER | 0010aa4c | E0 17 40 F9 | ldr x0,[sp, #0x28]
+AFTER | 0010aa50 | 61 02 40 F9 | ldr x1,[x19]
+AFTER | 0010aa54 | 00 00 01 EB | subs x0,x0,x1
+AFTER | 0010aa58 | 01 00 80 D2 | mov x1,#0x0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void atapi_dvd_reset(ulong param_1)
+
+{
+  long lVar1;
+  code *pcVar2;
+  undefined4 local_c;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_c = 0;
+  if ((((param_1 != 0) && (param_1 < 0xfffffffffffff001)) && (*(long *)(param_1 + 0x28) != 0)) &&
+     (pcVar2 = *(code **)(*(long *)(param_1 + 0x28) + 0x50), pcVar2 != (code *)0x0)) {
+    (*pcVar2)(param_1,0x31c,&local_c);
+  }
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 21
+==================================================
+FUNCTION: atapi_dvd_set_dma
+FUNCTION ENTRY: 0010aa70
+ADDRESS: 0010aa9c
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010aa6c | 91 0D 00 94 | bl 0x0010e0b0
+BEFORE | 0010aa70 | C0 01 00 B4 | cbz x0,0x0010aaa8
+BEFORE | 0010aa74 | 1F 04 40 B1 | cmn x0,#0x1, LSL #12
+BEFORE | 0010aa78 | 88 01 00 54 | b.hi 0x0010aaa8
+BEFORE | 0010aa7c | 01 14 40 F9 | ldr x1,[x0, #0x28]
+BEFORE | 0010aa80 | 41 01 00 B4 | cbz x1,0x0010aaa8
+BEFORE | 0010aa84 | 23 28 40 F9 | ldr x3,[x1, #0x50]
+BEFORE | 0010aa88 | 03 01 00 B4 | cbz x3,0x0010aaa8
+BEFORE | 0010aa8c | FD 7B BF A9 | stp x29,x30,[sp, #-0x10]!
+BEFORE | 0010aa90 | 22 00 80 D2 | mov x2,#0x1
+BEFORE | 0010aa94 | C1 64 80 52 | mov w1,#0x326
+BEFORE | 0010aa98 | FD 03 00 91 | mov x29,sp
+TARGET | 0010aa9c | 60 00 3F D6 | blr x3
+AFTER | 0010aaa0 | FD 7B C1 A8 | ldp x29,x30,[sp], #0x10
+AFTER | 0010aaa4 | C0 03 5F D6 | ret
+AFTER | 0010aaa8 | C0 03 5F D6 | ret
+AFTER | 0010aaac | 01 14 40 F9 | ldr x1,[x0, #0x28]
+AFTER | 0010aab0 | 07 20 40 B9 | ldr w7,[x0, #0x20]
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void atapi_dvd_set_dma(ulong param_1)
+
+{
+  code *pcVar1;
+  
+  if ((((param_1 == 0) || (0xfffffffffffff000 < param_1)) || (*(long *)(param_1 + 0x28) == 0)) ||
+     (pcVar1 = *(code **)(*(long *)(param_1 + 0x28) + 0x50), pcVar1 == (code *)0x0)) {
+    return;
+  }
+  (*pcVar1)(param_1,0x326,1);
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 22
+==================================================
+FUNCTION: extCmd_writeMedia
+FUNCTION ENTRY: 0010ae20
+ADDRESS: 0010aeac
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010ae7c | FF 7F 04 A9 | stp xzr,xzr,[sp, #0x40]
+BEFORE | 0010ae80 | E8 53 0A 29 | stp w8,w20,[sp, #0x50]
+BEFORE | 0010ae84 | FF 7F 06 A9 | stp xzr,xzr,[sp, #0x60]
+BEFORE | 0010ae88 | E7 3B 00 F9 | str x7,[sp, #0x70]
+BEFORE | 0010ae8c | C0 30 40 F9 | ldr x0,[x6, #0x60]
+BEFORE | 0010ae90 | FF 93 07 29 | stp wzr,w4,[sp, #0x3c]
+BEFORE | 0010ae94 | 63 08 40 F9 | ldr x3,[x3, #0x10]
+BEFORE | 0010ae98 | 63 16 00 F9 | str x3,[x19, #0x28]
+BEFORE | 0010ae9c | E3 2F 00 F9 | str x3,[sp, #0x58]
+BEFORE | 0010aea0 | 04 14 40 F9 | ldr x4,[x0, #0x28]
+BEFORE | 0010aea4 | E5 27 00 F9 | str x5,[sp, #0x48]
+BEFORE | 0010aea8 | 83 28 40 F9 | ldr x3,[x4, #0x50]
+TARGET | 0010aeac | 60 00 3F D6 | blr x3
+AFTER | 0010aeb0 | 20 05 00 35 | cbnz w0,0x0010af54
+AFTER | 0010aeb4 | E1 F3 40 39 | ldrb w1,[sp, #0x3c]
+AFTER | 0010aeb8 | E2 7F 40 79 | ldrh w2,[sp, #0x3e]
+AFTER | 0010aebc | 60 02 40 F9 | ldr x0,[x19]
+AFTER | 0010aec0 | E1 02 00 35 | cbnz w1,0x0010af1c
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void extCmd_writeMedia(long *param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  long lVar3;
+  undefined4 uVar4;
+  long *plVar5;
+  uint uVar6;
+  undefined4 local_44;
+  undefined8 local_40;
+  long local_38;
+  undefined4 local_30;
+  uint uStack_2c;
+  long local_28;
+  undefined8 local_20;
+  undefined8 uStack_18;
+  undefined4 *local_10;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_10 = &local_44;
+  plVar5 = (long *)*param_1;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_38 = param_1[2];
+  uVar6 = *(uint *)(plVar5 + 0x1b);
+  if (0x10000 < uVar6) {
+    uVar6 = 0x10000;
+  }
+  _local_30 = CONCAT44(uVar6,(int)param_1[4]);
+  local_20 = 0;
+  uStack_18 = 0;
+  lVar3 = *(long *)(*plVar5 + 0x60);
+  local_44 = 0;
+  local_40 = 0x10;
+  local_28 = plVar5[2];
+  param_1[5] = local_28;
+  iVar2 = (**(code **)(*(long *)(lVar3 + 0x28) + 0x50))(lVar3,0xc038eb07,&local_40);
+  if (iVar2 == 0) {
+    lVar3 = *param_1;
+    if (((char)local_44 == '\0') && (local_44._2_2_ == 0)) {
+      if (uVar6 == (uint)local_20) {
+        *(uint *)(lVar3 + 0xd8) = *(int *)(lVar3 + 0xd8) - uVar6;
+        *(undefined8 *)(*param_1 + 0xd0) = 0;
+        *(uint *)(*param_1 + 0xe0) = *(int *)(*param_1 + 0xe0) + uVar6;
+        *(uint *)((long)param_1 + 0x34) = *(int *)((long)param_1 + 0x34) + uVar6;
+        uVar4 = 0;
+        if (*(int *)(*param_1 + 0xd8) != 0) {
+          uVar4 = 3;
+        }
+      }
+      else {
+        setSense(lVar3 + 0x68,0x40000);
+        uVar4 = 1;
+      }
+    }
+    else {
+      setSense(lVar3 + 0x68,(ulong)CONCAT12((char)local_44,local_44._2_2_));
+      uVar4 = 1;
+    }
+  }
+  else {
+    setSense(*param_1 + 0x68,0x40000);
+    uVar4 = 1;
+  }
+  lVar3 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar3 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar4,(long *)(lVar1 + 0x448),lVar3,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 23
+==================================================
+FUNCTION: extCmd_readMedia
+FUNCTION ENTRY: 0010afec
+ADDRESS: 0010b07c
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010b04c | E8 27 00 F9 | str x8,[sp, #0x48]
+BEFORE | 0010b050 | E7 53 00 B9 | str w7,[sp, #0x50]
+BEFORE | 0010b054 | FF 7F 06 A9 | stp xzr,xzr,[sp, #0x60]
+BEFORE | 0010b058 | 80 30 40 F9 | ldr x0,[x4, #0x60]
+BEFORE | 0010b05c | FF 3B 00 F9 | str xzr,[sp, #0x70]
+BEFORE | 0010b060 | FF 97 07 29 | stp wzr,w5,[sp, #0x3c]
+BEFORE | 0010b064 | 64 04 40 F9 | ldr x4,[x3, #0x8]
+BEFORE | 0010b068 | E6 3B 00 F9 | str x6,[sp, #0x70]
+BEFORE | 0010b06c | F4 57 00 B9 | str w20,[sp, #0x54]
+BEFORE | 0010b070 | 03 14 40 F9 | ldr x3,[x0, #0x28]
+BEFORE | 0010b074 | E4 2F 00 F9 | str x4,[sp, #0x58]
+BEFORE | 0010b078 | 63 28 40 F9 | ldr x3,[x3, #0x50]
+TARGET | 0010b07c | 60 00 3F D6 | blr x3
+AFTER | 0010b080 | E1 2F 40 F9 | ldr x1,[sp, #0x58]
+AFTER | 0010b084 | 61 16 00 F9 | str x1,[x19, #0x28]
+AFTER | 0010b088 | E0 04 00 35 | cbnz w0,0x0010b124
+AFTER | 0010b08c | E1 F3 40 39 | ldrb w1,[sp, #0x3c]
+AFTER | 0010b090 | E2 7F 40 79 | ldrh w2,[sp, #0x3e]
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void extCmd_readMedia(long *param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  long lVar3;
+  undefined4 uVar4;
+  long *plVar5;
+  uint uVar6;
+  undefined4 local_44;
+  undefined8 local_40;
+  long local_38;
+  undefined4 local_30;
+  uint uStack_2c;
+  long local_28;
+  undefined8 local_20;
+  undefined8 uStack_18;
+  undefined4 *local_10;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_10 = &local_44;
+  plVar5 = (long *)*param_1;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_38 = param_1[2];
+  uVar6 = *(uint *)(plVar5 + 0x1b);
+  if (0x80000 < uVar6) {
+    uVar6 = 0x80000;
+  }
+  local_20 = 0;
+  uStack_18 = 0;
+  local_44 = 0;
+  local_40 = 0x10;
+  local_28 = plVar5[1];
+  _local_30 = CONCAT44(uVar6,(int)param_1[4]);
+  iVar2 = (**(code **)(*(long *)(*(long *)(*plVar5 + 0x60) + 0x28) + 0x50))
+                    (*(long *)(*plVar5 + 0x60),0xc038eb06,&local_40);
+  param_1[5] = local_28;
+  if (iVar2 == 0) {
+    lVar3 = *param_1;
+    if (((char)local_44 == '\0') && (local_44._2_2_ == 0)) {
+      if ((uint)local_20 == uVar6) {
+        *(uint *)((long)param_1 + 0x34) = *(int *)((long)param_1 + 0x34) + (uint)local_20;
+        *(uint *)(lVar3 + 0xd8) = *(int *)(lVar3 + 0xd8) - (uint)local_20;
+        *(uint *)(*param_1 + 0xe0) = *(int *)(*param_1 + 0xe0) + (uint)local_20;
+        uVar4 = 0;
+        if (*(int *)(*param_1 + 0xd8) != 0) {
+          uVar4 = 3;
+        }
+      }
+      else {
+        setSense(lVar3 + 0x68,0x40000);
+        uVar4 = 1;
+      }
+    }
+    else {
+      setSense(lVar3 + 0x68,(ulong)CONCAT12((char)local_44,local_44._2_2_));
+      uVar4 = 1;
+    }
+  }
+  else {
+    setSense(*param_1 + 0x68,0x40000);
+    uVar4 = 1;
+  }
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar4,lVar1,0);
+  }
+  return;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 24
+==================================================
+FUNCTION: extCmd_exec
+FUNCTION ENTRY: 0010b1bc
+ADDRESS: 0010b27c
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010b24c | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]
+BEFORE | 0010b250 | FD 7B C8 A8 | ldp x29,x30,[sp], #0x80
+BEFORE | 0010b254 | C0 03 5F D6 | ret
+BEFORE | 0010b258 | F4 A3 00 79 | strh w20,[sp, #0x50]
+BEFORE | 0010b25c | 21 00 40 F9 | ldr x1,[x1]
+BEFORE | 0010b260 | 21 30 40 F9 | ldr x1,[x1, #0x60]
+BEFORE | 0010b264 | 21 FE FF B4 | cbz x1,0x0010b228
+BEFORE | 0010b268 | 03 14 40 F9 | ldr x3,[x0, #0x28]
+BEFORE | 0010b26c | A1 60 9D 52 | mov w1,#0xeb05
+BEFORE | 0010b270 | E2 03 01 91 | add x2,sp,#0x40
+BEFORE | 0010b274 | 01 05 B8 72 | movk w1,#0xc028, LSL #16
+BEFORE | 0010b278 | 63 28 40 F9 | ldr x3,[x3, #0x50]
+TARGET | 0010b27c | 60 00 3F D6 | blr x3
+AFTER | 0010b280 | C0 08 00 35 | cbnz w0,0x0010b398
+AFTER | 0010b284 | E1 F3 40 39 | ldrb w1,[sp, #0x3c]
+AFTER | 0010b288 | E2 7F 40 79 | ldrh w2,[sp, #0x3e]
+AFTER | 0010b28c | 3F 14 00 71 | cmp w1,#0x5
+AFTER | 0010b290 | 00 0A 00 54 | b.eq 0x0010b3d0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+int extCmd_exec(long *param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  int iVar3;
+  long lVar4;
+  uint uVar5;
+  long *plVar6;
+  uint uVar7;
+  undefined4 local_44;
+  undefined8 local_40;
+  long local_38;
+  undefined8 local_30;
+  undefined4 *local_28;
+  undefined8 local_20;
+  undefined8 uStack_18;
+  undefined8 local_10;
+  long local_8;
+  
+  local_28 = &local_44;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  plVar6 = (long *)*param_1;
+  iVar3 = (int)param_1[4];
+  local_38 = param_1[2];
+  local_30 = 0;
+  local_44 = 0;
+  local_40 = 0x10;
+  local_20 = 0;
+  uStack_18 = 0;
+  lVar4 = *(long *)(*plVar6 + 0x60);
+  local_10 = 0;
+  if (*(int *)((long)param_1 + 0x1c) == 2) {
+    local_30 = 2;
+    if (*(long *)(*plVar6 + 0x60) != 0) {
+      iVar2 = (**(code **)(*(long *)(lVar4 + 0x28) + 0x50))(lVar4,0xc028eb05,&local_40);
+      if (iVar2 != 0) {
+        *(undefined1 *)(param_1 + 6) = 1;
+        iVar3 = 0;
+        *(undefined4 *)((long)param_1 + 0x34) = 0;
+        setSense(*param_1 + 0x68,0x40000);
+        goto LAB_0010b22c;
+      }
+      uVar5 = local_44 & 0xff;
+      uVar7 = (uint)local_44._2_2_;
+      if ((local_44 & 0xff) != 5) {
+        lVar4 = *param_1;
+        if (((local_44 & 0xff) != 0) || (local_44._2_2_ != 0)) goto LAB_0010b3dc;
+        if (iVar3 != 0) {
+          *(undefined1 *)(lVar4 + 0xe4) = 1;
+          *(int *)(*param_1 + 0xd8) = iVar3;
+          *(undefined8 *)(*param_1 + 0xd0) = 0;
+          *(undefined4 *)(*param_1 + 0xe0) = 0;
+          *(code **)(*param_1 + 200) = extCmd_write_std_continue;
+          iVar3 = extCmd_write_std_continue(param_1);
+          goto LAB_0010b22c;
+        }
+LAB_0010b3b8:
+        *(undefined1 *)(param_1 + 6) = 0;
+        *(undefined4 *)((long)param_1 + 0x34) = 0;
+        setSense(lVar4 + 0x68,0);
+        goto LAB_0010b22c;
+      }
+LAB_0010b3d0:
+      uVar5 = (uint)(byte)local_44;
+      if (uVar7 != 0x2000) {
+        lVar4 = *param_1;
+        goto LAB_0010b3dc;
+      }
+    }
+  }
+  else if ((*(int *)((long)param_1 + 0x1c) == 1) && (local_30 = 1, *(long *)(*plVar6 + 0x60) != 0))
+  {
+    iVar2 = (**(code **)(*(long *)(lVar4 + 0x28) + 0x50))(lVar4,0xc028eb05,&local_40);
+    if (iVar2 != 0) {
+      *(undefined1 *)(param_1 + 6) = 1;
+      *(undefined4 *)((long)param_1 + 0x34) = 0;
+      iVar3 = 0;
+      setSense(*param_1 + 0x68,0x40000);
+      goto LAB_0010b22c;
+    }
+    uVar5 = local_44 & 0xff;
+    uVar7 = (uint)local_44._2_2_;
+    if ((local_44 & 0xff) == 5) goto LAB_0010b3d0;
+    lVar4 = *param_1;
+    if (((local_44 & 0xff) == 0) && (local_44._2_2_ == 0)) {
+      if (iVar3 != 0) {
+        *(undefined1 *)(lVar4 + 0xe4) = 1;
+        *(undefined8 *)(*param_1 + 0xd0) = 0;
+        *(int *)(*param_1 + 0xd8) = iVar3;
+        *(undefined4 *)(*param_1 + 0xe0) = 0;
+        *(code **)(*param_1 + 200) = extCmd_read_std_continue;
+        param_1[7] = 0;
+        param_1[8] = *param_1;
+        iVar3 = extCmd_read_std_continue(param_1);
+        goto LAB_0010b22c;
+      }
+      goto LAB_0010b3b8;
+    }
+LAB_0010b3dc:
+    *(undefined1 *)(param_1 + 6) = 1;
+    *(undefined4 *)((long)param_1 + 0x34) = 0;
+    iVar3 = 0;
+    setSense(lVar4 + 0x68,uVar7 | uVar5 << 0x10);
+    goto LAB_0010b22c;
+  }
+  iVar3 = 2;
+LAB_0010b22c:
+  lVar4 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar4 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar4,(long *)(lVar1 + 0x448),0);
+  }
+  return iVar3;
+}
+
+
+
+
+==================================================
+INDIRECT INSTRUCTION 25
+==================================================
+FUNCTION: extCmd_exec
+FUNCTION ENTRY: 0010b1bc
+ADDRESS: 0010b30c
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010b2dc | 9E FF FF 97 | bl 0x0010b154
+BEFORE | 0010b2e0 | F5 03 00 2A | mov w21,w0
+BEFORE | 0010b2e4 | D2 FF FF 17 | b 0x0010b22c
+BEFORE | 0010b2e8 | F4 A3 00 79 | strh w20,[sp, #0x50]
+BEFORE | 0010b2ec | 21 00 40 F9 | ldr x1,[x1]
+BEFORE | 0010b2f0 | 21 30 40 F9 | ldr x1,[x1, #0x60]
+BEFORE | 0010b2f4 | A1 F9 FF B4 | cbz x1,0x0010b228
+BEFORE | 0010b2f8 | 03 14 40 F9 | ldr x3,[x0, #0x28]
+BEFORE | 0010b2fc | A1 60 9D 52 | mov w1,#0xeb05
+BEFORE | 0010b300 | E2 03 01 91 | add x2,sp,#0x40
+BEFORE | 0010b304 | 01 05 B8 72 | movk w1,#0xc028, LSL #16
+BEFORE | 0010b308 | 63 28 40 F9 | ldr x3,[x3, #0x50]
+TARGET | 0010b30c | 60 00 3F D6 | blr x3
+AFTER | 0010b310 | 20 03 00 35 | cbnz w0,0x0010b374
+AFTER | 0010b314 | E1 F3 40 39 | ldrb w1,[sp, #0x3c]
+AFTER | 0010b318 | E2 7F 40 79 | ldrh w2,[sp, #0x3e]
+AFTER | 0010b31c | 3F 14 00 71 | cmp w1,#0x5
+AFTER | 0010b320 | 80 05 00 54 | b.eq 0x0010b3d0
+
+
+==================================================
+INDIRECT INSTRUCTION 26
+==================================================
+FUNCTION: extcmd_cancel
+FUNCTION ENTRY: 0010b484
+ADDRESS: 0010b4d0
+INSTRUCTION: blr x3
+BYTES: 60 00 3F D6
+
+
+==================================================
+INSTRUCTION CONTEXT
+==================================================
+BEFORE | 0010b4a0 | E2 2F 00 F9 | str x2,[sp, #0x58]
+BEFORE | 0010b4a4 | 02 00 80 D2 | mov x2,#0x0
+BEFORE | 0010b4a8 | FF 7F 02 A9 | stp xzr,xzr,[sp, #0x20]
+BEFORE | 0010b4ac | FF 7F 03 A9 | stp xzr,xzr,[sp, #0x30]
+BEFORE | 0010b4b0 | FF 7F 04 A9 | stp xzr,xzr,[sp, #0x40]
+BEFORE | 0010b4b4 | FF 2B 00 F9 | str xzr,[sp, #0x50]
+BEFORE | 0010b4b8 | 00 01 00 B4 | cbz x0,0x0010b4d8
+BEFORE | 0010b4bc | 03 14 40 F9 | ldr x3,[x0, #0x28]
+BEFORE | 0010b4c0 | 01 61 9D 52 | mov w1,#0xeb08
+BEFORE | 0010b4c4 | 41 00 B8 72 | movk w1,#0xc002, LSL #16
+BEFORE | 0010b4c8 | E2 83 00 91 | add x2,sp,#0x20
+BEFORE | 0010b4cc | 63 28 40 F9 | ldr x3,[x3, #0x50]
+TARGET | 0010b4d0 | 60 00 3F D6 | blr x3
+AFTER | 0010b4d4 | E1 03 00 2A | mov w1,w0
+AFTER | 0010b4d8 | 73 22 11 91 | add x19,x19,#0x448
+AFTER | 0010b4dc | E0 2F 40 F9 | ldr x0,[sp, #0x58]
+AFTER | 0010b4e0 | 62 02 40 F9 | ldr x2,[x19]
+AFTER | 0010b4e4 | 00 00 02 EB | subs x0,x0,x2
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined4 extcmd_cancel(long param_1)
+
+{
+  long lVar1;
+  undefined4 uVar2;
+  long lVar3;
+  undefined8 local_40;
+  undefined8 uStack_38;
+  undefined8 local_30;
+  undefined8 uStack_28;
+  undefined8 local_20;
+  undefined8 uStack_18;
+  undefined8 local_10;
+  long local_8;
+  
+  uVar2 = 0;
+  lVar1 = sp_el0;
+  lVar3 = *(long *)(param_1 + 0x60);
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_40 = 0;
+  uStack_38 = 0;
+  local_30 = 0;
+  uStack_28 = 0;
+  local_20 = 0;
+  uStack_18 = 0;
+  local_10 = 0;
+  if (lVar3 != 0) {
+    uVar2 = (**(code **)(*(long *)(lVar3 + 0x28) + 0x50))(lVar3,0xc002eb08,&local_40);
+  }
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,uVar2,0);
+  }
+  return uVar2;
+}
+
+
+
+
+==================================================
+GLOBAL DATA REFERENCES
+==================================================
+
+
+==================================================
+GLOBAL: DAT_0010da00 @ 0010da00
+==================================================
+00106b18 | READ | storage_drvcnt_extcmdCancel
+00106a4c | READ | storage_drvcnt_getReceiveBufP
+00106a74 | READ | storage_drvcnt_extcmdOpen
+00106aa8 | READ | storage_drvcnt_extcmdOpen
+00106cb0 | READ | storage_drvcnt_checkMediaAccess
+00105cd8 | WRITE | storage_drvcnt_setInitInfo
+00105ee4 | READ | storage_drvcnt_setInitInfo
+00105f20 | READ | storage_drvcnt_setInitInfo
+00105fb0 | READ | storage_drvcnt_setInitInfo
+00105df4 | READ | storage_drvcnt_setInitInfo
+00105e34 | READ | storage_drvcnt_setInitInfo
+00105e4c | READ | storage_drvcnt_setInitInfo
+00106018 | READ | storage_drvcnt_setInitInfo
+00106058 | READ | storage_drvcnt_setInitInfo
+00106098 | READ | storage_drvcnt_setInitInfo
+001060b8 | READ | storage_drvcnt_setInitInfo
+00106104 | READ | storage_drvcnt_setInitInfo
+001062ac | READ | storage_drvcnt_setInitInfo
+001062c4 | READ | storage_drvcnt_setInitInfo
+001062fc | READ | storage_drvcnt_setInitInfo
+00106318 | READ | storage_drvcnt_setInitInfo
+00106330 | READ | storage_drvcnt_setInitInfo
+00106344 | READ | storage_drvcnt_setInitInfo
+00106360 | READ | storage_drvcnt_setInitInfo
+00106368 | WRITE | storage_drvcnt_setInitInfo
+00106134 | READ | storage_drvcnt_setInitInfo
+00106190 | READ | storage_drvcnt_setInitInfo
+00106230 | READ | storage_drvcnt_setInitInfo
+00106268 | READ | storage_drvcnt_setInitInfo
+001061ec | READ | storage_drvcnt_setInitInfo
+00106204 | READ | storage_drvcnt_setInitInfo
+00106218 | READ | storage_drvcnt_setInitInfo
+001063b0 | READ | storage_drvcnt_setInitInfo
+001063c0 | READ | storage_drvcnt_setInitInfo
+00106400 | READ | storage_drvcnt_setInitInfo
+00106444 | READ | storage_drvcnt_setInitInfo
+00106474 | READ | storage_drvcnt_setInitInfo
+00106490 | READ | storage_drvcnt_setInitInfo
+001064b0 | READ | storage_drvcnt_setInitInfo
+001064c4 | READ | storage_drvcnt_setInitInfo
+00106500 | READ | storage_drvcnt_setInitInfo
+00106534 | READ | storage_drvcnt_setInitInfo
+00106550 | READ | storage_drvcnt_setInitInfo
+00106570 | READ | storage_drvcnt_setInitInfo
+00106584 | READ | storage_drvcnt_setInitInfo
+00105d3c | READ | storage_drvcnt_setInitInfo
+00106750 | READ | storage_drvcnt_setInitInfo
+001067a0 | READ | storage_drvcnt_setInitInfo
+001067c0 | READ | storage_drvcnt_setInitInfo
+001067d4 | READ | storage_drvcnt_setInitInfo
+00106784 | READ | storage_drvcnt_setInitInfo
+00106818 | READ | storage_drvcnt_setInitInfo
+00106880 | READ | storage_drvcnt_setInitInfo
+0010689c | READ | storage_drvcnt_setInitInfo
+0010684c | READ | storage_drvcnt_setInitInfo
+00106868 | READ | storage_drvcnt_setInitInfo
+001065c8 | READ | storage_drvcnt_setInitInfo
+00106648 | READ | storage_drvcnt_setInitInfo
+001065fc | READ | storage_drvcnt_setInitInfo
+00106618 | READ | storage_drvcnt_setInitInfo
+00106634 | READ | storage_drvcnt_setInitInfo
+00106694 | READ | storage_drvcnt_setInitInfo
+001066c4 | READ | storage_drvcnt_setInitInfo
+001066e0 | READ | storage_drvcnt_setInitInfo
+00106700 | READ | storage_drvcnt_setInitInfo
+00106714 | READ | storage_drvcnt_setInitInfo
+00106adc | READ | storage_drvcnt_extcmdClose
+00106af4 | READ | storage_drvcnt_extcmdClose
+001068f8 | READ | storage_drvcnt_clearInitInfo
+00106918 | READ | storage_drvcnt_clearInitInfo
+001069a4 | READ | storage_drvcnt_clearInitInfo
+001069cc | READ | storage_drvcnt_clearInitInfo
+001069e4 | READ | storage_drvcnt_clearInitInfo
+00106944 | READ | storage_drvcnt_clearInitInfo
+00106958 | READ | storage_drvcnt_clearInitInfo
+0010696c | READ | storage_drvcnt_clearInitInfo
+00106a10 | READ | storage_drvcnt_clearInitInfo
+00106a30 | WRITE | storage_drvcnt_clearInitInfo
+00106a00 | READ | storage_drvcnt_clearInitInfo
+00104ef0 | READ | FUN_00104ed8
+00104efc | READ | FUN_00104ed8
+00104f20 | READ | FUN_00104ed8
+00104f64 | READ | FUN_00104f48
+00104ff0 | READ | FUN_00104f48
+00105014 | READ | FUN_00104f48
+00105088 | READ | FUN_0010503c
+001050b4 | READ | FUN_0010503c
+001050c8 | READ | FUN_0010503c
+001050e4 | READ | FUN_0010503c
+001055ac | READ | FUN_0010503c
+0010516c | READ | FUN_0010503c
+00105198 | READ | FUN_0010503c
+00105588 | READ | FUN_0010503c
+00105228 | READ | FUN_0010503c
+001052ac | READ | FUN_0010503c
+001056d0 | READ | FUN_0010503c
+00105730 | READ | FUN_0010503c
+001054e0 | READ | FUN_0010503c
+0010568c | READ | FUN_0010503c
+0010555c | READ | FUN_0010503c
+00105704 | READ | FUN_0010503c
+00105614 | READ | FUN_0010503c
+001058bc | READ | FUN_0010589c
+001058e0 | READ | FUN_0010589c
+REFERENCE COUNT: 104
+
+
+==================================================
+GLOBAL: DAT_0010d9f8 @ 0010d9f8
+==================================================
+00106f74 | WRITE | storage_drvcnt_allocThread
+00106fb4 | READ | storage_drvcnt_allocThread
+00106fc0 | READ | storage_drvcnt_allocThread
+00106fe0 | READ | storage_drvcnt_allocThread
+00104cc8 | PARAM | storage_maincnt_allocThread
+00105ba4 | WRITE | FUN_00105b70
+00105bd0 | READ | FUN_00105b70
+00106c9c | READ | storage_drvcnt_checkMediaAccess
+00106ce4 | READ | storage_drvcnt_checkMediaAccess
+00106dc8 | PARAM | storage_drvcnt_setMediaAccess
+00106dec | READ | storage_drvcnt_setMediaAccess
+00106df8 | READ | storage_drvcnt_setMediaAccess
+00104ecc | READ | <NO FUNCTION>
+00106ef4 | READ | storage_drvcnt_freeThread
+00106f00 | WRITE | storage_drvcnt_freeThread
+REFERENCE COUNT: 15
+
+
+==================================================
+GLOBAL: DAT_0010da08 @ 0010da08
+==================================================
+00106f48 | WRITE | storage_drvcnt_allocThread
+00107054 | READ | storage_drvcnt_allocThread
+0010705c | WRITE | storage_drvcnt_allocThread
+00105b34 | READ | FUN_00105b20
+00105ba8 | READ | FUN_00105b70
+00106f08 | READ | storage_drvcnt_freeThread
+00106f14 | WRITE | storage_drvcnt_freeThread
+REFERENCE COUNT: 7
+
+
+==================================================
+GLOBAL: DAT_0010d9e8 @ 0010d9e8
+==================================================
+00104918 | READ | storage_maincnt_clearInitInfo
+00104928 | READ | storage_maincnt_clearInitInfo
+00104934 | READ | storage_maincnt_clearInitInfo
+00104940 | READ | storage_maincnt_clearInitInfo
+00104948 | WRITE | storage_maincnt_clearInitInfo
+00103720 | READ | FUN_00103700
+00104e48 | READ | storage_maincnt_setEp
+00104790 | WRITE | storage_maincnt_setInitInfo
+001047d0 | READ | storage_maincnt_setInitInfo
+001047fc | READ | storage_maincnt_setInitInfo
+00104818 | READ | storage_maincnt_setInitInfo
+001048bc | READ | storage_maincnt_setInitInfo
+001048cc | READ | storage_maincnt_setInitInfo
+001048dc | READ | storage_maincnt_setInitInfo
+001048ec | READ | storage_maincnt_setInitInfo
+001048f4 | WRITE | storage_maincnt_setInitInfo
+00103280 | READ | FUN_0010325c
+00103b9c | READ | FUN_00103b5c
+00103cc0 | READ | FUN_00103b5c
+00103d50 | READ | FUN_00103b5c
+00104968 | READ | storage_maincnt_reqStart
+00104e90 | READ | storage_maincnt_clearEp
+00103aa8 | READ | FUN_00103a84
+00103b14 | READ | FUN_00103a84
+001049cc | READ | storage_maincnt_reqStop
+00104bcc | READ | storage_maincnt_epClearHalt
+00104adc | READ | storage_maincnt_compMassStorageReset
+00104b0c | READ | storage_maincnt_compMassStorageReset
+001038dc | READ | FUN_001038cc
+00102e30 | READ | FUN_00102dfc
+00104e04 | READ | storage_maincnt_getEp
+00102a10 | READ | FUN_001029f0
+00102a60 | READ | FUN_00102a54
+00102a98 | READ | FUN_00102a8c
+00102ad0 | READ | FUN_00102ac4
+00102b20 | READ | FUN_00102afc
+00102b64 | READ | FUN_00102afc
+001033d0 | READ | FUN_001033b4
+0010340c | READ | FUN_001033b4
+00103450 | READ | FUN_001033b4
+00103528 | READ | FUN_001033b4
+00103950 | READ | FUN_00103944
+00103980 | READ | FUN_00103974
+00104070 | READ | FUN_00104044
+001041f0 | READ | FUN_00104044
+00103040 | READ | FUN_0010300c
+001030a0 | READ | FUN_0010300c
+0010436c | READ | FUN_0010434c
+001043a8 | READ | FUN_0010434c
+00104414 | READ | FUN_0010434c
+00104454 | READ | FUN_0010434c
+00104604 | READ | FUN_0010434c
+001044d8 | READ | FUN_0010434c
+00104558 | READ | FUN_0010434c
+001037e0 | READ | FUN_001037d0
+REFERENCE COUNT: 55
+
+
+==================================================
+GLOBAL: DAT_0010d9e0 @ 0010d9e0
+==================================================
+00103714 | READ | FUN_00103700
+0010377c | READ | FUN_00103700
+001037ac | READ | FUN_00103700
+00104e30 | READ | storage_maincnt_setEp
+00104e4c | READ | storage_maincnt_setEp
+00104c3c | READ | storage_maincnt_freeThread
+00104c48 | WRITE | storage_maincnt_freeThread
+00103270 | READ | FUN_0010325c
+00103288 | READ | FUN_0010325c
+00103298 | READ | FUN_0010325c
+001032c8 | READ | FUN_0010325c
+001032f8 | READ | FUN_0010325c
+00103cb0 | READ | FUN_00103b5c
+00103d70 | READ | FUN_00103b5c
+00103dd4 | READ | FUN_00103b5c
+00104cbc | WRITE | storage_maincnt_allocThread
+00104cf8 | READ | storage_maincnt_allocThread
+00104d04 | READ | storage_maincnt_allocThread
+00104d10 | READ | storage_maincnt_allocThread
+00104e84 | READ | storage_maincnt_clearEp
+00104e94 | READ | storage_maincnt_clearEp
+00103a94 | READ | FUN_00103a84
+00103ab4 | READ | FUN_00103a84
+00103ac8 | READ | FUN_00103a84
+00103ae4 | READ | FUN_00103a84
+00103b38 | READ | FUN_00103a84
+00100e68 | PARAM | FUN_00100dc0
+00104df0 | READ | storage_maincnt_getThread
+00102e18 | READ | FUN_00102dfc
+00102e40 | READ | FUN_00102dfc
+00102a04 | READ | FUN_001029f0
+00102a14 | READ | FUN_001029f0
+00102b0c | READ | FUN_00102afc
+00102b84 | READ | FUN_00102afc
+00102bc4 | READ | FUN_00102afc
+00102bd8 | READ | FUN_00102afc
+001033f0 | READ | FUN_001033b4
+00103490 | READ | FUN_001033b4
+00103558 | READ | FUN_001033b4
+001034f0 | READ | FUN_001033b4
+001034b8 | READ | FUN_001033b4
+00103548 | READ | FUN_001033b4
+00104058 | READ | FUN_00104044
+001040ac | READ | FUN_00104044
+00104200 | READ | FUN_00104044
+001041c8 | READ | FUN_00104044
+0010423c | READ | FUN_00104044
+00103028 | READ | FUN_0010300c
+00103050 | READ | FUN_0010300c
+001031e4 | WRITE | FUN_001031b0
+00103210 | READ | FUN_001031b0
+00104398 | READ | FUN_0010434c
+0010443c | READ | FUN_0010434c
+001045a0 | READ | FUN_0010434c
+001044c8 | READ | FUN_0010434c
+REFERENCE COUNT: 55
+
+
+==================================================
+GLOBAL: DAT_0010d9f0 @ 0010d9f0
+==================================================
+00104c50 | READ | storage_maincnt_freeThread
+00104c5c | WRITE | storage_maincnt_freeThread
+00104c90 | WRITE | storage_maincnt_allocThread
+00104d88 | READ | storage_maincnt_allocThread
+00104d90 | WRITE | storage_maincnt_allocThread
+00102dc4 | READ | FUN_00102db0
+001031e8 | READ | FUN_001031b0
+REFERENCE COUNT: 7
+
+
+==================================================
+GLOBAL: MAIN_DISPATCH_TABLE @ 0010d590
+==================================================
+00103204 | PARAM | FUN_001031b0
+REFERENCE COUNT: 1
+
+
+==================================================
+GLOBAL: DRIVER_DISPATCH_TABLE @ 0010d648
+==================================================
+00105bc4 | PARAM | FUN_00105b70
+REFERENCE COUNT: 1
+
+
+==================================================
+GLOBAL: DRIVER_RECORD_LIST_0 @ 0010c048
+==================================================
+0010d648 | DATA | <NO FUNCTION>
+REFERENCE COUNT: 1
+
+
+==================================================
+GLOBAL: DRIVER_RECORD_LIST_1 @ 0010bff8
+==================================================
+0010d650 | DATA | <NO FUNCTION>
+REFERENCE COUNT: 1
+
+
+==================================================
+RAW FUNCTION POINTER SCAN
+==================================================
+
+SCANNING BLOCK: .note.gnu.build-id
+
+SCANNING BLOCK: .note.Linux
+
+SCANNING BLOCK: .text
+
+SCANNING BLOCK: .init.text
+
+SCANNING BLOCK: .exit.text
+
+SCANNING BLOCK: .text.unlikely
+
+SCANNING BLOCK: .rodata
+POINTER SOURCE: 0010b848 | VALUE: 00102c50 | FUNCTION: FUN_00102c50 | ENTRY: 00102c50
+POINTER SOURCE: 0010b858 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010b878 | VALUE: 001033b4 | FUNCTION: FUN_001033b4 | ENTRY: 001033b4
+POINTER SOURCE: 0010b898 | VALUE: 00102c78 | FUNCTION: FUN_00102c78 | ENTRY: 00102c78
+POINTER SOURCE: 0010b8a8 | VALUE: 0010434c | FUNCTION: FUN_0010434c | ENTRY: 0010434c
+POINTER SOURCE: 0010b8b8 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010b8f8 | VALUE: 00102c50 | FUNCTION: FUN_00102c50 | ENTRY: 00102c50
+POINTER SOURCE: 0010b908 | VALUE: 001038cc | FUNCTION: FUN_001038cc | ENTRY: 001038cc
+POINTER SOURCE: 0010b918 | VALUE: 001037d0 | FUNCTION: FUN_001037d0 | ENTRY: 001037d0
+POINTER SOURCE: 0010b928 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010b968 | VALUE: 00102c50 | FUNCTION: FUN_00102c50 | ENTRY: 00102c50
+POINTER SOURCE: 0010b998 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010b9c8 | VALUE: 00102c50 | FUNCTION: FUN_00102c50 | ENTRY: 00102c50
+POINTER SOURCE: 0010b9d8 | VALUE: 00103700 | FUNCTION: FUN_00103700 | ENTRY: 00103700
+POINTER SOURCE: 0010b9e8 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010ba28 | VALUE: 00102c50 | FUNCTION: FUN_00102c50 | ENTRY: 00102c50
+POINTER SOURCE: 0010ba38 | VALUE: 00103974 | FUNCTION: FUN_00103974 | ENTRY: 00103974
+POINTER SOURCE: 0010ba48 | VALUE: 00102cec | FUNCTION: FUN_00102cec | ENTRY: 00102cec
+POINTER SOURCE: 0010ba58 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010ba98 | VALUE: 00102c78 | FUNCTION: FUN_00102c78 | ENTRY: 00102c78
+POINTER SOURCE: 0010baa8 | VALUE: 00104044 | FUNCTION: FUN_00104044 | ENTRY: 00104044
+POINTER SOURCE: 0010bab8 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010baf8 | VALUE: 00102c78 | FUNCTION: FUN_00102c78 | ENTRY: 00102c78
+POINTER SOURCE: 0010bb08 | VALUE: 00103944 | FUNCTION: FUN_00103944 | ENTRY: 00103944
+POINTER SOURCE: 0010bb18 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010bb58 | VALUE: 00102c50 | FUNCTION: FUN_00102c50 | ENTRY: 00102c50
+POINTER SOURCE: 0010bb68 | VALUE: 001033b4 | FUNCTION: FUN_001033b4 | ENTRY: 001033b4
+POINTER SOURCE: 0010bb78 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010bbb8 | VALUE: 00102c50 | FUNCTION: FUN_00102c50 | ENTRY: 00102c50
+POINTER SOURCE: 0010bbc8 | VALUE: 00103b5c | FUNCTION: FUN_00103b5c | ENTRY: 00103b5c
+POINTER SOURCE: 0010bbd8 | VALUE: 00102c2c | FUNCTION: FUN_00102c2c | ENTRY: 00102c2c
+POINTER SOURCE: 0010bc08 | VALUE: 00102afc | FUNCTION: FUN_00102afc | ENTRY: 00102afc
+POINTER SOURCE: 0010bc28 | VALUE: 00102d24 | FUNCTION: FUN_00102d24 | ENTRY: 00102d24
+POINTER SOURCE: 0010bc38 | VALUE: 00103a60 | FUNCTION: FUN_00103a60 | ENTRY: 00103a60
+POINTER SOURCE: 0010bc48 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010bc68 | VALUE: 00102d24 | FUNCTION: FUN_00102d24 | ENTRY: 00102d24
+POINTER SOURCE: 0010bc78 | VALUE: 00103a60 | FUNCTION: FUN_00103a60 | ENTRY: 00103a60
+POINTER SOURCE: 0010bc88 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010bca8 | VALUE: 00102a54 | FUNCTION: FUN_00102a54 | ENTRY: 00102a54
+POINTER SOURCE: 0010bcb8 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010bcd8 | VALUE: 00102ca0 | FUNCTION: FUN_00102ca0 | ENTRY: 00102ca0
+POINTER SOURCE: 0010bce8 | VALUE: 001039d0 | FUNCTION: FUN_001039d0 | ENTRY: 001039d0
+POINTER SOURCE: 0010bcf8 | VALUE: 00103a3c | FUNCTION: FUN_00103a3c | ENTRY: 00103a3c
+POINTER SOURCE: 0010bd08 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010bd28 | VALUE: 00102cbc | FUNCTION: FUN_00102cbc | ENTRY: 00102cbc
+POINTER SOURCE: 0010bd38 | VALUE: 00102d6c | FUNCTION: FUN_00102d6c | ENTRY: 00102d6c
+POINTER SOURCE: 0010bd48 | VALUE: 00103a18 | FUNCTION: FUN_00103a18 | ENTRY: 00103a18
+POINTER SOURCE: 0010bd58 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010bd98 | VALUE: 00102d0c | FUNCTION: FUN_00102d0c | ENTRY: 00102d0c
+POINTER SOURCE: 0010bda8 | VALUE: 001039f4 | FUNCTION: FUN_001039f4 | ENTRY: 001039f4
+POINTER SOURCE: 0010bdb8 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010bdf8 | VALUE: 00102d0c | FUNCTION: FUN_00102d0c | ENTRY: 00102d0c
+POINTER SOURCE: 0010be08 | VALUE: 00102a30 | FUNCTION: FUN_00102a30 | ENTRY: 00102a30
+POINTER SOURCE: 0010be18 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010be38 | VALUE: 00102a8c | FUNCTION: FUN_00102a8c | ENTRY: 00102a8c
+POINTER SOURCE: 0010be48 | VALUE: 001039b8 | FUNCTION: FUN_001039b8 | ENTRY: 001039b8
+POINTER SOURCE: 0010be58 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010be98 | VALUE: 00102ac4 | FUNCTION: FUN_00102ac4 | ENTRY: 00102ac4
+POINTER SOURCE: 0010bea8 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010bec8 | VALUE: 001033b4 | FUNCTION: FUN_001033b4 | ENTRY: 001033b4
+POINTER SOURCE: 0010bed8 | VALUE: 00102cd4 | FUNCTION: FUN_00102cd4 | ENTRY: 00102cd4
+POINTER SOURCE: 0010bee8 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010bf08 | VALUE: 00102d24 | FUNCTION: FUN_00102d24 | ENTRY: 00102d24
+POINTER SOURCE: 0010bf18 | VALUE: 00102d90 | FUNCTION: FUN_00102d90 | ENTRY: 00102d90
+POINTER SOURCE: 0010bf28 | VALUE: 00102c08 | FUNCTION: FUN_00102c08 | ENTRY: 00102c08
+POINTER SOURCE: 0010c010 | VALUE: 0010589c | FUNCTION: FUN_0010589c | ENTRY: 0010589c
+POINTER SOURCE: 0010c020 | VALUE: 00104f48 | FUNCTION: FUN_00104f48 | ENTRY: 00104f48
+POINTER SOURCE: 0010c030 | VALUE: 00104ed8 | FUNCTION: FUN_00104ed8 | ENTRY: 00104ed8
+POINTER SOURCE: 0010c060 | VALUE: 0010589c | FUNCTION: FUN_0010589c | ENTRY: 0010589c
+
+SCANNING BLOCK: .rodata.str1.8
+
+SCANNING BLOCK: .rodata.str
+
+SCANNING BLOCK: .modinfo
+
+SCANNING BLOCK: __bug_table
+
+SCANNING BLOCK: .data
+POINTER SOURCE: 0010d140 | VALUE: 00100f54 | FUNCTION: FUN_00100f54 | ENTRY: 00100f54
+    EXISTING REF: DATA -> 00100f54
+POINTER SOURCE: 0010d550 | VALUE: 00100dc0 | FUNCTION: FUN_00100dc0 | ENTRY: 00100dc0
+    EXISTING REF: DATA -> 00100dc0
+POINTER SOURCE: 0010d558 | VALUE: 00100d7c | FUNCTION: FUN_00100d7c | ENTRY: 00100d7c
+    EXISTING REF: DATA -> 00100d7c
+POINTER SOURCE: 0010d560 | VALUE: 001012f8 | FUNCTION: FUN_001012f8 | ENTRY: 001012f8
+    EXISTING REF: DATA -> 001012f8
+
+SCANNING BLOCK: .gnu.linkonce.this_module
+POINTER SOURCE: 0010d7b8 | VALUE: 0010b504 | FUNCTION: init_module | ENTRY: 0010b504
+POINTER SOURCE: 0010d978 | VALUE: 0010b600 | FUNCTION: cleanup_module | ENTRY: 0010b600
+
+SCANNING BLOCK: .plt
+
+SCANNING BLOCK: .init.plt
+
+SCANNING BLOCK: .text.ftrace_trampoline
+POINTER MATCH COUNT: 75
+
+
+==================================================
+UNRESOLVED CALLBACK ADDRESS CHECK
+==================================================
+
+
+==================================================
+CALLBACK: 00102998
+==================================================
+FUNCTION NOT DEFINED
+INSTRUCTION: mov w0,#0x2
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001029a0
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001029a0 : 41 00 00 F0 22 00 80 52 00 00 80 52 21 F0 44 F9 
+001029b0 : 22 70 00 B9 C0 03 5F D6 40 01 80 52 C0 03 5F D6 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001029b8
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001029b8 : 40 01 80 52 C0 03 5F D6 60 01 80 52 C0 03 5F D6 
+001029c8 : 80 01 80 52 C0 03 5F D6 A0 00 80 52 C0 03 5F D6 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001029d0
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001029d0 : A0 00 80 52 C0 03 5F D6 00 01 80 52 C0 03 5F D6 
+001029e0 : 20 01 80 52 C0 03 5F D6 60 02 80 52 C0 03 5F D6 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001029c0
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001029c0 : 60 01 80 52 C0 03 5F D6 80 01 80 52 C0 03 5F D6 
+001029d0 : A0 00 80 52 C0 03 5F D6 00 01 80 52 C0 03 5F D6 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001029d8
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001029d8 : 00 01 80 52 C0 03 5F D6 20 01 80 52 C0 03 5F D6 
+001029e8 : 60 02 80 52 C0 03 5F D6 FD 7B BE A9 FD 03 00 91 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001029c8
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001029c8 : 80 01 80 52 C0 03 5F D6 A0 00 80 52 C0 03 5F D6 
+001029d8 : 00 01 80 52 C0 03 5F D6 20 01 80 52 C0 03 5F D6 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001029e0
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001029e0 : 20 01 80 52 C0 03 5F D6 60 02 80 52 C0 03 5F D6 
+001029f0 : FD 7B BE A9 FD 03 00 91 F3 53 01 A9 53 00 00 F0 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001035d4
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001035d4 : FD 7B BD A9 FD 03 00 91 F3 53 01 A9 F3 03 00 AA 
+001035e4 : 54 00 00 D0 F5 13 00 F9 95 82 27 91 00 04 40 B9 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001029e8
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001029e8 : 60 02 80 52 C0 03 5F D6 FD 7B BE A9 FD 03 00 91 
+001029f8 : F3 53 01 A9 53 00 00 F0 74 82 27 91 60 F2 44 F9 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 001059e8
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+001059e8 : FD 7B B4 A9 FD 03 00 91 F7 63 03 A9 57 00 00 90 
+001059f8 : F7 E2 27 91 F3 53 01 A9 14 00 80 52 F5 5B 02 A9 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 0010593c
+==================================================
+FUNCTION NOT DEFINED
+NO INSTRUCTION AT EXACT ADDRESS
+
+
+==================================================
+RAW MEMORY
+==================================================
+0010593c : FD 7B B5 A9 FD 03 00 91 F3 53 01 A9 54 00 00 90 
+0010594c : 94 E2 27 91 F5 5B 02 A9 15 41 38 D5 F6 03 00 AA 
+REFERENCE COUNT: 0
+
+
+==================================================
+CALLBACK: 00104ec0
+==================================================
+FUNCTION NOT DEFINED
+INSTRUCTION: adrp x1,0x10d000
+REFERENCE COUNT: 0
+
+
+==================================================
+FINAL SUMMARY
+==================================================
+TOTAL FUNCTIONS: 274
+INDIRECT CALLS: 26
+POINTER MATCHES: 75
+OUTPUT: C:\1\USBG_CALLBACK_PROVENANCE.txt
