@@ -1,0 +1,871 @@
+﻿
+
+==================== USBG_USB_EVENT_ADD_QUEUE_AUDIT.txt ====================
+
+==================================================
+SONY A7V USB EVENT ADD QUEUE AUDIT
+==================================================
+Program: usbg_storage.ko
+Language: AARCH64:LE:64:v8A
+Image base: 00100000
+Target: 0010e138
+Mode: READ ONLY
+
+================ FUNCTION ================
+Name: usb_event_add_queue
+Entry: 0010e138
+Body: [[0010e138, 0010e138]]
+Signature: undefined usb_event_add_queue(void)
+Calling convention: unknown
+Return type: undefined
+Parameter count: 0
+
+================ DECOMPILATION ================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void usb_event_add_queue(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+================ HIGH P-CODE ================
+
+BLOCK: 0010e138 -> 0010e138
+   ---  RETURN (const, 0x1, 4)
+
+================ DISASSEMBLY ================
+Instruction count: 0
+
+================ INCOMING REFERENCES ================
+FROM 00102724 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_exec_remove
+FROM 001027a8 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_comp_setMediaStatus
+FROM 00102828 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_detect_ExtCommand
+FROM 001028c0 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_storageIn
+FROM 00102948 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_storageOut
+
+================ REFERENCES TO FUNCTION BODY ================
+FROM 00102724 TO 0010e138 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_exec_remove
+FROM 001027a8 TO 0010e138 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_comp_setMediaStatus
+FROM 00102828 TO 0010e138 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_detect_ExtCommand
+FROM 001028c0 TO 0010e138 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_storageIn
+FROM 00102948 TO 0010e138 TYPE=UNCONDITIONAL_CALL FUNCTION=storage_storageOut
+
+================ OUTGOING REFERENCES ================
+
+================ DATA REFERENCES ================
+
+================ NEARBY FUNCTIONS ================
+usb_event_add_queue ENTRY=0010e138 BODY=[[0010e138, 0010e138]]
+proc_mkdir ENTRY=0010e140 BODY=[[0010e140, 0010e140]]
+memset ENTRY=0010e150 BODY=[[0010e150, 0010e150]]
+kernel_read ENTRY=0010e158 BODY=[[0010e158, 0010e158]]
+wait_for_completion ENTRY=0010e160 BODY=[[0010e160, 0010e160]]
+bio_reset ENTRY=0010e168 BODY=[[0010e168, 0010e168]]
+usbg_cmn_new ENTRY=0010e170 BODY=[[0010e170, 0010e170]]
+__init_waitqueue_head ENTRY=0010e178 BODY=[[0010e178, 0010e178]]
+rt_spin_unlock ENTRY=0010e180 BODY=[[0010e180, 0010e180]]
+rt_spin_lock ENTRY=0010e188 BODY=[[0010e188, 0010e188]]
+kthread_create_on_node ENTRY=0010e198 BODY=[[0010e198, 0010e198]]
+strncpy_from_user ENTRY=0010e1a0 BODY=[[0010e1a0, 0010e1a0]]
+usb_ep_alloc_request ENTRY=0010e1a8 BODY=[[0010e1a8, 0010e1a8]]
+usb_ep_set_halt ENTRY=0010e1b0 BODY=[[0010e1b0, 0010e1b0]]
+init_timer_key ENTRY=0010e1b8 BODY=[[0010e1b8, 0010e1b8]]
+filp_close ENTRY=0010e1c0 BODY=[[0010e1c0, 0010e1c0]]
+__arch_copy_from_user ENTRY=0010e1c8 BODY=[[0010e1c8, 0010e1c8]]
+usbg_cmn_make_ep_list ENTRY=0010e1d0 BODY=[[0010e1d0, 0010e1d0]]
+usbg_cmn_reg ENTRY=0010e1d8 BODY=[[0010e1d8, 0010e1d8]]
+usb_ep_queue ENTRY=0010e1e0 BODY=[[0010e1e0, 0010e1e0]]
+usbg_cmn_dereg ENTRY=0010e1e8 BODY=[[0010e1e8, 0010e1e8]]
+strlen ENTRY=0010e1f0 BODY=[[0010e1f0, 0010e1f0]]
+del_timer ENTRY=0010e1f8 BODY=[[0010e1f8, 0010e1f8]]
+bio_alloc_bioset ENTRY=0010e200 BODY=[[0010e200, 0010e200]]
+msleep ENTRY=0010e208 BODY=[[0010e208, 0010e208]]
+
+==================================================
+AUDIT COMPLETE
+==================================================
+
+
+
+==================== USBG_VMLINUX_IOCTL_SEARCH.txt ====================
+
+====================================================================
+SONY A7V - VMLINUX / PARTITION IOCTL SEARCH
+====================================================================
+Folder: Z:\a7v\partitions_200
+OutFile: C:\1\USBG_VMLINUX_IOCTL_SEARCH.txt
+
+Partition images: 5
+
+Total hits: 0
+
+
+
+==================== Новый текстовый документ.txt ====================
+
+Р°Р№Р» РѕС‚РєСЂС‹Р»СЃСЏ. РЈРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ Raw-РІРµСЂСЃРёСЋ РѕС‚С‡С‘С‚Р° СЃ GitHub вЂ” СЌС‚Рѕ РёРјРµРЅРЅРѕ JIRITSU_REAL_HANDLERS_DEEP.txt.
+
+Р’Р°Р¶РЅРѕРµ: РѕС‚С‡С‘С‚ СЃРѕРґРµСЂР¶РёС‚ РґРµРєРѕРјРїРёР»СЏС†РёСЋ СЂРµР°Р»СЊРЅС‹С… РѕР±СЂР°Р±РѕС‚С‡РёРєРѕРІ, Р° РЅРµ С‚РѕР»СЊРєРѕ РєР°СЂС‚Сѓ РІС‹Р·РѕРІРѕРІ. РЈР¶Рµ РІРёРґРЅС‹ cmd_start (0x00108B90), CImJiritsu::run (0x0010D1C8) Рё CImJiritsu::stop (0x0010D2E8). GitHub+2
+
+Р§С‚Рѕ СѓСЃС‚Р°РЅРѕРІР»РµРЅРѕ РїРѕ С†РµРїРѕС‡РєРµ Р·Р°РїСѓСЃРєР°
+1. cmd_start вЂ” 0x00108B90
+Р¤СѓРЅРєС†РёСЏ РЅРµ Р·Р°РіСЂСѓР¶Р°РµС‚ Р±РёР±Р»РёРѕС‚РµРєСѓ РЅР°РїСЂСЏРјСѓСЋ. РћРЅР° РїСЂРѕРІРµСЂСЏРµС‚ СЃРѕСЃС‚РѕСЏРЅРёРµ РѕР±СЉРµРєС‚Р° DAT_0014BC58 Рё РІС‹Р·С‹РІР°РµС‚ РјРµС‚РѕРґС‹ CImJiritsu.
+- РџСЂРё param_1[0x28] == 0 РІРѕР·РІСЂР°С‰Р°РµС‚ С‚РµРєСѓС‰РµРµ СЃРѕСЃС‚РѕСЏРЅРёРµ.
+- РџСЂРё param_1[0x28] == 1 РІС‹Р·С‹РІР°РµС‚ CImJiritsu::run(DAT_0014BC58, NULL).
+- Р•СЃР»Рё РїРµСЂРµРґР°РЅ NULL, run() РїРѕРґСЃС‚Р°РІР»СЏРµС‚ СЃС‚СЂРѕРєСѓ MAIN().
+РЎРѕСЃС‚РѕСЏРЅРёСЏ РІРєР»СЋС‡Р°СЋС‚ РѕС€РёР±РєРё СЃРѕР·РґР°РЅРёСЏ СЃРєСЂРёРїС‚Р°, Р·Р°РіСЂСѓР·РєРё СЃРєСЂРёРїС‚Р°, РѕС‚РєСЂС‹С‚РёСЏ SO, РїРѕРёСЃРєР° СЃРёРјРІРѕР»РѕРІ Рё РІС‹РїРѕР»РЅРµРЅРёСЏ. GitHub+1
+
+2. CImJiritsu::init вЂ” 0x0010C4C4
+Р—РґРµСЃСЊ РѕР±РЅР°СЂСѓР¶РµРЅР° РІР°Р¶РЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ:
+1. РЎРѕР·РґР°С‘С‚СЃСЏ РґРёРЅР°РјРёС‡РµСЃРєРёР№ ID РѕС‡РµСЂРµРґРё С‡РµСЂРµР· osal_dynamic_id.
+2. РЎРѕР·РґР°С‘С‚СЃСЏ РїРѕС‚РѕРє jiritsu_thread С‡РµСЂРµР· osal_create_waitable_thread.
+3. РџРѕСЃР»Рµ СЃРѕР·РґР°РЅРёСЏ РїРѕС‚РѕРєР° РѕС‚РїСЂР°РІР»СЏРµС‚СЃСЏ Р·Р°РїСЂРѕСЃ req(..., 1, "/tmp/jiritsu/libJit.so", "/tmp/jiritsu/tmmc.jit", "MAIN()").
+РўРѕ РµСЃС‚СЊ РїРµСЂРІРѕРЅР°С‡Р°Р»СЊРЅР°СЏ Р·Р°РіСЂСѓР·РєР° Р·Р°РїСѓСЃРєР°РµС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїСЂРё РёРЅРёС†РёР°Р»РёР·Р°С†РёРё РѕР±СЉРµРєС‚Р°, Р° РЅРµ С‚РѕР»СЊРєРѕ РѕС‚РґРµР»СЊРЅРѕР№ РєРѕРјР°РЅРґРѕР№ cmd_start. GitHub
+
+3. CImJiritsu::run вЂ” 0x0010D1C8
+РџРѕРґС‚РІРµСЂР¶РґРµРЅР° РґРІСѓС…СЌС‚Р°РїРЅР°СЏ СЃС…РµРјР°:
+- req(..., 1, ...) вЂ” Р·Р°РїСЂРѕСЃ Р·Р°РіСЂСѓР·РєРё.
+- РћР¶РёРґР°РЅРёРµ СЃРѕСЃС‚РѕСЏРЅРёСЏ 0x0E.
+- req(..., 2, ...) вЂ” Р·Р°РїСЂРѕСЃ РІС‹РїРѕР»РЅРµРЅРёСЏ.
+РџСЂРё NULL РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ MAIN(). GitHub
+
+4. CImJiritsu::stop вЂ” 0x0010D2E8
+РћС‚РїСЂР°РІР»СЏРµС‚ Р·Р°РїСЂРѕСЃ С‚РёРїР° 3 СЃ РїСѓС‚СЏРјРё libJit.so Рё tmmc.jit, Р·Р°С‚РµРј РѕР¶РёРґР°РµС‚ РїРµСЂРµС…РѕРґ СЃРѕСЃС‚РѕСЏРЅРёСЏ Рє 10. GitHub
+
+Р“Р»Р°РІРЅС‹Р№ РІС‹РІРѕРґ
+РЈ РЅР°СЃ СѓР¶Рµ РµСЃС‚СЊ РїРѕРґС‚РІРµСЂР¶РґС‘РЅРЅР°СЏ СЃС…РµРјР°:
+cmd_start вЂ” 0x00108B90
+CImJiritsu::init вЂ” 0x0010C4C4
+jiritsu_thread + РѕС‡РµСЂРµРґСЊ СЃРѕРѕР±С‰РµРЅРёР№
+Load request в†’ Run request
+libJit.so + tmmc.jit в†’ MAIN()
+Р§С‚Рѕ РїРѕРєР° РЅРµ СЂР°СЃРєСЂС‹С‚Рѕ
+РћС‚С‡С‘С‚ РЅРµ СЃРѕРґРµСЂР¶РёС‚ РґРµРєРѕРјРїРёР»СЏС†РёРё СЃР°РјРѕРіРѕ jiritsu_thread (0x001077EC) Рё РїРѕР»РЅРѕР№ СЂРµР°Р»РёР·Р°С†РёРё req (0x0010C3D8). РџРѕСЌС‚РѕРјСѓ РІРЅСѓС‚СЂРµРЅРЅРёР№ РјРµС…Р°РЅРёР·Рј РѕР±СЂР°Р±РѕС‚РєРё Р·Р°РїСЂРѕСЃРѕРІ, РІРєР»СЋС‡Р°СЏ С‚РѕС‡РЅСѓСЋ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ dlopen, dlsym, CreateScriptI, LoadScriptI Рё RunScriptI, СЌС‚РёРј РѕС‚С‡С‘С‚РѕРј С†РµР»РёРєРѕРј РЅРµ РїРѕРґС‚РІРµСЂР¶РґС‘РЅ.
+
+РўР°РєР¶Рµ Р·Р°РјРµС‡Р°РЅРёРµ: РІ РѕС‚С‡С‘С‚Рµ 89 Р·Р°РїРёСЃРµР№, РЅРѕ СЃСЂРµРґРё РЅРёС… РµСЃС‚СЊ РІРЅРµС€РЅРёРµ СЃРёРјРІРѕР»С‹ Рё thunk-С„СѓРЅРєС†РёРё. Р­С‚Рѕ РЅРµ 89 СЃР°РјРѕСЃС‚РѕСЏС‚РµР»СЊРЅС‹С… СЂРµР°Р»РёР·Р°С†РёР№.
+
+РЎР»РµРґСѓСЋС‰РёР№ С€Р°Рі: СЃРґРµР»Р°РµРј РѕРґРёРЅ Ghidra-СЃРєСЂРёРїС‚, РєРѕС‚РѕСЂС‹Р№ РѕС‚РґРµР»СЊРЅРѕ РІС‹РіСЂСѓР·РёС‚ РїРѕР»РЅСѓСЋ РґРµРєРѕРјРїРёР»СЏС†РёСЋ jiritsu_thread, req Рё РІСЃРµС… С„СѓРЅРєС†РёР№, РІС‹Р·С‹РІР°РµРјС‹С… РёР· jiritsu_thread, СЃ РёРЅСЃС‚СЂСѓРєС†РёСЏРјРё Рё XREF. Р­С‚Рѕ РїРѕР·РІРѕР»РёС‚ СѓСЃС‚Р°РЅРѕРІРёС‚СЊ С‚РѕС‡РЅС‹Р№ РїСѓС‚СЊ Р·Р°РіСЂСѓР·РєРё libJit.so Рё РїСЂРѕРёСЃС…РѕР¶РґРµРЅРёРµ РїРµСЂРµРґР°РІР°РµРјС‹С… РїСѓС‚РµР№.
+
+С‚С‹ РјРѕР¶РµС€СЊ РЅР°РїРёСЃР°С‚СЊ СѓРЅРёРІРµСЂСЃР°Р»СЊРЅС‹Р№ СЃРєСЂРёРїС‚ РЅР° РІСЃРµ СЃРІРѕРё С‚РµРѕСЂРёРё РѕР±С‰РёР№ РЅР° РІСЃРµ С‡С‚Рѕ С‚РµР±Рµ РЅР°РґРѕ
+Р”Р°. РџСЂРµРґР»Р°РіР°СЋ СЃРґРµР»Р°С‚СЊ РѕРґРёРЅ СѓРЅРёРІРµСЂСЃР°Р»СЊРЅС‹Р№ Ghidra-СЃРєСЂРёРїС‚ РїРѕР»РЅРѕРіРѕ Р°СѓРґРёС‚Р° libJiritsu.so. РќРµ РѕРіСЂР°РЅРёС‡РёРІР°С‚СЊСЃСЏ С‚РѕР»СЊРєРѕ С‚РµРєСѓС‰РµР№ РіРёРїРѕС‚РµР·РѕР№ Рѕ Р·Р°РіСЂСѓР·РєРµ libJit.so: РІС‹РіСЂСѓР·РёС‚СЊ РІСЃС‘, С‡С‚Рѕ РјРѕР¶РµС‚ РїРѕРЅР°РґРѕР±РёС‚СЊСЃСЏ РґР»СЏ РґР°Р»СЊРЅРµР№С€РµРіРѕ Р°РЅР°Р»РёР·Р°, С‡С‚РѕР±С‹ РЅРµ РіРѕРЅСЏС‚СЊ Ghidra РїРѕ РґРµСЃСЏС‚СЊ СЂР°Р·.
+
+РЎРєСЂРёРїС‚ Р±СѓРґРµС‚ СЃРѕР±РёСЂР°С‚СЊ:
+1. Р’СЃРµ С„СѓРЅРєС†РёРё вЂ” РґРµРєРѕРјРїРёР»СЏС†РёСЏ, Р°РґСЂРµСЃР°, СЂР°Р·РјРµСЂС‹, РїР°СЂР°РјРµС‚СЂС‹, Р»РѕРєР°Р»СЊРЅС‹Рµ РїРµСЂРµРјРµРЅРЅС‹Рµ.
+2. РџРѕР»РЅС‹Р№ Listing вЂ” СЂРµР°Р»СЊРЅС‹Рµ ARM64-РёРЅСЃС‚СЂСѓРєС†РёРё РєР°Р¶РґРѕР№ С„СѓРЅРєС†РёРё.
+3. Р“СЂР°С„ РІС‹Р·РѕРІРѕРІ вЂ” РєС‚Рѕ РєРѕРіРѕ РІС‹Р·С‹РІР°РµС‚, РІРєР»СЋС‡Р°СЏ thunk-С„СѓРЅРєС†РёРё.
+4. XREF вЂ” РІС…РѕРґСЏС‰РёРµ Рё РёСЃС…РѕРґСЏС‰РёРµ СЃСЃС‹Р»РєРё РЅР° С„СѓРЅРєС†РёРё, СЃС‚СЂРѕРєРё Рё РіР»РѕР±Р°Р»СЊРЅС‹Рµ РїРµСЂРµРјРµРЅРЅС‹Рµ.
+5. РЎС‚СЂРѕРєРё вЂ” РІСЃРµ РЅР°Р№РґРµРЅРЅС‹Рµ СЃС‚СЂРѕРєРё, РїСѓС‚Рё, РёРјРµРЅР° РєРѕРјР°РЅРґ, СЃРѕРѕР±С‰РµРЅРёСЏ РѕР± РѕС€РёР±РєР°С….
+6. Р”РёРЅР°РјРёС‡РµСЃРєСѓСЋ Р·Р°РіСЂСѓР·РєСѓ вЂ” dlopen, dlsym, dlclose, CreateScriptI, LoadScriptI, RunScriptI.
+7. Р¤Р°Р№Р»РѕРІС‹Рµ РѕРїРµСЂР°С†РёРё вЂ” open, read, write, stat, mount, umount, remove, rename, mkdir Рё РґСЂСѓРіРёРµ.
+8. РџРѕС‚РѕРєРё Рё РѕС‡РµСЂРµРґРё вЂ” osal_create_waitable_thread, osal_snd_msg, osal_rcv_msg_tmo Рё СЃРІСЏР·Р°РЅРЅС‹Рµ С„СѓРЅРєС†РёРё.
+9. Р“Р»РѕР±Р°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ вЂ” Р°РґСЂРµСЃР°, Р·РЅР°С‡РµРЅРёСЏ, СЃСЃС‹Р»РєРё РЅР° РЅРёС….
+10. РРјРїРѕСЂС‚С‹ Рё СЌРєСЃРїРѕСЂС‚С‹ вЂ” РІРЅРµС€РЅРёРµ СЃРёРјРІРѕР»С‹ Рё С‚Р°Р±Р»РёС†С‹ С„СѓРЅРєС†РёР№.
+Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕ РѕРЅ РѕС‚РґРµР»СЊРЅРѕ РѕС‚РјРµС‚РёС‚ С„СѓРЅРєС†РёРё Рё СЃС‚СЂРѕРєРё, СЃРІСЏР·Р°РЅРЅС‹Рµ СЃ JIT, С„Р°Р№Р»Р°РјРё, Р·Р°РіСЂСѓР·РєРѕР№ Р±РёР±Р»РёРѕС‚РµРє, РєРѕРјР°РЅРґР°РјРё Рё СЃРѕСЃС‚РѕСЏРЅРёСЏРјРё.
+РџРѕР»РЅС‹Р№ СЃРєСЂРёРїС‚
+РЎРѕР·РґР°Р№ С„Р°Р№Р»:
+
+Z:\a7v\ghidra_scripts\JiritsuUniversalAudit.java
+
+import java.io.*;
+import java.util.*;
+import ghidra.app.script.GhidraScript;
+import ghidra.app.decompiler.*;
+import ghidra.program.model.address.*;
+import ghidra.program.model.listing.*;
+import ghidra.program.model.symbol.*;
+import ghidra.program.model.mem.*;
+import ghidra.program.model.data.*;
+import ghidra.util.task.ConsoleTaskMonitor;
+
+public class JiritsuUniversalAudit extends GhidraScript {
+
+    private PrintWriter out;
+    private DecompInterface decomp;
+    private Listing listing;
+    private ReferenceManager refs;
+    private int functionCount = 0;
+    private int decompileErrors = 0;
+
+    private static final String OUTPUT =
+        "C:\\1\\JIRITSU_UNIVERSAL_AUDIT.txt";
+
+    private static final String[] KEYWORDS = {
+        "jit", "jiritsu", "script", "create",
+        "load", "run", "main", "dlopen", "dlsym",
+        "dlclose", "senser", "command", "request",
+        "queue", "thread", "osal", "mount",
+        "umount", "ramdisk", "ramdsk", "file",
+        "path", "access", "open", "read", "write",
+        "stat", "unlink", "remove", "rename",
+        "mkdir", "rmdir", "copy", "backup",
+        "firmware", "adjust", "factory", "debug",
+        "mode", "busy", "jmode", "jinit",
+        "tmmc", "diac", "libjit", "error",
+        "permission", "auth", "privilege"
+    };
+
+    @Override
+    public void run() throws Exception {
+
+        File file = new File(OUTPUT);
+        File parent = file.getParentFile();
+
+        if (parent != null) {
+            parent.mkdirs();
+        }
+
+        out = new PrintWriter(
+            new BufferedWriter(
+                new OutputStreamWriter(
+                    new FileOutputStream(file),
+                    "UTF-8"
+                )
+            )
+        );
+
+        listing = currentProgram.getListing();
+        refs = currentProgram.getReferenceManager();
+
+        decomp = new DecompInterface();
+        decomp.openProgram(currentProgram);
+        decomp.setSimplificationStyle("decompile");
+
+        header();
+
+        dumpProgramInfo();
+        dumpMemoryMap();
+        dumpSymbols();
+        dumpImportsExports();
+        dumpStrings();
+        dumpKeywordMatches();
+        dumpAllFunctions();
+        dumpGlobalReferences();
+        dumpInterestingReferences();
+        dumpFunctionNameIndex();
+
+        section("FINAL SUMMARY");
+
+        out.println("PROGRAM: " + currentProgram.getName());
+        out.println("FUNCTIONS: " + functionCount);
+        out.println("DECOMPILE ERRORS: " + decompileErrors);
+        out.println("OUTPUT: " + OUTPUT);
+
+        out.flush();
+        out.close();
+
+        decomp.dispose();
+
+        println("====================================");
+        println("UNIVERSAL AUDIT FINISHED");
+        println("FUNCTIONS: " + functionCount);
+        println("DECOMPILE ERRORS: " + decompileErrors);
+        println("OUTPUT: " + OUTPUT);
+        println("====================================");
+    }
+
+    private void header() {
+        out.println("==================================================");
+        out.println("SONY A7V - JIRITSU UNIVERSAL STATIC AUDIT");
+        out.println("==================================================");
+        out.println("PROGRAM: " + currentProgram.getName());
+        out.println("LANGUAGE: " + currentProgram.getLanguageID());
+        out.println("COMPILER: " + currentProgram.getCompilerSpec().getCompilerSpecID());
+        out.println("IMAGE BASE: " + currentProgram.getImageBase());
+        out.println("==================================================");
+    }
+
+    private void section(String name) {
+        out.println();
+        out.println();
+        out.println("##################################################");
+        out.println("# " + name);
+        out.println("##################################################");
+        out.println();
+    }
+
+    private void dumpProgramInfo() {
+
+        section("PROGRAM INFORMATION");
+
+        out.println("Name: " + currentProgram.getName());
+        out.println("Executable: " + currentProgram.getExecutablePath());
+        out.println("Image base: " + currentProgram.getImageBase());
+        out.println("Language: " + currentProgram.getLanguageID());
+        out.println("Compiler: " + currentProgram.getCompilerSpec().getCompilerSpecID());
+
+        out.println("Min address: " + currentProgram.getMinAddress());
+        out.println("Max address: " + currentProgram.getMaxAddress());
+
+        out.println("Pointer size: " +
+            currentProgram.getDefaultPointerSize());
+
+        out.println("Function count: " +
+            currentProgram.getFunctionManager().getFunctionCount());
+    }
+
+    private void dumpMemoryMap() {
+
+        section("MEMORY MAP");
+
+        Memory memory = currentProgram.getMemory();
+
+        for (MemoryBlock block : memory.getBlocks()) {
+
+            out.println("----------------------------------");
+            out.println("NAME: " + block.getName());
+            out.println("START: " + block.getStart());
+            out.println("END: " + block.getEnd());
+            out.println("SIZE: " + block.getSize());
+            out.println("READ: " + block.isRead());
+            out.println("WRITE: " + block.isWrite());
+            out.println("EXECUTE: " + block.isExecute());
+            out.println("INITIALIZED: " + block.isInitialized());
+            out.println("VOLATILE: " + block.isVolatile());
+        }
+    }
+
+    private void dumpSymbols() {
+
+        section("ALL SYMBOLS");
+
+        SymbolIterator symbols =
+            currentProgram.getSymbolTable().getAllSymbols(true);
+
+        while (symbols.hasNext()) {
+
+            Symbol s = symbols.next();
+
+            out.println(
+                s.getAddress() + " | " +
+                s.getSymbolType() + " | " +
+                s.getName() + " | " +
+                s.getSource()
+            );
+        }
+    }
+
+    private void dumpImportsExports() {
+
+        section("EXTERNAL SYMBOLS AND IMPORTS");
+
+        SymbolIterator symbols =
+            currentProgram.getSymbolTable().getAllSymbols(true);
+
+        while (symbols.hasNext()) {
+
+            Symbol s = symbols.next();
+
+            if (s.isExternal()) {
+                out.println(
+                    s.getAddress() + " | " +
+                    s.getName() + " | " +
+                    s.getSymbolType()
+                );
+            }
+        }
+
+        section("FUNCTIONS WITH EXTERNAL OR THUNK STATUS");
+
+        FunctionIterator functions =
+            currentProgram.getFunctionManager().getFunctions(true);
+
+        while (functions.hasNext()) {
+
+            Function f = functions.next();
+
+            if (f.isExternal() || f.isThunk()) {
+                out.println(
+                    f.getEntryPoint() + " | " +
+                    f.getName() + " | external=" +
+                    f.isExternal() + " | thunk=" +
+                    f.isThunk()
+                );
+
+                if (f.isThunk()) {
+                    Function target = f.getThunkedFunction(true);
+
+                    if (target != null) {
+                        out.println("  THUNK TARGET: " +
+                            target.getEntryPoint() + " " +
+                            target.getName());
+                    }
+                }
+            }
+        }
+    }
+
+    private void dumpStrings() {
+
+        section("ALL DEFINED STRING DATA");
+
+        DataIterator data =
+            listing.getDefinedData(true);
+
+        while (data.hasNext()) {
+
+            Data d = data.next();
+
+            String type = d.getDataType().getName();
+
+            if (type.toLowerCase().contains("string")) {
+
+                Object value = d.getValue();
+
+                out.println(
+                    d.getAddress() + " | " +
+                    type + " | " +
+                    String.valueOf(value)
+                );
+
+                ReferenceIterator incoming =
+                    refs.getReferencesTo(d.getAddress());
+
+                while (incoming.hasNext()) {
+                    Reference r = incoming.next();
+
+                    out.println("  XREF FROM: " +
+                        r.getFromAddress() +
+                        " TYPE: " + r.getReferenceType());
+                }
+            }
+        }
+    }
+
+    private void dumpKeywordMatches() {
+
+        section("KEYWORD MATCHES");
+
+        DataIterator data =
+            listing.getDefinedData(true);
+
+        while (data.hasNext()) {
+
+            Data d = data.next();
+            Object value = d.getValue();
+
+            if (value == null) {
+                continue;
+            }
+
+            String text = String.valueOf(value);
+            String lower = text.toLowerCase();
+
+            for (String keyword : KEYWORDS) {
+
+                if (lower.contains(keyword)) {
+
+                    out.println(
+                        d.getAddress() + " | " +
+                        keyword + " | " + text
+                    );
+
+                    break;
+                }
+            }
+        }
+    }
+
+    private void dumpAllFunctions() throws Exception {
+
+        section("ALL FUNCTIONS - DECOMPILATION AND LISTING");
+
+        FunctionIterator functions =
+            currentProgram.getFunctionManager().getFunctions(true);
+
+        while (functions.hasNext()) {
+
+            monitor.checkCancelled();
+
+            Function f = functions.next();
+
+            functionCount++;
+
+            out.println();
+            out.println();
+            out.println("==================================================");
+            out.println("FUNCTION " + functionCount);
+            out.println("==================================================");
+
+            out.println("NAME: " + f.getName());
+            out.println("ENTRY: " + f.getEntryPoint());
+            out.println("BODY: " + f.getBody());
+            out.println("SIZE: " + f.getBody().getNumAddresses());
+            out.println("EXTERNAL: " + f.isExternal());
+            out.println("THUNK: " + f.isThunk());
+            out.println("RETURN TYPE: " + f.getReturnType());
+
+            out.println("SIGNATURE: " + f.getSignature());
+
+            out.println("PARAMETERS:");
+
+            for (Parameter p : f.getParameters()) {
+                out.println(
+                    "  " + p.getDataType() +
+                    " " + p.getName() +
+                    " STORAGE: " + p.getVariableStorage()
+                );
+            }
+
+            out.println("LOCAL VARIABLES:");
+
+            for (Variable v : f.getLocalVariables()) {
+                out.println(
+                    "  " + v.getDataType() +
+                    " " + v.getName() +
+                    " STORAGE: " + v.getVariableStorage()
+                );
+            }
+
+            dumpFunctionReferences(f);
+            dumpIncomingReferences(f);
+
+            if (!f.isExternal()) {
+                dumpDecompilation(f);
+                dumpAssembly(f);
+            }
+        }
+
+        out.flush();
+    }
+
+    private void dumpDecompilation(Function f) {
+
+        out.println();
+        out.println("----- DECOMPILATION -----");
+
+        try {
+
+            DecompileResults result =
+                decomp.decompileFunction(f, 120, monitor);
+
+            if (result != null &&
+                result.decompileCompleted() &&
+                result.getDecompiledFunction() != null) {
+
+                out.println(
+                    result.getDecompiledFunction().getC()
+                );
+
+            } else {
+
+                decompileErrors++;
+
+                out.println("DECOMPILATION FAILED");
+
+                if (result != null) {
+                    out.println(result.getErrorMessage());
+                }
+            }
+
+        } catch (Exception e) {
+
+            decompileErrors++;
+            out.println("ERROR: " + e.toString());
+        }
+    }
+
+    private void dumpAssembly(Function f) {
+
+        out.println();
+        out.println("----- ARM64 LISTING -----");
+
+        InstructionIterator instructions =
+            listing.getInstructions(f.getBody(), true);
+
+        while (instructions.hasNext()) {
+
+            Instruction ins = instructions.next();
+
+            out.println(
+                ins.getAddress() + " | " +
+                ins.getMnemonicString() + " | " +
+                ins.toString()
+            );
+        }
+    }
+
+    private void dumpFunctionReferences(Function f) {
+
+        out.println();
+        out.println("----- OUTGOING REFERENCES -----");
+
+        InstructionIterator instructions =
+            listing.getInstructions(f.getBody(), true);
+
+        while (instructions.hasNext()) {
+
+            Instruction ins = instructions.next();
+
+            Reference[] references =
+                refs.getReferencesFrom(ins.getAddress());
+
+            for (Reference r : references) {
+
+                out.println(
+                    r.getFromAddress() + " -> " +
+                    r.getToAddress() +
+                    " | TYPE: " + r.getReferenceType() +
+                    " | SOURCE: " + r.getSource()
+                );
+
+                if (r.getReferenceType().isCall()) {
+
+                    Function target =
+                        currentProgram.getFunctionManager()
+                            .getFunctionAt(r.getToAddress());
+
+                    if (target != null) {
+                        out.println(
+                            "  CALL TARGET: " +
+                            target.getName() +
+                            " ENTRY: " +
+                            target.getEntryPoint()
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    private void dumpIncomingReferences(Function f) {
+
+        out.println();
+        out.println("----- INCOMING REFERENCES -----");
+
+        ReferenceIterator incoming =
+            refs.getReferencesTo(f.getEntryPoint());
+
+        while (incoming.hasNext()) {
+
+            Reference r = incoming.next();
+
+            Function source =
+                currentProgram.getFunctionManager()
+                    .getFunctionContaining(r.getFromAddress());
+
+            out.println(
+                r.getFromAddress() + " -> " +
+                r.getToAddress() +
+                " | TYPE: " + r.getReferenceType()
+            );
+
+            if (source != null) {
+                out.println(
+                    "  SOURCE FUNCTION: " +
+                    source.getName() +
+                    " ENTRY: " +
+                    source.getEntryPoint()
+                );
+            }
+        }
+    }
+
+    private void dumpGlobalReferences() {
+
+        section("REFERENCES TO GLOBAL DATA");
+
+        InstructionIterator instructions =
+            listing.getInstructions(true);
+
+        while (instructions.hasNext()) {
+
+            Instruction ins = instructions.next();
+
+            Reference[] references =
+                refs.getReferencesFrom(ins.getAddress());
+
+            for (Reference r : references) {
+
+                if (r.getReferenceType().isCall()) {
+                    continue;
+                }
+
+                Address target = r.getToAddress();
+
+                if (target == null) {
+                    continue;
+                }
+
+                Function owner =
+                    currentProgram.getFunctionManager()
+                        .getFunctionContaining(target);
+
+                if (owner == null) {
+
+                    out.println(
+                        r.getFromAddress() + " -> " +
+                        target + " | " +
+                        r.getReferenceType()
+                    );
+                }
+            }
+        }
+    }
+
+    private void dumpInterestingReferences() {
+
+        section("INTERESTING FUNCTION REFERENCES");
+
+        FunctionIterator functions =
+            currentProgram.getFunctionManager().getFunctions(true);
+
+        while (functions.hasNext()) {
+
+            Function f = functions.next();
+
+            String name = f.getName().toLowerCase();
+
+            boolean match = false;
+
+            for (String keyword : KEYWORDS) {
+
+                if (name.contains(keyword)) {
+                    match = true;
+                    break;
+                }
+            }
+
+            if (!match) {
+                continue;
+            }
+
+            out.println();
+            out.println(
+                f.getEntryPoint() + " | " +
+                f.getName()
+            );
+
+            ReferenceIterator incoming =
+                refs.getReferencesTo(f.getEntryPoint());
+
+            while (incoming.hasNext()) {
+
+                Reference r = incoming.next();
+
+                Function source =
+                    currentProgram.getFunctionManager()
+                        .getFunctionContaining(r.getFromAddress());
+
+                out.println(
+                    "  XREF: " + r.getFromAddress() +
+                    " TYPE: " + r.getReferenceType()
+                );
+
+                if (source != null) {
+                    out.println(
+                        "  FROM FUNCTION: " +
+                        source.getEntryPoint() +
+                        " " + source.getName()
+                    );
+                }
+            }
+        }
+    }
+
+    private void dumpFunctionNameIndex() {
+
+        section("FUNCTION NAME INDEX");
+
+        FunctionIterator functions =
+            currentProgram.getFunctionManager().getFunctions(true);
+
+        while (functions.hasNext()) {
+
+            Function f = functions.next();
+
+            out.println(
+                f.getEntryPoint() + " | " +
+                f.getName() + " | " +
+                f.getBody().getNumAddresses()
+            );
+        }
+    }
+}
+
+РљР°Рє Р·Р°РїСѓСЃС‚РёС‚СЊ
+1. РћС‚РєСЂРѕР№ РІ Ghidra РёРјРµРЅРЅРѕ РїСЂРѕРіСЂР°РјРјСѓ libJiritsu.so.
+2. РћС‚РєСЂРѕР№ Script Manager.
+3. РќР°Р№РґРё JiritsuUniversalAudit.java.
+4. Р—Р°РїСѓСЃС‚Рё СЃРєСЂРёРїС‚.
+5. Р”РѕР¶РґРёСЃСЊ СЃРѕРѕР±С‰РµРЅРёСЏ UNIVERSAL AUDIT FINISHED.
+Р РµР·СѓР»СЊС‚Р°С‚
+C:\1\JIRITSU_UNIVERSAL_AUDIT.txt
+
+Р’Р°Р¶РЅРѕ: СЌС‚Рѕ СЃС‚Р°С‚РёС‡РµСЃРєРёР№ Р°СѓРґРёС‚. РЎРєСЂРёРїС‚ РЅРµ Р·Р°РїСѓСЃРєР°РµС‚ РєРѕРґ РєР°РјРµСЂС‹, РЅРµ РјРµРЅСЏРµС‚ РїСЂРѕС€РёРІРєСѓ Рё РЅРµ РІС‹Р·С‹РІР°РµС‚ С„СѓРЅРєС†РёРё РёСЃСЃР»РµРґСѓРµРјРѕР№ Р±РёР±Р»РёРѕС‚РµРєРё. РћРЅ С‚РѕР»СЊРєРѕ С‡РёС‚Р°РµС‚ Р±Р°Р·Сѓ Ghidra Рё СЃРѕС…СЂР°РЅСЏРµС‚ СЂРµР·СѓР»СЊС‚Р°С‚С‹.
+
+РћС‚С‡С‘С‚ РјРѕР¶РµС‚ РїРѕР»СѓС‡РёС‚СЊСЃСЏ РѕС‡РµРЅСЊ Р±РѕР»СЊС€РёРј: РІ РЅС‘Рј Р±СѓРґРµС‚ РґРµРєРѕРјРїРёР»СЏС†РёСЏ Рё Listing РІСЃРµС… С„СѓРЅРєС†РёР№. Р•СЃР»Рё Ghidra РІС‹РґР°СЃС‚ РѕС€РёР±РєСѓ РєРѕРјРїРёР»СЏС†РёРё, РїСЂРёС€Р»Рё С‚РµРєСЃС‚ РѕС€РёР±РєРё вЂ” РёСЃРїСЂР°РІР»СЋ СЃРєСЂРёРїС‚ С†РµР»РёРєРѕРј, Р° РЅРµ РѕС‚РґРµР»СЊРЅС‹РјРё С„СЂР°РіРјРµРЅС‚Р°РјРё.
+
+https://github.com/van4erbrn-ai/Ghidra/blob/main/JIRITSU_UNIVERSAL_AUDIT.txt
+Р Р°Р±РѕС‚Р° Р·Р°РЅСЏР»Р° 2 СЃ
+РџСЂРѕС‡РёС‚Р°Р» JIRITSU_UNIVERSAL_AUDIT.txt СЃ GitHub. РћС‚С‡С‘С‚ Р±РѕР»СЊС€РѕР№ вЂ” 66 557 СЃС‚СЂРѕРє, 698 Р·Р°РїРёСЃРµР№ С„СѓРЅРєС†РёР№. РўРµРїРµСЂСЊ Сѓ РЅР°СЃ РµСЃС‚СЊ РїРѕР»РЅС‹Р№ Listing Рё РґРµРєРѕРјРїРёР»СЏС†РёСЏ, РІ С‚РѕРј С‡РёСЃР»Рµ РЅСѓР¶РЅС‹Рµ СѓС‡Р°СЃС‚РєРё jit_thread, req, init Рё run. РћС‚РєСЂС‹С‚СЊ РїРѕР»РЅС‹Р№ РѕС‚С‡С‘С‚
+
+РЈР¶Рµ РЅР°С€С‘Р» РІР°Р¶РЅРѕРµ: СЂРµР°Р»СЊРЅР°СЏ С„СѓРЅРєС†РёСЏ jit_thread РЅР°С…РѕРґРёС‚СЃСЏ РїРѕ Р°РґСЂРµСЃСѓ 0x0010C73C, Р° 0x001061E0 вЂ” С‚РѕР»СЊРєРѕ 16-Р±Р°Р№С‚РѕРІС‹Р№ thunk. РђРЅР°Р»РѕРіРёС‡РЅРѕ req: СЂРµР°Р»СЊРЅР°СЏ СЂРµР°Р»РёР·Р°С†РёСЏ вЂ” 0x0010C3D8, thunk вЂ” 0x00106B50. Р”Р»СЏ РґР°Р»СЊРЅРµР№С€РµРіРѕ Р°РЅР°Р»РёР·Р° РЅСѓР¶РЅРѕ РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ СЂРµР°Р»СЊРЅС‹Рµ Р°РґСЂРµСЃР°. GitHub+1
+
+1. РљР°Рє Р·Р°РїСѓСЃРєР°РµС‚СЃСЏ Р·Р°РіСЂСѓР·С‡РёРє
+Р’РѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРЅР°СЏ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ:
+cmd_start вЂ” 0x00108B90
+
+РџСЂРѕРІРµСЂСЏРµС‚ СЃРѕСЃС‚РѕСЏРЅРёРµ СЌРєР·РµРјРїР»СЏСЂР° Jiritsu. Р•СЃР»Рё СЃРѕСЃС‚РѕСЏРЅРёРµ СЂР°РІРЅРѕ 10, РІС‹Р·С‹РІР°РµС‚ init.
+CImJiritsu::init вЂ” 0x0010C4C4
+
+РЎРѕР·РґР°С‘С‚ РѕС‡РµСЂРµРґСЊ Рё РїРѕС‚РѕРє, Р·Р°С‚РµРј РѕС‚РїСЂР°РІР»СЏРµС‚ Р·Р°РїСЂРѕСЃ Р·Р°РіСЂСѓР·РєРё С‚РёРїР° 1.
+jit_thread вЂ” 0x0010C73C
+
+РџРѕР»СѓС‡Р°РµС‚ СЃРѕРѕР±С‰РµРЅРёРµ, РѕР±СЂР°Р±Р°С‚С‹РІР°РµС‚ Р·Р°РїСЂРѕСЃ С‚РёРїР° 1.
+sys_file_copy в†’ dlopen
+
+РљРѕРїРёСЂСѓРµС‚ Р±РёР±Р»РёРѕС‚РµРєСѓ РІ RAM-РґРёСЃРє Рё Р·Р°РіСЂСѓР¶Р°РµС‚ РµС‘.
+dlsym
+
+РС‰РµС‚ CreateScriptI, Р·Р°С‚РµРј LoadScriptI.
+Р—Р°РіСЂСѓР·РєР° СЃРєСЂРёРїС‚Р° Рё РїРѕСЃР»РµРґСѓСЋС‰РёР№ RunScriptI
+GitHub+2
+2. Р’Р°Р¶РЅРµР№С€Р°СЏ РЅР°С…РѕРґРєР°: РѕС‚РєСѓРґР° Р±РµСЂС‘С‚СЃСЏ libJit.so
+Р’ jit_thread РѕР±РЅР°СЂСѓР¶РµРЅР° РѕРїРµСЂР°С†РёСЏ:
+sys_file_copy(
+    *(undefined8 *)(piVar1 + 2),
+    "/tmp/jiritsu/ramdsk_libJit/libJit.so"
+);
+
+dlopen(
+    "/tmp/jiritsu/ramdsk_libJit/libJit.so",
+    1
+);
+РџРµСЂРІС‹Р№ Р°СЂРіСѓРјРµРЅС‚ вЂ” РїСѓС‚СЊ, РїРµСЂРµРґР°РЅРЅС‹Р№ РІ СЃРѕРѕР±С‰РµРЅРёРё РѕС‡РµСЂРµРґРё. РџСЂРё С€С‚Р°С‚РЅРѕР№ РёРЅРёС†РёР°Р»РёР·Р°С†РёРё РѕРЅ СЂР°РІРµРЅ:
+/tmp/jiritsu/libJit.so
+РЎР»РµРґРѕРІР°С‚РµР»СЊРЅРѕ, libJit.so РЅРµ РІСЃС‚СЂРѕРµРЅР° РЅРµРїРѕСЃСЂРµРґСЃС‚РІРµРЅРЅРѕ РІ libJiritsu.so: Р·Р°РіСЂСѓР·С‡РёРє РѕР¶РёРґР°РµС‚ РµС‘ РєР°Рє РѕС‚РґРµР»СЊРЅС‹Р№ С„Р°Р№Р» РІ С„Р°Р№Р»РѕРІРѕР№ СЃРёСЃС‚РµРјРµ РєР°РјРµСЂС‹. Р—Р°С‚РµРј СЃРѕР·РґР°С‘С‚ RAM-РєРѕРїРёСЋ Рё Р·Р°РіСЂСѓР¶Р°РµС‚ РёРјРµРЅРЅРѕ РµС‘. GitHub+1
+
+3. Р¤РѕСЂРјР°С‚ СЃРѕРѕР±С‰РµРЅРёСЏ РѕС‡РµСЂРµРґРё
+Р¤СѓРЅРєС†РёСЏ req (0x0010C3D8) РІС‹РґРµР»СЏРµС‚ СЃРѕРѕР±С‰РµРЅРёРµ СЂР°Р·РјРµСЂРѕРј 0x20 Р±Р°Р№С‚:
+РЎРјРµС‰РµРЅРёРµ	РЎРѕРґРµСЂР¶РёРјРѕРµ
++0x00	РўРёРї Р·Р°РїСЂРѕСЃР°
++0x04	РЎР»СѓР¶РµР±РЅР°СЏ С‡Р°СЃС‚СЊ / РёСЃС‚РѕС‡РЅРёРє СЃРѕРѕР±С‰РµРЅРёСЏ
++0x08	РџСѓС‚СЊ Рє Р±РёР±Р»РёРѕС‚РµРєРµ
++0x10	РџСѓС‚СЊ Рє СЃРєСЂРёРїС‚Сѓ
++0x18	РРјСЏ С„СѓРЅРєС†РёРё
+Р—РґРµСЃСЊ РІР°Р¶РЅРѕ: req Р·Р°РїРёСЃС‹РІР°РµС‚ С‚СЂРё СѓРєР°Р·Р°С‚РµР»СЏ РІ СЃРѕРѕР±С‰РµРЅРёРµ, Р° jit_thread РёСЃРїРѕР»СЊР·СѓРµС‚ РёС… РїСЂРё Р·Р°РіСЂСѓР·РєРµ Рё Р·Р°РїСѓСЃРєРµ. GitHub
+
+4. Р§С‚Рѕ РµС‰С‘ РѕР±РЅР°СЂСѓР¶РµРЅРѕ
+Р•СЃС‚СЊ РѕС‚РґРµР»СЊРЅР°СЏ РІРµС‚РєР° Р°РІР°СЂРёР№РЅРѕРіРѕ Р·Р°РїСѓСЃРєР°:
+- РџСЂРѕРІРµСЂСЏРµС‚СЃСЏ /tmp/jbusy.
+- РџСЂРё РѕРїСЂРµРґРµР»С‘РЅРЅРѕРј Р·РЅР°С‡РµРЅРёРё jmode Р·Р°РіСЂСѓР¶Р°РµС‚СЃСЏ /tmp/jiritsu/tmmc.jit.
+- Р’С‹Р·С‹РІР°РµС‚СЃСЏ LoadScriptI.
+- РћС‚РїСЂР°РІР»СЏРµС‚СЃСЏ Р·Р°РїСЂРѕСЃ РІС‹РїРѕР»РЅРµРЅРёСЏ СЃ РёРјРµРЅРµРј _EMERGENCY().
+Р­С‚Рѕ РѕС‚РґРµР»СЊРЅС‹Р№ СЃС†РµРЅР°СЂРёР№, РєРѕС‚РѕСЂС‹Р№ СЃС‚РѕРёС‚ РёСЃСЃР»РµРґРѕРІР°С‚СЊ РІРјРµСЃС‚Рµ СЃ РѕР±С‹С‡РЅС‹Рј MAIN(). GitHub
+
+5. Р§С‚Рѕ РёСЃСЃР»РµРґРѕРІР°С‚СЊ РґР°Р»СЊС€Рµ
+РЎР°РјС‹Р№ РІР°Р¶РЅС‹Р№ РїРѕРєР° РЅРµСЂР°Р·СЂРµС€С‘РЅРЅС‹Р№ РІРѕРїСЂРѕСЃ вЂ” РєС‚Рѕ Рё РєР°РєРёРј СЃРїРѕСЃРѕР±РѕРј РїРѕРјРµС‰Р°РµС‚ РёСЃС…РѕРґРЅС‹Р№ libJit.so РІ /tmp/jiritsu/libJit.so.
+
+РџСЂРµРґР»Р°РіР°СЋ СЃР»РµРґСѓСЋС‰РёР№ РїРѕСЂСЏРґРѕРє:
+1. РќР°Р№С‚Рё РІСЃРµ РјРµСЃС‚Р° Р·Р°РїРёСЃРё Рё РєРѕРїРёСЂРѕРІР°РЅРёСЏ РІ /tmp/jiritsu/libJit.so.
+2. РџСЂРѕСЃР»РµРґРёС‚СЊ РєРѕРјР°РЅРґС‹ JIRITSU_SET_FILE Рё JIRITSU_SET_FILE2.
+3. РСЃСЃР»РµРґРѕРІР°С‚СЊ С‚Р°Р±Р»РёС†Сѓ РёРґРµРЅС‚РёС„РёРєР°С‚РѕСЂРѕРІ С„Р°Р№Р»РѕРІ Рё РІСЃРµ 34 РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹С… Р·Р°РїРёСЃРё.
+4. РќР°Р№С‚Рё, РѕС‚РєСѓРґР° РІС‹Р·С‹РІР°СЋС‚СЃСЏ РѕР±СЂР°Р±РѕС‚С‡РёРєРё РїРµСЂРµРґР°С‡Рё С„Р°Р№Р»РѕРІ.
+5. РџСЂРѕРІРµСЂРёС‚СЊ, РµСЃС‚СЊ Р»Рё РґСЂСѓРіРѕР№ Р·Р°РіСЂСѓР·С‡РёРє, РєРѕС‚РѕСЂС‹Р№ РІРѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ РёР»Рё СѓСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ libJit.so.
+6. Р Р°Р·РѕР±СЂР°С‚СЊ FUN_00113148 Рё FUN_00113158, РёСЃРїРѕР»СЊР·СѓРµРјС‹Рµ РїСЂРё РїСЂРѕРІРµСЂРєРµ С„Р°Р№Р»РѕРІ Рё jmode.
+РњРѕР№ РІС‹РІРѕРґ: РјС‹ СѓР¶Рµ РІРѕСЃСЃС‚Р°РЅРѕРІРёР»Рё РјРµС…Р°РЅРёР·Рј РёСЃРїРѕР»РЅРµРЅРёСЏ Jiritsu. РўРµРїРµСЂСЊ РЅСѓР¶РЅРѕ РІРѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ РїСЂРѕРёСЃС…РѕР¶РґРµРЅРёРµ СЃР°РјРѕР№ Р±РёР±Р»РёРѕС‚РµРєРё libJit.so вЂ” СЌС‚Рѕ СЃР»РµРґСѓСЋС‰РёР№ РєР»СЋС‡РµРІРѕР№ СѓС‡Р°СЃС‚РѕРє РёСЃСЃР»РµРґРѕРІР°РЅРёСЏ. РќРµ Р±СѓРґРµРј РїРѕРєР° РґРµР»Р°С‚СЊ РІС‹РІРѕРґ, С‡С‚Рѕ РѕРЅР° Р·Р°РіСЂСѓР¶Р°РµС‚СЃСЏ С‚РѕР»СЊРєРѕ С‡РµСЂРµР· РѕРґРёРЅ С„Р°Р№Р»РѕРІС‹Р№ РѕР±СЂР°Р±РѕС‚С‡РёРє.
