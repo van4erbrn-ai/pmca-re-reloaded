@@ -1,0 +1,2583 @@
+==================================================
+SONY USB THREAD INIT AUDIT
+==================================================
+Program: usbg_storage.ko
+Mode: READ ONLY
+
+TARGET FUNCTIONS: 11
+storage_probeMassStorage @ 001046a4
+storage_reqRemoveMassStorage @ 001046f8
+storage_maincnt_setInitInfo @ 0010474c
+storage_maincnt_clearInitInfo @ 00104904
+storage_maincnt_allocThread @ 00104c6c
+storage_maincnt_getThread @ 00104dec
+storage_drvcnt_setInitInfo @ 00105c80
+storage_drvcnt_clearInitInfo @ 001068e4
+storage_drvcnt_extcmdOpen @ 00106a60
+storage_drvcnt_extcmdClose @ 00106ac4
+storage_drvcnt_allocThread @ 00106f24
+
+CALLER FUNCTIONS: 6
+FUN_001009ec @ 001009ec
+FUN_00100b28 @ 00100b28
+FUN_00100f6c @ 00100f6c
+FUN_001012f8 @ 001012f8
+storage_storageIn @ 00102850
+storage_storageOut @ 001028e8
+
+==================================================
+TARGET FUNCTION DECOMPILATIONS
+==================================================
+
+##################################################
+FUNCTION: storage_probeMassStorage
+ENTRY: 001046a4
+BODY: [[001046a4, 001046f7]]
+##################################################
+
+void storage_probeMassStorage(void)
+
+{
+  long lVar1;
+  undefined4 local_90 [34];
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_90[0] = 1;
+  FUN_00102db0(local_90,0x18);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+001046d0 : bl 0x00102db0
+    TARGET: FUN_00102db0 @ 00102db0
+001046f4 : bl 0x0010e0b0
+    TARGET: __stack_chk_fail @ 0010e0b0
+
+
+##################################################
+FUNCTION: storage_reqRemoveMassStorage
+ENTRY: 001046f8
+BODY: [[001046f8, 0010474b]]
+##################################################
+
+void storage_reqRemoveMassStorage(void)
+
+{
+  long lVar1;
+  undefined4 local_90 [34];
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_90[0] = 2;
+  FUN_00102db0(local_90,0x18);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00104724 : bl 0x00102db0
+    TARGET: FUN_00102db0 @ 00102db0
+00104748 : bl 0x0010e0b0
+    TARGET: __stack_chk_fail @ 0010e0b0
+
+
+##################################################
+FUNCTION: storage_maincnt_setInitInfo
+ENTRY: 0010474c
+BODY: [[0010474c, 00104903]]
+##################################################
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 storage_maincnt_setInitInfo(undefined4 *param_1)
+
+{
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = (undefined4 *)kmem_cache_alloc_trace(_DAT_0010e258,0xb20,0x70);
+  kmalloc_add_trace(puVar1,0x70,0xb20);
+  uVar2 = _DAT_0010e270;
+  DAT_0010d9e8 = puVar1;
+  if (puVar1 == (undefined4 *)0x0) {
+    _printk("ERR [%s:L%d]%s() :: kmalloc(pMainCtx) error\n","usbg_storage",0x2ba,
+            "storage_maincnt_setInitInfo");
+    uVar2 = 1;
+  }
+  else {
+    *puVar1 = *param_1;
+    uVar2 = kmem_cache_alloc_trace(uVar2,0xa20,0x400);
+    kmalloc_add_trace(uVar2,0x400,0xa20);
+    *(undefined8 *)(puVar1 + 2) = uVar2;
+    puVar1 = DAT_0010d9e8;
+    uVar2 = kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x10);
+    kmalloc_add_trace(uVar2,0x10,0xa20);
+    *(undefined8 *)(puVar1 + 4) = uVar2;
+    puVar1 = DAT_0010d9e8;
+    uVar2 = kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x20);
+    kmalloc_add_trace(uVar2,0x20,0xa20);
+    *(undefined8 *)(puVar1 + 0xc) = uVar2;
+    puVar1 = DAT_0010d9e8;
+    if (((*(long *)(DAT_0010d9e8 + 2) == 0) || (*(long *)(DAT_0010d9e8 + 4) == 0)) ||
+       (*(long *)(DAT_0010d9e8 + 0xc) == 0)) {
+      _printk("ERR [%s:L%d]%s() :: kmalloc(pCbwBuf, pCswBuf, pPckt)\n","usbg_storage",0x2c6,
+              "storage_maincnt_setInitInfo");
+      if (*(long *)(DAT_0010d9e8 + 0xc) != 0) {
+        kfree();
+      }
+      if (*(long *)(DAT_0010d9e8 + 4) != 0) {
+        kfree();
+      }
+      if (*(long *)(DAT_0010d9e8 + 2) != 0) {
+        kfree();
+      }
+      kfree(DAT_0010d9e8);
+      DAT_0010d9e8 = (undefined4 *)0x0;
+      uVar2 = 1;
+    }
+    else {
+      *(undefined2 *)(DAT_0010d9e8 + 0xf) = 0;
+      *(undefined2 *)((long)puVar1 + 0x69) = 0;
+      init_timer_key(puVar1 + 0x10,0,0,0,0);
+      uVar2 = 0;
+    }
+  }
+  return uVar2;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+0010477c : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+0010478c : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+001047b0 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+001047c0 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+001047d8 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+001047e8 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00104800 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00104810 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00104850 : bl 0x0010e1b8
+    TARGET: init_timer_key @ 0010e1b8
+0010488c : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001048b8 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001048c8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001048d8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001048e8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001048f0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+
+
+##################################################
+FUNCTION: storage_maincnt_clearInitInfo
+ENTRY: 00104904
+BODY: [[00104904, 00104957]]
+##################################################
+
+void storage_maincnt_clearInitInfo(void)
+
+{
+  if (DAT_0010d9e8 != 0) {
+    kfree(*(undefined8 *)(DAT_0010d9e8 + 0x30));
+    kfree(*(undefined8 *)(DAT_0010d9e8 + 0x10));
+    kfree(*(undefined8 *)(DAT_0010d9e8 + 8));
+    kfree(DAT_0010d9e8);
+    DAT_0010d9e8 = 0;
+  }
+  return;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00104924 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00104930 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010493c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00104944 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+
+
+##################################################
+FUNCTION: storage_maincnt_allocThread
+ENTRY: 00104c6c
+BODY: [[00104c6c, 00104deb]]
+##################################################
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 storage_maincnt_allocThread(void)
+
+{
+  undefined8 *puVar1;
+  ulong uVar2;
+  undefined8 uVar3;
+  
+  DAT_0010d9f0 = cre_mbf(0x8c,10);
+  if (DAT_0010d9f0 == 0) {
+    _printk("ERR [%s:L%d]%s() :: cre_mbf() error\n","usbg_storage",0xb1d,
+            "storage_maincnt_allocThread");
+    uVar3 = 1;
+  }
+  else {
+    puVar1 = (undefined8 *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x78);
+    kmalloc_add_trace(puVar1,0x78,0xa20);
+    DAT_0010d9e0 = puVar1;
+    if (puVar1 == (undefined8 *)0x0) {
+      del_mbf(DAT_0010d9f0);
+      DAT_0010d9f0 = 0;
+      _printk("ERR [%s:L%d]%s() :: kmalloc(pStorageMainCnt) error\n","usbg_storage",0xb26,
+              "storage_maincnt_allocThread");
+      uVar3 = 1;
+    }
+    else {
+      *puVar1 = 0;
+      puVar1[1] = 0;
+      puVar1[2] = 0;
+      puVar1[3] = 0;
+      puVar1[4] = 0;
+      puVar1[5] = 0;
+      puVar1[6] = 0;
+      puVar1[7] = 0;
+      puVar1[8] = 0;
+      puVar1[9] = 0;
+      puVar1[10] = 0;
+      puVar1[0xb] = 0;
+      puVar1[0xc] = 0;
+      puVar1[0xd] = 0;
+      puVar1[0xe] = 0;
+      __init_waitqueue_head(puVar1,"&pStorageMainCnt->wqh",&DAT_0010d9f8);
+      rt_mutex_base_init(DAT_0010d9e0 + 6);
+      rt_mutex_base_init(DAT_0010d9e0 + 10);
+      puVar1 = DAT_0010d9e0;
+      *(undefined4 *)(DAT_0010d9e0 + 0xe) = 0;
+      uVar2 = kthread_create_on_node(FUN_001031b0,puVar1,0xffffffff,"maincnt_threadFunc");
+      if (uVar2 < 0xfffffffffffff001) {
+        wake_up_process();
+        uVar3 = 0;
+      }
+      else {
+        storage_maincnt_freeThread();
+        _printk("ERR [%s:L%d]%s() :: kthread_run() error (%p)\n","usbg_storage",0xb38,
+                "storage_maincnt_allocThread",uVar2);
+        uVar3 = 1;
+      }
+    }
+  }
+  return uVar3;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00104c8c : bl 0x00100058
+    TARGET: cre_mbf @ 00100058
+00104ca8 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00104cb8 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00104cf4 : bl 0x0010e178
+    TARGET: __init_waitqueue_head @ 0010e178
+00104d00 : bl 0x0010e028
+    TARGET: rt_mutex_base_init @ 0010e028
+00104d0c : bl 0x0010e028
+    TARGET: rt_mutex_base_init @ 0010e028
+00104d2c : bl 0x0010e198
+    TARGET: kthread_create_on_node @ 0010e198
+00104d3c : bl 0x0010e090
+    TARGET: wake_up_process @ 0010e090
+00104d54 : bl 0x00104c2c
+    TARGET: storage_maincnt_freeThread @ 00104c2c
+00104d7c : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00104d8c : bl 0x00100108
+    TARGET: del_mbf @ 00100108
+00104db4 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00104de0 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+
+
+##################################################
+FUNCTION: storage_maincnt_getThread
+ENTRY: 00104dec
+BODY: [[00104dec, 00104df7]]
+##################################################
+
+undefined8 storage_maincnt_getThread(void)
+
+{
+  return DAT_0010d9e0;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+
+
+##################################################
+FUNCTION: storage_drvcnt_setInitInfo
+ENTRY: 00105c80
+BODY: [[00105c80, 001068e3]]
+##################################################
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 storage_drvcnt_setInitInfo(uint param_1,undefined8 *param_2,undefined8 *param_3)
+
+{
+  undefined1 *puVar1;
+  uint uVar2;
+  int iVar3;
+  bool bVar4;
+  uint *puVar5;
+  uint *puVar7;
+  uint *puVar6;
+  undefined8 uVar8;
+  long *plVar9;
+  undefined8 *puVar10;
+  size_t sVar11;
+  void *pvVar12;
+  undefined8 *puVar13;
+  long lVar14;
+  int iVar15;
+  int iVar16;
+  ulong uVar17;
+  ulong uVar18;
+  long lVar19;
+  long lVar20;
+  
+  puVar5 = (uint *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x70);
+  kmalloc_add_trace(puVar5,0x70,0xa20);
+  DAT_0010da00 = puVar5;
+  if (puVar5 == (uint *)0x0) {
+    _printk("ERR [%s:L%d]%s() :: kmalloc(pDevCtx) error\n","usbg_storage",0xdd,
+            "storage_drvcnt_setInitInfo");
+    return 1;
+  }
+  *puVar5 = param_1;
+  puVar5[0x18] = 0;
+  puVar5[0x19] = 0;
+  if (-1 < (int)param_1) {
+    puVar6 = puVar5 + 2;
+    do {
+      puVar7 = puVar6 + 2;
+      puVar6[0] = 0;
+      puVar6[1] = 0;
+      puVar6 = puVar7;
+    } while (puVar5 + (ulong)param_1 * 2 + 4 != puVar7);
+    uVar18 = 0;
+    param_3 = (undefined8 *)*param_3;
+    do {
+      uVar17 = -(uVar18 >> 0x1f) & 0xfffffff800000000 | uVar18 << 3;
+      iVar15 = (int)uVar18;
+      lVar20 = (long)iVar15;
+      uVar8 = kmem_cache_alloc_trace(_DAT_0010e260,0xa20,0xf0);
+      kmalloc_add_trace(uVar8,0xf0,0xa20);
+      *(undefined8 *)((long)puVar5 + uVar17 + 8) = uVar8;
+      puVar5 = DAT_0010da00;
+      plVar9 = *(long **)((long)DAT_0010da00 + uVar17 + 8);
+      if (plVar9 == (long *)0x0) {
+        _printk("ERR [%s:L%d]%s() :: kmalloc(pUnitCtx) error\n","usbg_storage",0xec,
+                "storage_drvcnt_setInitInfo");
+        for (iVar16 = 0; iVar16 != iVar15; iVar16 = iVar16 + 1) {
+          lVar20 = (long)iVar16;
+          iVar3 = *(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x28) + 8);
+          if (iVar3 == 0 || iVar3 == 6) {
+            kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x58));
+          }
+          if (*(long *)(*(long *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28) + 0x10) != 0) {
+            kfree();
+          }
+          kfree(**(undefined8 **)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+          kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+          kfree(*(undefined8 *)(DAT_0010da00 + lVar20 * 2 + 2));
+        }
+        goto LAB_00106364;
+      }
+      *plVar9 = (long)DAT_0010da00;
+      lVar19 = *(long *)((long)puVar5 + uVar17 + 8);
+      uVar8 = kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x38);
+      kmalloc_add_trace(uVar8,0x38,0xa20);
+      *(undefined8 *)(lVar19 + 0x28) = uVar8;
+      puVar5 = DAT_0010da00;
+      puVar10 = *(undefined8 **)(*(long *)((long)DAT_0010da00 + uVar17 + 8) + 0x28);
+      if (puVar10 == (undefined8 *)0x0) {
+        iVar16 = 0;
+        _printk("ERR [%s:L%d]%s() :: kmalloc(pDrive) error\n","usbg_storage",0x10a,
+                "storage_drvcnt_setInitInfo");
+        do {
+          lVar20 = (long)iVar16;
+          if (iVar16 < iVar15) {
+            iVar3 = *(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x28) + 8);
+            if (iVar3 == 0 || iVar3 == 6) {
+              kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x58));
+            }
+            if (*(long *)(*(long *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28) + 0x10) != 0) {
+              kfree();
+            }
+            kfree(**(undefined8 **)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+            kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+          }
+          iVar16 = iVar16 + 1;
+          kfree(*(undefined8 *)(DAT_0010da00 + lVar20 * 2 + 2));
+        } while (iVar16 <= iVar15);
+        goto LAB_00106364;
+      }
+      puVar13 = (undefined8 *)param_3[2];
+      uVar8 = puVar13[1];
+      *puVar10 = *puVar13;
+      puVar10[1] = uVar8;
+      uVar8 = puVar13[3];
+      puVar10[2] = puVar13[2];
+      puVar10[3] = uVar8;
+      uVar8 = puVar13[5];
+      puVar10[4] = puVar13[4];
+      puVar10[5] = uVar8;
+      puVar10[6] = puVar13[6];
+      *(undefined8 *)(*(long *)((long)puVar5 + uVar17 + 8) + 8) = *param_2;
+      *(undefined8 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0x10) = param_2[1];
+      *(undefined8 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0x18) = *param_3;
+      *(undefined8 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0x20) = param_3[1];
+      sVar11 = strlen(*(char **)param_3[2]);
+      sVar11 = (size_t)((int)sVar11 + 1);
+      puVar10 = *(undefined8 **)(*(long *)((long)puVar5 + uVar17 + 8) + 0x28);
+      uVar8 = __kmalloc(sVar11,0xa20);
+      puVar5 = DAT_0010da00;
+      *puVar10 = uVar8;
+      lVar19 = (long)puVar5 + uVar17;
+      pvVar12 = (void *)**(undefined8 **)(*(long *)(lVar19 + 8) + 0x28);
+      if (pvVar12 == (void *)0x0) {
+        iVar16 = 0;
+        _printk("ERR [%s:L%d]%s() :: kmalloc(devNode) error\n","usbg_storage",0x130,
+                "storage_drvcnt_setInitInfo");
+        do {
+          lVar20 = (long)iVar16;
+          if (iVar16 < iVar15) {
+            iVar3 = *(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x28) + 8);
+            if (iVar3 == 0 || iVar3 == 6) {
+              kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x58));
+            }
+            if (*(long *)(*(long *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28) + 0x10) != 0) {
+              kfree();
+            }
+            kfree(**(undefined8 **)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+          }
+          iVar16 = iVar16 + 1;
+          kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+          kfree(*(undefined8 *)(DAT_0010da00 + lVar20 * 2 + 2));
+        } while (iVar16 <= iVar15);
+        goto LAB_00106364;
+      }
+      memcpy(pvVar12,*(void **)param_3[2],sVar11);
+      lVar14 = *(long *)(*(long *)(lVar19 + 8) + 0x28);
+      if (*(int *)(lVar14 + 0xc) == 0) {
+        *(undefined8 *)(lVar14 + 0x10) = 0;
+      }
+      else {
+        uVar8 = __kmalloc(*(int *)(lVar14 + 0xc),0xa20);
+        puVar5 = DAT_0010da00;
+        lVar19 = (long)DAT_0010da00 + uVar17;
+        *(undefined8 *)(lVar14 + 0x10) = uVar8;
+        lVar14 = *(long *)(*(long *)(lVar19 + 8) + 0x28);
+        pvVar12 = *(void **)(lVar14 + 0x10);
+        if (pvVar12 == (void *)0x0) {
+          iVar16 = 0;
+          _printk("ERR [%s:L%d]%s() :: kmalloc(pInquiryData) error\n","usbg_storage",0x151,
+                  "storage_drvcnt_setInitInfo");
+          do {
+            lVar20 = (long)iVar16;
+            if (iVar16 < iVar15) {
+              iVar3 = *(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x28) + 8)
+              ;
+              if (iVar3 == 0 || iVar3 == 6) {
+                kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x58));
+              }
+              if (*(long *)(*(long *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28) + 0x10) != 0)
+              {
+                kfree();
+              }
+            }
+            iVar16 = iVar16 + 1;
+            kfree(**(undefined8 **)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+            kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+            kfree(*(undefined8 *)(DAT_0010da00 + lVar20 * 2 + 2));
+          } while (iVar16 <= iVar15);
+          goto LAB_00106364;
+        }
+        memcpy(pvVar12,*(void **)(param_3[2] + 0x10),(ulong)*(uint *)(lVar14 + 0xc));
+      }
+      *(undefined8 *)(*(long *)(lVar19 + 8) + 0x30) = 0;
+      *(undefined4 *)(*(long *)(lVar19 + 8) + 0x38) = 0;
+      *(undefined4 *)(*(long *)(lVar19 + 8) + 0x3c) = 0;
+      *(undefined4 *)(*(long *)(lVar19 + 8) + 0x40) = 0;
+      *(undefined4 *)(*(long *)(lVar19 + 8) + 0x44) = 0;
+      *(undefined4 *)(*(long *)(lVar19 + 8) + 0x48) = 0;
+      *(undefined4 *)(*(long *)(lVar19 + 8) + 0x4c) = 0;
+      *(undefined4 *)(*(long *)(lVar19 + 8) + 0x50) = 0;
+      *(undefined4 *)(*(long *)(lVar19 + 8) + 0x54) = 0;
+      *(undefined8 *)(*(long *)(lVar19 + 8) + 0x58) = 0;
+      lVar19 = *(long *)(lVar19 + 8);
+      iVar16 = *(int *)(*(long *)(lVar19 + 0x28) + 8);
+      if (iVar16 == 0 || iVar16 == 6) {
+        uVar8 = kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x60);
+        kmalloc_add_trace(uVar8,0x60,0xa20);
+        puVar5 = DAT_0010da00;
+        *(undefined8 *)(lVar19 + 0x58) = uVar8;
+        lVar19 = *(long *)(puVar5 + lVar20 * 2 + 2);
+        if (*(long *)(lVar19 + 0x58) == 0) {
+          iVar16 = 0;
+          _printk("ERR [%s:L%d]%s() :: kmalloc(pMsInfo) error\n","usbg_storage",0x180,
+                  "storage_drvcnt_setInitInfo");
+          do {
+            lVar20 = (long)iVar16;
+            if ((iVar16 < iVar15) &&
+               (iVar3 = *(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x28) +
+                                8), iVar3 == 0 || iVar3 == 6)) {
+              kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + (long)iVar16 * 2 + 2) + 0x58));
+            }
+            if (*(long *)(*(long *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28) + 0x10) != 0) {
+              kfree();
+            }
+            iVar16 = iVar16 + 1;
+            kfree(**(undefined8 **)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+            kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+            kfree(*(undefined8 *)(DAT_0010da00 + lVar20 * 2 + 2));
+          } while (iVar16 <= iVar15);
+          goto LAB_00106364;
+        }
+      }
+      *(undefined8 *)(lVar19 + 0x60) = 0;
+      uVar18 = (ulong)(iVar15 + 1U);
+      param_3 = param_3 + 3;
+      setSense(*(long *)(puVar5 + lVar20 * 2 + 2) + 0x68,0);
+      setSenseDvd(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x6c,0);
+      puVar5 = DAT_0010da00;
+      *(undefined1 *)(*(long *)((long)DAT_0010da00 + uVar17 + 8) + 0xac) = 0;
+      lVar20 = *(long *)((long)puVar5 + uVar17 + 8);
+      *(undefined8 *)(lVar20 + 0xb0) = *(undefined8 *)(lVar20 + 0x18);
+      *(undefined8 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0xb8) = 0;
+      *(undefined8 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0xc0) = 0;
+      *(undefined8 *)(*(long *)((long)puVar5 + uVar17 + 8) + 200) = 0;
+      *(undefined8 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0xd0) = 0;
+      *(undefined4 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0xd8) = 0;
+      *(undefined4 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0xdc) = 0;
+      *(undefined4 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0xe0) = 0;
+      *(undefined1 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0xe8) = 0;
+    } while (iVar15 + 1U != param_1 + 1);
+  }
+  uVar8 = kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x48);
+  kmalloc_add_trace(uVar8,0x48,0xa20);
+  *(undefined8 *)(puVar5 + 0x12) = uVar8;
+  puVar5 = DAT_0010da00;
+  if (*(long *)(DAT_0010da00 + 0x12) == 0) {
+    _printk("ERR [%s:L%d]%s() :: kmalloc(pCmdCtx) error\n","usbg_storage",0x1af,
+            "storage_drvcnt_setInitInfo");
+    for (iVar15 = 0; iVar15 <= (int)param_1; iVar15 = iVar15 + 1) {
+      lVar20 = (long)iVar15;
+      iVar16 = *(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x28) + 8);
+      if (iVar16 == 0 || iVar16 == 6) {
+        kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x58));
+      }
+      if (*(long *)(*(long *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28) + 0x10) != 0) {
+        kfree();
+      }
+      kfree(**(undefined8 **)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+      kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + lVar20 * 2 + 2) + 0x28));
+      kfree(*(undefined8 *)(DAT_0010da00 + lVar20 * 2 + 2));
+    }
+    goto LAB_00106364;
+  }
+  uVar2 = *(uint *)(param_2 + 2);
+  DAT_0010da00[0x14] = uVar2;
+  if (uVar2 < 2) {
+    if (uVar2 == 0) goto LAB_00106038;
+    bVar4 = false;
+LAB_00106158:
+    lVar20 = 0;
+LAB_0010615c:
+    uVar8 = kmem_cache_alloc_trace(_DAT_0010e258,0xa20,1);
+    kmalloc_add_trace(uVar8,1,0xa20);
+    puVar6 = DAT_0010da00;
+    lVar19 = (long)(int)lVar20 + 10;
+    *(undefined8 *)(puVar5 + lVar19 * 2 + 2) = uVar8;
+    if (*(undefined1 **)(puVar6 + lVar19 * 2 + 2) != (undefined1 *)0x0) goto code_r0x001061a4;
+    _printk("ERR [%s:L%d]%s() :: kmalloc(pExtCmd) error\n","usbg_storage",0x1d3,
+            "storage_drvcnt_setInitInfo");
+    DAT_0010da00[0x14] = 0;
+    iVar15 = 0;
+    while (puVar6 = DAT_0010da00, iVar15 < (int)lVar20) {
+      kfree(*(undefined8 *)(DAT_0010da00 + 0x16));
+      iVar15 = 1;
+    }
+    goto LAB_001061c4;
+  }
+  puVar5[0x14] = 0;
+  _printk("ERR [%s:L%d]%s() :: ExtCommand Num Error\n","usbg_storage",0x1cc,
+          "storage_drvcnt_setInitInfo");
+  puVar6 = DAT_0010da00;
+  if (DAT_0010da00[0x14] != 0) {
+    bVar4 = true;
+    puVar5 = DAT_0010da00;
+    goto LAB_00106158;
+  }
+LAB_001061c4:
+  uVar18 = 0;
+  kfree(*(undefined8 *)(puVar6 + 0x12));
+  if (-1 < (int)param_1) {
+    do {
+      uVar17 = -(uVar18 >> 0x1f) & 0xfffffff800000000 | uVar18 << 3;
+      iVar15 = (int)uVar18;
+      uVar2 = iVar15 + 1;
+      uVar18 = (ulong)uVar2;
+      lVar20 = *(long *)((long)DAT_0010da00 + uVar17 + 8);
+      puVar10 = *(undefined8 **)(lVar20 + 0x28);
+      if (*(int *)(puVar10 + 1) == 0 || *(int *)(puVar10 + 1) == 6) {
+        kfree(*(undefined8 *)(lVar20 + 0x58));
+        puVar10 = *(undefined8 **)(*(long *)((long)DAT_0010da00 + uVar17 + 8) + 0x28);
+      }
+      if (puVar10[2] != 0) {
+        kfree();
+        puVar10 = *(undefined8 **)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x28);
+      }
+      kfree(*puVar10);
+      kfree(*(undefined8 *)(*(long *)((long)DAT_0010da00 + uVar17 + 8) + 0x28));
+      kfree(*(undefined8 *)((long)DAT_0010da00 + uVar17 + 8));
+    } while (uVar2 != param_1 + 1);
+  }
+LAB_00106364:
+  kfree(DAT_0010da00);
+  DAT_0010da00 = (uint *)0x0;
+  return 1;
+code_r0x001061a4:
+  puVar1 = (undefined1 *)(param_2[3] + lVar20);
+  lVar20 = lVar20 + 1;
+  **(undefined1 **)(puVar6 + lVar19 * 2 + 2) = *puVar1;
+  puVar5 = puVar6;
+  if (puVar6[0x14] < 2) goto code_r0x001061c0;
+  goto LAB_0010615c;
+code_r0x001061c0:
+  if (!bVar4) {
+LAB_00106038:
+    uVar18 = 0;
+    if (-1 < (int)param_1) {
+      do {
+        puVar5 = DAT_0010da00;
+        uVar17 = -(uVar18 >> 0x1f) & 0xfffffff800000000 | uVar18 << 3;
+        lVar20 = *(long *)((long)DAT_0010da00 + uVar17 + 8);
+        if (*(int *)(*(long *)(lVar20 + 0x28) + 8) == 8) {
+          *(undefined8 *)(lVar20 + 0x18) = 0;
+          *(undefined8 *)(*(long *)((long)puVar5 + uVar17 + 8) + 0x20) = 0;
+          lVar20 = *(long *)((long)puVar5 + uVar17 + 8);
+          uVar8 = kmalloc_order_trace(0x10000,0xa20,4);
+          puVar5 = DAT_0010da00;
+          *(undefined8 *)(lVar20 + 0x18) = uVar8;
+          lVar20 = *(long *)((long)puVar5 + uVar17 + 8);
+          uVar8 = kmalloc_order_trace(0x10000,0xa20,4);
+          puVar5 = DAT_0010da00;
+          *(undefined8 *)(lVar20 + 0x20) = uVar8;
+          lVar20 = *(long *)((long)puVar5 + uVar17 + 8);
+          if ((*(long *)(lVar20 + 0x18) == 0) || (*(long *)(lVar20 + 0x20) == 0)) {
+            _printk("ERR [%s:L%d]%s() :: kmalloc(Kernel buf) error\n","usbg_storage",0x202,
+                    "storage_drvcnt_setInitInfo");
+            for (iVar15 = 0; iVar15 != (int)uVar18; iVar15 = iVar15 + 1) {
+              if (*(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x28) + 8) ==
+                  8) {
+                if (*(long *)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x18) != 0) {
+                  kfree();
+                }
+                if (*(long *)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x20) != 0) {
+                  kfree();
+                }
+              }
+            }
+            if (DAT_0010da00[0x14] != 0) {
+              kfree(*(undefined8 *)(DAT_0010da00 + 0x16));
+            }
+            uVar18 = 0;
+            kfree(*(undefined8 *)(DAT_0010da00 + 0x12));
+            do {
+              uVar17 = -(uVar18 >> 0x1f) & 0xfffffff800000000 | uVar18 << 3;
+              iVar15 = (int)uVar18;
+              uVar18 = (ulong)(iVar15 + 1U);
+              puVar10 = *(undefined8 **)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x28);
+              if (*(int *)(puVar10 + 1) == 0 || *(int *)(puVar10 + 1) == 6) {
+                kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x58));
+                puVar10 = *(undefined8 **)(*(long *)((long)DAT_0010da00 + uVar17 + 8) + 0x28);
+              }
+              if (puVar10[2] != 0) {
+                kfree();
+                puVar10 = *(undefined8 **)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x28);
+              }
+              kfree(*puVar10);
+              kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + (long)iVar15 * 2 + 2) + 0x28));
+              kfree(*(undefined8 *)((long)DAT_0010da00 + uVar17 + 8));
+            } while (iVar15 + 1U != param_1 + 1);
+            goto LAB_00106364;
+          }
+        }
+        uVar2 = (int)uVar18 + 1;
+        uVar18 = (ulong)uVar2;
+      } while ((int)uVar2 <= (int)param_1);
+    }
+    return 0;
+  }
+  goto LAB_001061c4;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00105cc4 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00105cd4 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00105d38 : bl 0x0010e218
+    TARGET: __kmalloc @ 0010e218
+00105d68 : bl 0x0010e048
+    TARGET: memcpy @ 0010e048
+00105de0 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00105df0 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00105e30 : bl 0x00108ae8
+    TARGET: setSense @ 00108ae8
+00105e48 : bl 0x0010ade4
+    TARGET: setSenseDvd @ 0010ade4
+00105ecc : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00105edc : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00105f08 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00105f18 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00105f90 : bl 0x0010e1f0
+    TARGET: strlen @ 0010e1f0
+00105fac : bl 0x0010e218
+    TARGET: __kmalloc @ 0010e218
+00105fd8 : bl 0x0010e048
+    TARGET: memcpy @ 0010e048
+00106000 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00106010 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00106094 : bl 0x0010e0a0
+    TARGET: kmalloc_order_trace @ 0010e0a0
+001060b4 : bl 0x0010e0a0
+    TARGET: kmalloc_order_trace @ 0010e0a0
+001060fc : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00106130 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106148 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010616c : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+0010617c : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+001061d4 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001061e8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106200 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106214 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106224 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106264 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001062a8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001062c0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001062f8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106314 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010632c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106340 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106350 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106364 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001063ac : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001063cc : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001063fc : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00106438 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00106470 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010648c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001064ac : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001064c0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001064d0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001064fc : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00106530 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010654c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010656c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106580 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106590 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001065c4 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001065f8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106614 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106630 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106644 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106658 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010668c : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001066c0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001066dc : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001066fc : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106710 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106720 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010674c : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00106780 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010679c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001067bc : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001067d0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001067e0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106814 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00106848 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106864 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010687c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106898 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001068a8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001068d8 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+
+
+##################################################
+FUNCTION: storage_drvcnt_clearInitInfo
+ENTRY: 001068e4
+BODY: [[001068e4, 00106a47]]
+##################################################
+
+void storage_drvcnt_clearInitInfo(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  undefined8 *puVar3;
+  long lVar4;
+  long lVar5;
+  ulong uVar6;
+  ulong uVar7;
+  
+  if (DAT_0010da00 != (int *)0x0) {
+    if (0 < DAT_0010da00[0x14]) {
+      kfree(*(undefined8 *)(DAT_0010da00 + 0x16));
+    }
+    kfree(*(undefined8 *)(DAT_0010da00 + 0x12));
+    iVar2 = *DAT_0010da00;
+    if (-1 < iVar2) {
+      uVar6 = 0;
+      do {
+        uVar7 = -(uVar6 >> 0x1f) & 0xfffffff800000000 | uVar6 << 3;
+        lVar5 = (long)(int)uVar6;
+        lVar4 = *(long *)((long)DAT_0010da00 + uVar7 + 8);
+        puVar3 = *(undefined8 **)(lVar4 + 0x28);
+        if (*(int *)(puVar3 + 1) == 0 || *(int *)(puVar3 + 1) == 6) {
+          kfree(*(undefined8 *)(lVar4 + 0x58));
+          lVar4 = *(long *)((long)DAT_0010da00 + uVar7 + 8);
+          puVar3 = *(undefined8 **)(lVar4 + 0x28);
+        }
+        if (puVar3[2] != 0) {
+          kfree();
+          lVar4 = *(long *)(DAT_0010da00 + lVar5 * 2 + 2);
+          puVar3 = *(undefined8 **)(lVar4 + 0x28);
+        }
+        if (*(int *)(puVar3 + 1) == 8) {
+          if (*(long *)(lVar4 + 0x18) != 0) {
+            kfree();
+            lVar4 = *(long *)(DAT_0010da00 + lVar5 * 2 + 2);
+          }
+          if (*(long *)(lVar4 + 0x20) == 0) {
+            puVar3 = *(undefined8 **)(lVar4 + 0x28);
+          }
+          else {
+            kfree();
+            puVar3 = *(undefined8 **)(*(long *)(DAT_0010da00 + lVar5 * 2 + 2) + 0x28);
+          }
+        }
+        uVar1 = (int)uVar6 + 1;
+        uVar6 = (ulong)uVar1;
+        kfree(*puVar3);
+        kfree(*(undefined8 *)(*(long *)(DAT_0010da00 + lVar5 * 2 + 2) + 0x28));
+        kfree(*(undefined8 *)(DAT_0010da00 + lVar5 * 2 + 2));
+      } while (uVar1 != iVar2 + 1U);
+    }
+    kfree();
+    DAT_0010da00 = (int *)0x0;
+  }
+  return;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00106914 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106940 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106954 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106964 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001069a0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001069c8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001069e0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001069fc : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106a0c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00106a28 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+
+
+##################################################
+FUNCTION: storage_drvcnt_extcmdOpen
+ENTRY: 00106a60
+BODY: [[00106a60, 00106ac3]]
+##################################################
+
+undefined8 storage_drvcnt_extcmdOpen(void)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  
+  lVar1 = DAT_0010da00;
+  if (*(long *)(DAT_0010da00 + 0x60) == 0) {
+    uVar2 = filp_open("/dev/usb/usb_extcmd",2,0);
+    *(undefined8 *)(lVar1 + 0x60) = uVar2;
+    if (0xfffffffffffff000 < *(ulong *)(DAT_0010da00 + 0x60)) {
+      *(undefined8 *)(DAT_0010da00 + 0x60) = 0;
+      return 5;
+    }
+  }
+  return 0;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00106aa0 : bl 0x0010e000
+    TARGET: filp_open @ 0010e000
+
+
+##################################################
+FUNCTION: storage_drvcnt_extcmdClose
+ENTRY: 00106ac4
+BODY: [[00106ac4, 00106b0b]]
+##################################################
+
+undefined8 storage_drvcnt_extcmdClose(void)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = 2;
+  if (*(long *)(DAT_0010da00 + 0x60) != 0) {
+    filp_close(*(long *)(DAT_0010da00 + 0x60),0);
+    uVar1 = 0;
+    *(undefined8 *)(DAT_0010da00 + 0x60) = 0;
+  }
+  return uVar1;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00106af0 : bl 0x0010e1c0
+    TARGET: filp_close @ 0010e1c0
+
+
+##################################################
+FUNCTION: storage_drvcnt_allocThread
+ENTRY: 00106f24
+BODY: [[00106f24, 001070c7]]
+##################################################
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 storage_drvcnt_allocThread(void)
+
+{
+  undefined8 *puVar1;
+  ulong uVar2;
+  char *pcVar3;
+  undefined8 uVar4;
+  
+  DAT_0010da08 = cre_mbf(0x8c,10);
+  if (DAT_0010da08 == 0) {
+    pcVar3 = "ERR [%s:L%d]%s() :: cre_mbf() error\n";
+    uVar4 = 0x5bd;
+  }
+  else {
+    puVar1 = (undefined8 *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x78);
+    kmalloc_add_trace(puVar1,0x78,0xa20);
+    DAT_0010d9f8 = puVar1;
+    if (puVar1 != (undefined8 *)0x0) {
+      *puVar1 = 0;
+      puVar1[1] = 0;
+      puVar1[2] = 0;
+      puVar1[3] = 0;
+      puVar1[4] = 0;
+      puVar1[5] = 0;
+      puVar1[6] = 0;
+      puVar1[7] = 0;
+      puVar1[8] = 0;
+      puVar1[9] = 0;
+      puVar1[10] = 0;
+      puVar1[0xb] = 0;
+      puVar1[0xc] = 0;
+      puVar1[0xd] = 0;
+      puVar1[0xe] = 0;
+      __init_waitqueue_head(puVar1,"&pStorageDrvCnt->wqh",0x10da48);
+      rt_mutex_base_init(DAT_0010d9f8 + 6);
+      DAT_0010da10 = 0;
+      *(undefined4 *)(DAT_0010d9f8 + 0xe) = 0;
+      __init_waitqueue_head(&DAT_0010da18,"&access_q",0x10da48);
+      uVar2 = kthread_create_on_node(FUN_00105b70,DAT_0010d9f8,0xffffffff,"drvcnt_threadFunc");
+      if (uVar2 < 0xfffffffffffff001) {
+        wake_up_process();
+        return 0;
+      }
+      storage_drvcnt_freeThread();
+      _printk("ERR [%s:L%d]%s() :: kthread_run() error (%p)\n","usbg_storage",0x5db,
+              "storage_drvcnt_allocThread",uVar2);
+      return 1;
+    }
+    del_mbf(DAT_0010da08);
+    pcVar3 = "ERR [%s:L%d]%s() :: kmalloc(pStorageDrvCnt) error\n";
+    uVar4 = 0x5c6;
+  }
+  DAT_0010da08 = 0;
+  _printk(pcVar3,"usbg_storage",uVar4,"storage_drvcnt_allocThread");
+  DAT_0010da10 = 0;
+  __init_waitqueue_head(&DAT_0010da18,"&access_q",0x10da48);
+  return 1;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00106f44 : bl 0x00100058
+    TARGET: cre_mbf @ 00100058
+00106f60 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00106f70 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00106fb0 : bl 0x0010e178
+    TARGET: __init_waitqueue_head @ 0010e178
+00106fbc : bl 0x0010e028
+    TARGET: rt_mutex_base_init @ 0010e028
+00106fdc : bl 0x0010e178
+    TARGET: __init_waitqueue_head @ 0010e178
+00106ff8 : bl 0x0010e198
+    TARGET: kthread_create_on_node @ 0010e198
+00107008 : bl 0x0010e090
+    TARGET: wake_up_process @ 0010e090
+00107020 : bl 0x00106ee4
+    TARGET: storage_drvcnt_freeThread @ 00106ee4
+00107048 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00107058 : bl 0x00100108
+    TARGET: del_mbf @ 00100108
+00107080 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00107098 : bl 0x0010e178
+    TARGET: __init_waitqueue_head @ 0010e178
+
+
+==================================================
+CALLER FUNCTION DECOMPILATIONS
+==================================================
+
+##################################################
+FUNCTION: FUN_001009ec
+ENTRY: 001009ec
+BODY: [[001009ec, 00100b27]]
+##################################################
+
+undefined8 FUN_001009ec(undefined8 param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  long lVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  set_log_data(0xfc);
+  lVar2 = storage_maincnt_getThread();
+  lVar2 = lVar2 + 0x30;
+  rt_spin_lock(lVar2);
+  if ((DAT_0010d9d1 != '\x01') && (DAT_0010d9d2 != '\x01')) {
+    usb_ep_clear_halt(param_2);
+    storage_maincnt_epClearHalt(param_2);
+    rt_spin_unlock(lVar2);
+    return 0;
+  }
+  if (DAT_0010d9d3 != '\0') goto LAB_00100a44;
+  lVar3 = storage_maincnt_getEp();
+  if (param_2 == lVar3) {
+    DAT_0010d9d1 = '\0';
+    if (DAT_0010d9d3 != '\0') goto LAB_00100a44;
+LAB_00100acc:
+    if (DAT_0010d9d2 != '\0') goto LAB_00100a44;
+  }
+  else {
+    lVar3 = storage_maincnt_getEp(1);
+    if (param_2 != lVar3) {
+      if (DAT_0010d9d3 != '\0' || DAT_0010d9d1 != '\0') goto LAB_00100a44;
+      goto LAB_00100acc;
+    }
+    DAT_0010d9d2 = '\0';
+    if (DAT_0010d9d3 != '\0' || DAT_0010d9d1 != '\0') goto LAB_00100a44;
+  }
+  uVar4 = storage_maincnt_getEp(0);
+  uVar5 = storage_maincnt_getEp(1);
+  iVar1 = usb_ep_clear_halt(uVar4);
+  if (iVar1 == 0) {
+    usb_ep_clear_halt(uVar5);
+    storage_maincnt_compResetRecovery();
+  }
+  else {
+    storage_maincnt_compResetRecovery();
+  }
+LAB_00100a44:
+  rt_spin_unlock(lVar2);
+  return 0;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00100a10 : bl 0x00104eb4
+    TARGET: set_log_data @ 00104eb4
+00100a14 : bl 0x00104dec
+    TARGET: storage_maincnt_getThread @ 00104dec
+00100a20 : bl 0x0010e188
+    TARGET: rt_spin_lock @ 0010e188
+00100a48 : bl 0x0010e180
+    TARGET: rt_spin_unlock @ 0010e180
+00100a64 : bl 0x0010e108
+    TARGET: usb_ep_clear_halt @ 0010e108
+00100a6c : bl 0x00104bbc
+    TARGET: storage_maincnt_epClearHalt @ 00104bbc
+00100a74 : bl 0x0010e180
+    TARGET: rt_spin_unlock @ 0010e180
+00100a8c : bl 0x00104df8
+    TARGET: storage_maincnt_getEp @ 00104df8
+00100a9c : bl 0x00104df8
+    TARGET: storage_maincnt_getEp @ 00104df8
+00100ad8 : bl 0x00104df8
+    TARGET: storage_maincnt_getEp @ 00104df8
+00100ae4 : bl 0x00104df8
+    TARGET: storage_maincnt_getEp @ 00104df8
+00100af4 : bl 0x0010e108
+    TARGET: usb_ep_clear_halt @ 0010e108
+00100afc : bl 0x00104b68
+    TARGET: storage_maincnt_compResetRecovery @ 00104b68
+00100b08 : bl 0x0010e108
+    TARGET: usb_ep_clear_halt @ 0010e108
+00100b0c : bl 0x00104b68
+    TARGET: storage_maincnt_compResetRecovery @ 00104b68
+
+
+##################################################
+FUNCTION: FUN_00100b28
+ENTRY: 00100b28
+BODY: [[00100b28, 00100b77]]
+##################################################
+
+undefined8 FUN_00100b28(undefined8 param_1,undefined8 *param_2)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = **(undefined8 **)*param_2;
+  set_log_data(0xfd);
+  storage_maincnt_getThread();
+  usb_ep_dequeue(param_2,uVar1);
+  usb_ep_set_halt(param_2);
+  return 0;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00100b4c : bl 0x00104eb4
+    TARGET: set_log_data @ 00104eb4
+00100b50 : bl 0x00104dec
+    TARGET: storage_maincnt_getThread @ 00104dec
+00100b5c : bl 0x0010e0d0
+    TARGET: usb_ep_dequeue @ 0010e0d0
+00100b64 : bl 0x0010e1b0
+    TARGET: usb_ep_set_halt @ 0010e1b0
+
+
+##################################################
+FUNCTION: FUN_00100f6c
+ENTRY: 00100f6c
+BODY: [[00100f6c, 0010119f]]
+##################################################
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 FUN_00100f6c(undefined8 param_1,char *param_2,long param_3)
+
+{
+  ushort uVar1;
+  int iVar2;
+  long *plVar3;
+  long lVar4;
+  uint uVar5;
+  
+  if (*param_2 == '!') {
+    if (param_2[1] != -1) {
+      return 2;
+    }
+  }
+  else {
+    if (*param_2 != -0x5f) {
+      return 2;
+    }
+    if (param_2[1] != -2) {
+      return 2;
+    }
+  }
+  if (*(short *)(param_2 + 2) != 0) {
+    return 2;
+  }
+  if (*(short *)(param_2 + 4) != 0) {
+    return 2;
+  }
+  plVar3 = (long *)usb_ep_alloc_request(param_3,0xa20);
+  if (plVar3 == (long *)0x0) {
+    return 1;
+  }
+  lVar4 = kmem_cache_alloc_trace(_DAT_0010e258,0xa20,4);
+  kmalloc_add_trace(lVar4,4,0xa20);
+  *plVar3 = lVar4;
+  if (lVar4 == 0) {
+    return 1;
+  }
+  if (*param_2 == '!') {
+    set_log_data(0xfb);
+    if (*(short *)(param_2 + 6) != 0) {
+      return 1;
+    }
+    lVar4 = storage_maincnt_getThread();
+    lVar4 = lVar4 + 0x30;
+    rt_spin_lock(lVar4);
+    if ((DAT_0010d9d1 == '\x01') || (DAT_0010d9d2 == '\x01')) {
+      DAT_0010d9d3 = 0;
+    }
+    else {
+      rt_spin_unlock(lVar4);
+      storage_maincnt_compMassStorageReset();
+      rt_spin_lock(lVar4);
+    }
+    rt_spin_unlock(lVar4);
+    *(undefined4 *)(plVar3 + 1) = 0;
+    plVar3[6] = (long)FUN_001009a0;
+    *(byte *)((long)plVar3 + 0x2a) = *(byte *)((long)plVar3 + 0x2a) & 0xf1 | 4;
+    iVar2 = usb_ep_queue(param_3,plVar3,0xa20);
+  }
+  else {
+    if (*param_2 != -0x5f) {
+      return 0;
+    }
+    set_log_data(0xfa);
+    if (*(short *)(param_2 + 6) != 1) {
+      return 1;
+    }
+    uVar5 = 0;
+    *(undefined1 *)*plVar3 = *DAT_0010d9d8;
+    *(undefined4 *)(plVar3 + 1) = 1;
+    plVar3[6] = (long)FUN_001009a0;
+    if (1 < *(ushort *)(param_2 + 6)) {
+      uVar1 = *(ushort *)(param_3 + 0x2e);
+      uVar5 = 0;
+      if (uVar1 != 0) {
+        uVar5 = 1 / uVar1;
+      }
+      uVar5 = uVar5 * uVar1 & 1;
+    }
+    *(byte *)((long)plVar3 + 0x2a) = *(byte *)((long)plVar3 + 0x2a) & 0xf1 | (byte)(uVar5 << 2);
+    iVar2 = usb_ep_queue(param_3,plVar3,0xa20);
+  }
+  if (iVar2 == 0) {
+    return 0;
+  }
+  error_ep_request_put_message();
+  if (param_3 != 0) {
+    if (*plVar3 != 0) {
+      kfree();
+    }
+    usb_ep_free_request(param_3,plVar3);
+  }
+  return 1;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00100fc4 : bl 0x0010e1a8
+    TARGET: usb_ep_alloc_request @ 0010e1a8
+00100fe0 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00100ff0 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00101048 : bl 0x00104eb4
+    TARGET: set_log_data @ 00104eb4
+00101054 : bl 0x00104dec
+    TARGET: storage_maincnt_getThread @ 00104dec
+00101060 : bl 0x0010e188
+    TARGET: rt_spin_lock @ 0010e188
+00101088 : bl 0x0010e180
+    TARGET: rt_spin_unlock @ 0010e180
+0010108c : bl 0x00104ab8
+    TARGET: storage_maincnt_compMassStorageReset @ 00104ab8
+00101094 : bl 0x0010e188
+    TARGET: rt_spin_lock @ 0010e188
+0010109c : bl 0x0010e180
+    TARGET: rt_spin_unlock @ 0010e180
+001010cc : bl 0x0010e1e0
+    TARGET: usb_ep_queue @ 0010e1e0
+001010d4 : bl 0x00104c28
+    TARGET: error_ep_request_put_message @ 00104c28
+001010e4 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001010f0 : bl 0x0010e088
+    TARGET: usb_ep_free_request @ 0010e088
+00101118 : bl 0x00104eb4
+    TARGET: set_log_data @ 00104eb4
+0010118c : bl 0x0010e1e0
+    TARGET: usb_ep_queue @ 0010e1e0
+
+
+##################################################
+FUNCTION: FUN_001012f8
+ENTRY: 001012f8
+BODY: [[001012f8, 001020d7] [001020dc, 00102687]]
+##################################################
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int FUN_001012f8(long param_1,uint *param_2)
+
+{
+  uint uVar1;
+  uint uVar2;
+  long lVar3;
+  undefined8 *puVar4;
+  undefined8 *puVar5;
+  code *pcVar6;
+  bool bVar7;
+  uint uVar8;
+  int iVar9;
+  int iVar10;
+  uint *puVar11;
+  undefined8 *puVar12;
+  long lVar13;
+  void *pvVar14;
+  ulong uVar15;
+  long *plVar16;
+  long *plVar17;
+  ulong uVar18;
+  ulong *puVar19;
+  undefined1 *puVar20;
+  long lVar21;
+  uint *puVar22;
+  ulong *puVar23;
+  char *pcVar24;
+  long *plVar25;
+  ulong uVar26;
+  uint uVar27;
+  undefined1 *puVar28;
+  undefined8 uVar29;
+  void *pvVar30;
+  void *pvVar31;
+  undefined8 *puVar32;
+  ulong uVar33;
+  undefined1 *puVar34;
+  long lVar35;
+  long *plVar36;
+  ulong *puVar37;
+  void *local_78;
+  uint local_60;
+  ulong *local_30 [5];
+  long local_8;
+  
+  lVar3 = sp_el0;
+  local_8 = *(long *)(lVar3 + 0x448);
+  uVar1 = *param_2;
+  uVar27 = uVar1 >> 8 & 0xff;
+  lVar35 = **(long **)(param_1 + 8);
+  puVar32 = *(undefined8 **)(param_2 + 2);
+  if (uVar27 == 0xe0) {
+    if (2 < (uVar1 & 0xff)) {
+      iVar9 = -0x19;
+      _printk("ERR [%s:L%d]%s() :: invalid ioctl seq. number\n","usbg_storage",0x152,
+              "storage_ioctl_common");
+      goto LAB_00101978;
+    }
+    if (uVar1 == 0xe001) {
+      lVar13 = *(long *)(DAT_0010d9d8 + 0xe);
+      storage_reqRemoveMassStorage();
+      if (DAT_0010d9d8[1] == 0) {
+        init_wait_entry(local_30,0);
+        while (lVar21 = prepare_to_wait_event(DAT_0010d9d8 + 2,local_30,1), DAT_0010d9d8[1] == 0) {
+          if (lVar21 != 0) goto LAB_00101a00;
+          schedule();
+        }
+        finish_wait(DAT_0010d9d8 + 2,local_30);
+      }
+LAB_00101a00:
+      DAT_0010d9d8[1] = 0;
+      if (*(char *)(lVar13 + 0x58) != '\0') {
+        usb_gadgetcore_unregister_driver(lVar13 + 0xe8);
+      }
+      usb_gadgetcore_unregister_driver(lVar13 + 0x70);
+      usbg_cmn_clear_probe_info(lVar13);
+      iVar9 = 0;
+      storage_maincnt_clearInitInfo();
+      storage_drvcnt_clearInitInfo();
+      storage_maincnt_freeThread();
+      storage_drvcnt_freeThread();
+      DAT_0010d9d0 = 0;
+      kfree(DAT_0010d9d8);
+      goto LAB_00101978;
+    }
+    if (uVar1 == 0x4070e000) {
+      *(long *)(DAT_0010d9d8 + 0xe) = lVar35;
+      iVar9 = usbg_cmn_copy_probe_info(lVar35,puVar32);
+      if (iVar9 == 0) {
+        *(char **)(lVar35 + 0x70) = "USB Gadget Mass Storage";
+        *(long *)(lVar35 + 0x90) = lVar35;
+        *(undefined1 *)(lVar35 + 0x78) = **(undefined1 **)(lVar35 + 0x48);
+        *(undefined1 *)(lVar35 + 0x79) = (*(undefined1 **)(lVar35 + 0x48))[1];
+        *(code **)(lVar35 + 0xa0) = FUN_00100bfc;
+        *(code **)(lVar35 + 0xa8) = FUN_00100b78;
+        *(code **)(lVar35 + 0xb0) = FUN_00100b28;
+        *(code **)(lVar35 + 0xb8) = FUN_001009ec;
+        *(undefined8 *)(lVar35 + 0xc0) = 0;
+        *(undefined8 *)(lVar35 + 200) = 0;
+        *(code **)(lVar35 + 0xd8) = FUN_00100f6c;
+        *(undefined8 *)(lVar35 + 0xe0) = 0;
+        iVar9 = usb_gadgetcore_register_driver((void *)(lVar35 + 0x70));
+        if (iVar9 == 0) {
+          puVar34 = *(undefined1 **)(lVar35 + 0x50);
+          *(undefined1 *)(lVar35 + 0x58) = 0;
+          if (puVar34 != (undefined1 *)0x0) {
+            *(undefined1 *)(lVar35 + 0x58) = 1;
+            pvVar30 = memcpy((void *)(lVar35 + 0xe8),(void *)(lVar35 + 0x70),0x78);
+            *(undefined1 *)(lVar35 + 0xf0) = *puVar34;
+            *(undefined1 *)(lVar35 + 0xf1) = puVar34[1];
+            iVar9 = usb_gadgetcore_register_driver(pvVar30);
+            if (iVar9 != 0) {
+              _printk("ERR [%s:L%d]%s() :: usb_gadgetcore_register_driver()\n","usbg_storage",0x1cc,
+                      "storage_ioctl_probe");
+              goto LAB_00101ffc;
+            }
+          }
+          iVar9 = storage_maincnt_allocThread();
+          if (iVar9 == 0) {
+            iVar9 = storage_drvcnt_allocThread();
+            if (iVar9 == 0) {
+              DAT_0010d9d0 = 1;
+              storage_probeMassStorage();
+              iVar9 = 0;
+              goto LAB_00101978;
+            }
+            iVar9 = -0x69;
+            _printk("ERR [%s:L%d]%s() :: storage_drvcnt_allocThread()\n","usbg_storage",0x1de,
+                    "storage_ioctl_probe");
+          }
+          else {
+            iVar9 = -0x69;
+            _printk("ERR [%s:L%d]%s() :: storage_maincnt_allocThread()\n","usbg_storage",0x1d8,
+                    "storage_ioctl_probe");
+          }
+        }
+        else {
+          _printk("ERR [%s:L%d]%s() :: usb_gadgetcore_register_driver()\n","usbg_storage",0x1b2,
+                  "storage_ioctl_probe");
+        }
+      }
+      else {
+        iVar9 = -0x69;
+      }
+    }
+    else {
+      iVar9 = -0x19;
+    }
+LAB_00101ffc:
+    _printk("ERR [%s:L%d]%s() :: err=%d\n","usbg_storage",0x163,"storage_ioctl_common",iVar9);
+    goto LAB_00101978;
+  }
+  if (uVar27 != 0xe4) {
+    iVar9 = -0x19;
+    _printk("ERR [%s:L%d]%s() :: invalid ioctl magic number\n","usbg_storage",0x13f,"storage_ioctl")
+    ;
+    goto LAB_00101978;
+  }
+  if ((uVar1 & 0xfc) != 0) {
+    iVar9 = -0x19;
+    _printk("ERR [%s:L%d]%s() :: invalid ioctl seq. number\n","usbg_storage",0x174,
+            "storage_ioctl_specific");
+    goto LAB_00101978;
+  }
+  if (uVar1 == 0x4010e401) {
+    iVar9 = FUN_001011a0(puVar32);
+joined_r0x001019c0:
+    if (iVar9 == 0) goto LAB_00101978;
+  }
+  else {
+    if (uVar1 == 0x4010e402) {
+      storage_drvcnt_checkMediaAccess(local_30);
+      puVar19 = (ulong *)sp_el0;
+      if (((uint)((undefined8 *)0x7fffffffff < puVar32) & (uint)*puVar19 >> 0x1b) == 0) {
+        if (((*(uint *)((long)puVar19 + 0x34) >> 0x15 & 1) != 0) ||
+           (puVar12 = puVar32, (*puVar19 & 0x4000000) != 0)) {
+          puVar12 = (undefined8 *)(((long)puVar32 << 8) >> 8 & (ulong)puVar32);
+        }
+        bVar7 = (undefined8 *)0xfffffffffffffffe < puVar12;
+        uVar33 = (long)puVar12 + 1;
+        uVar15 = 0;
+        if (!bVar7 || uVar33 == 0) {
+          uVar15 = 0x7fffffffff;
+        }
+        if (bVar7) {
+          uVar33 = 0xffffffffffffffff;
+        }
+        if ((CARRY8(uVar33,~uVar15) || CARRY8(uVar33 + ~uVar15,(ulong)bVar7)) &&
+            uVar33 != uVar15 + !bVar7) {
+          iVar9 = 0;
+        }
+        else {
+          if ((((long)puVar32 << 8) >> 8 & (ulong)puVar32 & 0xffffff8000000000) != 0) {
+            puVar32 = (undefined8 *)0x0;
+          }
+          iVar9 = 0;
+          __arch_copy_to_user(puVar32,local_30,1);
+        }
+      }
+      else {
+        iVar9 = 0;
+        *(undefined1 *)puVar32 = local_30[0]._0_1_;
+      }
+      goto LAB_00101978;
+    }
+    if (uVar1 == 0x4010e400) {
+      local_30[0] = (ulong *)0x0;
+      puVar11 = (uint *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x70);
+      kmalloc_add_trace(puVar11,0x70,0xa20);
+      if (puVar11 == (uint *)0x0) {
+        _printk("ERR [%s:L%d]%s() :: kmalloc(pInfo)\n","usbg_storage",0x252,
+                "storage_ioctl_setInitInfo");
+LAB_001022d8:
+        if (local_30[0] == (ulong *)0x0) {
+          iVar9 = -0x69;
+          goto LAB_0010194c;
+        }
+        iVar9 = -0x69;
+        uVar33 = 0;
+        local_78 = (void *)0x0;
+LAB_00101ec0:
+        kfree(local_30[0]);
+      }
+      else {
+        puVar19 = (ulong *)sp_el0;
+        if (((uint)((undefined8 *)0x7fffffffff < puVar32) & (uint)*puVar19 >> 0x1b) == 0) {
+          if (((*(uint *)((long)puVar19 + 0x34) >> 0x15 & 1) != 0) ||
+             (puVar12 = puVar32, (*puVar19 & 0x4000000) != 0)) {
+            puVar12 = (undefined8 *)(((long)puVar32 << 8) >> 8 & (ulong)puVar32);
+          }
+          bVar7 = (undefined8 *)0xffffffffffffff8f < puVar12;
+          puVar12 = puVar12 + 0xe;
+          uVar33 = 0;
+          if (!bVar7 || puVar12 == (undefined8 *)0x0) {
+            uVar33 = 0x7fffffffff;
+          }
+          if (bVar7) {
+            puVar12 = (undefined8 *)0xffffffffffffffff;
+          }
+          if ((CARRY8((ulong)puVar12,~uVar33) || CARRY8((long)puVar12 + ~uVar33,(ulong)bVar7)) &&
+              puVar12 != (undefined8 *)(uVar33 + !bVar7)) {
+            puVar11[0] = 0;
+            puVar11[1] = 0;
+            puVar11[2] = 0;
+            puVar11[3] = 0;
+            puVar11[4] = 0;
+            puVar11[5] = 0;
+            puVar11[6] = 0;
+            puVar11[7] = 0;
+            puVar11[8] = 0;
+            puVar11[9] = 0;
+            puVar11[10] = 0;
+            puVar11[0xb] = 0;
+            puVar11[0xc] = 0;
+            puVar11[0xd] = 0;
+            puVar11[0xe] = 0;
+            puVar11[0xf] = 0;
+            puVar11[0x10] = 0;
+            puVar11[0x11] = 0;
+            puVar11[0x12] = 0;
+            puVar11[0x13] = 0;
+            puVar11[0x14] = 0;
+            puVar11[0x15] = 0;
+            puVar11[0x16] = 0;
+            puVar11[0x17] = 0;
+            puVar11[0x18] = 0;
+            puVar11[0x19] = 0;
+            puVar11[0x1a] = 0;
+            puVar11[0x1b] = 0;
+          }
+          else {
+            if ((((long)puVar32 << 8) >> 8 & (ulong)puVar32 & 0xffffff8000000000) != 0) {
+              puVar32 = (undefined8 *)0x0;
+            }
+            lVar13 = __arch_copy_from_user(puVar11,puVar32,0x70);
+            if ((lVar13 == 0) ||
+               (memset((long)puVar11 + (0x70 - lVar13),0,lVar13), (int)lVar13 == 0))
+            goto LAB_00101488;
+          }
+          _printk("ERR [%s:L%d]%s() :: copy_from_user(pInfo)\n","usbg_storage",600,
+                  "storage_ioctl_setInitInfo");
+LAB_001022d0:
+          kfree(puVar11);
+          goto LAB_001022d8;
+        }
+        uVar29 = puVar32[1];
+        *(undefined8 *)puVar11 = *puVar32;
+        *(undefined8 *)(puVar11 + 2) = uVar29;
+        uVar29 = puVar32[3];
+        *(undefined8 *)(puVar11 + 4) = puVar32[2];
+        *(undefined8 *)(puVar11 + 6) = uVar29;
+        uVar29 = puVar32[5];
+        *(undefined8 *)(puVar11 + 8) = puVar32[4];
+        *(undefined8 *)(puVar11 + 10) = uVar29;
+        uVar29 = puVar32[7];
+        *(undefined8 *)(puVar11 + 0xc) = puVar32[6];
+        *(undefined8 *)(puVar11 + 0xe) = uVar29;
+        uVar29 = puVar32[9];
+        *(undefined8 *)(puVar11 + 0x10) = puVar32[8];
+        *(undefined8 *)(puVar11 + 0x12) = uVar29;
+        uVar29 = puVar32[0xb];
+        *(undefined8 *)(puVar11 + 0x14) = puVar32[10];
+        *(undefined8 *)(puVar11 + 0x16) = uVar29;
+        uVar29 = puVar32[0xd];
+        *(undefined8 *)(puVar11 + 0x18) = puVar32[0xc];
+        *(undefined8 *)(puVar11 + 0x1a) = uVar29;
+LAB_00101488:
+        uVar1 = *puVar11;
+        uVar33 = -(ulong)(uVar1 >> 0x1f) & 0xfffffff800000000 | (ulong)uVar1 << 3;
+        uVar27 = uVar1 - 1;
+        *DAT_0010d9d8 = uVar27;
+        puVar32 = (undefined8 *)__kmalloc(uVar33,0xa20);
+        if (puVar32 == (undefined8 *)0x0) {
+          _printk("ERR [%s:L%d]%s() :: kmalloc(ppInfoDrv)\n","usbg_storage",0x263,
+                  "storage_ioctl_setInitInfo");
+          goto LAB_001022d0;
+        }
+        pvVar30 = *(void **)(puVar11 + 2);
+        if (0x7fffffff < uVar33) {
+                    /* WARNING: Does not return */
+          pcVar6 = (code *)SoftwareBreakpoint(0x800,0x1020d8);
+          (*pcVar6)();
+        }
+        puVar19 = (ulong *)sp_el0;
+        if (((*puVar19 & 0x8000000) == 0) || (pvVar30 < (void *)0x8000000000)) {
+          puVar19 = (ulong *)sp_el0;
+          if (((*(uint *)((long)puVar19 + 0x34) >> 0x15 & 1) != 0) ||
+             (pvVar14 = pvVar30, (*puVar19 & 0x4000000) != 0)) {
+            pvVar14 = (void *)((ulong)pvVar30 & ((long)pvVar30 << 8) >> 8);
+          }
+          bVar7 = CARRY8((ulong)pvVar14,uVar33);
+          uVar15 = (long)pvVar14 + uVar33;
+          uVar26 = 0;
+          if (!bVar7 || uVar15 == 0) {
+            uVar26 = 0x7fffffffff;
+          }
+          if (bVar7) {
+            uVar15 = 0xffffffffffffffff;
+          }
+          if ((CARRY8(uVar15,~uVar26) || CARRY8(uVar15 + ~uVar26,(ulong)bVar7)) &&
+              uVar15 != uVar26 + !bVar7) {
+            uVar15 = uVar33;
+          }
+          else {
+            if (((ulong)pvVar30 & ((long)pvVar30 << 8) >> 8 & 0xffffff8000000000) != 0) {
+              pvVar30 = (void *)0x0;
+            }
+            uVar15 = __arch_copy_from_user(puVar32,pvVar30,uVar33);
+          }
+          if ((uVar15 == 0) || (memset((long)puVar32 + (uVar33 - uVar15),0), (int)uVar15 == 0))
+          goto LAB_00101554;
+          _printk("ERR [%s:L%d]%s() :: copy_from_user(ppInfoDrv)\n","usbg_storage",0x269,
+                  "storage_ioctl_setInitInfo");
+LAB_001023a4:
+          local_78 = (void *)0x0;
+          kfree(puVar11);
+          iVar9 = -0x69;
+          uVar33 = 0;
+          kfree(puVar32);
+        }
+        else {
+          memcpy(puVar32,pvVar30,uVar33);
+LAB_00101554:
+          plVar16 = (long *)__kmalloc((long)(int)uVar1 * 0x38,0xa20);
+          if (plVar16 == (long *)0x0) {
+            _printk("ERR [%s:L%d]%s() :: kmalloc(pInfoDrv)\n","usbg_storage",0x270,
+                    "storage_ioctl_setInitInfo");
+            goto LAB_001023a4;
+          }
+          if (0 < (int)uVar1) {
+            puVar4 = (undefined8 *)sp_el0;
+            puVar12 = puVar32;
+            plVar36 = plVar16;
+            do {
+              plVar17 = (long *)*puVar12;
+              if ((((uint)*puVar4 >> 0x1b & 1) == 0) || (plVar17 < (long *)0x8000000000)) {
+                if (((*(uint *)((long)puVar4 + 0x34) >> 0x15 & 1) != 0) ||
+                   (plVar25 = plVar17, ((uint)*puVar4 >> 0x1a & 1) != 0)) {
+                  plVar25 = (long *)((ulong)plVar17 & ((long)plVar17 << 8) >> 8);
+                }
+                bVar7 = (long *)0xffffffffffffffc7 < plVar25;
+                plVar25 = plVar25 + 7;
+                uVar33 = 0;
+                if (!bVar7 || plVar25 == (long *)0x0) {
+                  uVar33 = 0x7fffffffff;
+                }
+                if (bVar7) {
+                  plVar25 = (long *)0xffffffffffffffff;
+                }
+                if ((CARRY8((ulong)plVar25,~uVar33) || CARRY8((long)plVar25 + ~uVar33,(ulong)bVar7))
+                    && plVar25 != (long *)(uVar33 + !bVar7)) {
+                  plVar36[1] = 0;
+                  plVar36[2] = 0;
+                  plVar36[3] = 0;
+                  plVar36[4] = 0;
+                  plVar36[5] = 0;
+                  plVar36[6] = 0;
+                }
+                else {
+                  if (((ulong)plVar17 & ((long)plVar17 << 8) >> 8 & 0xffffff8000000000) != 0) {
+                    plVar17 = (long *)0x0;
+                  }
+                  lVar13 = __arch_copy_from_user(plVar36,plVar17,0x38);
+                  if ((lVar13 == 0) ||
+                     (memset((long)plVar36 + (0x38 - lVar13),0,lVar13), (int)lVar13 == 0))
+                  goto LAB_00101620;
+                }
+                pcVar24 = "ERR [%s:L%d]%s() :: copy_from_user(pInfoDrv)\n";
+                uVar29 = 0x279;
+LAB_00101c38:
+                *plVar36 = 0;
+                uVar33 = 0;
+                plVar36[2] = 0;
+                puVar22 = (uint *)0x0;
+                puVar19 = (ulong *)0x0;
+                local_78 = (void *)0x0;
+                _printk(pcVar24,"usbg_storage",uVar29,"storage_ioctl_setInitInfo");
+                goto LAB_00101f58;
+              }
+              lVar13 = plVar17[1];
+              *plVar36 = *plVar17;
+              plVar36[1] = lVar13;
+              lVar13 = plVar17[3];
+              plVar36[2] = plVar17[2];
+              plVar36[3] = lVar13;
+              lVar13 = plVar17[5];
+              plVar36[4] = plVar17[4];
+              plVar36[5] = lVar13;
+              plVar36[6] = plVar17[6];
+LAB_00101620:
+              lVar13 = kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x11);
+              kmalloc_add_trace(lVar13,0x11,0xa20);
+              if (lVar13 == 0) {
+                *plVar36 = 0;
+                plVar36[2] = 0;
+                uVar33 = 0;
+                puVar19 = (ulong *)0x0;
+                local_78 = (void *)0x0;
+                _printk("ERR [%s:L%d]%s() :: kmalloc(pDevNode)\n","usbg_storage",0x285,
+                        "storage_ioctl_setInitInfo");
+                puVar22 = (uint *)0x0;
+                goto LAB_00101f58;
+              }
+              uVar8 = strncpy_from_user(lVar13,*plVar36,0x11);
+              if (0x10 < uVar8) {
+                kfree(lVar13);
+                pcVar24 = "ERR [%s:L%d]%s() :: strncpy_from_user(pDevNode)\n";
+                uVar29 = 0x28f;
+                goto LAB_00101c38;
+              }
+              *plVar36 = lVar13;
+              if (*(int *)((long)plVar36 + 0xc) == 0) {
+                plVar36[2] = 0;
+              }
+              else {
+                pvVar30 = (void *)__kmalloc(*(int *)((long)plVar36 + 0xc),0xa20);
+                if (pvVar30 == (void *)0x0) {
+                  kfree(lVar13);
+                  *plVar36 = 0;
+                  plVar36[2] = 0;
+                  uVar33 = 0;
+                  puVar22 = (uint *)0x0;
+                  local_78 = (void *)0x0;
+                  _printk("ERR [%s:L%d]%s() :: kmalloc(pInquiryData)\n","usbg_storage",0x29d,
+                          "storage_ioctl_setInitInfo");
+                  puVar19 = (ulong *)0x0;
+                  goto LAB_00101f58;
+                }
+                uVar33 = (ulong)*(uint *)((long)plVar36 + 0xc);
+                pvVar14 = (void *)plVar36[2];
+                if (0x7fffffff < uVar33) {
+                    /* WARNING: Does not return */
+                  pcVar6 = (code *)SoftwareBreakpoint(0x800,0x101c68);
+                  (*pcVar6)();
+                }
+                puVar5 = (undefined8 *)sp_el0;
+                if ((((uint)*puVar5 >> 0x1b & 1) == 0) || (pvVar14 < (void *)0x8000000000)) {
+                  puVar5 = (undefined8 *)sp_el0;
+                  if (((*(uint *)((long)puVar5 + 0x34) >> 0x15 & 1) != 0) ||
+                     (pvVar31 = pvVar14, ((uint)*puVar5 >> 0x1a & 1) != 0)) {
+                    pvVar31 = (void *)((ulong)pvVar14 & ((long)pvVar14 << 8) >> 8);
+                  }
+                  bVar7 = CARRY8((ulong)pvVar31,uVar33);
+                  uVar15 = (long)pvVar31 + uVar33;
+                  uVar26 = 0;
+                  if (!bVar7 || uVar15 == 0) {
+                    uVar26 = 0x7fffffffff;
+                  }
+                  if (bVar7) {
+                    uVar15 = 0xffffffffffffffff;
+                  }
+                  uVar18 = uVar33;
+                  if (!CARRY8(uVar15,~uVar26) && !CARRY8(uVar15 + ~uVar26,(ulong)bVar7) ||
+                      uVar15 == uVar26 + !bVar7) {
+                    if (((ulong)pvVar14 & ((long)pvVar14 << 8) >> 8 & 0xffffff8000000000) != 0) {
+                      pvVar14 = (void *)0x0;
+                    }
+                    uVar18 = __arch_copy_from_user(pvVar30,pvVar14);
+                  }
+                  if ((uVar18 != 0) &&
+                     (memset((long)pvVar30 + (uVar33 - uVar18),0,uVar18), (int)uVar18 != 0)) {
+                    kfree(lVar13);
+                    kfree(pvVar30);
+                    pcVar24 = "ERR [%s:L%d]%s() :: copy_from_user(pInquiryData)\n";
+                    uVar29 = 0x2a9;
+                    goto LAB_00101c38;
+                  }
+                }
+                else {
+                  memcpy(pvVar30,pvVar14,uVar33);
+                }
+                plVar36[2] = (long)pvVar30;
+              }
+              puVar12 = puVar12 + 1;
+              plVar36 = plVar36 + 7;
+            } while (puVar12 != puVar32 + (ulong)uVar27 + 1);
+          }
+          puVar19 = (ulong *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,0x20);
+          kmalloc_add_trace(puVar19,0x20,0xa20);
+          iVar9 = _udif_perr_enable;
+          if (puVar19 == (ulong *)0x0) {
+            pcVar24 = "ERR [%s:L%d]%s() :: kmalloc(pInfoCmn)\n";
+            uVar29 = 699;
+LAB_00102130:
+            uVar33 = 0;
+            puVar22 = (uint *)0x0;
+            iVar9 = -0x69;
+            local_78 = (void *)0x0;
+            _printk(pcVar24,"usbg_storage",uVar29,"storage_ioctl_setInitInfo");
+          }
+          else {
+            uVar33 = *(ulong *)(puVar11 + 10);
+            if (*(ulong *)(puVar11 + 8) < _memstart_addr) {
+              uVar15 = uVar33 - _memstart_addr | 0xffffff8000000000;
+              if (uVar33 < _memstart_addr) {
+                uVar15 = 0;
+              }
+              *puVar19 = 0;
+              puVar19[1] = uVar15;
+              if (iVar9 != 0) {
+                _printk(&DAT_0010c6d0,"udif_cache_ctrl",0x2d,0,0x10000);
+                goto LAB_0010178c;
+              }
+              if (uVar15 != 0) goto LAB_00101794;
+LAB_00102110:
+              pcVar24 = "ERR [%s:L%d]%s() :: kmalloc(pSendBuf,pReceiveBuf)\n";
+              uVar29 = 0x2cd;
+              goto LAB_00102130;
+            }
+            uVar15 = uVar33 - _memstart_addr | 0xffffff8000000000;
+            if (uVar33 < _memstart_addr) {
+              uVar15 = 0;
+            }
+            uVar33 = *(ulong *)(puVar11 + 8) - _memstart_addr | 0xffffff8000000000;
+            *puVar19 = uVar33;
+            puVar19[1] = uVar15;
+            __udif_cache_ctrl(uVar33,0x10000,2);
+LAB_0010178c:
+            uVar15 = puVar19[1];
+            if (uVar15 == 0) {
+              if (_udif_perr_enable == 0) goto LAB_00102110;
+              _printk(&DAT_0010c6d0,"udif_cache_ctrl",0x2d,0,0x10000);
+            }
+            else {
+LAB_00101794:
+              __udif_cache_ctrl(uVar15,0x10000,2);
+            }
+            if ((*puVar19 == 0) || (puVar19[1] == 0)) goto LAB_00102110;
+            uVar2 = puVar11[4];
+            *(uint *)(puVar19 + 2) = uVar2;
+            uVar8 = uVar2 & 0xff;
+            if (uVar8 == 0) {
+              uVar33 = 0;
+              puVar19[3] = 0;
+              local_78 = (void *)0x0;
+LAB_00101d04:
+              puVar22 = (uint *)kmem_cache_alloc_trace(_DAT_0010e258,0xa20,4);
+              kmalloc_add_trace(puVar22,4,0xa20);
+              if (puVar22 == (uint *)0x0) {
+                iVar9 = -0x69;
+                _printk("ERR [%s:L%d]%s() :: kmalloc(pInfoMainCnt)\n","usbg_storage",0x2fb,
+                        "storage_ioctl_setInitInfo");
+              }
+              else {
+                *puVar22 = uVar27;
+                puVar23 = (ulong *)__kmalloc((long)(int)uVar1 * 0x18,0xa20);
+                local_30[0] = puVar23;
+                if (puVar23 == (ulong *)0x0) {
+                  iVar9 = -0x69;
+                  _printk("ERR [%s:L%d]%s() :: kmalloc(pInfoLun)\n","usbg_storage",0x306,
+                          "storage_ioctl_setInitInfo");
+                }
+                else {
+                  if (0 < (int)uVar1) {
+                    puVar37 = (ulong *)(puVar11 + 0xc);
+                    plVar36 = plVar16;
+                    do {
+                      uVar15 = _memstart_addr;
+                      uVar26 = puVar37[4];
+                      if (*puVar37 < _memstart_addr) {
+                        *puVar23 = 0;
+                        iVar9 = _udif_perr_enable;
+                        if (uVar15 <= uVar26) {
+                          uVar15 = uVar26 - uVar15 | 0xffffff8000000000;
+                          puVar23[1] = uVar15;
+                          if (iVar9 != 0) goto LAB_00101f08;
+                          goto LAB_00101ddc;
+                        }
+                        puVar23[1] = 0;
+                        if (iVar9 != 0) {
+LAB_00101f08:
+                          _printk(&DAT_0010c6d0,"udif_cache_ctrl",0x2d,0,0x10000);
+                          goto LAB_00101dd4;
+                        }
+LAB_00101f34:
+                        _printk("ERR [%s:L%d]%s() :: kmalloc(pSendReadBuf)\n","usbg_storage",0x31a,
+                                "storage_ioctl_setInitInfo");
+LAB_00101f58:
+                        kfree(puVar11);
+                        iVar9 = -0x69;
+                        kfree(puVar32);
+                        goto LAB_00101e54;
+                      }
+                      uVar15 = uVar26 - _memstart_addr | 0xffffff8000000000;
+                      uVar18 = *puVar37 - _memstart_addr | 0xffffff8000000000;
+                      if (uVar26 < _memstart_addr) {
+                        uVar15 = 0;
+                      }
+                      *puVar23 = uVar18;
+                      puVar23[1] = uVar15;
+                      __udif_cache_ctrl(uVar18,0x10000,2);
+LAB_00101dd4:
+                      uVar15 = puVar23[1];
+                      if (uVar15 == 0) {
+                        if (_udif_perr_enable == 0) goto LAB_00101f34;
+                        _printk(&DAT_0010c6d0,"udif_cache_ctrl",0x2d,0,0x10000);
+                      }
+                      else {
+LAB_00101ddc:
+                        __udif_cache_ctrl(uVar15,0x10000,2);
+                      }
+                      if ((*puVar23 == 0) || (puVar23[1] == 0)) goto LAB_00101f34;
+                      puVar23[2] = (ulong)plVar36;
+                      puVar37 = puVar37 + 1;
+                      plVar36 = plVar36 + 7;
+                      puVar23 = puVar23 + 3;
+                    } while ((ulong *)(puVar11 + (ulong)uVar27 * 2 + 0xe) != puVar37);
+                  }
+                  iVar9 = storage_maincnt_setInitInfo(puVar22);
+                  if (iVar9 == 0) {
+                    iVar10 = storage_drvcnt_setInitInfo(uVar27,puVar19,local_30);
+                    iVar9 = 0;
+                    if (iVar10 != 0) {
+                      storage_maincnt_clearInitInfo();
+                      iVar9 = -0x69;
+                      _printk("ERR [%s:L%d]%s() :: storage_drvcnt_setInitInfo() error\n",
+                              "usbg_storage",0x32e,"storage_ioctl_setInitInfo");
+                    }
+                  }
+                  else {
+                    iVar9 = -0x69;
+                    _printk("ERR [%s:L%d]%s() :: storage_maincnt_setInitInfo() error\n",
+                            "usbg_storage",0x327,"storage_ioctl_setInitInfo");
+                  }
+                }
+              }
+            }
+            else {
+              uVar33 = (ulong)uVar8 * 8;
+              local_78 = (void *)__kmalloc(uVar33,0xa20);
+              if (local_78 == (void *)0x0) {
+                uVar33 = 0;
+                puVar22 = (uint *)0x0;
+                iVar9 = -0x69;
+                _printk("ERR [%s:L%d]%s() :: kmalloc(ppInfoExtCmd)\n","usbg_storage",0x2d7,
+                        "storage_ioctl_setInitInfo");
+              }
+              else {
+                puVar23 = (ulong *)sp_el0;
+                pvVar30 = *(void **)(puVar11 + 6);
+                if (((*puVar23 & 0x8000000) == 0) || (pvVar30 < (void *)0x8000000000)) {
+                  puVar23 = (ulong *)sp_el0;
+                  if (((*(uint *)((long)puVar23 + 0x34) >> 0x15 & 1) != 0) ||
+                     (pvVar14 = pvVar30, (*puVar23 & 0x4000000) != 0)) {
+                    pvVar14 = (void *)((ulong)pvVar30 & ((long)pvVar30 << 8) >> 8);
+                  }
+                  bVar7 = CARRY8((ulong)pvVar14,uVar33);
+                  pvVar14 = (void *)((long)pvVar14 + uVar33);
+                  uVar15 = 0;
+                  if (!bVar7 || pvVar14 == (void *)0x0) {
+                    uVar15 = 0x7fffffffff;
+                  }
+                  if (bVar7) {
+                    pvVar14 = (void *)0xffffffffffffffff;
+                  }
+                  if ((CARRY8((ulong)pvVar14,~uVar15) ||
+                      CARRY8((long)pvVar14 + ~uVar15,(ulong)bVar7)) &&
+                      pvVar14 != (void *)(uVar15 + !bVar7)) {
+                    memset(local_78,0,uVar33);
+                  }
+                  else {
+                    if (((ulong)pvVar30 & ((long)pvVar30 << 8) >> 8 & 0xffffff8000000000) != 0) {
+                      pvVar30 = (void *)0x0;
+                    }
+                    lVar13 = __arch_copy_from_user(local_78,pvVar30,uVar33);
+                    if ((lVar13 == 0) ||
+                       (memset((long)local_78 + (uVar33 - lVar13),0,lVar13), (int)lVar13 == 0))
+                    goto LAB_00101860;
+                  }
+                  uVar33 = 0;
+                  puVar22 = (uint *)0x0;
+                  iVar9 = -0x69;
+                  _printk("ERR [%s:L%d]%s() :: copy_from_user(ppInfoExtCmd)\n","usbg_storage",0x2dd,
+                          "storage_ioctl_setInitInfo");
+                }
+                else {
+                  memcpy(local_78,pvVar30,uVar33);
+LAB_00101860:
+                  uVar33 = __kmalloc((ulong)uVar8,0xa20);
+                  if (uVar33 != 0) {
+                    local_60 = uVar2 & 0xff;
+                    lVar13 = 0;
+                    if ((uVar2 & 0xff) != 0) {
+                      puVar12 = (undefined8 *)sp_el0;
+                      do {
+                        while( true ) {
+                          puVar34 = (undefined1 *)(uVar33 + lVar13);
+                          puVar28 = *(undefined1 **)((long)local_78 + lVar13 * 8);
+                          if ((((uint)*puVar12 >> 0x1b & 1) == 0) ||
+                             (puVar28 < (undefined1 *)0x8000000000)) break;
+                          *(undefined1 *)(uVar33 + lVar13) = *puVar28;
+                          lVar13 = lVar13 + 1;
+                          if ((int)local_60 <= (int)lVar13) goto LAB_00101940;
+                        }
+                        if (((*(uint *)((long)puVar12 + 0x34) >> 0x15 & 1) != 0) ||
+                           (puVar20 = puVar28, ((uint)*puVar12 >> 0x1a & 1) != 0)) {
+                          puVar20 = (undefined1 *)((ulong)puVar28 & ((long)puVar28 << 8) >> 8);
+                        }
+                        bVar7 = (undefined1 *)0xfffffffffffffffe < puVar20;
+                        puVar20 = puVar20 + 1;
+                        uVar15 = 0;
+                        if (!bVar7 || puVar20 == (undefined1 *)0x0) {
+                          uVar15 = 0x7fffffffff;
+                        }
+                        if (bVar7) {
+                          puVar20 = (undefined1 *)0xffffffffffffffff;
+                        }
+                        if ((CARRY8((ulong)puVar20,~uVar15) ||
+                            CARRY8((ulong)(puVar20 + ~uVar15),(ulong)bVar7)) &&
+                            puVar20 != (undefined1 *)(uVar15 + !bVar7)) {
+                          *puVar34 = 0;
+LAB_00101cc8:
+                          puVar22 = (uint *)0x0;
+                          iVar9 = -0x69;
+                          _printk("ERR [%s:L%d]%s() :: copy_from_user(pInfoExtCmd)\n","usbg_storage"
+                                  ,0x2ec,"storage_ioctl_setInitInfo");
+                          goto LAB_00101e38;
+                        }
+                        if (((ulong)puVar28 & ((long)puVar28 << 8) >> 8 & 0xffffff8000000000) != 0)
+                        {
+                          puVar28 = (undefined1 *)0x0;
+                        }
+                        lVar21 = __arch_copy_from_user(puVar34,puVar28,1);
+                        if ((lVar21 != 0) && (memset(puVar34 + (1 - lVar21),0), (int)lVar21 != 0))
+                        goto LAB_00101cc8;
+                        lVar13 = lVar13 + 1;
+                      } while ((int)lVar13 < (int)local_60);
+                    }
+LAB_00101940:
+                    puVar19[3] = uVar33;
+                    goto LAB_00101d04;
+                  }
+                  puVar22 = (uint *)0x0;
+                  iVar9 = -0x69;
+                  _printk("ERR [%s:L%d]%s() :: kmalloc(pInfoExtCmd)\n","usbg_storage",0x2e5,
+                          "storage_ioctl_setInitInfo");
+                }
+              }
+            }
+          }
+LAB_00101e38:
+          kfree(puVar11);
+          kfree(puVar32);
+          if (0 < (int)uVar1) {
+LAB_00101e54:
+            plVar36 = plVar16;
+            do {
+              if ((*plVar36 == 0) || (kfree(), plVar36[2] == 0)) break;
+              plVar36 = plVar36 + 7;
+              kfree();
+            } while (plVar36 != plVar16 + ((ulong)uVar27 + 1) * 7);
+          }
+          kfree(plVar16);
+          if (puVar19 != (ulong *)0x0) {
+            kfree(puVar19);
+          }
+          if (puVar22 != (uint *)0x0) {
+            kfree(puVar22);
+          }
+        }
+        if (local_30[0] != (ulong *)0x0) goto LAB_00101ec0;
+      }
+      if (local_78 != (void *)0x0) {
+        kfree();
+      }
+      if (uVar33 != 0) {
+        kfree(uVar33);
+      }
+      goto joined_r0x001019c0;
+    }
+    iVar9 = -0x19;
+  }
+LAB_0010194c:
+  _printk("ERR [%s:L%d]%s() :: err=%d\n","usbg_storage",0x188,"storage_ioctl_specific",iVar9);
+LAB_00101978:
+  **(long **)(param_1 + 8) = lVar35;
+  lVar3 = local_8 - *(long *)(lVar3 + 0x448);
+  if (lVar3 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar3,0);
+  }
+  return iVar9;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00101378 : bl 0x00106c88
+    TARGET: storage_drvcnt_checkMediaAccess @ 00106c88
+001013fc : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+0010140c : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+0010147c : bl 0x0010e1c8
+    TARGET: __arch_copy_from_user @ 0010e1c8
+001014b0 : bl 0x0010e218
+    TARGET: __kmalloc @ 0010e218
+00101548 : bl 0x0010e1c8
+    TARGET: __arch_copy_from_user @ 0010e1c8
+00101564 : bl 0x0010e218
+    TARGET: __kmalloc @ 0010e218
+00101614 : bl 0x0010e1c8
+    TARGET: __arch_copy_from_user @ 0010e1c8
+00101630 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00101640 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00101654 : bl 0x0010e1a0
+    TARGET: strncpy_from_user @ 0010e1a0
+00101674 : bl 0x0010e218
+    TARGET: __kmalloc @ 0010e218
+00101700 : bl 0x0010e1c8
+    TARGET: __arch_copy_from_user @ 0010e1c8
+00101738 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00101748 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00101788 : bl 0x0010e0c0
+    TARGET: __udif_cache_ctrl @ 0010e0c0
+0010179c : bl 0x0010e0c0
+    TARGET: __udif_cache_ctrl @ 0010e0c0
+001017cc : bl 0x0010e218
+    TARGET: __kmalloc @ 0010e218
+00101854 : bl 0x0010e1c8
+    TARGET: __arch_copy_from_user @ 0010e1c8
+00101868 : bl 0x0010e218
+    TARGET: __kmalloc @ 0010e218
+001018ec : bl 0x0010e1c8
+    TARGET: __arch_copy_from_user @ 0010e1c8
+00101970 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001019b8 : bl 0x001011a0
+    TARGET: FUN_001011a0 @ 001011a0
+001019f0 : bl 0x001046f8
+    TARGET: storage_reqRemoveMassStorage @ 001046f8
+00101a10 : bl 0x0010e228
+    TARGET: usb_gadgetcore_unregister_driver @ 0010e228
+00101a18 : bl 0x0010e0f8
+    TARGET: usbg_cmn_clear_probe_info @ 0010e0f8
+00101a20 : bl 0x00104904
+    TARGET: storage_maincnt_clearInitInfo @ 00104904
+00101a24 : bl 0x001068e4
+    TARGET: storage_drvcnt_clearInitInfo @ 001068e4
+00101a28 : bl 0x00104c2c
+    TARGET: storage_maincnt_freeThread @ 00104c2c
+00101a2c : bl 0x00106ee4
+    TARGET: storage_drvcnt_freeThread @ 00106ee4
+00101a38 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101a68 : bl 0x0010e008
+    TARGET: usbg_cmn_copy_probe_info @ 0010e008
+00101ad4 : bl 0x0010e0e0
+    TARGET: usb_gadgetcore_register_driver @ 0010e0e0
+00101b04 : bl 0x0010e048
+    TARGET: memcpy @ 0010e048
+00101b20 : bl 0x0010e0e0
+    TARGET: usb_gadgetcore_register_driver @ 0010e0e0
+00101b2c : bl 0x00104c6c
+    TARGET: storage_maincnt_allocThread @ 00104c6c
+00101b34 : bl 0x00106f24
+    TARGET: storage_drvcnt_allocThread @ 00106f24
+00101b48 : bl 0x001046a4
+    TARGET: storage_probeMassStorage @ 001046a4
+00101b78 : bl 0x0010e150
+    TARGET: memset @ 0010e150
+00101bbc : bl 0x0010e0b8
+    TARGET: __arch_copy_to_user @ 0010e0b8
+00101c10 : bl 0x0010e150
+    TARGET: memset @ 0010e150
+00101c50 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00101c5c : bl 0x0010e048
+    TARGET: memcpy @ 0010e048
+00101c6c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101c74 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101cbc : bl 0x0010e150
+    TARGET: memset @ 0010e150
+00101cf0 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00101d14 : bl 0x0010e080
+    TARGET: kmem_cache_alloc_trace @ 0010e080
+00101d24 : bl 0x0010e058
+    TARGET: kmalloc_add_trace @ 0010e058
+00101d44 : bl 0x0010e218
+    TARGET: __kmalloc @ 0010e218
+00101dd0 : bl 0x0010e0c0
+    TARGET: __udif_cache_ctrl @ 0010e0c0
+00101de4 : bl 0x0010e0c0
+    TARGET: __udif_cache_ctrl @ 0010e0c0
+00101e18 : bl 0x0010474c
+    TARGET: storage_maincnt_setInitInfo @ 0010474c
+00101e2c : bl 0x00105c80
+    TARGET: storage_drvcnt_setInitInfo @ 00105c80
+00101e3c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101e44 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101e74 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101e84 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101e9c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101ea8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101eb4 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101ec0 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101ecc : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101ed8 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101f20 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00101f54 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00101f5c : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101f68 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00101fb8 : bl 0x0010e150
+    TARGET: memset @ 0010e150
+00101fe0 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102014 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102030 : bl 0x0010e228
+    TARGET: usb_gadgetcore_unregister_driver @ 0010e228
+00102044 : bl 0x0010e100
+    TARGET: init_wait_entry @ 0010e100
+00102050 : bl 0x0010e0a8
+    TARGET: schedule @ 0010e0a8
+00102064 : bl 0x0010e068
+    TARGET: prepare_to_wait_event @ 0010e068
+0010207c : bl 0x0010e030
+    TARGET: finish_wait @ 0010e030
+001020cc : bl 0x0010e048
+    TARGET: memcpy @ 0010e048
+001020fc : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102140 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+0010215c : bl 0x0010e150
+    TARGET: memset @ 0010e150
+00102190 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001021ac : bl 0x0010e150
+    TARGET: memset @ 0010e150
+001021c8 : bl 0x0010e048
+    TARGET: memcpy @ 0010e048
+001021d4 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00102200 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+00102238 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102240 : bl 0x0010e0b0
+    TARGET: __stack_chk_fail @ 0010e0b0
+00102244 : bl 0x00104904
+    TARGET: storage_maincnt_clearInitInfo @ 00104904
+0010226c : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001022a4 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001022cc : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001022d4 : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+0010233c : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102378 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001023a0 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001023ac : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001023bc : bl 0x0010e050
+    TARGET: kfree @ 0010e050
+001023f0 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102418 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102468 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102494 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001024c0 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001024ec : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102518 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102544 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102574 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102588 : bl 0x0010e150
+    TARGET: memset @ 0010e150
+001025b8 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+001025e8 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102614 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+0010263c : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+00102678 : bl 0x0010e098
+    TARGET: _printk @ 0010e098
+
+
+##################################################
+FUNCTION: storage_storageIn
+ENTRY: 00102850
+BODY: [[00102850, 001028e7]]
+##################################################
+
+void storage_storageIn(void)
+
+{
+  long lVar1;
+  undefined8 *puVar2;
+  
+  puVar2 = *(undefined8 **)(DAT_0010d9d8 + 0x38);
+  lVar1 = storage_maincnt_getThread();
+  storage_drvcnt_extcmdOpen();
+  lVar1 = lVar1 + 0x50;
+  rt_spin_lock(lVar1);
+  if (DAT_0010d9d4 == '\x01') {
+    rt_spin_unlock(lVar1);
+    return;
+  }
+  DAT_0010d9d4 = 1;
+  rt_spin_unlock(lVar1);
+  usb_event_add_queue(0,*(undefined8 *)(puVar2[0xc] + 8),*puVar2,1,0,0);
+  return;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00102870 : bl 0x00104dec
+    TARGET: storage_maincnt_getThread @ 00104dec
+00102878 : bl 0x00106a60
+    TARGET: storage_drvcnt_extcmdOpen @ 00106a60
+00102884 : bl 0x0010e188
+    TARGET: rt_spin_lock @ 0010e188
+001028a0 : bl 0x0010e180
+    TARGET: rt_spin_unlock @ 0010e180
+001028c0 : bl 0x0010e138
+    TARGET: usb_event_add_queue @ 0010e138
+001028d4 : bl 0x0010e180
+    TARGET: rt_spin_unlock @ 0010e180
+
+
+##################################################
+FUNCTION: storage_storageOut
+ENTRY: 001028e8
+BODY: [[001028e8, 0010295b]]
+##################################################
+
+void storage_storageOut(void)
+
+{
+  long lVar1;
+  undefined8 *puVar2;
+  
+  puVar2 = *(undefined8 **)(DAT_0010d9d8 + 0x38);
+  lVar1 = storage_maincnt_getThread();
+  storage_drvcnt_extcmdClose();
+  rt_spin_lock(lVar1 + 0x50);
+  DAT_0010d9d4 = 0;
+  rt_spin_unlock(lVar1 + 0x50);
+  usb_event_add_queue(0,*(undefined8 *)(puVar2[0xc] + 0x10),*puVar2,2,0,0);
+  return;
+}
+
+
+
+--- CALL INSTRUCTIONS ---
+00102908 : bl 0x00104dec
+    TARGET: storage_maincnt_getThread @ 00104dec
+00102910 : bl 0x00106ac4
+    TARGET: storage_drvcnt_extcmdClose @ 00106ac4
+0010291c : bl 0x0010e188
+    TARGET: rt_spin_lock @ 0010e188
+00102928 : bl 0x0010e180
+    TARGET: rt_spin_unlock @ 0010e180
+00102948 : bl 0x0010e138
+    TARGET: usb_event_add_queue @ 0010e138
+
+
+==================================================
+AUDIT SUMMARY
+==================================================
+Target functions: 11
+Caller functions: 6
+AUDIT COMPLETE
+==================================================
