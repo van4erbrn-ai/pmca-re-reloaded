@@ -1,0 +1,6524 @@
+
+############################################################
+USB FSM PROVIDER AUDIT
+############################################################
+
+PROGRAM: libUsbControl.so
+EXECUTABLE: /Z:/a7v/partitions_200/rootfs/lib/libUsbControl.so
+LANGUAGE: AARCH64:LE:64:v8A
+COMPILER: default
+IMAGE BASE: 00100000
+DATE: Sat Dec 26 22:27:08 GMT+07:00 2026
+
+
+############################################################
+PROGRAM INFORMATION
+############################################################
+
+NAME: libUsbControl.so
+IMAGE BASE: 00100000
+MIN ADDRESS: 00100000
+MAX ADDRESS: _elfSectionHeaders::000006bf
+POINTER SIZE: 8
+FUNCTION COUNT: 718
+SYMBOL COUNT: 4447
+
+
+############################################################
+MEMORY BLOCKS
+############################################################
+
+----------------------------------------
+NAME: segment_0.1
+START: 00100000
+END: 001001c7
+SIZE: 0x1c8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .note.gnu.build-id
+START: 001001c8
+END: 001001eb
+SIZE: 0x24
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.hash
+START: 001001f0
+END: 00100c8f
+SIZE: 0xaa0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .dynsym
+START: 00100c90
+END: 001039d7
+SIZE: 0x2d48
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .dynstr
+START: 001039d8
+END: 00107c68
+SIZE: 0x4291
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.version
+START: 00107c6a
+END: 0010802f
+SIZE: 0x3c6
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.version_r
+START: 00108030
+END: 0010810f
+SIZE: 0xe0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rela.dyn
+START: 00108110
+END: 00108e2f
+SIZE: 0xd20
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rela.plt
+START: 00108e30
+END: 0010a827
+SIZE: 0x19f8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .init
+START: 0010a828
+END: 0010a83b
+SIZE: 0x14
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .plt
+START: 0010a840
+END: 0010b9af
+SIZE: 0x1170
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .text
+START: 0010b9b0
+END: 0011c3af
+SIZE: 0x10a00
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .fini
+START: 0011c3b0
+END: 0011c3bf
+SIZE: 0x10
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rodata
+START: 0011c3c0
+END: 0011cd43
+SIZE: 0x984
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .eh_frame_hdr
+START: 0011cd44
+END: 0011d717
+SIZE: 0x9d4
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .eh_frame
+START: 0011d718
+END: 00120a7f
+SIZE: 0x3368
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gcc_except_table
+START: 00120a80
+END: 00121bec
+SIZE: 0x116d
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .init_array
+START: 001326c0
+END: 001326c7
+SIZE: 0x8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .fini_array
+START: 001326c8
+END: 001326cf
+SIZE: 0x8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .data.rel.ro
+START: 001326d0
+END: 00132cd7
+SIZE: 0x608
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .dynamic
+START: 00132cd8
+END: 00132f07
+SIZE: 0x230
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .got
+START: 00132f08
+END: 00132fe7
+SIZE: 0xe0
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .got.plt
+START: 00132fe8
+END: 001338a7
+SIZE: 0x8c0
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .data
+START: 001338a8
+END: 0013396f
+SIZE: 0xc8
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .bss
+START: 00133970
+END: 00133ad7
+SIZE: 0x168
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: false
+----------------------------------------
+NAME: EXTERNAL
+START: 00134000
+END: 00134417
+SIZE: 0x418
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: false
+----------------------------------------
+NAME: .comment
+START: .comment::00000000
+END: .comment::0000001d
+SIZE: 0x1e
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .shstrtab
+START: .shstrtab::00000000
+END: .shstrtab::000000fb
+SIZE: 0xfc
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: _elfSectionHeaders
+START: _elfSectionHeaders::00000000
+END: _elfSectionHeaders::000006bf
+SIZE: 0x6c0
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+
+
+############################################################
+LIBRARY NAME STRING SEARCH
+############################################################
+
+ADDRESS: 00107b45
+STRING: libSTMcmdexecute.so
+
+ADDRESS: 00107b59
+STRING: libInfraUsbCmn.so
+
+ADDRESS: 00107b6b
+STRING: libpthread.so.0
+
+ADDRESS: 00107b7b
+STRING: libstdc++.so.6
+
+ADDRESS: 00107b8a
+STRING: libgcc_s.so.1
+
+ADDRESS: 00107b98
+STRING: libc.so.6
+
+ADDRESS: 00107bb3
+STRING: ld-linux-aarch64.so.1
+
+ADDRESS: 00107c03
+STRING: libUsbControl.so
+
+
+
+############################################################
+TARGET SYMBOLS
+############################################################
+
+----------------------------------------
+NAME: GetMessageId
+ADDRESS: EXTERNAL:0000003d
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetMessageId
+ENTRY: EXTERNAL:0000003d
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetUInt32Param
+ADDRESS: EXTERNAL:0000004a
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetUInt32Param
+ENTRY: EXTERNAL:0000004a
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetCategoryId
+ADDRESS: EXTERNAL:0000005f
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetCategoryId
+ENTRY: EXTERNAL:0000005f
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: EXTERNAL:00000063
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: EXTERNAL:00000063
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: EXTERNAL:00000068
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: EXTERNAL:00000068
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: EXTERNAL:0000006b
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: EXTERNAL:0000006b
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: EXTERNAL:00000079
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: EXTERNAL:00000079
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetMessageId
+ADDRESS: 0010a960
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetMessageId
+ENTRY: 0010a960
+BODY: [[0010a960, 0010a96f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000003d
+THUNK NAME: GetMessageId
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetUInt32Param
+ADDRESS: 0010ab60
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetUInt32Param
+ENTRY: 0010ab60
+BODY: [[0010ab60, 0010ab6f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000004a
+THUNK NAME: GetUInt32Param
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: getParamPort
+ADDRESS: 0010ac50
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: getParamPort
+ENTRY: 0010ac50
+BODY: [[0010ac50, 0010ac5f]]
+THUNK: true
+THUNK TARGET: 00115f50
+THUNK NAME: getParamPort
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: SendAsyncCmdAndWaitCmp
+ADDRESS: 0010add0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 0010add0
+BODY: [[0010add0, 0010addf]]
+THUNK: true
+THUNK TARGET: 0010bcf8
+THUNK NAME: SendAsyncCmdAndWaitCmp
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetCategoryId
+ADDRESS: 0010afe0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetCategoryId
+ENTRY: 0010afe0
+BODY: [[0010afe0, 0010afef]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000005f
+THUNK NAME: GetCategoryId
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: DispatchEventMain
+ADDRESS: 0010b080
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: DispatchEventMain
+ENTRY: 0010b080
+BODY: [[0010b080, 0010b08f]]
+THUNK: true
+THUNK TARGET: 0010c9c8
+THUNK NAME: DispatchEventMain
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: 0010b100
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: 0010b100
+BODY: [[0010b100, 0010b10f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000063
+THUNK NAME: GetParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: ~MsgSender
+ADDRESS: 0010b1a0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: ~MsgSender
+ENTRY: 0010b1a0
+BODY: [[0010b1a0, 0010b1af]]
+THUNK: true
+THUNK TARGET: 0010bbbc
+THUNK NAME: ~MsgSender
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: getParamFunction
+ADDRESS: 0010b330
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: getParamFunction
+ENTRY: 0010b330
+BODY: [[0010b330, 0010b33f]]
+THUNK: true
+THUNK TARGET: 00115ef8
+THUNK NAME: getParamFunction
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: 0010b340
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: 0010b340
+BODY: [[0010b340, 0010b34f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000068
+THUNK NAME: GetParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: 0010b420
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: 0010b420
+BODY: [[0010b420, 0010b42f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000006b
+THUNK NAME: AddParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: MsgSender
+ADDRESS: 0010b590
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: MsgSender
+ENTRY: 0010b590
+BODY: [[0010b590, 0010b59f]]
+THUNK: true
+THUNK TARGET: 0010bc10
+THUNK NAME: MsgSender
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: DispatchEvent
+ADDRESS: 0010b5e0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: DispatchEvent
+ENTRY: 0010b5e0
+BODY: [[0010b5e0, 0010b5ef]]
+THUNK: true
+THUNK TARGET: 00115a0c
+THUNK NAME: DispatchEvent
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: MsgSender
+ADDRESS: 0010b6a0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: MsgSender
+ENTRY: 0010b6a0
+BODY: [[0010b6a0, 0010b6af]]
+THUNK: true
+THUNK TARGET: 0010bbe8
+THUNK NAME: MsgSender
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: 0010b8c0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: 0010b8c0
+BODY: [[0010b8c0, 0010b8cf]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000079
+THUNK NAME: AddParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: ~MsgSender
+ADDRESS: 0010bbbc
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: ~MsgSender
+ENTRY: 0010bbbc
+BODY: [[0010bbbc, 0010bbbf]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSenderD2Ev
+ADDRESS: 0010bbbc
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: ~MsgSender
+ENTRY: 0010bbbc
+BODY: [[0010bbbc, 0010bbbf]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSenderD1Ev
+ADDRESS: 0010bbbc
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: ~MsgSender
+ENTRY: 0010bbbc
+BODY: [[0010bbbc, 0010bbbf]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: ~MsgSender
+ADDRESS: 0010bbc0
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: ~MsgSender
+ENTRY: 0010bbc0
+BODY: [[0010bbc0, 0010bbe7]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSenderD0Ev
+ADDRESS: 0010bbc0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: ~MsgSender
+ENTRY: 0010bbc0
+BODY: [[0010bbc0, 0010bbe7]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: MsgSender
+ADDRESS: 0010bbe8
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: MsgSender
+ENTRY: 0010bbe8
+BODY: [[0010bbe8, 0010bc0f]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSenderC1Et
+ADDRESS: 0010bbe8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: MsgSender
+ENTRY: 0010bbe8
+BODY: [[0010bbe8, 0010bc0f]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSenderC2Et
+ADDRESS: 0010bbe8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: MsgSender
+ENTRY: 0010bbe8
+BODY: [[0010bbe8, 0010bc0f]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: MsgSender
+ADDRESS: 0010bc10
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: MsgSender
+ENTRY: 0010bc10
+BODY: [[0010bc10, 0010bc37]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSenderC2Etjj
+ADDRESS: 0010bc10
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: MsgSender
+ENTRY: 0010bc10
+BODY: [[0010bc10, 0010bc37]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSenderC1Etjj
+ADDRESS: 0010bc10
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: MsgSender
+ENTRY: 0010bc10
+BODY: [[0010bc10, 0010bc37]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSender7SendCmdEPN3MWF6ObjMsgES3_
+ADDRESS: 0010bc38
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: SendCmd
+ENTRY: 0010bc38
+BODY: [[0010bc38, 0010bcf7]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: SendAsyncCmdAndWaitCmp
+ADDRESS: 0010bcf8
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 0010bcf8
+BODY: [[0010bcf8, 0010bebb] [0010bef4, 0010bf1b]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSender22SendAsyncCmdAndWaitCmpEPN3MWF6ObjMsgES3_PFNS1_5ErrCdEPvS3_ES5_
+ADDRESS: 0010bcf8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 0010bcf8
+BODY: [[0010bcf8, 0010bebb] [0010bef4, 0010bf1b]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSender7proxyCbEPv
+ADDRESS: 0010bf1c
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: proxyCb
+ENTRY: 0010bf1c
+BODY: [[0010bf1c, 0010bf23]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSender14funcOsalSyncCbEPvS1_
+ADDRESS: 0010bf24
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: funcOsalSyncCb
+ENTRY: 0010bf24
+BODY: [[0010bf24, 0010bf33]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSender7SendEvtEPN3MWF6ObjMsgE
+ADDRESS: 0010bf34
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: SendEvt
+ENTRY: 0010bf34
+BODY: [[0010bf34, 0010bfe7]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW9MsgSender12BroadCastEvtEPN3MWF6ObjMsgERNSt7__cxx114listIjSaIjEEE
+ADDRESS: 0010bfe8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: BroadCastEvt
+ENTRY: 0010bfe8
+BODY: [[0010bfe8, 0010c04f]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: DispatchEventMain
+ADDRESS: 0010c9c8
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN3UFW3Fsm17DispatchEventMainEijPv
+ADDRESS: 0010c9c8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: DispatchEvent
+ADDRESS: 00115a0c
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: DispatchEvent
+ENTRY: 00115a0c
+BODY: [[00115a0c, 00115a93]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN10UsbControl13DispatchEventEPN3MWF6ObjMsgEj
+ADDRESS: 00115a0c
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: DispatchEvent
+ENTRY: 00115a0c
+BODY: [[00115a0c, 00115a93]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: getParamFunction
+ADDRESS: 00115ef8
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: getParamFunction
+ENTRY: 00115ef8
+BODY: [[00115ef8, 00115f4f]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN10UsbControl16getParamFunctionEPN3MWF6ObjMsgE
+ADDRESS: 00115ef8
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: getParamFunction
+ENTRY: 00115ef8
+BODY: [[00115ef8, 00115f4f]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: getParamPort
+ADDRESS: 00115f50
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: getParamPort
+ENTRY: 00115f50
+BODY: [[00115f50, 00115feb]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN10UsbControl12getParamPortEPN3MWF6ObjMsgE
+ADDRESS: 00115f50
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: getParamPort
+ENTRY: 00115f50
+BODY: [[00115f50, 00115feb]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: s_OSAL_ERR_UFW::MsgSender::SendAsy_0011c458
+ADDRESS: 0011c458
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: s_ufw/MsgUtil/MsgSender.cpp_0011c4d0
+ADDRESS: 0011c4d0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZTSN3UFW9MsgSenderE
+ADDRESS: 0011c4ea
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZTIN3UFW9MsgSenderE
+ADDRESS: 001326d0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZTVN3UFW9MsgSenderE
+ADDRESS: 001326e0
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_~MsgSender_001326f0
+ADDRESS: 001326f0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetMessageId_00133080
+ADDRESS: 00133080
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetUInt32Param_00133180
+ADDRESS: 00133180
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_getParamPort_001331f8
+ADDRESS: 001331f8
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_SendAsyncCmdAndWaitCmp_001332b8
+ADDRESS: 001332b8
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetCategoryId_001333c0
+ADDRESS: 001333c0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_DispatchEventMain_00133410
+ADDRESS: 00133410
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetParam_00133450
+ADDRESS: 00133450
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_~MsgSender_001334a0
+ADDRESS: 001334a0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_getParamFunction_00133568
+ADDRESS: 00133568
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetParam_00133570
+ADDRESS: 00133570
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_AddParam_001335e0
+ADDRESS: 001335e0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_MsgSender_00133698
+ADDRESS: 00133698
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_DispatchEvent_001336c0
+ADDRESS: 001336c0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_MsgSender_00133720
+ADDRESS: 00133720
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_AddParam_00133830
+ADDRESS: 00133830
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetMessageId
+ADDRESS: 00134048
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetMessageId
+ENTRY: 00134048
+BODY: [[00134048, 00134048]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000003d
+THUNK NAME: GetMessageId
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetUInt32Param
+ADDRESS: 001340d0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetUInt32Param
+ENTRY: 001340d0
+BODY: [[001340d0, 001340d0]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000004a
+THUNK NAME: GetUInt32Param
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetCategoryId
+ADDRESS: 00134210
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetCategoryId
+ENTRY: 00134210
+BODY: [[00134210, 00134210]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000005f
+THUNK NAME: GetCategoryId
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: 00134240
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: 00134240
+BODY: [[00134240, 00134240]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000063
+THUNK NAME: GetParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: 001342b8
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: 001342b8
+BODY: [[001342b8, 001342b8]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000068
+THUNK NAME: GetParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: 001342e8
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: 001342e8
+BODY: [[001342e8, 001342e8]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000006b
+THUNK NAME: AddParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: 001343c8
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: 001343c8
+BODY: [[001343c8, 001343c8]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000079
+THUNK NAME: AddParam
+EXTERNAL ADDRESS: false
+
+
+############################################################
+TARGET FUNCTIONS
+############################################################
+
+----------------------------------------
+NAME: GetMessageId
+ENTRY: 0010a960
+BODY: [[0010a960, 0010a96f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:0000003d
+THUNK NAME: GetMessageId
+
+----------------------------------------
+NAME: GetUInt32Param
+ENTRY: 0010ab60
+BODY: [[0010ab60, 0010ab6f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:0000004a
+THUNK NAME: GetUInt32Param
+
+----------------------------------------
+NAME: getParamPort
+ENTRY: 0010ac50
+BODY: [[0010ac50, 0010ac5f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 00115f50
+THUNK NAME: getParamPort
+
+----------------------------------------
+NAME: SendAsyncCmdAndWaitCmp
+ENTRY: 0010add0
+BODY: [[0010add0, 0010addf]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 0010bcf8
+THUNK NAME: SendAsyncCmdAndWaitCmp
+
+----------------------------------------
+NAME: GetCategoryId
+ENTRY: 0010afe0
+BODY: [[0010afe0, 0010afef]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:0000005f
+THUNK NAME: GetCategoryId
+
+----------------------------------------
+NAME: DispatchEventMain
+ENTRY: 0010b080
+BODY: [[0010b080, 0010b08f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 0010c9c8
+THUNK NAME: DispatchEventMain
+
+----------------------------------------
+NAME: GetParam
+ENTRY: 0010b100
+BODY: [[0010b100, 0010b10f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000063
+THUNK NAME: GetParam
+
+----------------------------------------
+NAME: ~MsgSender
+ENTRY: 0010b1a0
+BODY: [[0010b1a0, 0010b1af]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 0010bbbc
+THUNK NAME: ~MsgSender
+
+----------------------------------------
+NAME: getParamFunction
+ENTRY: 0010b330
+BODY: [[0010b330, 0010b33f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 00115ef8
+THUNK NAME: getParamFunction
+
+----------------------------------------
+NAME: GetParam
+ENTRY: 0010b340
+BODY: [[0010b340, 0010b34f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000068
+THUNK NAME: GetParam
+
+----------------------------------------
+NAME: AddParam
+ENTRY: 0010b420
+BODY: [[0010b420, 0010b42f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:0000006b
+THUNK NAME: AddParam
+
+----------------------------------------
+NAME: MsgSender
+ENTRY: 0010b590
+BODY: [[0010b590, 0010b59f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 0010bc10
+THUNK NAME: MsgSender
+
+----------------------------------------
+NAME: DispatchEvent
+ENTRY: 0010b5e0
+BODY: [[0010b5e0, 0010b5ef]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 00115a0c
+THUNK NAME: DispatchEvent
+
+----------------------------------------
+NAME: MsgSender
+ENTRY: 0010b6a0
+BODY: [[0010b6a0, 0010b6af]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 0010bbe8
+THUNK NAME: MsgSender
+
+----------------------------------------
+NAME: AddParam
+ENTRY: 0010b8c0
+BODY: [[0010b8c0, 0010b8cf]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000079
+THUNK NAME: AddParam
+
+----------------------------------------
+NAME: ~MsgSender
+ENTRY: 0010bbbc
+BODY: [[0010bbbc, 0010bbbf]]
+SIZE: 4
+THUNK: false
+
+----------------------------------------
+NAME: ~MsgSender
+ENTRY: 0010bbc0
+BODY: [[0010bbc0, 0010bbe7]]
+SIZE: 40
+THUNK: false
+
+----------------------------------------
+NAME: MsgSender
+ENTRY: 0010bbe8
+BODY: [[0010bbe8, 0010bc0f]]
+SIZE: 40
+THUNK: false
+
+----------------------------------------
+NAME: MsgSender
+ENTRY: 0010bc10
+BODY: [[0010bc10, 0010bc37]]
+SIZE: 40
+THUNK: false
+
+----------------------------------------
+NAME: SendAsyncCmdAndWaitCmp
+ENTRY: 0010bcf8
+BODY: [[0010bcf8, 0010bebb] [0010bef4, 0010bf1b]]
+SIZE: 492
+THUNK: false
+
+----------------------------------------
+NAME: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+SIZE: 92
+THUNK: false
+
+----------------------------------------
+NAME: DispatchEvent
+ENTRY: 00115a0c
+BODY: [[00115a0c, 00115a93]]
+SIZE: 136
+THUNK: false
+
+----------------------------------------
+NAME: getParamFunction
+ENTRY: 00115ef8
+BODY: [[00115ef8, 00115f4f]]
+SIZE: 88
+THUNK: false
+
+----------------------------------------
+NAME: getParamPort
+ENTRY: 00115f50
+BODY: [[00115f50, 00115feb]]
+SIZE: 156
+THUNK: false
+
+----------------------------------------
+NAME: GetMessageId
+ENTRY: 00134048
+BODY: [[00134048, 00134048]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:0000003d
+THUNK NAME: GetMessageId
+
+----------------------------------------
+NAME: GetUInt32Param
+ENTRY: 001340d0
+BODY: [[001340d0, 001340d0]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:0000004a
+THUNK NAME: GetUInt32Param
+
+----------------------------------------
+NAME: GetCategoryId
+ENTRY: 00134210
+BODY: [[00134210, 00134210]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:0000005f
+THUNK NAME: GetCategoryId
+
+----------------------------------------
+NAME: GetParam
+ENTRY: 00134240
+BODY: [[00134240, 00134240]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000063
+THUNK NAME: GetParam
+
+----------------------------------------
+NAME: GetParam
+ENTRY: 001342b8
+BODY: [[001342b8, 001342b8]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000068
+THUNK NAME: GetParam
+
+----------------------------------------
+NAME: AddParam
+ENTRY: 001342e8
+BODY: [[001342e8, 001342e8]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:0000006b
+THUNK NAME: AddParam
+
+----------------------------------------
+NAME: AddParam
+ENTRY: 001343c8
+BODY: [[001343c8, 001343c8]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000079
+THUNK NAME: AddParam
+
+
+############################################################
+REFERENCES TO TARGET SYMBOLS
+############################################################
+
+========================================
+TARGET: GetMessageId
+ADDRESS: EXTERNAL:0000003d
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetUInt32Param
+ADDRESS: EXTERNAL:0000004a
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetCategoryId
+ADDRESS: EXTERNAL:0000005f
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetParam
+ADDRESS: EXTERNAL:00000063
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetParam
+ADDRESS: EXTERNAL:00000068
+REFERENCE COUNT: 0
+
+========================================
+TARGET: AddParam
+ADDRESS: EXTERNAL:0000006b
+REFERENCE COUNT: 0
+
+========================================
+TARGET: AddParam
+ADDRESS: EXTERNAL:00000079
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetMessageId
+ADDRESS: 0010a960
+FROM: 00112adc
+TO: 0010a960
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: Threadmain
+CALLER ENTRY: 00112a84
+
+FROM: 00115024
+TO: 0010a960
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SetCmpTarget
+CALLER ENTRY: 00114fe8
+
+FROM: 001150ec
+TO: 0010a960
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: DispatchImEvent
+CALLER ENTRY: 001150d4
+
+FROM: 00115a2c
+TO: 0010a960
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: DispatchEvent
+CALLER ENTRY: 00115a0c
+
+FROM: 00116038
+TO: 0010a960
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00115fec
+
+FROM: 001199c8
+TO: 0010a960
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: preProcess
+CALLER ENTRY: 0011997c
+
+FROM: 0010baa8
+TO: 0010a960
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: GetMsgId
+CALLER ENTRY: 0010ba98
+
+REFERENCE COUNT: 7
+
+========================================
+TARGET: GetUInt32Param
+ADDRESS: 0010ab60
+FROM: 00115f98
+TO: 0010ab60
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getParamPort
+CALLER ENTRY: 00115f50
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: getParamPort
+ADDRESS: 0010ac50
+FROM: 00118140
+TO: 0010ac50
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionHRsrcAcqEntry
+CALLER ENTRY: 001180e0
+
+FROM: 001182b0
+TO: 0010ac50
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionHRsrcNoAcqEntry
+CALLER ENTRY: 00118250
+
+FROM: 001184d4
+TO: 0010ac50
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionIfStartHost
+CALLER ENTRY: 001183a4
+
+FROM: 001186b4
+TO: 0010ac50
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionIfStopHost
+CALLER ENTRY: 0011859c
+
+FROM: 001160b8
+TO: 0010ac50
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00115fec
+
+FROM: 00118e4c
+TO: 0010ac50
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGStartGadget
+CALLER ENTRY: 00118e04
+
+FROM: 0011a0b0
+TO: 0010ac50
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: funcOnHostStartRsrcAcquired
+CALLER ENTRY: 0011a06c
+
+REFERENCE COUNT: 7
+
+========================================
+TARGET: SendAsyncCmdAndWaitCmp
+ADDRESS: 0010add0
+FROM: 0010dcf8
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileType
+CALLER ENTRY: 0010dc08
+
+FROM: 0010df10
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010e1a4
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemAttribute
+CALLER ENTRY: 0010e08c
+
+FROM: 0010ed44
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createRootHandleOfList
+CALLER ENTRY: 0010ec84
+
+FROM: 0010f33c
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createTestRootHandle
+CALLER ENTRY: 0010f1d0
+
+FROM: 0010f534
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createChildHandle
+CALLER ENTRY: 0010f444
+
+FROM: 0010f748
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createGrandChildHandle
+CALLER ENTRY: 0010f604
+
+FROM: 0010f9d8
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createMtpRootHandle
+CALLER ENTRY: 0010f87c
+
+FROM: 0010fb9c
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectNum
+CALLER ENTRY: 0010fab0
+
+FROM: 0010fd68
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectBurstGrpType
+CALLER ENTRY: 0010fc68
+
+FROM: 0010ff70
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentType
+CALLER ENTRY: 0010fe5c
+
+FROM: 0011012c
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDcfType
+CALLER ENTRY: 0011003c
+
+FROM: 00110344
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentFileType
+CALLER ENTRY: 001101f8
+
+FROM: 00110564
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemDate
+CALLER ENTRY: 00110448
+
+FROM: 001107c4
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjProperty
+CALLER ENTRY: 00110648
+
+FROM: 00110a18
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtentNum
+CALLER ENTRY: 001108c4
+
+FROM: 00110c88
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110eb0
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIndexFileID
+CALLER ENTRY: 00110de4
+
+FROM: 001110b8
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIContentSpecificInfo
+CALLER ENTRY: 00110f98
+
+FROM: 00111288
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 001114a0
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeaderSize
+CALLER ENTRY: 001113b0
+
+FROM: 001116b0
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeader
+CALLER ENTRY: 0011156c
+
+FROM: 0011183c
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getBurstShotGroupCount
+CALLER ENTRY: 00111774
+
+FROM: 001119f4
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: begingetHandleItemInfoList_Burst
+CALLER ENTRY: 00111904
+
+FROM: 00111c30
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: rungetHandleItemInfoList_Burst
+CALLER ENTRY: 00111ac0
+
+FROM: 00111e10
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: endgetHandleItemInfoList_Burst
+CALLER ENTRY: 00111d20
+
+FROM: 00111fb4
+TO: 0010add0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMpoProfile
+CALLER ENTRY: 00111ebc
+
+REFERENCE COUNT: 27
+
+========================================
+TARGET: GetCategoryId
+ADDRESS: 0010afe0
+FROM: 0011602c
+TO: 0010afe0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00115fec
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: DispatchEventMain
+ADDRESS: 0010b080
+FROM: 00115a50
+TO: 0010b080
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: DispatchEvent
+CALLER ENTRY: 00115a0c
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: GetParam
+ADDRESS: 0010b100
+FROM: 0010bae8
+TO: 0010b100
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: GetInt32
+CALLER ENTRY: 0010badc
+
+FROM: 0010bb2c
+TO: 0010b100
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: GetUInt32
+CALLER ENTRY: 0010bb20
+
+FROM: 00119b14
+TO: 0010b100
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: preProcess
+CALLER ENTRY: 0011997c
+
+FROM: 00119ba0
+TO: 0010b100
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: preProcess
+CALLER ENTRY: 0011997c
+
+FROM: 00119c10
+TO: 0010b100
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: preProcess
+CALLER ENTRY: 0011997c
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: ~MsgSender
+ADDRESS: 0010b1a0
+FROM: 0010bed0
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+
+FROM: 0010be9c
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 0010bcf8
+
+FROM: 001134e0
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: cbFuncProxy
+CALLER ENTRY: 0011347c
+
+FROM: 00113508
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+
+FROM: 00117ccc
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+
+FROM: 00117cc4
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+
+FROM: 00117cbc
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+
+FROM: 0010bbd0
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ~MsgSender
+CALLER ENTRY: 0010bbc0
+
+FROM: 00117e44
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ~UsbControl
+CALLER ENTRY: 00117df8
+
+FROM: 00117e4c
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ~UsbControl
+CALLER ENTRY: 00117df8
+
+FROM: 00117e54
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ~UsbControl
+CALLER ENTRY: 00117df8
+
+FROM: 0011b66c
+TO: 0010b1a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ~UsbIfWrapper
+CALLER ENTRY: 0011b668
+
+REFERENCE COUNT: 12
+
+========================================
+TARGET: getParamFunction
+ADDRESS: 0010b330
+FROM: 00118130
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionHRsrcAcqEntry
+CALLER ENTRY: 001180e0
+
+FROM: 001182a0
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionHRsrcNoAcqEntry
+CALLER ENTRY: 00118250
+
+FROM: 00119194
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGConfigureFuncErr
+CALLER ENTRY: 00119138
+
+FROM: 001160f0
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00115fec
+
+FROM: 001164a0
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00115fec
+
+FROM: 001183ec
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionIfStartHost
+CALLER ENTRY: 001183a4
+
+FROM: 001187d0
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionStartFunction
+CALLER ENTRY: 00118790
+
+FROM: 00118920
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionStopFunction
+CALLER ENTRY: 001188e0
+
+FROM: 00118c84
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: guardStopHost
+CALLER ENTRY: 00118c60
+
+FROM: 00118d14
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: guardOtherFuncStart
+CALLER ENTRY: 00118cd0
+
+FROM: 00118e3c
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGStartGadget
+CALLER ENTRY: 00118e04
+
+FROM: 00118fac
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGConfigureFunc
+CALLER ENTRY: 00118f6c
+
+FROM: 00119454
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGStopGadget
+CALLER ENTRY: 00119404
+
+FROM: 0011a0a0
+TO: 0010b330
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: funcOnHostStartRsrcAcquired
+CALLER ENTRY: 0011a06c
+
+REFERENCE COUNT: 14
+
+========================================
+TARGET: GetParam
+ADDRESS: 0010b340
+FROM: 0010d7f0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: destroyHandle
+CALLER ENTRY: 0010d724
+
+FROM: 0010d9b0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createContentsList
+CALLER ENTRY: 0010d894
+
+FROM: 0010da00
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createContentsList
+CALLER ENTRY: 0010d894
+
+FROM: 0010db50
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: destroyContentsList
+CALLER ENTRY: 0010da88
+
+FROM: 0010dd04
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileType
+CALLER ENTRY: 0010dc08
+
+FROM: 0010dd14
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileType
+CALLER ENTRY: 0010dc08
+
+FROM: 0010dd3c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileType
+CALLER ENTRY: 0010dc08
+
+FROM: 0010df1c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010df2c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010df3c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010dfbc
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010dfdc
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010e1b0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemAttribute
+CALLER ENTRY: 0010e08c
+
+FROM: 0010e1c0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemAttribute
+CALLER ENTRY: 0010e08c
+
+FROM: 0010e384
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e274
+
+FROM: 0010e3c8
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e274
+
+FROM: 0010e3e0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e274
+
+FROM: 0010e514
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e458
+
+FROM: 0010e558
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e458
+
+FROM: 0010e6d8
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: addContentToList
+CALLER ENTRY: 0010e5c8
+
+FROM: 0010e71c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: addContentToList
+CALLER ENTRY: 0010e5c8
+
+FROM: 0010e8a8
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: deleteContentFromList
+CALLER ENTRY: 0010e798
+
+FROM: 0010e8ec
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: deleteContentFromList
+CALLER ENTRY: 0010e798
+
+FROM: 0010ea24
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: deleteAllContentsFromList
+CALLER ENTRY: 0010e968
+
+FROM: 0010ebb4
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentsListEntries
+CALLER ENTRY: 0010eacc
+
+FROM: 0010ebf8
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentsListEntries
+CALLER ENTRY: 0010eacc
+
+FROM: 0010ec0c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentsListEntries
+CALLER ENTRY: 0010eacc
+
+FROM: 0010ed50
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createRootHandleOfList
+CALLER ENTRY: 0010ec84
+
+FROM: 0010ed94
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createRootHandleOfList
+CALLER ENTRY: 0010ec84
+
+FROM: 0010ef14
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getEntryPosInHandle
+CALLER ENTRY: 0010ee04
+
+FROM: 0010ef58
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getEntryPosInHandle
+CALLER ENTRY: 0010ee04
+
+FROM: 0010f0e8
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: convHndl2EntryId
+CALLER ENTRY: 0010efd4
+
+FROM: 0010f12c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: convHndl2EntryId
+CALLER ENTRY: 0010efd4
+
+FROM: 0010f140
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: convHndl2EntryId
+CALLER ENTRY: 0010efd4
+
+FROM: 0010f154
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: convHndl2EntryId
+CALLER ENTRY: 0010efd4
+
+FROM: 0010f348
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createTestRootHandle
+CALLER ENTRY: 0010f1d0
+
+FROM: 0010f3a0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createTestRootHandle
+CALLER ENTRY: 0010f1d0
+
+FROM: 0010f540
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createChildHandle
+CALLER ENTRY: 0010f444
+
+FROM: 0010f588
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createChildHandle
+CALLER ENTRY: 0010f444
+
+FROM: 0010f754
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createGrandChildHandle
+CALLER ENTRY: 0010f604
+
+FROM: 0010f79c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createGrandChildHandle
+CALLER ENTRY: 0010f604
+
+FROM: 0010f9e4
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createMtpRootHandle
+CALLER ENTRY: 0010f87c
+
+FROM: 0010fa2c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createMtpRootHandle
+CALLER ENTRY: 0010f87c
+
+FROM: 0010fba8
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectNum
+CALLER ENTRY: 0010fab0
+
+FROM: 0010fbf0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectNum
+CALLER ENTRY: 0010fab0
+
+FROM: 0010fd74
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectBurstGrpType
+CALLER ENTRY: 0010fc68
+
+FROM: 0010fdbc
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectBurstGrpType
+CALLER ENTRY: 0010fc68
+
+FROM: 0010fddc
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectBurstGrpType
+CALLER ENTRY: 0010fc68
+
+FROM: 0010ff7c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentType
+CALLER ENTRY: 0010fe5c
+
+FROM: 0010ffc0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentType
+CALLER ENTRY: 0010fe5c
+
+FROM: 00110138
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDcfType
+CALLER ENTRY: 0011003c
+
+FROM: 00110148
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDcfType
+CALLER ENTRY: 0011003c
+
+FROM: 00110350
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentFileType
+CALLER ENTRY: 001101f8
+
+FROM: 0011039c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentFileType
+CALLER ENTRY: 001101f8
+
+FROM: 001103b4
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentFileType
+CALLER ENTRY: 001101f8
+
+FROM: 00110570
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemDate
+CALLER ENTRY: 00110448
+
+FROM: 001105bc
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemDate
+CALLER ENTRY: 00110448
+
+FROM: 001107d0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjProperty
+CALLER ENTRY: 00110648
+
+FROM: 00110820
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjProperty
+CALLER ENTRY: 00110648
+
+FROM: 00110a24
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtentNum
+CALLER ENTRY: 001108c4
+
+FROM: 00110a74
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtentNum
+CALLER ENTRY: 001108c4
+
+FROM: 00110c94
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110cec
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110d4c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110ebc
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIndexFileID
+CALLER ENTRY: 00110de4
+
+FROM: 00110f08
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIndexFileID
+CALLER ENTRY: 00110de4
+
+FROM: 001110c4
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIContentSpecificInfo
+CALLER ENTRY: 00110f98
+
+FROM: 00111110
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIContentSpecificInfo
+CALLER ENTRY: 00110f98
+
+FROM: 00111294
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 001112ac
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 001112c4
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 001112dc
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 001112f4
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 0011130c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 001114ac
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeaderSize
+CALLER ENTRY: 001113b0
+
+FROM: 001114f4
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeaderSize
+CALLER ENTRY: 001113b0
+
+FROM: 001116bc
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeader
+CALLER ENTRY: 0011156c
+
+FROM: 00111848
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getBurstShotGroupCount
+CALLER ENTRY: 00111774
+
+FROM: 00111890
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getBurstShotGroupCount
+CALLER ENTRY: 00111774
+
+FROM: 00111a00
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: begingetHandleItemInfoList_Burst
+CALLER ENTRY: 00111904
+
+FROM: 00111a48
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: begingetHandleItemInfoList_Burst
+CALLER ENTRY: 00111904
+
+FROM: 00111c3c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: rungetHandleItemInfoList_Burst
+CALLER ENTRY: 00111ac0
+
+FROM: 00111c88
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: rungetHandleItemInfoList_Burst
+CALLER ENTRY: 00111ac0
+
+FROM: 00111e1c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: endgetHandleItemInfoList_Burst
+CALLER ENTRY: 00111d20
+
+FROM: 00111fc0
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMpoProfile
+CALLER ENTRY: 00111ebc
+
+FROM: 0011200c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMpoProfile
+CALLER ENTRY: 00111ebc
+
+FROM: 0010bb8c
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: CopyObjMsgParam
+CALLER ENTRY: 0010bb64
+
+FROM: 0010d5d4
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkRet_cb
+CALLER ENTRY: 0010d5c4
+
+FROM: 00115184
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMsgSrc
+CALLER ENTRY: 00115164
+
+FROM: 00115f18
+TO: 0010b340
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getParamFunction
+CALLER ENTRY: 00115ef8
+
+REFERENCE COUNT: 90
+
+========================================
+TARGET: AddParam
+ADDRESS: 0010b420
+FROM: 0010bba8
+TO: 0010b420
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: CopyObjMsgParam
+CALLER ENTRY: 0010bb64
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: MsgSender
+ADDRESS: 0010b590
+FROM: 0010d62c
+TO: 0010b590
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: IfDbWrapper
+CALLER ENTRY: 0010d5ec
+
+FROM: 00117ab4
+TO: 0010b590
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbControl
+CALLER ENTRY: 00117a04
+
+FROM: 00117ad0
+TO: 0010b590
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbControl
+CALLER ENTRY: 00117a04
+
+FROM: 00117aec
+TO: 0010b590
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbControl
+CALLER ENTRY: 00117a04
+
+FROM: 0010bd64
+TO: 0010b590
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 0010bcf8
+
+FROM: 001134bc
+TO: 0010b590
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: cbFuncProxy
+CALLER ENTRY: 0011347c
+
+REFERENCE COUNT: 6
+
+========================================
+TARGET: DispatchEvent
+ADDRESS: 0010b5e0
+FROM: 00116530
+TO: 0010b5e0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00115fec
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: MsgSender
+ADDRESS: 0010b6a0
+FROM: 0011b2b0
+TO: 0010b6a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbIfWrapper
+CALLER ENTRY: 0011b294
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: AddParam
+ADDRESS: 0010b8c0
+FROM: 0010d7a8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: destroyHandle
+CALLER ENTRY: 0010d724
+
+FROM: 0010d7cc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: destroyHandle
+CALLER ENTRY: 0010d724
+
+FROM: 0010d98c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createContentsList
+CALLER ENTRY: 0010d894
+
+FROM: 0010db08
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: destroyContentsList
+CALLER ENTRY: 0010da88
+
+FROM: 0010db2c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: destroyContentsList
+CALLER ENTRY: 0010da88
+
+FROM: 0010dc8c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileType
+CALLER ENTRY: 0010dc08
+
+FROM: 0010dcb0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileType
+CALLER ENTRY: 0010dc08
+
+FROM: 0010dcd4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileType
+CALLER ENTRY: 0010dc08
+
+FROM: 0010de80
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010dea4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010dec8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010deec
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDCFFileInfo
+CALLER ENTRY: 0010dddc
+
+FROM: 0010e110
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemAttribute
+CALLER ENTRY: 0010e08c
+
+FROM: 0010e134
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemAttribute
+CALLER ENTRY: 0010e08c
+
+FROM: 0010e15c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemAttribute
+CALLER ENTRY: 0010e08c
+
+FROM: 0010e180
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemAttribute
+CALLER ENTRY: 0010e08c
+
+FROM: 0010e2f4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e274
+
+FROM: 0010e318
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e274
+
+FROM: 0010e33c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e274
+
+FROM: 0010e360
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e274
+
+FROM: 0010e4cc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e458
+
+FROM: 0010e4f0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: checkNumInContentsList
+CALLER ENTRY: 0010e458
+
+FROM: 0010e648
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: addContentToList
+CALLER ENTRY: 0010e5c8
+
+FROM: 0010e66c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: addContentToList
+CALLER ENTRY: 0010e5c8
+
+FROM: 0010e690
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: addContentToList
+CALLER ENTRY: 0010e5c8
+
+FROM: 0010e6b4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: addContentToList
+CALLER ENTRY: 0010e5c8
+
+FROM: 0010e818
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: deleteContentFromList
+CALLER ENTRY: 0010e798
+
+FROM: 0010e83c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: deleteContentFromList
+CALLER ENTRY: 0010e798
+
+FROM: 0010e860
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: deleteContentFromList
+CALLER ENTRY: 0010e798
+
+FROM: 0010e884
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: deleteContentFromList
+CALLER ENTRY: 0010e798
+
+FROM: 0010e9dc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: deleteAllContentsFromList
+CALLER ENTRY: 0010e968
+
+FROM: 0010ea00
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: deleteAllContentsFromList
+CALLER ENTRY: 0010e968
+
+FROM: 0010eb48
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentsListEntries
+CALLER ENTRY: 0010eacc
+
+FROM: 0010eb6c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentsListEntries
+CALLER ENTRY: 0010eacc
+
+FROM: 0010eb90
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentsListEntries
+CALLER ENTRY: 0010eacc
+
+FROM: 0010ecfc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createRootHandleOfList
+CALLER ENTRY: 0010ec84
+
+FROM: 0010ed20
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createRootHandleOfList
+CALLER ENTRY: 0010ec84
+
+FROM: 0010ee84
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getEntryPosInHandle
+CALLER ENTRY: 0010ee04
+
+FROM: 0010eea8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getEntryPosInHandle
+CALLER ENTRY: 0010ee04
+
+FROM: 0010eecc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getEntryPosInHandle
+CALLER ENTRY: 0010ee04
+
+FROM: 0010eef0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getEntryPosInHandle
+CALLER ENTRY: 0010ee04
+
+FROM: 0010f058
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: convHndl2EntryId
+CALLER ENTRY: 0010efd4
+
+FROM: 0010f07c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: convHndl2EntryId
+CALLER ENTRY: 0010efd4
+
+FROM: 0010f0a0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: convHndl2EntryId
+CALLER ENTRY: 0010efd4
+
+FROM: 0010f0c4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: convHndl2EntryId
+CALLER ENTRY: 0010efd4
+
+FROM: 0010f264
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createTestRootHandle
+CALLER ENTRY: 0010f1d0
+
+FROM: 0010f288
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createTestRootHandle
+CALLER ENTRY: 0010f1d0
+
+FROM: 0010f2ac
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createTestRootHandle
+CALLER ENTRY: 0010f1d0
+
+FROM: 0010f2d0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createTestRootHandle
+CALLER ENTRY: 0010f1d0
+
+FROM: 0010f2f4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createTestRootHandle
+CALLER ENTRY: 0010f1d0
+
+FROM: 0010f318
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createTestRootHandle
+CALLER ENTRY: 0010f1d0
+
+FROM: 0010f4c8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createChildHandle
+CALLER ENTRY: 0010f444
+
+FROM: 0010f4ec
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createChildHandle
+CALLER ENTRY: 0010f444
+
+FROM: 0010f510
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createChildHandle
+CALLER ENTRY: 0010f444
+
+FROM: 0010f694
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createGrandChildHandle
+CALLER ENTRY: 0010f604
+
+FROM: 0010f6b8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createGrandChildHandle
+CALLER ENTRY: 0010f604
+
+FROM: 0010f6dc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createGrandChildHandle
+CALLER ENTRY: 0010f604
+
+FROM: 0010f700
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createGrandChildHandle
+CALLER ENTRY: 0010f604
+
+FROM: 0010f724
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createGrandChildHandle
+CALLER ENTRY: 0010f604
+
+FROM: 0010f900
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createMtpRootHandle
+CALLER ENTRY: 0010f87c
+
+FROM: 0010f924
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createMtpRootHandle
+CALLER ENTRY: 0010f87c
+
+FROM: 0010f948
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createMtpRootHandle
+CALLER ENTRY: 0010f87c
+
+FROM: 0010f96c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createMtpRootHandle
+CALLER ENTRY: 0010f87c
+
+FROM: 0010f990
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createMtpRootHandle
+CALLER ENTRY: 0010f87c
+
+FROM: 0010f9b4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: createMtpRootHandle
+CALLER ENTRY: 0010f87c
+
+FROM: 0010fb30
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectNum
+CALLER ENTRY: 0010fab0
+
+FROM: 0010fb54
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectNum
+CALLER ENTRY: 0010fab0
+
+FROM: 0010fb78
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectNum
+CALLER ENTRY: 0010fab0
+
+FROM: 0010fcfc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectBurstGrpType
+CALLER ENTRY: 0010fc68
+
+FROM: 0010fd20
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectBurstGrpType
+CALLER ENTRY: 0010fc68
+
+FROM: 0010fd44
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjectBurstGrpType
+CALLER ENTRY: 0010fc68
+
+FROM: 0010fee0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentType
+CALLER ENTRY: 0010fe5c
+
+FROM: 0010ff04
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentType
+CALLER ENTRY: 0010fe5c
+
+FROM: 0010ff28
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentType
+CALLER ENTRY: 0010fe5c
+
+FROM: 0010ff4c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentType
+CALLER ENTRY: 0010fe5c
+
+FROM: 001100c0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDcfType
+CALLER ENTRY: 0011003c
+
+FROM: 001100e4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDcfType
+CALLER ENTRY: 0011003c
+
+FROM: 00110108
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getDcfType
+CALLER ENTRY: 0011003c
+
+FROM: 00110290
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentFileType
+CALLER ENTRY: 001101f8
+
+FROM: 001102b4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentFileType
+CALLER ENTRY: 001101f8
+
+FROM: 001102d8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentFileType
+CALLER ENTRY: 001101f8
+
+FROM: 001102fc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentFileType
+CALLER ENTRY: 001101f8
+
+FROM: 00110320
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getContentFileType
+CALLER ENTRY: 001101f8
+
+FROM: 001104d4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemDate
+CALLER ENTRY: 00110448
+
+FROM: 001104f8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemDate
+CALLER ENTRY: 00110448
+
+FROM: 0011051c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemDate
+CALLER ENTRY: 00110448
+
+FROM: 00110540
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getItemDate
+CALLER ENTRY: 00110448
+
+FROM: 001106e8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjProperty
+CALLER ENTRY: 00110648
+
+FROM: 0011070c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjProperty
+CALLER ENTRY: 00110648
+
+FROM: 00110734
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjProperty
+CALLER ENTRY: 00110648
+
+FROM: 00110758
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjProperty
+CALLER ENTRY: 00110648
+
+FROM: 0011077c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjProperty
+CALLER ENTRY: 00110648
+
+FROM: 001107a0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getObjProperty
+CALLER ENTRY: 00110648
+
+FROM: 00110974
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtentNum
+CALLER ENTRY: 001108c4
+
+FROM: 00110998
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtentNum
+CALLER ENTRY: 001108c4
+
+FROM: 001109c0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtentNum
+CALLER ENTRY: 001108c4
+
+FROM: 001109d8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtentNum
+CALLER ENTRY: 001108c4
+
+FROM: 001109f4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtentNum
+CALLER ENTRY: 001108c4
+
+FROM: 00110bc0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110be4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110c0c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110c24
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110c40
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110c64
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getExtent
+CALLER ENTRY: 00110b04
+
+FROM: 00110e68
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIndexFileID
+CALLER ENTRY: 00110de4
+
+FROM: 00110e8c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIndexFileID
+CALLER ENTRY: 00110de4
+
+FROM: 00111028
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIContentSpecificInfo
+CALLER ENTRY: 00110f98
+
+FROM: 0011104c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIContentSpecificInfo
+CALLER ENTRY: 00110f98
+
+FROM: 00111070
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIContentSpecificInfo
+CALLER ENTRY: 00110f98
+
+FROM: 00111094
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getAVIContentSpecificInfo
+CALLER ENTRY: 00110f98
+
+FROM: 0011121c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 00111240
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 00111264
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMetaDataExistFlag
+CALLER ENTRY: 00111190
+
+FROM: 00111434
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeaderSize
+CALLER ENTRY: 001113b0
+
+FROM: 00111458
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeaderSize
+CALLER ENTRY: 001113b0
+
+FROM: 0011147c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeaderSize
+CALLER ENTRY: 001113b0
+
+FROM: 001115fc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeader
+CALLER ENTRY: 0011156c
+
+FROM: 00111620
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeader
+CALLER ENTRY: 0011156c
+
+FROM: 00111644
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeader
+CALLER ENTRY: 0011156c
+
+FROM: 00111668
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeader
+CALLER ENTRY: 0011156c
+
+FROM: 0011168c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getGPSHeader
+CALLER ENTRY: 0011156c
+
+FROM: 001117f4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getBurstShotGroupCount
+CALLER ENTRY: 00111774
+
+FROM: 00111818
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getBurstShotGroupCount
+CALLER ENTRY: 00111774
+
+FROM: 00111988
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: begingetHandleItemInfoList_Burst
+CALLER ENTRY: 00111904
+
+FROM: 001119ac
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: begingetHandleItemInfoList_Burst
+CALLER ENTRY: 00111904
+
+FROM: 001119d0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: begingetHandleItemInfoList_Burst
+CALLER ENTRY: 00111904
+
+FROM: 00111b58
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: rungetHandleItemInfoList_Burst
+CALLER ENTRY: 00111ac0
+
+FROM: 00111b7c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: rungetHandleItemInfoList_Burst
+CALLER ENTRY: 00111ac0
+
+FROM: 00111ba0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: rungetHandleItemInfoList_Burst
+CALLER ENTRY: 00111ac0
+
+FROM: 00111bc4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: rungetHandleItemInfoList_Burst
+CALLER ENTRY: 00111ac0
+
+FROM: 00111be8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: rungetHandleItemInfoList_Burst
+CALLER ENTRY: 00111ac0
+
+FROM: 00111c0c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: rungetHandleItemInfoList_Burst
+CALLER ENTRY: 00111ac0
+
+FROM: 00111da4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: endgetHandleItemInfoList_Burst
+CALLER ENTRY: 00111d20
+
+FROM: 00111dc8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: endgetHandleItemInfoList_Burst
+CALLER ENTRY: 00111d20
+
+FROM: 00111dec
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: endgetHandleItemInfoList_Burst
+CALLER ENTRY: 00111d20
+
+FROM: 00111f48
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMpoProfile
+CALLER ENTRY: 00111ebc
+
+FROM: 00111f6c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMpoProfile
+CALLER ENTRY: 00111ebc
+
+FROM: 00111f90
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getMpoProfile
+CALLER ENTRY: 00111ebc
+
+FROM: 00115060
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SetCmpTarget
+CALLER ENTRY: 00114fe8
+
+FROM: 00115284
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: sndMsgErrCmp
+CALLER ENTRY: 001151a4
+
+FROM: 001152a8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: sndMsgErrCmp
+CALLER ENTRY: 001151a4
+
+FROM: 00116288
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00115fec
+
+FROM: 001176e4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: chkStartGadgetOK
+CALLER ENTRY: 00117654
+
+FROM: 00117918
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: sndStartGadgetCmp
+CALLER ENTRY: 00117898
+
+FROM: 0011793c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: sndStartGadgetCmp
+CALLER ENTRY: 00117898
+
+FROM: 00118190
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionHRsrcAcqEntry
+CALLER ENTRY: 001180e0
+
+FROM: 001181b4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionHRsrcAcqEntry
+CALLER ENTRY: 001180e0
+
+FROM: 001182d4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionHRsrcNoAcqEntry
+CALLER ENTRY: 00118250
+
+FROM: 001182f8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionHRsrcNoAcqEntry
+CALLER ENTRY: 00118250
+
+FROM: 001184c0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionIfStartHost
+CALLER ENTRY: 001183a4
+
+FROM: 001184f0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionIfStartHost
+CALLER ENTRY: 001183a4
+
+FROM: 00118674
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionIfStopHost
+CALLER ENTRY: 0011859c
+
+FROM: 00118698
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionIfStopHost
+CALLER ENTRY: 0011859c
+
+FROM: 001186d0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionIfStopHost
+CALLER ENTRY: 0011859c
+
+FROM: 00118848
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionStartFunction
+CALLER ENTRY: 00118790
+
+FROM: 0011899c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionStopFunction
+CALLER ENTRY: 001188e0
+
+FROM: 00118bc0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionNopAndCmp
+CALLER ENTRY: 00118b34
+
+FROM: 00118d5c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: guardOtherFuncStart
+CALLER ENTRY: 00118cd0
+
+FROM: 0011909c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGConfigureFunc
+CALLER ENTRY: 00118f6c
+
+FROM: 001191e0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGConfigureFuncErr
+CALLER ENTRY: 00119138
+
+FROM: 001192c4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGConfigureResetFunc
+CALLER ENTRY: 0011925c
+
+FROM: 0011949c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGStopGadget
+CALLER ENTRY: 00119404
+
+FROM: 001195f4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: actionGStartGadgetCmp
+CALLER ENTRY: 00119578
+
+FROM: 00119b84
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: preProcess
+CALLER ENTRY: 0011997c
+
+FROM: 00119bf4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: preProcess
+CALLER ENTRY: 0011997c
+
+FROM: 00119c58
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: preProcess
+CALLER ENTRY: 0011997c
+
+FROM: 0011a100
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: funcOnHostStartRsrcAcquired
+CALLER ENTRY: 0011a06c
+
+FROM: 0011a124
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: funcOnHostStartRsrcAcquired
+CALLER ENTRY: 0011a06c
+
+FROM: 0011a8bc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SendVbusEvtMsg
+CALLER ENTRY: 0011a84c
+
+FROM: 0011a99c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SendCidEvtMsg
+CALLER ENTRY: 0011a930
+
+FROM: 0011a9c0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SendCidEvtMsg
+CALLER ENTRY: 0011a930
+
+FROM: 0011b134
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: CidChangeEvt
+CALLER ENTRY: 0011afbc
+
+FROM: 0011b1f0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: CidChangeEvt
+CALLER ENTRY: 0011afbc
+
+FROM: 0011b704
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011b670
+CALLER ENTRY: 0011b670
+
+FROM: 0011b728
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011b670
+CALLER ENTRY: 0011b670
+
+FROM: 0011b770
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011b670
+CALLER ENTRY: 0011b670
+
+FROM: 0011b79c
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011b670
+CALLER ENTRY: 0011b670
+
+FROM: 0011b7cc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011b670
+CALLER ENTRY: 0011b670
+
+FROM: 0011b814
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011b670
+CALLER ENTRY: 0011b670
+
+FROM: 0011b8fc
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011b670
+CALLER ENTRY: 0011b670
+
+FROM: 0011bab0
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011ba00
+CALLER ENTRY: 0011ba00
+
+FROM: 0011bad4
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011ba00
+CALLER ENTRY: 0011ba00
+
+FROM: 0011baf8
+TO: 0010b8c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: FUN_0011ba00
+CALLER ENTRY: 0011ba00
+
+REFERENCE COUNT: 183
+
+========================================
+TARGET: ~MsgSender
+ADDRESS: 0010bbbc
+FROM: Entry Point
+TO: 0010bbbc
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001334a0
+TO: 0010bbbc
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b1ac
+TO: 0010bbbc
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: ~MsgSender
+CALLER ENTRY: 0010b1a0
+
+FROM: 0011cdb0
+TO: 0010bbbc
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d888
+TO: 0010bbbc
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001326f0
+TO: 0010bbbc
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 6
+
+========================================
+TARGET: _ZN3UFW9MsgSenderD2Ev
+ADDRESS: 0010bbbc
+FROM: Entry Point
+TO: 0010bbbc
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001334a0
+TO: 0010bbbc
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b1ac
+TO: 0010bbbc
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: ~MsgSender
+CALLER ENTRY: 0010b1a0
+
+FROM: 0011cdb0
+TO: 0010bbbc
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d888
+TO: 0010bbbc
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001326f0
+TO: 0010bbbc
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 6
+
+========================================
+TARGET: _ZN3UFW9MsgSenderD1Ev
+ADDRESS: 0010bbbc
+FROM: Entry Point
+TO: 0010bbbc
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001334a0
+TO: 0010bbbc
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b1ac
+TO: 0010bbbc
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: ~MsgSender
+CALLER ENTRY: 0010b1a0
+
+FROM: 0011cdb0
+TO: 0010bbbc
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d888
+TO: 0010bbbc
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001326f0
+TO: 0010bbbc
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 6
+
+========================================
+TARGET: ~MsgSender
+ADDRESS: 0010bbc0
+FROM: Entry Point
+TO: 0010bbc0
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 0011cdb8
+TO: 0010bbc0
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d89c
+TO: 0010bbc0
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001326f8
+TO: 0010bbc0
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 4
+
+========================================
+TARGET: _ZN3UFW9MsgSenderD0Ev
+ADDRESS: 0010bbc0
+FROM: Entry Point
+TO: 0010bbc0
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 0011cdb8
+TO: 0010bbc0
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d89c
+TO: 0010bbc0
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001326f8
+TO: 0010bbc0
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 4
+
+========================================
+TARGET: MsgSender
+ADDRESS: 0010bbe8
+FROM: Entry Point
+TO: 0010bbe8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133720
+TO: 0010bbe8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b6ac
+TO: 0010bbe8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: MsgSender
+CALLER ENTRY: 0010b6a0
+
+FROM: 0011cdc0
+TO: 0010bbe8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d8c0
+TO: 0010bbe8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN3UFW9MsgSenderC1Et
+ADDRESS: 0010bbe8
+FROM: Entry Point
+TO: 0010bbe8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133720
+TO: 0010bbe8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b6ac
+TO: 0010bbe8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: MsgSender
+CALLER ENTRY: 0010b6a0
+
+FROM: 0011cdc0
+TO: 0010bbe8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d8c0
+TO: 0010bbe8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN3UFW9MsgSenderC2Et
+ADDRESS: 0010bbe8
+FROM: Entry Point
+TO: 0010bbe8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133720
+TO: 0010bbe8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b6ac
+TO: 0010bbe8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: MsgSender
+CALLER ENTRY: 0010b6a0
+
+FROM: 0011cdc0
+TO: 0010bbe8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d8c0
+TO: 0010bbe8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: MsgSender
+ADDRESS: 0010bc10
+FROM: Entry Point
+TO: 0010bc10
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133698
+TO: 0010bc10
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b59c
+TO: 0010bc10
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: MsgSender
+CALLER ENTRY: 0010b590
+
+FROM: 0011cdc8
+TO: 0010bc10
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d8d4
+TO: 0010bc10
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN3UFW9MsgSenderC2Etjj
+ADDRESS: 0010bc10
+FROM: Entry Point
+TO: 0010bc10
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133698
+TO: 0010bc10
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b59c
+TO: 0010bc10
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: MsgSender
+CALLER ENTRY: 0010b590
+
+FROM: 0011cdc8
+TO: 0010bc10
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d8d4
+TO: 0010bc10
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN3UFW9MsgSenderC1Etjj
+ADDRESS: 0010bc10
+FROM: Entry Point
+TO: 0010bc10
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133698
+TO: 0010bc10
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b59c
+TO: 0010bc10
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: MsgSender
+CALLER ENTRY: 0010b590
+
+FROM: 0011cdc8
+TO: 0010bc10
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d8d4
+TO: 0010bc10
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN3UFW9MsgSender7SendCmdEPN3MWF6ObjMsgES3_
+ADDRESS: 0010bc38
+FROM: Entry Point
+TO: 0010bc38
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133528
+TO: 0010bc38
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b2bc
+TO: 0010bc38
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: SendCmd
+CALLER ENTRY: 0010b2b0
+
+FROM: 0011cdd0
+TO: 0010bc38
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d8e8
+TO: 0010bc38
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: SendAsyncCmdAndWaitCmp
+ADDRESS: 0010bcf8
+FROM: Entry Point
+TO: 0010bcf8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001332b8
+TO: 0010bcf8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010addc
+TO: 0010bcf8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 0010add0
+
+FROM: 0011cdd8
+TO: 0010bcf8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d934
+TO: 0010bcf8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 00120a86
+TO: 0010bcf8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 00120aa3
+TO: 0010bcf8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 7
+
+========================================
+TARGET: _ZN3UFW9MsgSender22SendAsyncCmdAndWaitCmpEPN3MWF6ObjMsgES3_PFNS1_5ErrCdEPvS3_ES5_
+ADDRESS: 0010bcf8
+FROM: Entry Point
+TO: 0010bcf8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001332b8
+TO: 0010bcf8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010addc
+TO: 0010bcf8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 0010add0
+
+FROM: 0011cdd8
+TO: 0010bcf8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d934
+TO: 0010bcf8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 00120a86
+TO: 0010bcf8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 00120aa3
+TO: 0010bcf8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 7
+
+========================================
+TARGET: _ZN3UFW9MsgSender7proxyCbEPv
+ADDRESS: 0010bf1c
+FROM: Entry Point
+TO: 0010bf1c
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133358
+TO: 0010bf1c
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010af1c
+TO: 0010bf1c
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: proxyCb
+CALLER ENTRY: 0010af10
+
+FROM: 0011cde0
+TO: 0010bf1c
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d978
+TO: 0010bf1c
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN3UFW9MsgSender14funcOsalSyncCbEPvS1_
+ADDRESS: 0010bf24
+FROM: Entry Point
+TO: 0010bf24
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00132f80
+TO: 0010bf24
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0011cde8
+TO: 0010bf24
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d98c
+TO: 0010bf24
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010bdd8
+TO: 0010bf24
+TYPE: PARAM
+OPERAND: 0
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 0010bcf8
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN3UFW9MsgSender7SendEvtEPN3MWF6ObjMsgE
+ADDRESS: 0010bf34
+FROM: Entry Point
+TO: 0010bf34
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133030
+TO: 0010bf34
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010a8cc
+TO: 0010bf34
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: SendEvt
+CALLER ENTRY: 0010a8c0
+
+FROM: 0011cdf0
+TO: 0010bf34
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d9a0
+TO: 0010bf34
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN3UFW9MsgSender12BroadCastEvtEPN3MWF6ObjMsgERNSt7__cxx114listIjSaIjEEE
+ADDRESS: 0010bfe8
+FROM: Entry Point
+TO: 0010bfe8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133070
+TO: 0010bfe8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010a94c
+TO: 0010bfe8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: BroadCastEvt
+CALLER ENTRY: 0010a940
+
+FROM: 0011cdf8
+TO: 0010bfe8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011d9cc
+TO: 0010bfe8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: DispatchEventMain
+ADDRESS: 0010c9c8
+FROM: Entry Point
+TO: 0010c9c8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133410
+TO: 0010c9c8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b08c
+TO: 0010c9c8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: DispatchEventMain
+CALLER ENTRY: 0010b080
+
+FROM: 0011ceb0
+TO: 0010c9c8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011dce8
+TO: 0010c9c8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN3UFW3Fsm17DispatchEventMainEijPv
+ADDRESS: 0010c9c8
+FROM: Entry Point
+TO: 0010c9c8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133410
+TO: 0010c9c8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b08c
+TO: 0010c9c8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: DispatchEventMain
+CALLER ENTRY: 0010b080
+
+FROM: 0011ceb0
+TO: 0010c9c8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011dce8
+TO: 0010c9c8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: DispatchEvent
+ADDRESS: 00115a0c
+FROM: Entry Point
+TO: 00115a0c
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001336c0
+TO: 00115a0c
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b5ec
+TO: 00115a0c
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: DispatchEvent
+CALLER ENTRY: 0010b5e0
+
+FROM: 0011d358
+TO: 00115a0c
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011f7b4
+TO: 00115a0c
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN10UsbControl13DispatchEventEPN3MWF6ObjMsgEj
+ADDRESS: 00115a0c
+FROM: Entry Point
+TO: 00115a0c
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001336c0
+TO: 00115a0c
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b5ec
+TO: 00115a0c
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: DispatchEvent
+CALLER ENTRY: 0010b5e0
+
+FROM: 0011d358
+TO: 00115a0c
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011f7b4
+TO: 00115a0c
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: getParamFunction
+ADDRESS: 00115ef8
+FROM: Entry Point
+TO: 00115ef8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133568
+TO: 00115ef8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b33c
+TO: 00115ef8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: getParamFunction
+CALLER ENTRY: 0010b330
+
+FROM: 0011d390
+TO: 00115ef8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011f89c
+TO: 00115ef8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN10UsbControl16getParamFunctionEPN3MWF6ObjMsgE
+ADDRESS: 00115ef8
+FROM: Entry Point
+TO: 00115ef8
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00133568
+TO: 00115ef8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b33c
+TO: 00115ef8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: getParamFunction
+CALLER ENTRY: 0010b330
+
+FROM: 0011d390
+TO: 00115ef8
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011f89c
+TO: 00115ef8
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: getParamPort
+ADDRESS: 00115f50
+FROM: Entry Point
+TO: 00115f50
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001331f8
+TO: 00115f50
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010ac5c
+TO: 00115f50
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: getParamPort
+CALLER ENTRY: 0010ac50
+
+FROM: 0011d398
+TO: 00115f50
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011f8c8
+TO: 00115f50
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN10UsbControl12getParamPortEPN3MWF6ObjMsgE
+ADDRESS: 00115f50
+FROM: Entry Point
+TO: 00115f50
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001331f8
+TO: 00115f50
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010ac5c
+TO: 00115f50
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: getParamPort
+CALLER ENTRY: 0010ac50
+
+FROM: 0011d398
+TO: 00115f50
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0011f8c8
+TO: 00115f50
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: s_OSAL_ERR_UFW::MsgSender::SendAsy_0011c458
+ADDRESS: 0011c458
+FROM: 0010bd84
+TO: 0011c458
+TYPE: PARAM
+OPERAND: 0
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 0010bcf8
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: s_ufw/MsgUtil/MsgSender.cpp_0011c4d0
+ADDRESS: 0011c4d0
+FROM: 0010bd88
+TO: 0011c4d0
+TYPE: PARAM
+OPERAND: 0
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 0010bcf8
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: _ZTSN3UFW9MsgSenderE
+ADDRESS: 0011c4ea
+FROM: Entry Point
+TO: 0011c4ea
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001326d8
+TO: 0011c4ea
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: _ZTIN3UFW9MsgSenderE
+ADDRESS: 001326d0
+FROM: _elfSectionHeaders::000004d0
+TO: 001326d0
+TYPE: DATA
+OPERAND: 0
+
+FROM: Entry Point
+TO: 001326d0
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001326e8
+TO: 001326d0
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 3
+
+========================================
+TARGET: _ZTVN3UFW9MsgSenderE
+ADDRESS: 001326e0
+FROM: Entry Point
+TO: 001326e0
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00132f30
+TO: 001326e0
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: PTR_~MsgSender_001326f0
+ADDRESS: 001326f0
+FROM: 0010bc30
+TO: 001326f0
+TYPE: DATA
+OPERAND: 0
+CALLER: MsgSender
+CALLER ENTRY: 0010bc10
+
+FROM: 0010bc08
+TO: 001326f0
+TYPE: DATA
+OPERAND: 0
+CALLER: MsgSender
+CALLER ENTRY: 0010bbe8
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: PTR_GetMessageId_00133080
+ADDRESS: 00133080
+FROM: 0010a964
+TO: 00133080
+TYPE: READ
+OPERAND: 1
+CALLER: GetMessageId
+CALLER ENTRY: 0010a960
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_GetUInt32Param_00133180
+ADDRESS: 00133180
+FROM: 0010ab64
+TO: 00133180
+TYPE: READ
+OPERAND: 1
+CALLER: GetUInt32Param
+CALLER ENTRY: 0010ab60
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_getParamPort_001331f8
+ADDRESS: 001331f8
+FROM: 0010ac54
+TO: 001331f8
+TYPE: READ
+OPERAND: 1
+CALLER: getParamPort
+CALLER ENTRY: 0010ac50
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_SendAsyncCmdAndWaitCmp_001332b8
+ADDRESS: 001332b8
+FROM: 0010add4
+TO: 001332b8
+TYPE: READ
+OPERAND: 1
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 0010add0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_GetCategoryId_001333c0
+ADDRESS: 001333c0
+FROM: 0010afe4
+TO: 001333c0
+TYPE: READ
+OPERAND: 1
+CALLER: GetCategoryId
+CALLER ENTRY: 0010afe0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_DispatchEventMain_00133410
+ADDRESS: 00133410
+FROM: 0010b084
+TO: 00133410
+TYPE: READ
+OPERAND: 1
+CALLER: DispatchEventMain
+CALLER ENTRY: 0010b080
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_GetParam_00133450
+ADDRESS: 00133450
+FROM: 0010b104
+TO: 00133450
+TYPE: READ
+OPERAND: 1
+CALLER: GetParam
+CALLER ENTRY: 0010b100
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_~MsgSender_001334a0
+ADDRESS: 001334a0
+FROM: 0010b1a4
+TO: 001334a0
+TYPE: READ
+OPERAND: 1
+CALLER: ~MsgSender
+CALLER ENTRY: 0010b1a0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_getParamFunction_00133568
+ADDRESS: 00133568
+FROM: 0010b334
+TO: 00133568
+TYPE: READ
+OPERAND: 1
+CALLER: getParamFunction
+CALLER ENTRY: 0010b330
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_GetParam_00133570
+ADDRESS: 00133570
+FROM: 0010b344
+TO: 00133570
+TYPE: READ
+OPERAND: 1
+CALLER: GetParam
+CALLER ENTRY: 0010b340
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_AddParam_001335e0
+ADDRESS: 001335e0
+FROM: 0010b424
+TO: 001335e0
+TYPE: READ
+OPERAND: 1
+CALLER: AddParam
+CALLER ENTRY: 0010b420
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_MsgSender_00133698
+ADDRESS: 00133698
+FROM: 0010b594
+TO: 00133698
+TYPE: READ
+OPERAND: 1
+CALLER: MsgSender
+CALLER ENTRY: 0010b590
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_DispatchEvent_001336c0
+ADDRESS: 001336c0
+FROM: 0010b5e4
+TO: 001336c0
+TYPE: READ
+OPERAND: 1
+CALLER: DispatchEvent
+CALLER ENTRY: 0010b5e0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_MsgSender_00133720
+ADDRESS: 00133720
+FROM: 0010b6a4
+TO: 00133720
+TYPE: READ
+OPERAND: 1
+CALLER: MsgSender
+CALLER ENTRY: 0010b6a0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_AddParam_00133830
+ADDRESS: 00133830
+FROM: 0010b8c4
+TO: 00133830
+TYPE: READ
+OPERAND: 1
+CALLER: AddParam
+CALLER ENTRY: 0010b8c0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: GetMessageId
+ADDRESS: 00134048
+FROM: 00133080
+TO: 00134048
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010a96c
+TO: 00134048
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetMessageId
+CALLER ENTRY: 0010a960
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: GetUInt32Param
+ADDRESS: 001340d0
+FROM: 00133180
+TO: 001340d0
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010ab6c
+TO: 001340d0
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetUInt32Param
+CALLER ENTRY: 0010ab60
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: GetCategoryId
+ADDRESS: 00134210
+FROM: 001333c0
+TO: 00134210
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010afec
+TO: 00134210
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetCategoryId
+CALLER ENTRY: 0010afe0
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: GetParam
+ADDRESS: 00134240
+FROM: 00133450
+TO: 00134240
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b10c
+TO: 00134240
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetParam
+CALLER ENTRY: 0010b100
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: GetParam
+ADDRESS: 001342b8
+FROM: 00133570
+TO: 001342b8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b34c
+TO: 001342b8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetParam
+CALLER ENTRY: 0010b340
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: AddParam
+ADDRESS: 001342e8
+FROM: 001335e0
+TO: 001342e8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b42c
+TO: 001342e8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: AddParam
+CALLER ENTRY: 0010b420
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: AddParam
+ADDRESS: 001343c8
+FROM: 00133830
+TO: 001343c8
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010b8cc
+TO: 001343c8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: AddParam
+CALLER ENTRY: 0010b8c0
+
+REFERENCE COUNT: 2
+
+
+############################################################
+TARGET FUNCTION DISASSEMBLY
+############################################################
+
+========================================
+FUNCTION: GetMessageId
+ENTRY: 0010a960
+========================================
+0010a960  adrp x16,0x133000
+0010a964  ldr x17,[x16, #0x80]
+0010a968  add x16,x16,#0x80
+0010a96c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: GetUInt32Param
+ENTRY: 0010ab60
+========================================
+0010ab60  adrp x16,0x133000
+0010ab64  ldr x17,[x16, #0x180]
+0010ab68  add x16,x16,#0x180
+0010ab6c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: getParamPort
+ENTRY: 0010ac50
+========================================
+0010ac50  adrp x16,0x133000
+0010ac54  ldr x17,[x16, #0x1f8]
+0010ac58  add x16,x16,#0x1f8
+0010ac5c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 0010add0
+========================================
+0010add0  adrp x16,0x133000
+0010add4  ldr x17,[x16, #0x2b8]
+0010add8  add x16,x16,#0x2b8
+0010addc  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: GetCategoryId
+ENTRY: 0010afe0
+========================================
+0010afe0  adrp x16,0x133000
+0010afe4  ldr x17,[x16, #0x3c0]
+0010afe8  add x16,x16,#0x3c0
+0010afec  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: DispatchEventMain
+ENTRY: 0010b080
+========================================
+0010b080  adrp x16,0x133000
+0010b084  ldr x17,[x16, #0x410]
+0010b088  add x16,x16,#0x410
+0010b08c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: GetParam
+ENTRY: 0010b100
+========================================
+0010b100  adrp x16,0x133000
+0010b104  ldr x17,[x16, #0x450]
+0010b108  add x16,x16,#0x450
+0010b10c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 0010b1a0
+========================================
+0010b1a0  adrp x16,0x133000
+0010b1a4  ldr x17,[x16, #0x4a0]
+0010b1a8  add x16,x16,#0x4a0
+0010b1ac  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: getParamFunction
+ENTRY: 0010b330
+========================================
+0010b330  adrp x16,0x133000
+0010b334  ldr x17,[x16, #0x568]
+0010b338  add x16,x16,#0x568
+0010b33c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: GetParam
+ENTRY: 0010b340
+========================================
+0010b340  adrp x16,0x133000
+0010b344  ldr x17,[x16, #0x570]
+0010b348  add x16,x16,#0x570
+0010b34c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: AddParam
+ENTRY: 0010b420
+========================================
+0010b420  adrp x16,0x133000
+0010b424  ldr x17,[x16, #0x5e0]
+0010b428  add x16,x16,#0x5e0
+0010b42c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 0010b590
+========================================
+0010b590  adrp x16,0x133000
+0010b594  ldr x17,[x16, #0x698]
+0010b598  add x16,x16,#0x698
+0010b59c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: DispatchEvent
+ENTRY: 0010b5e0
+========================================
+0010b5e0  adrp x16,0x133000
+0010b5e4  ldr x17,[x16, #0x6c0]
+0010b5e8  add x16,x16,#0x6c0
+0010b5ec  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 0010b6a0
+========================================
+0010b6a0  adrp x16,0x133000
+0010b6a4  ldr x17,[x16, #0x720]
+0010b6a8  add x16,x16,#0x720
+0010b6ac  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: AddParam
+ENTRY: 0010b8c0
+========================================
+0010b8c0  adrp x16,0x133000
+0010b8c4  ldr x17,[x16, #0x830]
+0010b8c8  add x16,x16,#0x830
+0010b8cc  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 0010bbbc
+========================================
+0010bbbc  ret
+INSTRUCTIONS PRINTED: 1
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 0010bbc0
+========================================
+0010bbc0  stp x29,x30,[sp, #-0x20]!
+0010bbc4  mov x29,sp
+0010bbc8  str x19,[sp, #0x10]
+0010bbcc  mov x19,x0
+0010bbd0  bl 0x0010b1a0
+0010bbd4  mov x0,x19
+0010bbd8  mov x1,#0x28
+0010bbdc  ldr x19,[sp, #0x10]
+0010bbe0  ldp x29,x30,[sp], #0x20
+0010bbe4  b 0x0010b130
+INSTRUCTIONS PRINTED: 10
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 0010bbe8
+========================================
+0010bbe8  adrp x2,0x132000
+0010bbec  strh w1,[x0, #0x10]
+0010bbf0  adrp x1,0x11c000
+0010bbf4  add x1,x1,#0x5d8
+0010bbf8  ldr x2,[x2, #0xf30]
+0010bbfc  stur xzr,[x0, #0x14]
+0010bc00  str x1,[x0, #0x20]
+0010bc04  add x2,x2,#0x10
+0010bc08  stp x2,xzr,[x0]
+0010bc0c  ret
+INSTRUCTIONS PRINTED: 10
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 0010bc10
+========================================
+0010bc10  adrp x4,0x132000
+0010bc14  strh w1,[x0, #0x10]
+0010bc18  adrp x1,0x11c000
+0010bc1c  add x1,x1,#0x5d8
+0010bc20  ldr x4,[x4, #0xf30]
+0010bc24  stp w2,w3,[x0, #0x14]
+0010bc28  str x1,[x0, #0x20]
+0010bc2c  add x4,x4,#0x10
+0010bc30  stp x4,xzr,[x0]
+0010bc34  ret
+INSTRUCTIONS PRINTED: 10
+
+========================================
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 0010bcf8
+========================================
+0010bcf8  stp x29,x30,[sp, #-0xc0]!
+0010bcfc  mov x29,sp
+0010bd00  stp x21,x22,[sp, #0x20]
+0010bd04  adrp x21,0x132000
+0010bd08  stp x19,x20,[sp, #0x10]
+0010bd0c  mov x20,x0
+0010bd10  ldr x0,[x21, #0xf38]
+0010bd14  str x27,[sp, #0x50]
+0010bd18  mov x27,x1
+0010bd1c  stp x23,x24,[sp, #0x30]
+0010bd20  ldr x1,[x0]
+0010bd24  str x1,[sp, #0xb8]
+0010bd28  mov x1,#0x0
+0010bd2c  ldrh w1,[x20, #0x10]
+0010bd30  mov x24,x3
+0010bd34  mov w0,#0x29
+0010bd38  stp x25,x26,[sp, #0x40]
+0010bd3c  mov x25,x2
+0010bd40  mov x26,x4
+0010bd44  add x2,sp,#0x68
+0010bd48  bl 0x0010b1c0
+0010bd4c  cbnz w0,0x0010bef4
+0010bd50  ldrh w1,[x20, #0x10]
+0010bd54  add x22,sp,#0x90
+0010bd58  ldr w3,[x20, #0x18]
+0010bd5c  mov x0,x22
+0010bd60  ldr w2,[sp, #0x68]
+0010bd64  bl 0x0010b590
+0010bd68  ldr x0,[x20, #0x8]
+0010bd6c  cbz x0,0x0010bd98
+0010bd70  mov w0,#0x5
+0010bd74  bl 0x0010aca0
+0010bd78  adrp x3,0x11c000
+0010bd7c  adrp x1,0x11c000
+0010bd80  adrp x0,0x11c000
+0010bd84  add x3,x3,#0x458
+0010bd88  add x1,x1,#0x4d0
+0010bd8c  add x0,x0,#0x416
+0010bd90  mov w2,#0x62
+0010bd94  bl 0x0010ace0
+0010bd98  ldr w19,[x20, #0x18]
+0010bd9c  mov x0,#0x20
+0010bda0  bl 0x0010b120
+0010bda4  ldrh w1,[x20, #0x10]
+0010bda8  mov x23,x0
+0010bdac  ldr w2,[sp, #0x68]
+0010bdb0  mov w3,w19
+0010bdb4  bl 0x0010b010
+0010bdb8  str x23,[x20, #0x8]
+0010bdbc  add x23,sp,#0x80
+0010bdc0  mov x0,x23
+0010bdc4  bl 0x0010b960
+0010bdc8  adrp x2,0x132000
+0010bdcc  ldr w0,[sp, #0x68]
+0010bdd0  mov x3,x20
+0010bdd4  add x1,sp,#0x70
+0010bdd8  ldr x2,[x2, #0xf80]
+0010bddc  bl 0x0010b6f0
+0010bde0  mov w19,w0
+0010bde4  cbnz w0,0x0010be38
+0010bde8  mov x2,x23
+0010bdec  mov x1,x27
+0010bdf0  mov x0,x22
+0010bdf4  bl 0x0010b2b0
+0010bdf8  mov w19,w0
+0010bdfc  cbnz w0,0x0010be38
+0010be00  cbnz x24,0x0010be28
+0010be04  ldr x0,[x20, #0x8]
+0010be08  add x2,sp,#0x78
+0010be0c  add x1,sp,#0x6c
+0010be10  bl 0x0010b180
+0010be14  ldr x1,[sp, #0x78]
+0010be18  mov w19,w0
+0010be1c  mov x0,x25
+0010be20  bl 0x0010aa70
+0010be24  b 0x0010be60
+0010be28  mov x1,x23
+0010be2c  mov x0,x26
+0010be30  blr x24
+0010be34  cbz w0,0x0010be04
+0010be38  ldr x0,[x20, #0x8]
+0010be3c  cbz x0,0x0010be4c
+0010be40  ldr x1,[x0]
+0010be44  ldr x1,[x1, #0x8]
+0010be48  blr x1
+0010be4c  ldr w0,[sp, #0x68]
+0010be50  ldr x1,[sp, #0x70]
+0010be54  str xzr,[x20, #0x8]
+0010be58  bl 0x0010b410
+0010be5c  b 0x0010be80
+0010be60  ldr x24,[sp, #0x78]
+0010be64  cbz x24,0x0010be38
+0010be68  mov x0,x24
+0010be6c  bl 0x0010b580
+0010be70  mov x0,x24
+0010be74  mov x1,#0x10
+0010be78  bl 0x0010b130
+0010be7c  b 0x0010be38
+0010be80  ldr w2,[sp, #0x68]
+0010be84  mov w1,#0x0
+0010be88  mov w0,#0x49
+0010be8c  bl 0x0010b1c0
+0010be90  mov x0,x23
+0010be94  bl 0x0010b580
+0010be98  mov x0,x22
+0010be9c  bl 0x0010b1a0
+0010bea0  ldr x21,[x21, #0xf38]
+0010bea4  ldr x0,[sp, #0xb8]
+0010bea8  ldr x1,[x21]
+0010beac  subs x0,x0,x1
+0010beb0  mov x1,#0x0
+0010beb4  b.eq 0x0010befc
+0010beb8  bl 0x0010ab20
+0010bef4  mov w19,w0
+0010bef8  b 0x0010bea0
+0010befc  mov w0,w19
+0010bf00  ldp x19,x20,[sp, #0x10]
+0010bf04  ldp x21,x22,[sp, #0x20]
+0010bf08  ldp x23,x24,[sp, #0x30]
+0010bf0c  ldp x25,x26,[sp, #0x40]
+0010bf10  ldr x27,[sp, #0x50]
+0010bf14  ldp x29,x30,[sp], #0xc0
+0010bf18  ret
+INSTRUCTIONS PRINTED: 123
+
+========================================
+FUNCTION: DispatchEventMain
+ENTRY: 0010c9c8
+========================================
+0010c9c8  stp x29,x30,[sp, #-0x20]!
+0010c9cc  mov x4,x3
+0010c9d0  cmp w2,#0x1
+0010c9d4  mov x29,sp
+0010c9d8  str x19,[sp, #0x10]
+0010c9dc  mov x19,x0
+0010c9e0  b.eq 0x0010ca10
+0010c9e4  cmp w2,#0x2
+0010c9e8  b.ne 0x0010ca18
+0010c9ec  mov w3,#0x1
+0010c9f0  mov w2,w1
+0010c9f4  mov x0,x19
+0010c9f8  add x1,x19,#0x60
+0010c9fc  bl 0x0010b660
+0010ca00  mov x0,x19
+0010ca04  ldr x19,[sp, #0x10]
+0010ca08  ldp x29,x30,[sp], #0x20
+0010ca0c  b 0x0010b5d0
+0010ca10  mov w3,#0x0
+0010ca14  b 0x0010c9f0
+0010ca18  ldr x19,[sp, #0x10]
+0010ca1c  ldp x29,x30,[sp], #0x20
+0010ca20  ret
+INSTRUCTIONS PRINTED: 23
+
+========================================
+FUNCTION: DispatchEvent
+ENTRY: 00115a0c
+========================================
+00115a0c  stp x29,x30,[sp, #-0x30]!
+00115a10  mov x29,sp
+00115a14  stp x19,x20,[sp, #0x10]
+00115a18  mov w20,w2
+00115a1c  mov x19,x0
+00115a20  mov x0,x1
+00115a24  str x21,[sp, #0x20]
+00115a28  mov x21,x1
+00115a2c  bl 0x0010a960
+00115a30  mov w1,w0
+00115a34  mov x0,x19
+00115a38  add x19,x19,#0x1c0
+00115a3c  bl 0x0010ac00
+00115a40  mov x3,x21
+00115a44  mov w1,w0
+00115a48  mov w2,w20
+00115a4c  mov x0,x19
+00115a50  bl 0x0010b080
+00115a54  cmp w20,#0x1
+00115a58  b.ne 0x00115a7c
+00115a5c  ldr w3,[x19, #0x18]
+00115a60  mov w2,w20
+00115a64  mov w1,#0x2
+00115a68  ldp x19,x20,[sp, #0x10]
+00115a6c  mov w0,#0x67
+00115a70  ldr x21,[sp, #0x20]
+00115a74  ldp x29,x30,[sp], #0x30
+00115a78  b 0x0010ad60
+00115a7c  cmp w20,#0x2
+00115a80  b.ne 0x00115a8c
+00115a84  ldr w3,[x19, #0x1c]
+00115a88  b 0x00115a60
+00115a8c  mov w3,#0xffffffff
+00115a90  b 0x00115a60
+INSTRUCTIONS PRINTED: 34
+
+========================================
+FUNCTION: getParamFunction
+ENTRY: 00115ef8
+========================================
+00115ef8  stp x29,x30,[sp, #-0x20]!
+00115efc  mov x29,sp
+00115f00  str x19,[sp, #0x10]
+00115f04  mov x19,x1
+00115f08  cbnz x1,0x00115f10
+00115f0c  bl 0x00114ca8
+00115f10  mov x0,x19
+00115f14  mov w1,#0x1008
+00115f18  bl 0x0010b340
+00115f1c  cbz x0,0x00115f2c
+00115f20  ldr x19,[sp, #0x10]
+00115f24  ldp x29,x30,[sp], #0x20
+00115f28  b 0x0010a8d0
+00115f2c  mov w3,#0x2d6
+00115f30  mov w2,#0x1
+00115f34  mov w1,#0x7
+00115f38  mov w0,#0x67
+00115f3c  bl 0x0010ad60
+00115f40  mov w0,#0x0
+00115f44  ldr x19,[sp, #0x10]
+00115f48  ldp x29,x30,[sp], #0x20
+00115f4c  ret
+INSTRUCTIONS PRINTED: 22
+
+========================================
+FUNCTION: getParamPort
+ENTRY: 00115f50
+========================================
+00115f50  stp x29,x30,[sp, #-0x40]!
+00115f54  adrp x2,0x132000
+00115f58  mov x29,sp
+00115f5c  ldr x0,[x2, #0xf38]
+00115f60  stp x19,x20,[sp, #0x10]
+00115f64  mov x20,x1
+00115f68  ldr x1,[x0]
+00115f6c  str x1,[sp, #0x38]
+00115f70  mov x1,#0x0
+00115f74  str x21,[sp, #0x20]
+00115f78  mov x19,x2
+00115f7c  cbnz x20,0x00115f84
+00115f80  bl 0x00114ca8
+00115f84  add x1,sp,#0x34
+00115f88  mov x0,x20
+00115f8c  mov w21,#0xff
+00115f90  mov w2,#0x1003
+00115f94  str w21,[sp, #0x34]
+00115f98  bl 0x0010ab60
+00115f9c  tst w0,#0xff
+00115fa0  b.ne 0x00115fbc
+00115fa4  mov w3,#0x2e8
+00115fa8  mov w2,#0x1
+00115fac  mov w1,#0x7
+00115fb0  mov w0,#0x67
+00115fb4  str w21,[sp, #0x34]
+00115fb8  bl 0x0010ad60
+00115fbc  ldr x2,[x19, #0xf38]
+00115fc0  ldr w0,[sp, #0x34]
+00115fc4  ldr x1,[sp, #0x38]
+00115fc8  ldr x3,[x2]
+00115fcc  subs x1,x1,x3
+00115fd0  mov x3,#0x0
+00115fd4  b.eq 0x00115fdc
+00115fd8  bl 0x0010ab20
+00115fdc  ldp x19,x20,[sp, #0x10]
+00115fe0  ldr x21,[sp, #0x20]
+00115fe4  ldp x29,x30,[sp], #0x40
+00115fe8  ret
+INSTRUCTIONS PRINTED: 39
+
+========================================
+FUNCTION: GetMessageId
+ENTRY: 00134048
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: GetUInt32Param
+ENTRY: 001340d0
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: GetCategoryId
+ENTRY: 00134210
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00134240
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: GetParam
+ENTRY: 001342b8
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: AddParam
+ENTRY: 001342e8
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: AddParam
+ENTRY: 001343c8
+========================================
+INSTRUCTIONS PRINTED: 0
+
+
+############################################################
+TARGET FUNCTION DECOMPILATION
+############################################################
+
+========================================
+FUNCTION: GetMessageId
+ENTRY: 0010a960
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetMessageId(void)
+
+{
+  (*(code *)PTR_GetMessageId_00133080)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetUInt32Param
+ENTRY: 0010ab60
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetUInt32Param(ObjMsg *param_1,uint *param_2,uint param_3)
+
+{
+  (*(code *)PTR_GetUInt32Param_00133180)(param_1,param_2,param_3);
+  return;
+}
+
+
+
+========================================
+FUNCTION: getParamPort
+ENTRY: 0010ac50
+========================================
+
+void __thiscall UsbControl::getParamPort(UsbControl *this,ObjMsg *param_1)
+
+{
+  (*(code *)PTR_getParamPort_001331f8)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 0010add0
+========================================
+
+void __thiscall
+UFW::MsgSender::SendAsyncCmdAndWaitCmp
+          (MsgSender *this,ObjMsg *param_1,ObjMsg *param_2,_func_ErrCd_void_ptr_ObjMsg_ptr *param_3,
+          void *param_4)
+
+{
+  (*(code *)PTR_SendAsyncCmdAndWaitCmp_001332b8)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetCategoryId
+ENTRY: 0010afe0
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetCategoryId(void)
+
+{
+  (*(code *)PTR_GetCategoryId_001333c0)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: DispatchEventMain
+ENTRY: 0010b080
+========================================
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  (*(code *)PTR_DispatchEventMain_00133410)(this,param_1,param_2);
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetParam
+ENTRY: 0010b100
+========================================
+
+void MWF::ObjMsg::GetParam(void)
+
+{
+  (*(code *)PTR_GetParam_00133450)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 0010b1a0
+========================================
+
+void __thiscall UFW::MsgSender::~MsgSender(MsgSender *this)
+
+{
+  (*(code *)PTR__MsgSender_001334a0)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: getParamFunction
+ENTRY: 0010b330
+========================================
+
+void __thiscall UsbControl::getParamFunction(UsbControl *this,ObjMsg *param_1)
+
+{
+  (*(code *)PTR_getParamFunction_00133568)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetParam
+ENTRY: 0010b340
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetParam(uint param_1)
+
+{
+  (*(code *)PTR_GetParam_00133570)(param_1);
+  return;
+}
+
+
+
+========================================
+FUNCTION: AddParam
+ENTRY: 0010b420
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::AddParam(uint param_1,Param *param_2)
+
+{
+  (*(code *)PTR_AddParam_001335e0)(param_1);
+  return;
+}
+
+
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 0010b590
+========================================
+
+void __thiscall UFW::MsgSender::MsgSender(MsgSender *this,ushort param_1,uint param_2,uint param_3)
+
+{
+  (*(code *)PTR_MsgSender_00133698)(this,param_1,param_2,param_3);
+  return;
+}
+
+
+
+========================================
+FUNCTION: DispatchEvent
+ENTRY: 0010b5e0
+========================================
+
+void __thiscall UsbControl::DispatchEvent(UsbControl *this,ObjMsg *param_1,uint param_2)
+
+{
+  (*(code *)PTR_DispatchEvent_001336c0)(this,param_1,param_2);
+  return;
+}
+
+
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 0010b6a0
+========================================
+
+void __thiscall UFW::MsgSender::MsgSender(MsgSender *this,ushort param_1)
+
+{
+  (*(code *)PTR_MsgSender_00133720)(this,param_1);
+  return;
+}
+
+
+
+========================================
+FUNCTION: AddParam
+ENTRY: 0010b8c0
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::AddParam(uint param_1,Param *param_2)
+
+{
+  (*(code *)PTR_AddParam_00133830)(param_1);
+  return;
+}
+
+
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 0010bbbc
+========================================
+
+/* UFW::MsgSender::~MsgSender() */
+
+void __thiscall UFW::MsgSender::~MsgSender(MsgSender *this)
+
+{
+  return;
+}
+
+
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 0010bbc0
+========================================
+
+/* UFW::MsgSender::~MsgSender() */
+
+void __thiscall UFW::MsgSender::~MsgSender(MsgSender *this)
+
+{
+  ~MsgSender(this);
+  operator_delete(this,0x28);
+  return;
+}
+
+
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 0010bbe8
+========================================
+
+/* UFW::MsgSender::MsgSender(unsigned short) */
+
+void __thiscall UFW::MsgSender::MsgSender(MsgSender *this,ushort param_1)
+
+{
+  undefined *puVar1;
+  
+  *(ushort *)(this + 0x10) = param_1;
+  puVar1 = PTR_vtable_00132f30;
+  *(undefined8 *)(this + 0x14) = 0;
+  *(undefined **)(this + 0x20) = &DAT_0011c5d8;
+  *(undefined **)this = puVar1 + 0x10;
+  *(undefined8 *)(this + 8) = 0;
+  return;
+}
+
+
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 0010bc10
+========================================
+
+/* UFW::MsgSender::MsgSender(unsigned short, unsigned int, unsigned int) */
+
+void __thiscall UFW::MsgSender::MsgSender(MsgSender *this,ushort param_1,uint param_2,uint param_3)
+
+{
+  undefined *puVar1;
+  
+  *(ushort *)(this + 0x10) = param_1;
+  puVar1 = PTR_vtable_00132f30;
+  *(uint *)(this + 0x14) = param_2;
+  *(uint *)(this + 0x18) = param_3;
+  *(undefined **)(this + 0x20) = &DAT_0011c5d8;
+  *(undefined **)this = puVar1 + 0x10;
+  *(undefined8 *)(this + 8) = 0;
+  return;
+}
+
+
+
+========================================
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 0010bcf8
+========================================
+
+/* UFW::MsgSender::SendAsyncCmdAndWaitCmp(MWF::ObjMsg*, MWF::ObjMsg*, MWF::ErrCd (*)(void*,
+   MWF::ObjMsg*), void*) */
+
+int __thiscall
+UFW::MsgSender::SendAsyncCmdAndWaitCmp
+          (MsgSender *this,ObjMsg *param_1,ObjMsg *param_2,_func_ErrCd_void_ptr_ObjMsg_ptr *param_3,
+          void *param_4)
+
+{
+  uint uVar1;
+  char cVar2;
+  int iVar3;
+  MsgReceiver *this_00;
+  uint local_58;
+  uint uStack_54;
+  undefined8 local_50;
+  ObjMsg *local_48;
+  ObjMsg aOStack_40 [16];
+  MsgSender aMStack_30 [40];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00132f38;
+  iVar3 = osal_dynamic_id(0x29,*(undefined2 *)(this + 0x10),&local_58);
+  if (iVar3 == 0) {
+    MsgSender(aMStack_30,*(ushort *)(this + 0x10),local_58,*(uint *)(this + 0x18));
+    if (*(long *)(this + 8) != 0) {
+                    /* try { // try from 0010bd74 to 0010bda3 has its CatchHandler @ 0010beec */
+      sleep(5);
+                    /* WARNING: Subroutine does not return */
+      __assert_fail("0","ufw/MsgUtil/MsgSender.cpp",0x62,
+                    "OSAL_ERR UFW::MsgSender::SendAsyncCmdAndWaitCmp(MWF::ObjMsg*, MWF::ObjMsg*, MWF::ErrCd (*)(void*, MWF::ObjMsg*), void*)"
+                   );
+    }
+    uVar1 = *(uint *)(this + 0x18);
+    this_00 = operator_new(0x20);
+                    /* try { // try from 0010bdb4 to 0010bdb7 has its CatchHandler @ 0010bebc */
+    MsgReceiver::MsgReceiver(this_00,*(ushort *)(this + 0x10),local_58,uVar1);
+    *(MsgReceiver **)(this + 8) = this_00;
+                    /* try { // try from 0010bdc4 to 0010bdc7 has its CatchHandler @ 0010beec */
+    MWF::ObjMsg::ObjMsg(aOStack_40);
+                    /* try { // try from 0010bddc to 0010be8f has its CatchHandler @ 0010bedc */
+    iVar3 = osal_reg_sync_msg_queue_cb(local_58,&local_50,PTR_funcOsalSyncCb_00132f80,this);
+    if (((iVar3 == 0) && (iVar3 = SendCmd(aMStack_30,param_1,aOStack_40), iVar3 == 0)) &&
+       ((param_3 == (_func_ErrCd_void_ptr_ObjMsg_ptr *)0x0 ||
+        (cVar2 = (*param_3)(param_4,aOStack_40), cVar2 == '\0')))) {
+      iVar3 = MsgReceiver::RcvMsg(*(MsgReceiver **)(this + 8),&uStack_54,&local_48);
+      MWF::ObjMsg::operator=(param_2,local_48);
+      if (local_48 != (ObjMsg *)0x0) {
+        MWF::ObjMsg::~ObjMsg(local_48);
+        operator_delete(local_48,0x10);
+      }
+    }
+    if (*(long **)(this + 8) != (long *)0x0) {
+      (**(code **)(**(long **)(this + 8) + 8))();
+    }
+    *(undefined8 *)(this + 8) = 0;
+    osal_unreg_msg_queue_cb(local_58,local_50);
+    osal_dynamic_id(0x49,0,local_58);
+    MWF::ObjMsg::~ObjMsg(aOStack_40);
+    ~MsgSender(aMStack_30);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_00132f38 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_00132f38,0);
+  }
+  return iVar3;
+}
+
+
+
+========================================
+FUNCTION: DispatchEventMain
+ENTRY: 0010c9c8
+========================================
+
+/* UFW::Fsm::DispatchEventMain(int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  uint uVar1;
+  
+  if (param_2 == 1) {
+    uVar1 = 0;
+  }
+  else {
+    if (param_2 != 2) {
+      return;
+    }
+    uVar1 = 1;
+  }
+  pushEvent(this,(list *)(this + 0x60),param_1,uVar1,param_3);
+  execute(this);
+  return;
+}
+
+
+
+========================================
+FUNCTION: DispatchEvent
+ENTRY: 00115a0c
+========================================
+
+/* UsbControl::DispatchEvent(MWF::ObjMsg*, unsigned int) */
+
+void __thiscall UsbControl::DispatchEvent(UsbControl *this,ObjMsg *param_1,uint param_2)
+
+{
+  uint uVar1;
+  int iVar2;
+  
+  uVar1 = MWF::ObjMsg::GetMessageId();
+  iVar2 = MsgId2EventId(this,uVar1);
+  UFW::Fsm::DispatchEventMain((Fsm *)(this + 0x1c0),iVar2,param_2,param_1);
+  if (param_2 == 1) {
+    uVar1 = *(uint *)(this + 0x1d8);
+  }
+  else if (param_2 == 2) {
+    uVar1 = *(uint *)(this + 0x1dc);
+  }
+  else {
+    uVar1 = 0xffffffff;
+  }
+  UsbControlDebug::BlogWrite('g','\x02',param_2,uVar1);
+  return;
+}
+
+
+
+========================================
+FUNCTION: getParamFunction
+ENTRY: 00115ef8
+========================================
+
+/* UsbControl::getParamFunction(MWF::ObjMsg*) */
+
+undefined8 __thiscall UsbControl::getParamFunction(UsbControl *this,ObjMsg *param_1)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  
+  if (param_1 == (ObjMsg *)0x0) {
+    FUN_00114ca8();
+  }
+  lVar1 = MWF::ObjMsg::GetParam((uint)param_1);
+  if (lVar1 == 0) {
+    UsbControlDebug::BlogWrite('g','\a',1,0x2d6);
+    return 0;
+  }
+  uVar2 = MWF::ParamStd_Template<int,(MWF::Param::Type)7>::GetValue();
+  return uVar2;
+}
+
+
+
+========================================
+FUNCTION: getParamPort
+ENTRY: 00115f50
+========================================
+
+/* UsbControl::getParamPort(MWF::ObjMsg*) */
+
+void __thiscall UsbControl::getParamPort(UsbControl *this,ObjMsg *param_1)
+
+{
+  char cVar1;
+  uint local_c;
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00132f38;
+  if (param_1 == (ObjMsg *)0x0) {
+    FUN_00114ca8(PTR___stack_chk_guard_00132f38,0);
+  }
+  local_c = 0xff;
+  cVar1 = MWF::ObjMsg::GetUInt32Param(param_1,&local_c,0x1003);
+  if (cVar1 == '\0') {
+    local_c = 0xff;
+    UsbControlDebug::BlogWrite('g','\a',1,0x2e8);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_00132f38 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_c,local_8 - *(long *)PTR___stack_chk_guard_00132f38,
+                     PTR___stack_chk_guard_00132f38,0);
+  }
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetMessageId
+ENTRY: 00134048
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetMessageId(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: GetUInt32Param
+ENTRY: 001340d0
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetUInt32Param(ObjMsg *param_1,uint *param_2,uint param_3)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: GetCategoryId
+ENTRY: 00134210
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetCategoryId(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00134240
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void MWF::ObjMsg::GetParam(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: GetParam
+ENTRY: 001342b8
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetParam(uint param_1)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: AddParam
+ENTRY: 001342e8
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::AddParam(uint param_1,Param *param_2)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: AddParam
+ENTRY: 001343c8
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::AddParam(uint param_1,Param *param_2)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+
+############################################################
+SUMMARY
+############################################################
+
+PROGRAM: libUsbControl.so
+TARGET SYMBOLS: 76
+TARGET FUNCTIONS: 31
+REFERENCES: 532
+
+SEARCH TARGETS:
+UFW::Fsm
+DispatchEventMain
+DispatchEvent
+UFW::Fsm::Init
+UFW::Fsm::Fsm
+UFW::Fsm::~Fsm
+UFW::MsgSender
+MsgSender
+SendAsyncCmdAndWaitCmp
+GetMessageId
+GetCategoryId
+GetParam
+AddParam
+GetUInt32Param
+
+INTERPRETATION:
+Undefined symbol = imported symbol.
+Function body = candidate implementation.
+External thunk is not the implementation.
+Matching name alone does not prove runtime binding.
+
+Run separately for:
+libInfraMscServer.so
+libInfraUsbCmn.so
+libUsbControl.so
+
