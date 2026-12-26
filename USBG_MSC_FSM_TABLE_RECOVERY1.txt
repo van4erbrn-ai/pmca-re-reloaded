@@ -1,0 +1,5679 @@
+
+############################################################
+PROGRAM INFORMATION
+############################################################
+PROGRAM: libInfraMscServer.so
+EXECUTABLE: /Z:/a7v/partitions_200/rootfs/lib/libInfraMscServer.so
+LANGUAGE: AARCH64:LE:64:v8A
+IMAGE BASE: 00100000
+DATE: Sat Dec 26 22:39:34 GMT+07:00 2026
+TABLE POINTER ARRAY: 0x1203C0
+
+############################################################
+MEMORY BLOCKS
+############################################################
+----------------------------------------
+NAME: segment_0.1
+START: 00100000
+END: 001001c7
+SIZE: 0x1C8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .note.gnu.build-id
+START: 001001c8
+END: 001001eb
+SIZE: 0x24
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.hash
+START: 001001f0
+END: 001005f7
+SIZE: 0x408
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .dynsym
+START: 001005f8
+END: 001018b7
+SIZE: 0x12C0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .dynstr
+START: 001018b8
+END: 001037ac
+SIZE: 0x1EF5
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.version
+START: 001037ae
+END: 0010393d
+SIZE: 0x190
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.version_r
+START: 00103940
+END: 001039df
+SIZE: 0xA0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rela.dyn
+START: 001039e0
+END: 00104777
+SIZE: 0xD98
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rela.plt
+START: 00104778
+END: 00105287
+SIZE: 0xB10
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .init
+START: 00105288
+END: 0010529b
+SIZE: 0x14
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .plt
+START: 001052a0
+END: 00105a1f
+SIZE: 0x780
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .text
+START: 00105a20
+END: 0010b9ff
+SIZE: 0x5FE0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .fini
+START: 0010ba00
+END: 0010ba0f
+SIZE: 0x10
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rodata
+START: 0010ba10
+END: 0010cb58
+SIZE: 0x1149
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .eh_frame_hdr
+START: 0010cb5c
+END: 0010cecf
+SIZE: 0x374
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .eh_frame
+START: 0010ced0
+END: 0010e097
+SIZE: 0x11C8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gcc_except_table
+START: 0010e098
+END: 0010e48f
+SIZE: 0x3F8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .init_array
+START: 0011f118
+END: 0011f11f
+SIZE: 0x8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .fini_array
+START: 0011f120
+END: 0011f127
+SIZE: 0x8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .data.rel.ro
+START: 0011f128
+END: 0011fd5f
+SIZE: 0xC38
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .dynamic
+START: 0011fd60
+END: 0011ff7f
+SIZE: 0x220
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .got
+START: 0011ff80
+END: 0011ffe7
+SIZE: 0x68
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .got.plt
+START: 0011ffe8
+END: 001203af
+SIZE: 0x3C8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .data
+START: 001203b0
+END: 001203ff
+SIZE: 0x50
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .bss
+START: 00120400
+END: 0012040f
+SIZE: 0x10
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: false
+----------------------------------------
+NAME: EXTERNAL
+START: 00121000
+END: 0012123f
+SIZE: 0x240
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: false
+----------------------------------------
+NAME: .comment
+START: .comment::00000000
+END: .comment::0000001d
+SIZE: 0x1E
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .shstrtab
+START: .shstrtab::00000000
+END: .shstrtab::000000fb
+SIZE: 0xFC
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: _elfSectionHeaders
+START: _elfSectionHeaders::00000000
+END: _elfSectionHeaders::000006bf
+SIZE: 0x6C0
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+
+############################################################
+STATE TABLE POINTER ARRAY
+############################################################
+----------------------------------------
+INDEX: 0
+SLOT: 0x1203C0
+RAW POINTER: 0x11F8B0
+RESOLVED: 0x11F8B0 [BLOCK=.data.rel.ro] [SYMBOL=evtTbl_wait_set_func]
+SLOT XREF: Entry Point TYPE=EXTERNAL
+SLOT XREF: 0011ff90 TYPE=DATA
+SLOT XREF: 0010aea4 TYPE=PARAM
+----------------------------------------
+INDEX: 1
+SLOT: 0x1203C8
+RAW POINTER: 0x11FB98
+RESOLVED: 0x11FB98 [BLOCK=.data.rel.ro] [SYMBOL=evtTbl_wait_configure_func]
+----------------------------------------
+INDEX: 2
+SLOT: 0x1203D0
+RAW POINTER: 0x11F9E8
+RESOLVED: 0x11F9E8 [BLOCK=.data.rel.ro] [SYMBOL=evtTbl_wait_start_func]
+----------------------------------------
+INDEX: 3
+SLOT: 0x1203D8
+RAW POINTER: 0x11F448
+RESOLVED: 0x11F448 [BLOCK=.data.rel.ro] [SYMBOL=evtTbl_connecting]
+----------------------------------------
+INDEX: 4
+SLOT: 0x1203E0
+RAW POINTER: 0x11F2F8
+RESOLVED: 0x11F2F8 [BLOCK=.data.rel.ro] [SYMBOL=evtTbl_unlinked]
+----------------------------------------
+INDEX: 5
+SLOT: 0x1203E8
+RAW POINTER: 0x11F778
+RESOLVED: 0x11F778 [BLOCK=.data.rel.ro] [SYMBOL=evtTbl_reconnecting]
+----------------------------------------
+INDEX: 6
+SLOT: 0x1203F0
+RAW POINTER: 0x11F178
+RESOLVED: 0x11F178 [BLOCK=.data.rel.ro] [SYMBOL=evtTbl_activate]
+----------------------------------------
+INDEX: 7
+SLOT: 0x1203F8
+RAW POINTER: 0x11F5F8
+RESOLVED: 0x11F5F8 [BLOCK=.data.rel.ro] [SYMBOL=evtTbl_deactivate]
+
+############################################################
+KNOWN MASS STORAGE FSM HANDLERS
+############################################################
+----------------------------------------
+ADDRESS: 001063dc
+NAME: jobVbusOnEvt
+ENTRY: 001063dc
+BODY: [[001063dc, 0010640f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00106410
+NAME: jobVbusOffEvt
+ENTRY: 00106410
+BODY: [[00106410, 0010643f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010a3c8
+NAME: jobMediaMountEvt
+ENTRY: 0010a3c8
+BODY: [[0010a3c8, 0010a593]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 001075c4
+NAME: jobMediaUnmountEvt
+ENTRY: 001075c4
+BODY: [[001075c4, 001076ef]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00109d38
+NAME: jobFileSystemMountEvt
+ENTRY: 00109d38
+BODY: [[00109d38, 00109e17]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010746c
+NAME: jobFileSystemUnmountEvt
+ENTRY: 0010746c
+BODY: [[0010746c, 00107527]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010a594
+NAME: jobInsertMediaEvt
+ENTRY: 0010a594
+BODY: [[0010a594, 0010a6bf]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 001094f4
+NAME: jobStartFuncCmp_Err
+ENTRY: 001094f4
+BODY: [[001094f4, 001095cf] [00109600, 0010960f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00109610
+NAME: jobStopFuncCmp_Err
+ENTRY: 00109610
+BODY: [[00109610, 001096eb] [0010971c, 0010972b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00107e1c
+NAME: GuardStartFuncConnect
+ENTRY: 00107e1c
+BODY: [[00107e1c, 00107e83]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00108f2c
+NAME: jobStartFuncCmd
+ENTRY: 00108f2c
+BODY: [[00108f2c, 0010931f] [0010934c, 0010936b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00107e84
+NAME: GuardStartFuncUnlink
+ENTRY: 00107e84
+BODY: [[00107e84, 00107e93]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010ac1c
+NAME: jobConnectingEntry
+ENTRY: 0010ac1c
+BODY: [[0010ac1c, 0010ad97] [0010addc, 0010adeb]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010936c
+NAME: jobStartFuncCmp
+ENTRY: 0010936c
+BODY: [[0010936c, 001094ab] [001094e0, 001094f3]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00109e18
+NAME: jobMassStorageIN
+ENTRY: 00109e18
+BODY: [[00109e18, 00109edb]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00107e94
+NAME: GuardStartWaitSetFunc_MassOut
+ENTRY: 00107e94
+BODY: [[00107e94, 00107ee7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010992c
+NAME: jobMassStorageOUT
+ENTRY: 0010992c
+BODY: [[0010992c, 001099a7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010a7bc
+NAME: jobUnlinkedEntry
+ENTRY: 0010a7bc
+BODY: [[0010a7bc, 0010a87b] [0010a8a8, 0010a8b7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 001076f0
+NAME: jobPullOutMediaEvt
+ENTRY: 001076f0
+BODY: [[001076f0, 0010782f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010aaf4
+NAME: jobStopFuncCmd
+ENTRY: 0010aaf4
+BODY: [[0010aaf4, 0010abd3] [0010ac08, 0010ac1b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00107ee8
+NAME: GuardStartWaitSetFunc_CompStop
+ENTRY: 00107ee8
+BODY: [[00107ee8, 00107f07]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00106728
+NAME: jobReconnectingEntry
+ENTRY: 00106728
+BODY: [[00106728, 00106737]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 001098dc
+NAME: jobStopFuncCmp
+ENTRY: 001098dc
+BODY: [[001098dc, 0010992b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 00109edc
+NAME: jobActivateEntry
+ENTRY: 00109edc
+BODY: [[00109edc, 00109f5f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010a074
+NAME: jobActivateExit
+ENTRY: 0010a074
+BODY: [[0010a074, 0010a107]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+----------------------------------------
+ADDRESS: 0010a8b8
+NAME: jobDeactivateEntry
+ENTRY: 0010a8b8
+BODY: [[0010a8b8, 0010a977] [0010a9a4, 0010a9b3]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+
+############################################################
+RECOVER STATE TABLE 0
+############################################################
+TABLE ADDRESS: 0x11F8B0
+
+############################################################
+RAW TABLE HEADER: 0x11F8B0
+############################################################
+----------------------------------------
+OFFSET: 0x0
+ADDRESS: 0x11F8B0
+QWORD: 0xFFFFFFFFFFFFFFFF
+DWORD[0]: -1 (0xFFFFFFFF)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x8
+ADDRESS: 0x11F8B8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x10
+ADDRESS: 0x11F8C0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x18
+ADDRESS: 0x11F8C8
+QWORD: 0xFFFFFFFFFFFFFFFE
+DWORD[0]: -2 (0xFFFFFFFE)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x20
+ADDRESS: 0x11F8D0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x28
+ADDRESS: 0x11F8D8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x30
+ADDRESS: 0x11F8E0
+QWORD: 0x100000000
+DWORD[0]: 0 (0x0)
+DWORD[1]: 1 (0x1)
+----------------------------------------
+OFFSET: 0x38
+ADDRESS: 0x11F8E8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x40
+ADDRESS: 0x11F8F0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x48
+ADDRESS: 0x11F8F8
+QWORD: 0xFFFFFFFF00000018
+DWORD[0]: 24 (0x18)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x50
+ADDRESS: 0x11F900
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x58
+ADDRESS: 0x11F908
+QWORD: 0x1063DC
+DWORD[0]: 1074140 (0x1063DC)
+DWORD[1]: 0 (0x0)
+
+############################################################
+TABLE START OFFSET ANALYSIS: 0x11F8B0
+############################################################
+----------------------------------------
+OFFSET: 0x0
+SCORE: 62
+VALID RECORDS: 12
+EXECUTABLE CALLBACKS: 9
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x8
+SCORE: -137
+VALID RECORDS: 2
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 47
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x10
+SCORE: -137
+VALID RECORDS: 2
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 47
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x18
+SCORE: 60
+VALID RECORDS: 11
+EXECUTABLE CALLBACKS: 9
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x20
+SCORE: -134
+VALID RECORDS: 2
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 46
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x28
+SCORE: -134
+VALID RECORDS: 2
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 46
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x30
+SCORE: 58
+VALID RECORDS: 10
+EXECUTABLE CALLBACKS: 9
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x38
+SCORE: -131
+VALID RECORDS: 2
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 45
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x40
+SCORE: -131
+VALID RECORDS: 2
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 45
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x48
+SCORE: 56
+VALID RECORDS: 9
+EXECUTABLE CALLBACKS: 9
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x50
+SCORE: -128
+VALID RECORDS: 2
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 44
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x58
+SCORE: -128
+VALID RECORDS: 2
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 44
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x60
+SCORE: 52
+VALID RECORDS: 8
+EXECUTABLE CALLBACKS: 8
+INVALID RECORDS: 0
+SENTINEL: true
+
+BEST CANDIDATE OFFSET: 0x0
+BEST SCORE: 62
+HAS SENTINEL: true
+
+SELECTED OFFSET: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 0
+RECORD ADDRESS: 0x11F8B0
+EVENT ID: -1 (0xFFFFFFFF)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFF
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 1
+RECORD ADDRESS: 0x11F8C8
+EVENT ID: -2 (0xFFFFFFFE)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFE
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 2
+RECORD ADDRESS: 0x11F8E0
+EVENT ID: 0 (0x0)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x100000000
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 3
+RECORD ADDRESS: 0x11F8F8
+EVENT ID: 24 (0x18)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1063DC
+ACTION RESOLVED: 0x1063DC [BLOCK=.text] [FUNCTION=jobVbusOnEvt ENTRY=001063dc] [SYMBOL=jobVbusOnEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000018
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1063DC
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 4
+RECORD ADDRESS: 0x11F910
+EVENT ID: 25 (0x19)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x106410
+ACTION RESOLVED: 0x106410 [BLOCK=.text] [FUNCTION=jobVbusOffEvt ENTRY=00106410] [SYMBOL=jobVbusOffEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000019
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x106410
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 5
+RECORD ADDRESS: 0x11F928
+EVENT ID: 7 (0x7)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A3C8
+ACTION RESOLVED: 0x10A3C8 [BLOCK=.text] [FUNCTION=jobMediaMountEvt ENTRY=0010a3c8] [SYMBOL=jobMediaMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000007
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A3C8
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 6
+RECORD ADDRESS: 0x11F940
+EVENT ID: 8 (0x8)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1075C4
+ACTION RESOLVED: 0x1075C4 [BLOCK=.text] [FUNCTION=jobMediaUnmountEvt ENTRY=001075c4] [SYMBOL=jobMediaUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000008
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1075C4
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 7
+RECORD ADDRESS: 0x11F958
+EVENT ID: 9 (0x9)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109D38
+ACTION RESOLVED: 0x109D38 [BLOCK=.text] [FUNCTION=jobFileSystemMountEvt ENTRY=00109d38] [SYMBOL=jobFileSystemMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000009
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109D38
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 8
+RECORD ADDRESS: 0x11F970
+EVENT ID: 10 (0xA)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10746C
+ACTION RESOLVED: 0x10746C [BLOCK=.text] [FUNCTION=jobFileSystemUnmountEvt ENTRY=0010746c] [SYMBOL=jobFileSystemUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000A
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10746C
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 9
+RECORD ADDRESS: 0x11F988
+EVENT ID: 11 (0xB)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A594
+ACTION RESOLVED: 0x10A594 [BLOCK=.text] [FUNCTION=jobInsertMediaEvt ENTRY=0010a594] [SYMBOL=jobInsertMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A594
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 10
+RECORD ADDRESS: 0x11F9A0
+EVENT ID: 12 (0xC)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1076F0
+ACTION RESOLVED: 0x1076F0 [BLOCK=.text] [FUNCTION=jobPullOutMediaEvt ENTRY=001076f0] [SYMBOL=jobPullOutMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000C
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1076F0
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 11
+RECORD ADDRESS: 0x11F9B8
+EVENT ID: 27 (0x1B)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109AA4
+ACTION RESOLVED: 0x109AA4 [BLOCK=.text] [FUNCTION=jobUnavailableEvt ENTRY=00109aa4] [SYMBOL=jobUnavailableEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000001B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109AA4
+
+------------------------------------------------------------
+TABLE INDEX: 0
+RECORD INDEX: 12
+RECORD ADDRESS: 0x11F9D0
+EVENT ID: -3 (0xFFFFFFFD)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: true
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFD
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+END OF TABLE: EVENT ID -3
+
+############################################################
+TABLE 0 SUMMARY
+############################################################
+TABLE ADDRESS: 0x11F8B0
+START OFFSET: 0x0
+RECORD COUNT: 12
+INVALID RECORD COUNT: 0
+SENTINEL FOUND: true
+CANDIDATE SCORE: 62
+
+############################################################
+RECOVER STATE TABLE 1
+############################################################
+TABLE ADDRESS: 0x11FB98
+
+############################################################
+RAW TABLE HEADER: 0x11FB98
+############################################################
+----------------------------------------
+OFFSET: 0x0
+ADDRESS: 0x11FB98
+QWORD: 0xFFFFFFFFFFFFFFFF
+DWORD[0]: -1 (0xFFFFFFFF)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x8
+ADDRESS: 0x11FBA0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x10
+ADDRESS: 0x11FBA8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x18
+ADDRESS: 0x11FBB0
+QWORD: 0xFFFFFFFFFFFFFFFE
+DWORD[0]: -2 (0xFFFFFFFE)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x20
+ADDRESS: 0x11FBB8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x28
+ADDRESS: 0x11FBC0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x30
+ADDRESS: 0x11FBC8
+QWORD: 0xFFFFFFFF00000000
+DWORD[0]: 0 (0x0)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x38
+ADDRESS: 0x11FBD0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x40
+ADDRESS: 0x11FBD8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x48
+ADDRESS: 0x11FBE0
+QWORD: 0x200000001
+DWORD[0]: 1 (0x1)
+DWORD[1]: 2 (0x2)
+----------------------------------------
+OFFSET: 0x50
+ADDRESS: 0x11FBE8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x58
+ADDRESS: 0x11FBF0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+
+############################################################
+TABLE START OFFSET ANALYSIS: 0x11FB98
+############################################################
+----------------------------------------
+OFFSET: 0x0
+SCORE: 76
+VALID RECORDS: 16
+EXECUTABLE CALLBACKS: 12
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x8
+SCORE: -54
+VALID RECORDS: 0
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 18
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x10
+SCORE: -54
+VALID RECORDS: 0
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 18
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x18
+SCORE: 74
+VALID RECORDS: 15
+EXECUTABLE CALLBACKS: 12
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x20
+SCORE: -51
+VALID RECORDS: 0
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 17
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x28
+SCORE: -51
+VALID RECORDS: 0
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 17
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x30
+SCORE: 72
+VALID RECORDS: 14
+EXECUTABLE CALLBACKS: 12
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x38
+SCORE: -48
+VALID RECORDS: 0
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 16
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x40
+SCORE: -48
+VALID RECORDS: 0
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 16
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x48
+SCORE: 70
+VALID RECORDS: 13
+EXECUTABLE CALLBACKS: 12
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x50
+SCORE: -45
+VALID RECORDS: 0
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 15
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x58
+SCORE: -45
+VALID RECORDS: 0
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 15
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x60
+SCORE: 68
+VALID RECORDS: 12
+EXECUTABLE CALLBACKS: 12
+INVALID RECORDS: 0
+SENTINEL: true
+
+BEST CANDIDATE OFFSET: 0x0
+BEST SCORE: 76
+HAS SENTINEL: true
+
+SELECTED OFFSET: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 0
+RECORD ADDRESS: 0x11FB98
+EVENT ID: -1 (0xFFFFFFFF)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFF
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 1
+RECORD ADDRESS: 0x11FBB0
+EVENT ID: -2 (0xFFFFFFFE)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFE
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 2
+RECORD ADDRESS: 0x11FBC8
+EVENT ID: 0 (0x0)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000000
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 3
+RECORD ADDRESS: 0x11FBE0
+EVENT ID: 1 (0x1)
+TARGET STATE: 2 (0x2)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x200000001
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 4
+RECORD ADDRESS: 0x11FBF8
+EVENT ID: 2 (0x2)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1094F4
+ACTION RESOLVED: 0x1094F4 [BLOCK=.text] [FUNCTION=jobStartFuncCmp_Err ENTRY=001094f4] [SYMBOL=jobStartFuncCmp_Err]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000002
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1094F4
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 5
+RECORD ADDRESS: 0x11FC10
+EVENT ID: 3 (0x3)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109610
+ACTION RESOLVED: 0x109610 [BLOCK=.text] [FUNCTION=jobStopFuncCmp_Err ENTRY=00109610] [SYMBOL=jobStopFuncCmp_Err]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000003
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109610
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 6
+RECORD ADDRESS: 0x11FC28
+EVENT ID: 7 (0x7)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A3C8
+ACTION RESOLVED: 0x10A3C8 [BLOCK=.text] [FUNCTION=jobMediaMountEvt ENTRY=0010a3c8] [SYMBOL=jobMediaMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000007
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A3C8
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 7
+RECORD ADDRESS: 0x11FC40
+EVENT ID: 8 (0x8)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1075C4
+ACTION RESOLVED: 0x1075C4 [BLOCK=.text] [FUNCTION=jobMediaUnmountEvt ENTRY=001075c4] [SYMBOL=jobMediaUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000008
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1075C4
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 8
+RECORD ADDRESS: 0x11FC58
+EVENT ID: 9 (0x9)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109D38
+ACTION RESOLVED: 0x109D38 [BLOCK=.text] [FUNCTION=jobFileSystemMountEvt ENTRY=00109d38] [SYMBOL=jobFileSystemMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000009
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109D38
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 9
+RECORD ADDRESS: 0x11FC70
+EVENT ID: 10 (0xA)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10746C
+ACTION RESOLVED: 0x10746C [BLOCK=.text] [FUNCTION=jobFileSystemUnmountEvt ENTRY=0010746c] [SYMBOL=jobFileSystemUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000A
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10746C
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 10
+RECORD ADDRESS: 0x11FC88
+EVENT ID: 11 (0xB)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A594
+ACTION RESOLVED: 0x10A594 [BLOCK=.text] [FUNCTION=jobInsertMediaEvt ENTRY=0010a594] [SYMBOL=jobInsertMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A594
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 11
+RECORD ADDRESS: 0x11FCA0
+EVENT ID: 12 (0xC)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1076F0
+ACTION RESOLVED: 0x1076F0 [BLOCK=.text] [FUNCTION=jobPullOutMediaEvt ENTRY=001076f0] [SYMBOL=jobPullOutMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000C
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1076F0
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 12
+RECORD ADDRESS: 0x11FCB8
+EVENT ID: 16 (0x10)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1098DC
+ACTION RESOLVED: 0x1098DC [BLOCK=.text] [FUNCTION=jobStopFuncCmp ENTRY=001098dc] [SYMBOL=jobStopFuncCmp]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x100000010
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1098DC
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 13
+RECORD ADDRESS: 0x11FCD0
+EVENT ID: 24 (0x18)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1063DC
+ACTION RESOLVED: 0x1063DC [BLOCK=.text] [FUNCTION=jobVbusOnEvt ENTRY=001063dc] [SYMBOL=jobVbusOnEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000018
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1063DC
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 14
+RECORD ADDRESS: 0x11FCE8
+EVENT ID: 25 (0x19)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x106410
+ACTION RESOLVED: 0x106410 [BLOCK=.text] [FUNCTION=jobVbusOffEvt ENTRY=00106410] [SYMBOL=jobVbusOffEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000019
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x106410
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 15
+RECORD ADDRESS: 0x11FD00
+EVENT ID: 27 (0x1B)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109AA4
+ACTION RESOLVED: 0x109AA4 [BLOCK=.text] [FUNCTION=jobUnavailableEvt ENTRY=00109aa4] [SYMBOL=jobUnavailableEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000001B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109AA4
+
+------------------------------------------------------------
+TABLE INDEX: 1
+RECORD INDEX: 16
+RECORD ADDRESS: 0x11FD18
+EVENT ID: -3 (0xFFFFFFFD)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: true
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFD
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+END OF TABLE: EVENT ID -3
+
+############################################################
+TABLE 1 SUMMARY
+############################################################
+TABLE ADDRESS: 0x11FB98
+START OFFSET: 0x0
+RECORD COUNT: 16
+INVALID RECORD COUNT: 0
+SENTINEL FOUND: true
+CANDIDATE SCORE: 76
+
+############################################################
+RECOVER STATE TABLE 2
+############################################################
+TABLE ADDRESS: 0x11F9E8
+
+############################################################
+RAW TABLE HEADER: 0x11F9E8
+############################################################
+----------------------------------------
+OFFSET: 0x0
+ADDRESS: 0x11F9E8
+QWORD: 0xFFFFFFFFFFFFFFFF
+DWORD[0]: -1 (0xFFFFFFFF)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x8
+ADDRESS: 0x11F9F0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x10
+ADDRESS: 0x11F9F8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x18
+ADDRESS: 0x11FA00
+QWORD: 0xFFFFFFFFFFFFFFFE
+DWORD[0]: -2 (0xFFFFFFFE)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x20
+ADDRESS: 0x11FA08
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x28
+ADDRESS: 0x11FA10
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x30
+ADDRESS: 0x11FA18
+QWORD: 0x300000002
+DWORD[0]: 2 (0x2)
+DWORD[1]: 3 (0x3)
+----------------------------------------
+OFFSET: 0x38
+ADDRESS: 0x11FA20
+QWORD: 0x107E1C
+DWORD[0]: 1080860 (0x107E1C)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x40
+ADDRESS: 0x11FA28
+QWORD: 0x108F2C
+DWORD[0]: 1085228 (0x108F2C)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x48
+ADDRESS: 0x11FA30
+QWORD: 0x400000002
+DWORD[0]: 2 (0x2)
+DWORD[1]: 4 (0x4)
+----------------------------------------
+OFFSET: 0x50
+ADDRESS: 0x11FA38
+QWORD: 0x107E84
+DWORD[0]: 1080964 (0x107E84)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x58
+ADDRESS: 0x11FA40
+QWORD: 0x108F2C
+DWORD[0]: 1085228 (0x108F2C)
+DWORD[1]: 0 (0x0)
+
+############################################################
+TABLE START OFFSET ANALYSIS: 0x11F9E8
+############################################################
+----------------------------------------
+OFFSET: 0x0
+SCORE: 86
+VALID RECORDS: 17
+EXECUTABLE CALLBACKS: 16
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x8
+SCORE: -103
+VALID RECORDS: 1
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 35
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x10
+SCORE: -103
+VALID RECORDS: 1
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 35
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x18
+SCORE: 84
+VALID RECORDS: 16
+EXECUTABLE CALLBACKS: 16
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x20
+SCORE: -100
+VALID RECORDS: 1
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 34
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x28
+SCORE: -100
+VALID RECORDS: 1
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 34
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x30
+SCORE: 82
+VALID RECORDS: 15
+EXECUTABLE CALLBACKS: 16
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x38
+SCORE: -97
+VALID RECORDS: 1
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 33
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x40
+SCORE: -97
+VALID RECORDS: 1
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 33
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x48
+SCORE: 76
+VALID RECORDS: 14
+EXECUTABLE CALLBACKS: 14
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x50
+SCORE: -94
+VALID RECORDS: 1
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 32
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x58
+SCORE: -94
+VALID RECORDS: 1
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 32
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x60
+SCORE: 70
+VALID RECORDS: 13
+EXECUTABLE CALLBACKS: 12
+INVALID RECORDS: 0
+SENTINEL: true
+
+BEST CANDIDATE OFFSET: 0x0
+BEST SCORE: 86
+HAS SENTINEL: true
+
+SELECTED OFFSET: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 0
+RECORD ADDRESS: 0x11F9E8
+EVENT ID: -1 (0xFFFFFFFF)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFF
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 1
+RECORD ADDRESS: 0x11FA00
+EVENT ID: -2 (0xFFFFFFFE)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFE
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 2
+RECORD ADDRESS: 0x11FA18
+EVENT ID: 2 (0x2)
+TARGET STATE: 3 (0x3)
+GUARD RAW: 0x107E1C
+GUARD RESOLVED: 0x107E1C [BLOCK=.text] [FUNCTION=GuardStartFuncConnect ENTRY=00107e1c] [SYMBOL=GuardStartFuncConnect]
+ACTION RAW: 0x108F2C
+ACTION RESOLVED: 0x108F2C [BLOCK=.text] [FUNCTION=jobStartFuncCmd ENTRY=00108f2c] [SYMBOL=jobStartFuncCmd]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x300000002
+RAW QWORD 1: 0x107E1C
+RAW QWORD 2: 0x108F2C
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 3
+RECORD ADDRESS: 0x11FA30
+EVENT ID: 2 (0x2)
+TARGET STATE: 4 (0x4)
+GUARD RAW: 0x107E84
+GUARD RESOLVED: 0x107E84 [BLOCK=.text] [FUNCTION=GuardStartFuncUnlink ENTRY=00107e84] [SYMBOL=GuardStartFuncUnlink]
+ACTION RAW: 0x108F2C
+ACTION RESOLVED: 0x108F2C [BLOCK=.text] [FUNCTION=jobStartFuncCmd ENTRY=00108f2c] [SYMBOL=jobStartFuncCmd]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x400000002
+RAW QWORD 1: 0x107E84
+RAW QWORD 2: 0x108F2C
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 4
+RECORD ADDRESS: 0x11FA48
+EVENT ID: 3 (0x3)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109610
+ACTION RESOLVED: 0x109610 [BLOCK=.text] [FUNCTION=jobStopFuncCmp_Err ENTRY=00109610] [SYMBOL=jobStopFuncCmp_Err]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000003
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109610
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 5
+RECORD ADDRESS: 0x11FA60
+EVENT ID: 20 (0x14)
+TARGET STATE: 3 (0x3)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x300000014
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 6
+RECORD ADDRESS: 0x11FA78
+EVENT ID: 7 (0x7)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A3C8
+ACTION RESOLVED: 0x10A3C8 [BLOCK=.text] [FUNCTION=jobMediaMountEvt ENTRY=0010a3c8] [SYMBOL=jobMediaMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000007
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A3C8
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 7
+RECORD ADDRESS: 0x11FA90
+EVENT ID: 8 (0x8)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1075C4
+ACTION RESOLVED: 0x1075C4 [BLOCK=.text] [FUNCTION=jobMediaUnmountEvt ENTRY=001075c4] [SYMBOL=jobMediaUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000008
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1075C4
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 8
+RECORD ADDRESS: 0x11FAA8
+EVENT ID: 9 (0x9)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109D38
+ACTION RESOLVED: 0x109D38 [BLOCK=.text] [FUNCTION=jobFileSystemMountEvt ENTRY=00109d38] [SYMBOL=jobFileSystemMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000009
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109D38
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 9
+RECORD ADDRESS: 0x11FAC0
+EVENT ID: 10 (0xA)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10746C
+ACTION RESOLVED: 0x10746C [BLOCK=.text] [FUNCTION=jobFileSystemUnmountEvt ENTRY=0010746c] [SYMBOL=jobFileSystemUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000A
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10746C
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 10
+RECORD ADDRESS: 0x11FAD8
+EVENT ID: 11 (0xB)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A594
+ACTION RESOLVED: 0x10A594 [BLOCK=.text] [FUNCTION=jobInsertMediaEvt ENTRY=0010a594] [SYMBOL=jobInsertMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A594
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 11
+RECORD ADDRESS: 0x11FAF0
+EVENT ID: 12 (0xC)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1076F0
+ACTION RESOLVED: 0x1076F0 [BLOCK=.text] [FUNCTION=jobPullOutMediaEvt ENTRY=001076f0] [SYMBOL=jobPullOutMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000C
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1076F0
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 12
+RECORD ADDRESS: 0x11FB08
+EVENT ID: 16 (0x10)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1098DC
+ACTION RESOLVED: 0x1098DC [BLOCK=.text] [FUNCTION=jobStopFuncCmp ENTRY=001098dc] [SYMBOL=jobStopFuncCmp]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x100000010
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1098DC
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 13
+RECORD ADDRESS: 0x11FB20
+EVENT ID: 24 (0x18)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1063DC
+ACTION RESOLVED: 0x1063DC [BLOCK=.text] [FUNCTION=jobVbusOnEvt ENTRY=001063dc] [SYMBOL=jobVbusOnEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000018
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1063DC
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 14
+RECORD ADDRESS: 0x11FB38
+EVENT ID: 25 (0x19)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x106410
+ACTION RESOLVED: 0x106410 [BLOCK=.text] [FUNCTION=jobVbusOffEvt ENTRY=00106410] [SYMBOL=jobVbusOffEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000019
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x106410
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 15
+RECORD ADDRESS: 0x11FB50
+EVENT ID: 27 (0x1B)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109AA4
+ACTION RESOLVED: 0x109AA4 [BLOCK=.text] [FUNCTION=jobUnavailableEvt ENTRY=00109aa4] [SYMBOL=jobUnavailableEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000001B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109AA4
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 16
+RECORD ADDRESS: 0x11FB68
+EVENT ID: 6 (0x6)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1094F4
+ACTION RESOLVED: 0x1094F4 [BLOCK=.text] [FUNCTION=jobStartFuncCmp_Err ENTRY=001094f4] [SYMBOL=jobStartFuncCmp_Err]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000006
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1094F4
+
+------------------------------------------------------------
+TABLE INDEX: 2
+RECORD INDEX: 17
+RECORD ADDRESS: 0x11FB80
+EVENT ID: -3 (0xFFFFFFFD)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: true
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFD
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+END OF TABLE: EVENT ID -3
+
+############################################################
+TABLE 2 SUMMARY
+############################################################
+TABLE ADDRESS: 0x11F9E8
+START OFFSET: 0x0
+RECORD COUNT: 17
+INVALID RECORD COUNT: 0
+SENTINEL FOUND: true
+CANDIDATE SCORE: 86
+
+############################################################
+RECOVER STATE TABLE 3
+############################################################
+TABLE ADDRESS: 0x11F448
+
+############################################################
+RAW TABLE HEADER: 0x11F448
+############################################################
+----------------------------------------
+OFFSET: 0x0
+ADDRESS: 0x11F448
+QWORD: 0xFFFFFFFFFFFFFFFF
+DWORD[0]: -1 (0xFFFFFFFF)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x8
+ADDRESS: 0x11F450
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x10
+ADDRESS: 0x11F458
+QWORD: 0x10AC1C
+DWORD[0]: 1092636 (0x10AC1C)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x18
+ADDRESS: 0x11F460
+QWORD: 0xFFFFFFFFFFFFFFFE
+DWORD[0]: -2 (0xFFFFFFFE)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x20
+ADDRESS: 0x11F468
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x28
+ADDRESS: 0x11F470
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x30
+ADDRESS: 0x11F478
+QWORD: 0xFFFFFFFF0000000F
+DWORD[0]: 15 (0xF)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x38
+ADDRESS: 0x11F480
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x40
+ADDRESS: 0x11F488
+QWORD: 0x10936C
+DWORD[0]: 1086316 (0x10936C)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x48
+ADDRESS: 0x11F490
+QWORD: 0x60000000D
+DWORD[0]: 13 (0xD)
+DWORD[1]: 6 (0x6)
+----------------------------------------
+OFFSET: 0x50
+ADDRESS: 0x11F498
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x58
+ADDRESS: 0x11F4A0
+QWORD: 0x109E18
+DWORD[0]: 1089048 (0x109E18)
+DWORD[1]: 0 (0x0)
+
+############################################################
+TABLE START OFFSET ANALYSIS: 0x11F448
+############################################################
+----------------------------------------
+OFFSET: 0x0
+SCORE: 86
+VALID RECORDS: 17
+EXECUTABLE CALLBACKS: 16
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x8
+SCORE: -263
+VALID RECORDS: 5
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 91
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x10
+SCORE: -263
+VALID RECORDS: 5
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 91
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x18
+SCORE: 82
+VALID RECORDS: 16
+EXECUTABLE CALLBACKS: 15
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x20
+SCORE: -260
+VALID RECORDS: 5
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 90
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x28
+SCORE: -260
+VALID RECORDS: 5
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 90
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x30
+SCORE: 80
+VALID RECORDS: 15
+EXECUTABLE CALLBACKS: 15
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x38
+SCORE: -257
+VALID RECORDS: 5
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 89
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x40
+SCORE: -257
+VALID RECORDS: 5
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 89
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x48
+SCORE: 76
+VALID RECORDS: 14
+EXECUTABLE CALLBACKS: 14
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x50
+SCORE: -254
+VALID RECORDS: 5
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 88
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x58
+SCORE: -254
+VALID RECORDS: 5
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 88
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x60
+SCORE: 72
+VALID RECORDS: 13
+EXECUTABLE CALLBACKS: 13
+INVALID RECORDS: 0
+SENTINEL: true
+
+BEST CANDIDATE OFFSET: 0x0
+BEST SCORE: 86
+HAS SENTINEL: true
+
+SELECTED OFFSET: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 0
+RECORD ADDRESS: 0x11F448
+EVENT ID: -1 (0xFFFFFFFF)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10AC1C
+ACTION RESOLVED: 0x10AC1C [BLOCK=.text] [FUNCTION=jobConnectingEntry ENTRY=0010ac1c] [SYMBOL=jobConnectingEntry]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFF
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10AC1C
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 1
+RECORD ADDRESS: 0x11F460
+EVENT ID: -2 (0xFFFFFFFE)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFE
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 2
+RECORD ADDRESS: 0x11F478
+EVENT ID: 15 (0xF)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10936C
+ACTION RESOLVED: 0x10936C [BLOCK=.text] [FUNCTION=jobStartFuncCmp ENTRY=0010936c] [SYMBOL=jobStartFuncCmp]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000F
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10936C
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 3
+RECORD ADDRESS: 0x11F490
+EVENT ID: 13 (0xD)
+TARGET STATE: 6 (0x6)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109E18
+ACTION RESOLVED: 0x109E18 [BLOCK=.text] [FUNCTION=jobMassStorageIN ENTRY=00109e18] [SYMBOL=jobMassStorageIN]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x60000000D
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109E18
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 4
+RECORD ADDRESS: 0x11F4A8
+EVENT ID: 14 (0xE)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x107E94
+GUARD RESOLVED: 0x107E94 [BLOCK=.text] [FUNCTION=GuardStartWaitSetFunc_MassOut ENTRY=00107e94] [SYMBOL=GuardStartWaitSetFunc_MassOut]
+ACTION RAW: 0x10992C
+ACTION RESOLVED: 0x10992C [BLOCK=.text] [FUNCTION=jobMassStorageOUT ENTRY=0010992c] [SYMBOL=jobMassStorageOUT]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x10000000E
+RAW QWORD 1: 0x107E94
+RAW QWORD 2: 0x10992C
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 5
+RECORD ADDRESS: 0x11F4C0
+EVENT ID: 7 (0x7)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A3C8
+ACTION RESOLVED: 0x10A3C8 [BLOCK=.text] [FUNCTION=jobMediaMountEvt ENTRY=0010a3c8] [SYMBOL=jobMediaMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000007
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A3C8
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 6
+RECORD ADDRESS: 0x11F4D8
+EVENT ID: 8 (0x8)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1075C4
+ACTION RESOLVED: 0x1075C4 [BLOCK=.text] [FUNCTION=jobMediaUnmountEvt ENTRY=001075c4] [SYMBOL=jobMediaUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000008
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1075C4
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 7
+RECORD ADDRESS: 0x11F4F0
+EVENT ID: 9 (0x9)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109D38
+ACTION RESOLVED: 0x109D38 [BLOCK=.text] [FUNCTION=jobFileSystemMountEvt ENTRY=00109d38] [SYMBOL=jobFileSystemMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000009
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109D38
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 8
+RECORD ADDRESS: 0x11F508
+EVENT ID: 10 (0xA)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10746C
+ACTION RESOLVED: 0x10746C [BLOCK=.text] [FUNCTION=jobFileSystemUnmountEvt ENTRY=0010746c] [SYMBOL=jobFileSystemUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000A
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10746C
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 9
+RECORD ADDRESS: 0x11F520
+EVENT ID: 11 (0xB)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A594
+ACTION RESOLVED: 0x10A594 [BLOCK=.text] [FUNCTION=jobInsertMediaEvt ENTRY=0010a594] [SYMBOL=jobInsertMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A594
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 10
+RECORD ADDRESS: 0x11F538
+EVENT ID: 12 (0xC)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1076F0
+ACTION RESOLVED: 0x1076F0 [BLOCK=.text] [FUNCTION=jobPullOutMediaEvt ENTRY=001076f0] [SYMBOL=jobPullOutMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000C
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1076F0
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 11
+RECORD ADDRESS: 0x11F550
+EVENT ID: 3 (0x3)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10AAF4
+ACTION RESOLVED: 0x10AAF4 [BLOCK=.text] [FUNCTION=jobStopFuncCmd ENTRY=0010aaf4] [SYMBOL=jobStopFuncCmd]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000003
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10AAF4
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 12
+RECORD ADDRESS: 0x11F568
+EVENT ID: 16 (0x10)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x107EE8
+GUARD RESOLVED: 0x107EE8 [BLOCK=.text] [FUNCTION=GuardStartWaitSetFunc_CompStop ENTRY=00107ee8] [SYMBOL=GuardStartWaitSetFunc_CompStop]
+ACTION RAW: 0x1098DC
+ACTION RESOLVED: 0x1098DC [BLOCK=.text] [FUNCTION=jobStopFuncCmp ENTRY=001098dc] [SYMBOL=jobStopFuncCmp]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x100000010
+RAW QWORD 1: 0x107EE8
+RAW QWORD 2: 0x1098DC
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 13
+RECORD ADDRESS: 0x11F580
+EVENT ID: 20 (0x14)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000014
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 14
+RECORD ADDRESS: 0x11F598
+EVENT ID: 21 (0x15)
+TARGET STATE: 2 (0x2)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x200000015
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 15
+RECORD ADDRESS: 0x11F5B0
+EVENT ID: 25 (0x19)
+TARGET STATE: 4 (0x4)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x106410
+ACTION RESOLVED: 0x106410 [BLOCK=.text] [FUNCTION=jobVbusOffEvt ENTRY=00106410] [SYMBOL=jobVbusOffEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x400000019
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x106410
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 16
+RECORD ADDRESS: 0x11F5C8
+EVENT ID: 27 (0x1B)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109AA4
+ACTION RESOLVED: 0x109AA4 [BLOCK=.text] [FUNCTION=jobUnavailableEvt ENTRY=00109aa4] [SYMBOL=jobUnavailableEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000001B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109AA4
+
+------------------------------------------------------------
+TABLE INDEX: 3
+RECORD INDEX: 17
+RECORD ADDRESS: 0x11F5E0
+EVENT ID: -3 (0xFFFFFFFD)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: true
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFD
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+END OF TABLE: EVENT ID -3
+
+############################################################
+TABLE 3 SUMMARY
+############################################################
+TABLE ADDRESS: 0x11F448
+START OFFSET: 0x0
+RECORD COUNT: 17
+INVALID RECORD COUNT: 0
+SENTINEL FOUND: true
+CANDIDATE SCORE: 86
+
+############################################################
+RECOVER STATE TABLE 4
+############################################################
+TABLE ADDRESS: 0x11F2F8
+
+############################################################
+RAW TABLE HEADER: 0x11F2F8
+############################################################
+----------------------------------------
+OFFSET: 0x0
+ADDRESS: 0x11F2F8
+QWORD: 0xFFFFFFFFFFFFFFFF
+DWORD[0]: -1 (0xFFFFFFFF)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x8
+ADDRESS: 0x11F300
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x10
+ADDRESS: 0x11F308
+QWORD: 0x10A7BC
+DWORD[0]: 1091516 (0x10A7BC)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x18
+ADDRESS: 0x11F310
+QWORD: 0xFFFFFFFFFFFFFFFE
+DWORD[0]: -2 (0xFFFFFFFE)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x20
+ADDRESS: 0x11F318
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x28
+ADDRESS: 0x11F320
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x30
+ADDRESS: 0x11F328
+QWORD: 0x10000000E
+DWORD[0]: 14 (0xE)
+DWORD[1]: 1 (0x1)
+----------------------------------------
+OFFSET: 0x38
+ADDRESS: 0x11F330
+QWORD: 0x107E94
+DWORD[0]: 1080980 (0x107E94)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x40
+ADDRESS: 0x11F338
+QWORD: 0x10992C
+DWORD[0]: 1087788 (0x10992C)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x48
+ADDRESS: 0x11F340
+QWORD: 0xFFFFFFFF00000007
+DWORD[0]: 7 (0x7)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x50
+ADDRESS: 0x11F348
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x58
+ADDRESS: 0x11F350
+QWORD: 0x10A3C8
+DWORD[0]: 1090504 (0x10A3C8)
+DWORD[1]: 0 (0x0)
+
+############################################################
+TABLE START OFFSET ANALYSIS: 0x11F2F8
+############################################################
+----------------------------------------
+OFFSET: 0x0
+SCORE: 74
+VALID RECORDS: 13
+EXECUTABLE CALLBACKS: 14
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x8
+SCORE: -300
+VALID RECORDS: 6
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 104
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x10
+SCORE: -300
+VALID RECORDS: 6
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 104
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x18
+SCORE: 70
+VALID RECORDS: 12
+EXECUTABLE CALLBACKS: 13
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x20
+SCORE: -297
+VALID RECORDS: 6
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 103
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x28
+SCORE: -297
+VALID RECORDS: 6
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 103
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x30
+SCORE: 68
+VALID RECORDS: 11
+EXECUTABLE CALLBACKS: 13
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x38
+SCORE: -294
+VALID RECORDS: 6
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 102
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x40
+SCORE: -294
+VALID RECORDS: 6
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 102
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x48
+SCORE: 62
+VALID RECORDS: 10
+EXECUTABLE CALLBACKS: 11
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x50
+SCORE: -291
+VALID RECORDS: 6
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 101
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x58
+SCORE: -291
+VALID RECORDS: 6
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 101
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x60
+SCORE: 58
+VALID RECORDS: 9
+EXECUTABLE CALLBACKS: 10
+INVALID RECORDS: 0
+SENTINEL: true
+
+BEST CANDIDATE OFFSET: 0x0
+BEST SCORE: 74
+HAS SENTINEL: true
+
+SELECTED OFFSET: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 0
+RECORD ADDRESS: 0x11F2F8
+EVENT ID: -1 (0xFFFFFFFF)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A7BC
+ACTION RESOLVED: 0x10A7BC [BLOCK=.text] [FUNCTION=jobUnlinkedEntry ENTRY=0010a7bc] [SYMBOL=jobUnlinkedEntry]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFF
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A7BC
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 1
+RECORD ADDRESS: 0x11F310
+EVENT ID: -2 (0xFFFFFFFE)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFE
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 2
+RECORD ADDRESS: 0x11F328
+EVENT ID: 14 (0xE)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x107E94
+GUARD RESOLVED: 0x107E94 [BLOCK=.text] [FUNCTION=GuardStartWaitSetFunc_MassOut ENTRY=00107e94] [SYMBOL=GuardStartWaitSetFunc_MassOut]
+ACTION RAW: 0x10992C
+ACTION RESOLVED: 0x10992C [BLOCK=.text] [FUNCTION=jobMassStorageOUT ENTRY=0010992c] [SYMBOL=jobMassStorageOUT]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x10000000E
+RAW QWORD 1: 0x107E94
+RAW QWORD 2: 0x10992C
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 3
+RECORD ADDRESS: 0x11F340
+EVENT ID: 7 (0x7)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A3C8
+ACTION RESOLVED: 0x10A3C8 [BLOCK=.text] [FUNCTION=jobMediaMountEvt ENTRY=0010a3c8] [SYMBOL=jobMediaMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000007
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A3C8
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 4
+RECORD ADDRESS: 0x11F358
+EVENT ID: 8 (0x8)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1075C4
+ACTION RESOLVED: 0x1075C4 [BLOCK=.text] [FUNCTION=jobMediaUnmountEvt ENTRY=001075c4] [SYMBOL=jobMediaUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000008
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1075C4
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 5
+RECORD ADDRESS: 0x11F370
+EVENT ID: 9 (0x9)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109D38
+ACTION RESOLVED: 0x109D38 [BLOCK=.text] [FUNCTION=jobFileSystemMountEvt ENTRY=00109d38] [SYMBOL=jobFileSystemMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000009
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109D38
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 6
+RECORD ADDRESS: 0x11F388
+EVENT ID: 10 (0xA)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10746C
+ACTION RESOLVED: 0x10746C [BLOCK=.text] [FUNCTION=jobFileSystemUnmountEvt ENTRY=0010746c] [SYMBOL=jobFileSystemUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000A
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10746C
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 7
+RECORD ADDRESS: 0x11F3A0
+EVENT ID: 11 (0xB)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A594
+ACTION RESOLVED: 0x10A594 [BLOCK=.text] [FUNCTION=jobInsertMediaEvt ENTRY=0010a594] [SYMBOL=jobInsertMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A594
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 8
+RECORD ADDRESS: 0x11F3B8
+EVENT ID: 12 (0xC)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1076F0
+ACTION RESOLVED: 0x1076F0 [BLOCK=.text] [FUNCTION=jobPullOutMediaEvt ENTRY=001076f0] [SYMBOL=jobPullOutMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000C
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1076F0
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 9
+RECORD ADDRESS: 0x11F3D0
+EVENT ID: 3 (0x3)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10AAF4
+ACTION RESOLVED: 0x10AAF4 [BLOCK=.text] [FUNCTION=jobStopFuncCmd ENTRY=0010aaf4] [SYMBOL=jobStopFuncCmd]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000003
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10AAF4
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 10
+RECORD ADDRESS: 0x11F3E8
+EVENT ID: 16 (0x10)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x107EE8
+GUARD RESOLVED: 0x107EE8 [BLOCK=.text] [FUNCTION=GuardStartWaitSetFunc_CompStop ENTRY=00107ee8] [SYMBOL=GuardStartWaitSetFunc_CompStop]
+ACTION RAW: 0x1098DC
+ACTION RESOLVED: 0x1098DC [BLOCK=.text] [FUNCTION=jobStopFuncCmp ENTRY=001098dc] [SYMBOL=jobStopFuncCmp]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x100000010
+RAW QWORD 1: 0x107EE8
+RAW QWORD 2: 0x1098DC
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 11
+RECORD ADDRESS: 0x11F400
+EVENT ID: 24 (0x18)
+TARGET STATE: 3 (0x3)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1063DC
+ACTION RESOLVED: 0x1063DC [BLOCK=.text] [FUNCTION=jobVbusOnEvt ENTRY=001063dc] [SYMBOL=jobVbusOnEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x300000018
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1063DC
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 12
+RECORD ADDRESS: 0x11F418
+EVENT ID: 27 (0x1B)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109AA4
+ACTION RESOLVED: 0x109AA4 [BLOCK=.text] [FUNCTION=jobUnavailableEvt ENTRY=00109aa4] [SYMBOL=jobUnavailableEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000001B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109AA4
+
+------------------------------------------------------------
+TABLE INDEX: 4
+RECORD INDEX: 13
+RECORD ADDRESS: 0x11F430
+EVENT ID: -3 (0xFFFFFFFD)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: true
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFD
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+END OF TABLE: EVENT ID -3
+
+############################################################
+TABLE 4 SUMMARY
+############################################################
+TABLE ADDRESS: 0x11F2F8
+START OFFSET: 0x0
+RECORD COUNT: 13
+INVALID RECORD COUNT: 0
+SENTINEL FOUND: true
+CANDIDATE SCORE: 74
+
+############################################################
+RECOVER STATE TABLE 5
+############################################################
+TABLE ADDRESS: 0x11F778
+
+############################################################
+RAW TABLE HEADER: 0x11F778
+############################################################
+----------------------------------------
+OFFSET: 0x0
+ADDRESS: 0x11F778
+QWORD: 0xFFFFFFFFFFFFFFFF
+DWORD[0]: -1 (0xFFFFFFFF)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x8
+ADDRESS: 0x11F780
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x10
+ADDRESS: 0x11F788
+QWORD: 0x106728
+DWORD[0]: 1074984 (0x106728)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x18
+ADDRESS: 0x11F790
+QWORD: 0xFFFFFFFFFFFFFFFE
+DWORD[0]: -2 (0xFFFFFFFE)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x20
+ADDRESS: 0x11F798
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x28
+ADDRESS: 0x11F7A0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x30
+ADDRESS: 0x11F7A8
+QWORD: 0xFFFFFFFF00000007
+DWORD[0]: 7 (0x7)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x38
+ADDRESS: 0x11F7B0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x40
+ADDRESS: 0x11F7B8
+QWORD: 0x10A3C8
+DWORD[0]: 1090504 (0x10A3C8)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x48
+ADDRESS: 0x11F7C0
+QWORD: 0xFFFFFFFF00000008
+DWORD[0]: 8 (0x8)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x50
+ADDRESS: 0x11F7C8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x58
+ADDRESS: 0x11F7D0
+QWORD: 0x1075C4
+DWORD[0]: 1078724 (0x1075C4)
+DWORD[1]: 0 (0x0)
+
+############################################################
+TABLE START OFFSET ANALYSIS: 0x11F778
+############################################################
+----------------------------------------
+OFFSET: 0x0
+SCORE: 66
+VALID RECORDS: 12
+EXECUTABLE CALLBACKS: 11
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x8
+SCORE: -171
+VALID RECORDS: 3
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 59
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x10
+SCORE: -171
+VALID RECORDS: 3
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 59
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x18
+SCORE: 62
+VALID RECORDS: 11
+EXECUTABLE CALLBACKS: 10
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x20
+SCORE: -168
+VALID RECORDS: 3
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 58
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x28
+SCORE: -168
+VALID RECORDS: 3
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 58
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x30
+SCORE: 60
+VALID RECORDS: 10
+EXECUTABLE CALLBACKS: 10
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x38
+SCORE: -165
+VALID RECORDS: 3
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 57
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x40
+SCORE: -165
+VALID RECORDS: 3
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 57
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x48
+SCORE: 56
+VALID RECORDS: 9
+EXECUTABLE CALLBACKS: 9
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x50
+SCORE: -162
+VALID RECORDS: 3
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 56
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x58
+SCORE: -162
+VALID RECORDS: 3
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 56
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x60
+SCORE: 52
+VALID RECORDS: 8
+EXECUTABLE CALLBACKS: 8
+INVALID RECORDS: 0
+SENTINEL: true
+
+BEST CANDIDATE OFFSET: 0x0
+BEST SCORE: 66
+HAS SENTINEL: true
+
+SELECTED OFFSET: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 0
+RECORD ADDRESS: 0x11F778
+EVENT ID: -1 (0xFFFFFFFF)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x106728
+ACTION RESOLVED: 0x106728 [BLOCK=.text] [FUNCTION=jobReconnectingEntry ENTRY=00106728] [SYMBOL=jobReconnectingEntry]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFF
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x106728
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 1
+RECORD ADDRESS: 0x11F790
+EVENT ID: -2 (0xFFFFFFFE)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFE
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 2
+RECORD ADDRESS: 0x11F7A8
+EVENT ID: 7 (0x7)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A3C8
+ACTION RESOLVED: 0x10A3C8 [BLOCK=.text] [FUNCTION=jobMediaMountEvt ENTRY=0010a3c8] [SYMBOL=jobMediaMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000007
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A3C8
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 3
+RECORD ADDRESS: 0x11F7C0
+EVENT ID: 8 (0x8)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1075C4
+ACTION RESOLVED: 0x1075C4 [BLOCK=.text] [FUNCTION=jobMediaUnmountEvt ENTRY=001075c4] [SYMBOL=jobMediaUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000008
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1075C4
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 4
+RECORD ADDRESS: 0x11F7D8
+EVENT ID: 9 (0x9)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109D38
+ACTION RESOLVED: 0x109D38 [BLOCK=.text] [FUNCTION=jobFileSystemMountEvt ENTRY=00109d38] [SYMBOL=jobFileSystemMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000009
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109D38
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 5
+RECORD ADDRESS: 0x11F7F0
+EVENT ID: 10 (0xA)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10746C
+ACTION RESOLVED: 0x10746C [BLOCK=.text] [FUNCTION=jobFileSystemUnmountEvt ENTRY=0010746c] [SYMBOL=jobFileSystemUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000A
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10746C
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 6
+RECORD ADDRESS: 0x11F808
+EVENT ID: 11 (0xB)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A594
+ACTION RESOLVED: 0x10A594 [BLOCK=.text] [FUNCTION=jobInsertMediaEvt ENTRY=0010a594] [SYMBOL=jobInsertMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A594
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 7
+RECORD ADDRESS: 0x11F820
+EVENT ID: 12 (0xC)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1076F0
+ACTION RESOLVED: 0x1076F0 [BLOCK=.text] [FUNCTION=jobPullOutMediaEvt ENTRY=001076f0] [SYMBOL=jobPullOutMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000C
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1076F0
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 8
+RECORD ADDRESS: 0x11F838
+EVENT ID: 3 (0x3)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10AAF4
+ACTION RESOLVED: 0x10AAF4 [BLOCK=.text] [FUNCTION=jobStopFuncCmd ENTRY=0010aaf4] [SYMBOL=jobStopFuncCmd]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000003
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10AAF4
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 9
+RECORD ADDRESS: 0x11F850
+EVENT ID: 16 (0x10)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1098DC
+ACTION RESOLVED: 0x1098DC [BLOCK=.text] [FUNCTION=jobStopFuncCmp ENTRY=001098dc] [SYMBOL=jobStopFuncCmp]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x100000010
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1098DC
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 10
+RECORD ADDRESS: 0x11F868
+EVENT ID: 25 (0x19)
+TARGET STATE: 4 (0x4)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x106410
+ACTION RESOLVED: 0x106410 [BLOCK=.text] [FUNCTION=jobVbusOffEvt ENTRY=00106410] [SYMBOL=jobVbusOffEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x400000019
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x106410
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 11
+RECORD ADDRESS: 0x11F880
+EVENT ID: 27 (0x1B)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109AA4
+ACTION RESOLVED: 0x109AA4 [BLOCK=.text] [FUNCTION=jobUnavailableEvt ENTRY=00109aa4] [SYMBOL=jobUnavailableEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000001B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109AA4
+
+------------------------------------------------------------
+TABLE INDEX: 5
+RECORD INDEX: 12
+RECORD ADDRESS: 0x11F898
+EVENT ID: -3 (0xFFFFFFFD)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: true
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFD
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+END OF TABLE: EVENT ID -3
+
+############################################################
+TABLE 5 SUMMARY
+############################################################
+TABLE ADDRESS: 0x11F778
+START OFFSET: 0x0
+RECORD COUNT: 12
+INVALID RECORD COUNT: 0
+SENTINEL FOUND: true
+CANDIDATE SCORE: 66
+
+############################################################
+RECOVER STATE TABLE 6
+############################################################
+TABLE ADDRESS: 0x11F178
+
+############################################################
+RAW TABLE HEADER: 0x11F178
+############################################################
+----------------------------------------
+OFFSET: 0x0
+ADDRESS: 0x11F178
+QWORD: 0xFFFFFFFFFFFFFFFF
+DWORD[0]: -1 (0xFFFFFFFF)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x8
+ADDRESS: 0x11F180
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x10
+ADDRESS: 0x11F188
+QWORD: 0x109EDC
+DWORD[0]: 1089244 (0x109EDC)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x18
+ADDRESS: 0x11F190
+QWORD: 0xFFFFFFFFFFFFFFFE
+DWORD[0]: -2 (0xFFFFFFFE)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x20
+ADDRESS: 0x11F198
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x28
+ADDRESS: 0x11F1A0
+QWORD: 0x10A074
+DWORD[0]: 1089652 (0x10A074)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x30
+ADDRESS: 0x11F1A8
+QWORD: 0xFFFFFFFF00000007
+DWORD[0]: 7 (0x7)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x38
+ADDRESS: 0x11F1B0
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x40
+ADDRESS: 0x11F1B8
+QWORD: 0x10A3C8
+DWORD[0]: 1090504 (0x10A3C8)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x48
+ADDRESS: 0x11F1C0
+QWORD: 0xFFFFFFFF00000008
+DWORD[0]: 8 (0x8)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x50
+ADDRESS: 0x11F1C8
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x58
+ADDRESS: 0x11F1D0
+QWORD: 0x1075C4
+DWORD[0]: 1078724 (0x1075C4)
+DWORD[1]: 0 (0x0)
+
+############################################################
+TABLE START OFFSET ANALYSIS: 0x11F178
+############################################################
+----------------------------------------
+OFFSET: 0x0
+SCORE: 80
+VALID RECORDS: 15
+EXECUTABLE CALLBACKS: 15
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x8
+SCORE: -343
+VALID RECORDS: 7
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 119
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x10
+SCORE: -343
+VALID RECORDS: 7
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 119
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x18
+SCORE: 76
+VALID RECORDS: 14
+EXECUTABLE CALLBACKS: 14
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x20
+SCORE: -340
+VALID RECORDS: 7
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 118
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x28
+SCORE: -340
+VALID RECORDS: 7
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 118
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x30
+SCORE: 72
+VALID RECORDS: 13
+EXECUTABLE CALLBACKS: 13
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x38
+SCORE: -337
+VALID RECORDS: 7
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 117
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x40
+SCORE: -337
+VALID RECORDS: 7
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 117
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x48
+SCORE: 68
+VALID RECORDS: 12
+EXECUTABLE CALLBACKS: 12
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x50
+SCORE: -334
+VALID RECORDS: 7
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 116
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x58
+SCORE: -334
+VALID RECORDS: 7
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 116
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x60
+SCORE: 64
+VALID RECORDS: 11
+EXECUTABLE CALLBACKS: 11
+INVALID RECORDS: 0
+SENTINEL: true
+
+BEST CANDIDATE OFFSET: 0x0
+BEST SCORE: 80
+HAS SENTINEL: true
+
+SELECTED OFFSET: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 0
+RECORD ADDRESS: 0x11F178
+EVENT ID: -1 (0xFFFFFFFF)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109EDC
+ACTION RESOLVED: 0x109EDC [BLOCK=.text] [FUNCTION=jobActivateEntry ENTRY=00109edc] [SYMBOL=jobActivateEntry]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFF
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109EDC
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 1
+RECORD ADDRESS: 0x11F190
+EVENT ID: -2 (0xFFFFFFFE)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A074
+ACTION RESOLVED: 0x10A074 [BLOCK=.text] [FUNCTION=jobActivateExit ENTRY=0010a074] [SYMBOL=jobActivateExit]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFE
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A074
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 2
+RECORD ADDRESS: 0x11F1A8
+EVENT ID: 7 (0x7)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A3C8
+ACTION RESOLVED: 0x10A3C8 [BLOCK=.text] [FUNCTION=jobMediaMountEvt ENTRY=0010a3c8] [SYMBOL=jobMediaMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000007
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A3C8
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 3
+RECORD ADDRESS: 0x11F1C0
+EVENT ID: 8 (0x8)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1075C4
+ACTION RESOLVED: 0x1075C4 [BLOCK=.text] [FUNCTION=jobMediaUnmountEvt ENTRY=001075c4] [SYMBOL=jobMediaUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000008
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1075C4
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 4
+RECORD ADDRESS: 0x11F1D8
+EVENT ID: 9 (0x9)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109D38
+ACTION RESOLVED: 0x109D38 [BLOCK=.text] [FUNCTION=jobFileSystemMountEvt ENTRY=00109d38] [SYMBOL=jobFileSystemMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000009
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109D38
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 5
+RECORD ADDRESS: 0x11F1F0
+EVENT ID: 10 (0xA)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10746C
+ACTION RESOLVED: 0x10746C [BLOCK=.text] [FUNCTION=jobFileSystemUnmountEvt ENTRY=0010746c] [SYMBOL=jobFileSystemUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000A
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10746C
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 6
+RECORD ADDRESS: 0x11F208
+EVENT ID: 11 (0xB)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A594
+ACTION RESOLVED: 0x10A594 [BLOCK=.text] [FUNCTION=jobInsertMediaEvt ENTRY=0010a594] [SYMBOL=jobInsertMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A594
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 7
+RECORD ADDRESS: 0x11F220
+EVENT ID: 12 (0xC)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1076F0
+ACTION RESOLVED: 0x1076F0 [BLOCK=.text] [FUNCTION=jobPullOutMediaEvt ENTRY=001076f0] [SYMBOL=jobPullOutMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000C
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1076F0
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 8
+RECORD ADDRESS: 0x11F238
+EVENT ID: 3 (0x3)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10AAF4
+ACTION RESOLVED: 0x10AAF4 [BLOCK=.text] [FUNCTION=jobStopFuncCmd ENTRY=0010aaf4] [SYMBOL=jobStopFuncCmd]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000003
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10AAF4
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 9
+RECORD ADDRESS: 0x11F250
+EVENT ID: 16 (0x10)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x107EE8
+GUARD RESOLVED: 0x107EE8 [BLOCK=.text] [FUNCTION=GuardStartWaitSetFunc_CompStop ENTRY=00107ee8] [SYMBOL=GuardStartWaitSetFunc_CompStop]
+ACTION RAW: 0x1098DC
+ACTION RESOLVED: 0x1098DC [BLOCK=.text] [FUNCTION=jobStopFuncCmp ENTRY=001098dc] [SYMBOL=jobStopFuncCmp]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x100000010
+RAW QWORD 1: 0x107EE8
+RAW QWORD 2: 0x1098DC
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 10
+RECORD ADDRESS: 0x11F268
+EVENT ID: 20 (0x14)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000014
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 11
+RECORD ADDRESS: 0x11F280
+EVENT ID: 25 (0x19)
+TARGET STATE: 4 (0x4)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x106410
+ACTION RESOLVED: 0x106410 [BLOCK=.text] [FUNCTION=jobVbusOffEvt ENTRY=00106410] [SYMBOL=jobVbusOffEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x400000019
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x106410
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 12
+RECORD ADDRESS: 0x11F298
+EVENT ID: 14 (0xE)
+TARGET STATE: 7 (0x7)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10992C
+ACTION RESOLVED: 0x10992C [BLOCK=.text] [FUNCTION=jobMassStorageOUT ENTRY=0010992c] [SYMBOL=jobMassStorageOUT]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x70000000E
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10992C
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 13
+RECORD ADDRESS: 0x11F2B0
+EVENT ID: 5 (0x5)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x107890
+ACTION RESOLVED: 0x107890 [BLOCK=.text] [FUNCTION=jobMediaUnmountCmp ENTRY=00107890] [SYMBOL=jobMediaUnmountCmp]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000005
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x107890
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 14
+RECORD ADDRESS: 0x11F2C8
+EVENT ID: 27 (0x1B)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109AA4
+ACTION RESOLVED: 0x109AA4 [BLOCK=.text] [FUNCTION=jobUnavailableEvt ENTRY=00109aa4] [SYMBOL=jobUnavailableEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000001B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109AA4
+
+------------------------------------------------------------
+TABLE INDEX: 6
+RECORD INDEX: 15
+RECORD ADDRESS: 0x11F2E0
+EVENT ID: -3 (0xFFFFFFFD)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: true
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFD
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+END OF TABLE: EVENT ID -3
+
+############################################################
+TABLE 6 SUMMARY
+############################################################
+TABLE ADDRESS: 0x11F178
+START OFFSET: 0x0
+RECORD COUNT: 15
+INVALID RECORD COUNT: 0
+SENTINEL FOUND: true
+CANDIDATE SCORE: 80
+
+############################################################
+RECOVER STATE TABLE 7
+############################################################
+TABLE ADDRESS: 0x11F5F8
+
+############################################################
+RAW TABLE HEADER: 0x11F5F8
+############################################################
+----------------------------------------
+OFFSET: 0x0
+ADDRESS: 0x11F5F8
+QWORD: 0xFFFFFFFFFFFFFFFF
+DWORD[0]: -1 (0xFFFFFFFF)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x8
+ADDRESS: 0x11F600
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x10
+ADDRESS: 0x11F608
+QWORD: 0x10A8B8
+DWORD[0]: 1091768 (0x10A8B8)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x18
+ADDRESS: 0x11F610
+QWORD: 0xFFFFFFFFFFFFFFFE
+DWORD[0]: -2 (0xFFFFFFFE)
+DWORD[1]: -1 (0xFFFFFFFF)
+----------------------------------------
+OFFSET: 0x20
+ADDRESS: 0x11F618
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x28
+ADDRESS: 0x11F620
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x30
+ADDRESS: 0x11F628
+QWORD: 0x60000000D
+DWORD[0]: 13 (0xD)
+DWORD[1]: 6 (0x6)
+----------------------------------------
+OFFSET: 0x38
+ADDRESS: 0x11F630
+QWORD: 0x0
+DWORD[0]: 0 (0x0)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x40
+ADDRESS: 0x11F638
+QWORD: 0x109E18
+DWORD[0]: 1089048 (0x109E18)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x48
+ADDRESS: 0x11F640
+QWORD: 0x10000000E
+DWORD[0]: 14 (0xE)
+DWORD[1]: 1 (0x1)
+----------------------------------------
+OFFSET: 0x50
+ADDRESS: 0x11F648
+QWORD: 0x107E94
+DWORD[0]: 1080980 (0x107E94)
+DWORD[1]: 0 (0x0)
+----------------------------------------
+OFFSET: 0x58
+ADDRESS: 0x11F650
+QWORD: 0x10992C
+DWORD[0]: 1087788 (0x10992C)
+DWORD[1]: 0 (0x0)
+
+############################################################
+TABLE START OFFSET ANALYSIS: 0x11F5F8
+############################################################
+----------------------------------------
+OFFSET: 0x0
+SCORE: 80
+VALID RECORDS: 15
+EXECUTABLE CALLBACKS: 15
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x8
+SCORE: -214
+VALID RECORDS: 4
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 74
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x10
+SCORE: -214
+VALID RECORDS: 4
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 74
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x18
+SCORE: 76
+VALID RECORDS: 14
+EXECUTABLE CALLBACKS: 14
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x20
+SCORE: -211
+VALID RECORDS: 4
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 73
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x28
+SCORE: -211
+VALID RECORDS: 4
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 73
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x30
+SCORE: 74
+VALID RECORDS: 13
+EXECUTABLE CALLBACKS: 14
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x38
+SCORE: -208
+VALID RECORDS: 4
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 72
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x40
+SCORE: -208
+VALID RECORDS: 4
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 72
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x48
+SCORE: 70
+VALID RECORDS: 12
+EXECUTABLE CALLBACKS: 13
+INVALID RECORDS: 0
+SENTINEL: true
+----------------------------------------
+OFFSET: 0x50
+SCORE: -205
+VALID RECORDS: 4
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 71
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x58
+SCORE: -205
+VALID RECORDS: 4
+EXECUTABLE CALLBACKS: 0
+INVALID RECORDS: 71
+SENTINEL: false
+----------------------------------------
+OFFSET: 0x60
+SCORE: 64
+VALID RECORDS: 11
+EXECUTABLE CALLBACKS: 11
+INVALID RECORDS: 0
+SENTINEL: true
+
+BEST CANDIDATE OFFSET: 0x0
+BEST SCORE: 80
+HAS SENTINEL: true
+
+SELECTED OFFSET: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 0
+RECORD ADDRESS: 0x11F5F8
+EVENT ID: -1 (0xFFFFFFFF)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A8B8
+ACTION RESOLVED: 0x10A8B8 [BLOCK=.text] [FUNCTION=jobDeactivateEntry ENTRY=0010a8b8] [SYMBOL=jobDeactivateEntry]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFF
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A8B8
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 1
+RECORD ADDRESS: 0x11F610
+EVENT ID: -2 (0xFFFFFFFE)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFE
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 2
+RECORD ADDRESS: 0x11F628
+EVENT ID: 13 (0xD)
+TARGET STATE: 6 (0x6)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109E18
+ACTION RESOLVED: 0x109E18 [BLOCK=.text] [FUNCTION=jobMassStorageIN ENTRY=00109e18] [SYMBOL=jobMassStorageIN]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x60000000D
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109E18
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 3
+RECORD ADDRESS: 0x11F640
+EVENT ID: 14 (0xE)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x107E94
+GUARD RESOLVED: 0x107E94 [BLOCK=.text] [FUNCTION=GuardStartWaitSetFunc_MassOut ENTRY=00107e94] [SYMBOL=GuardStartWaitSetFunc_MassOut]
+ACTION RAW: 0x10992C
+ACTION RESOLVED: 0x10992C [BLOCK=.text] [FUNCTION=jobMassStorageOUT ENTRY=0010992c] [SYMBOL=jobMassStorageOUT]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x10000000E
+RAW QWORD 1: 0x107E94
+RAW QWORD 2: 0x10992C
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 4
+RECORD ADDRESS: 0x11F658
+EVENT ID: 7 (0x7)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A3C8
+ACTION RESOLVED: 0x10A3C8 [BLOCK=.text] [FUNCTION=jobMediaMountEvt ENTRY=0010a3c8] [SYMBOL=jobMediaMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000007
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A3C8
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 5
+RECORD ADDRESS: 0x11F670
+EVENT ID: 8 (0x8)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1075C4
+ACTION RESOLVED: 0x1075C4 [BLOCK=.text] [FUNCTION=jobMediaUnmountEvt ENTRY=001075c4] [SYMBOL=jobMediaUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000008
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1075C4
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 6
+RECORD ADDRESS: 0x11F688
+EVENT ID: 9 (0x9)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109D38
+ACTION RESOLVED: 0x109D38 [BLOCK=.text] [FUNCTION=jobFileSystemMountEvt ENTRY=00109d38] [SYMBOL=jobFileSystemMountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000009
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109D38
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 7
+RECORD ADDRESS: 0x11F6A0
+EVENT ID: 10 (0xA)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10746C
+ACTION RESOLVED: 0x10746C [BLOCK=.text] [FUNCTION=jobFileSystemUnmountEvt ENTRY=0010746c] [SYMBOL=jobFileSystemUnmountEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000A
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10746C
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 8
+RECORD ADDRESS: 0x11F6B8
+EVENT ID: 11 (0xB)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10A594
+ACTION RESOLVED: 0x10A594 [BLOCK=.text] [FUNCTION=jobInsertMediaEvt ENTRY=0010a594] [SYMBOL=jobInsertMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10A594
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 9
+RECORD ADDRESS: 0x11F6D0
+EVENT ID: 12 (0xC)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x1076F0
+ACTION RESOLVED: 0x1076F0 [BLOCK=.text] [FUNCTION=jobPullOutMediaEvt ENTRY=001076f0] [SYMBOL=jobPullOutMediaEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000000C
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x1076F0
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 10
+RECORD ADDRESS: 0x11F6E8
+EVENT ID: 3 (0x3)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x10AAF4
+ACTION RESOLVED: 0x10AAF4 [BLOCK=.text] [FUNCTION=jobStopFuncCmd ENTRY=0010aaf4] [SYMBOL=jobStopFuncCmd]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000003
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x10AAF4
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 11
+RECORD ADDRESS: 0x11F700
+EVENT ID: 16 (0x10)
+TARGET STATE: 1 (0x1)
+GUARD RAW: 0x107EE8
+GUARD RESOLVED: 0x107EE8 [BLOCK=.text] [FUNCTION=GuardStartWaitSetFunc_CompStop ENTRY=00107ee8] [SYMBOL=GuardStartWaitSetFunc_CompStop]
+ACTION RAW: 0x1098DC
+ACTION RESOLVED: 0x1098DC [BLOCK=.text] [FUNCTION=jobStopFuncCmp ENTRY=001098dc] [SYMBOL=jobStopFuncCmp]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x100000010
+RAW QWORD 1: 0x107EE8
+RAW QWORD 2: 0x1098DC
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 12
+RECORD ADDRESS: 0x11F718
+EVENT ID: 20 (0x14)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF00000014
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 13
+RECORD ADDRESS: 0x11F730
+EVENT ID: 25 (0x19)
+TARGET STATE: 4 (0x4)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x106410
+ACTION RESOLVED: 0x106410 [BLOCK=.text] [FUNCTION=jobVbusOffEvt ENTRY=00106410] [SYMBOL=jobVbusOffEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0x400000019
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x106410
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 14
+RECORD ADDRESS: 0x11F748
+EVENT ID: 27 (0x1B)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x109AA4
+ACTION RESOLVED: 0x109AA4 [BLOCK=.text] [FUNCTION=jobUnavailableEvt ENTRY=00109aa4] [SYMBOL=jobUnavailableEvt]
+PLAUSIBLE: true
+SENTINEL: false
+RAW QWORD 0: 0xFFFFFFFF0000001B
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x109AA4
+
+------------------------------------------------------------
+TABLE INDEX: 7
+RECORD INDEX: 15
+RECORD ADDRESS: 0x11F760
+EVENT ID: -3 (0xFFFFFFFD)
+TARGET STATE: -1 (0xFFFFFFFF)
+GUARD RAW: 0x0
+GUARD RESOLVED: NULL
+ACTION RAW: 0x0
+ACTION RESOLVED: NULL
+PLAUSIBLE: true
+SENTINEL: true
+RAW QWORD 0: 0xFFFFFFFFFFFFFFFD
+RAW QWORD 1: 0x0
+RAW QWORD 2: 0x0
+END OF TABLE: EVENT ID -3
+
+############################################################
+TABLE 7 SUMMARY
+############################################################
+TABLE ADDRESS: 0x11F5F8
+START OFFSET: 0x0
+RECORD COUNT: 15
+INVALID RECORD COUNT: 0
+SENTINEL FOUND: true
+CANDIDATE SCORE: 80
+
+############################################################
+UNIQUE CALLBACK FUNCTION ANALYSIS
+############################################################
+UNIQUE CALLBACK FUNCTIONS: 28
+
+############################################################
+CALLBACK 0: jobVbusOnEvt
+############################################################
+NAME: jobVbusOnEvt
+ENTRY: 001063dc
+BODY: [[001063dc, 0010640f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cc00 TYPE: INDIRECTION
+  FROM: 0010d190 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobVbusOnEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobVbusOnEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  FUN_00105c10(7,8,0x7bd);
+  *(undefined4 *)((long)param_3 + 0x5c) = 1;
+  return;
+}
+
+
+
+############################################################
+CALLBACK 1: jobVbusOffEvt
+############################################################
+NAME: jobVbusOffEvt
+ENTRY: 00106410
+BODY: [[00106410, 0010643f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cc08 TYPE: INDIRECTION
+  FROM: 0010d1b4 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobVbusOffEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobVbusOffEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  FUN_00105c10(7,9,0x7d9);
+  *(undefined4 *)((long)param_3 + 0x5c) = 0;
+  return;
+}
+
+
+
+############################################################
+CALLBACK 2: jobMediaMountEvt
+############################################################
+NAME: jobMediaMountEvt
+ENTRY: 0010a3c8
+BODY: [[0010a3c8, 0010a593]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ce20 TYPE: INDIRECTION
+  FROM: 0010dc74 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobMediaMountEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobMediaMountEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  ObjMsg *pOVar7;
+  
+  FUN_00105c10(7,0xb,0x81a);
+  if (param_3 == (void *)0x0) {
+    uVar6 = 0x81e;
+  }
+  else {
+    pOVar7 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar7 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar7);
+      if (iVar1 == 0) {
+        iVar1 = GetPinFromObjMsg(param_3,pOVar7);
+        if (-1 < iVar1) {
+          *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x60) = 1;
+          lVar5 = MWF::ObjMsg::GetParam(pOVar7,0x1000,7);
+          if (lVar5 == 0) {
+            *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x13c) = 2;
+            FUN_00105c10(2,2,0x84b);
+          }
+          else {
+            iVar2 = MWF::ParamStd_Template<int,(MWF::Param::Type)7>::GetValue();
+            uVar3 = 1;
+            if (iVar2 != 0) {
+              uVar3 = 2;
+            }
+            *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x13c) = uVar3;
+          }
+          iVar2 = GetLunFromMediaInfo(param_3,pOVar7);
+          if (iVar2 < 0) {
+            return;
+          }
+          iVar1 = MassStorageChangeMedia
+                            (param_3,iVar2,*(int *)((long)param_3 + (long)iVar1 * 4 + 0x13c),iVar1);
+          if (iVar1 != 0) {
+            FUN_00105c10(2,2,0x859);
+            FUN_00105c10(3,iVar1,iVar2);
+          }
+          StartFuncCmdSnd(param_1,param_2,param_3);
+          return;
+        }
+        uVar4 = 0x833;
+      }
+      else {
+        if (iVar1 == 0xffff) {
+          iVar1 = GetLunFromMediaInfo(param_3,pOVar7);
+          if (iVar1 < 0) {
+            return;
+          }
+          ReqForcedMscEvtSnd(param_3);
+          return;
+        }
+        uVar4 = 0x86f;
+      }
+      FUN_00105c10(2,2,uVar4);
+      uVar6 = 0;
+      uVar4 = 3;
+      goto LAB_0010a40c;
+    }
+    uVar6 = 0x827;
+  }
+  iVar1 = 2;
+  uVar4 = 2;
+LAB_0010a40c:
+  FUN_00105c10(uVar4,iVar1,uVar6);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 3: jobMediaUnmountEvt
+############################################################
+NAME: jobMediaUnmountEvt
+ENTRY: 001075c4
+BODY: [[001075c4, 001076ef]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ccc8 TYPE: INDIRECTION
+  FROM: 0010d588 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobMediaUnmountEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobMediaUnmountEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  undefined8 uVar4;
+  ObjMsg *pOVar5;
+  
+  FUN_00105c10(7,0xc,0x88c);
+  if (param_3 == (void *)0x0) {
+    iVar1 = 0x890;
+  }
+  else {
+    pOVar5 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar5 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar5);
+      if (iVar1 == 0) {
+        iVar1 = GetPinFromObjMsg(param_3,pOVar5);
+        if (iVar1 < 0) {
+          uVar4 = 0x8a5;
+          goto LAB_00107644;
+        }
+        *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x60) = 0;
+        *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x13c) = 2;
+        iVar2 = GetLunFromMediaInfo(param_3,pOVar5);
+        if (iVar2 < 0) {
+          FUN_00105c10(2,2,0x8bf);
+          iVar3 = iVar2;
+        }
+        else {
+          iVar3 = MassStorageChangeMedia(param_3,iVar2,2,iVar1);
+          if (iVar3 == 0) {
+            return;
+          }
+          FUN_00105c10(2,2,0x8ba);
+          iVar1 = iVar2;
+        }
+      }
+      else {
+        uVar4 = 0x8c4;
+LAB_00107644:
+        FUN_00105c10(2,2,uVar4);
+        iVar3 = iVar1;
+        iVar1 = 0;
+      }
+      uVar4 = 3;
+      goto LAB_001075f8;
+    }
+    iVar1 = 0x899;
+  }
+  iVar3 = 2;
+  uVar4 = 2;
+LAB_001075f8:
+  FUN_00105c10(uVar4,iVar3,iVar1);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 4: jobFileSystemMountEvt
+############################################################
+NAME: jobFileSystemMountEvt
+ENTRY: 00109d38
+BODY: [[00109d38, 00109e17]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cde0 TYPE: INDIRECTION
+  FROM: 0010dae4 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobFileSystemMountEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobFileSystemMountEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ObjMsg *pOVar4;
+  
+  pOVar4 = *(ObjMsg **)((long)param_3 + 0x508);
+  FUN_00105c10(7,0xd,0x8e0);
+  if (pOVar4 == (ObjMsg *)0x0) {
+    iVar1 = 2;
+    uVar2 = 2;
+    uVar3 = 0x8e4;
+  }
+  else {
+    iVar1 = ParseMediaInfo(param_3,pOVar4);
+    if (iVar1 == 0) {
+      iVar1 = GetPinFromObjMsg(param_3,pOVar4);
+      if (-1 < iVar1) {
+        *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x80) = 1;
+        MediaUnmountCmdSnd(param_3,iVar1);
+        StartFuncCmdSnd(param_1,param_2,param_3);
+        return;
+      }
+      uVar2 = 0x8ef;
+    }
+    else {
+      uVar2 = 0x8ff;
+    }
+    FUN_00105c10(2,2,uVar2);
+    uVar3 = 0;
+    uVar2 = 3;
+  }
+  FUN_00105c10(uVar2,iVar1,uVar3);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 5: jobFileSystemUnmountEvt
+############################################################
+NAME: jobFileSystemUnmountEvt
+ENTRY: 0010746c
+BODY: [[0010746c, 00107527]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ccb8 TYPE: INDIRECTION
+  FROM: 0010d528 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobFileSystemUnmountEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobFileSystemUnmountEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ObjMsg *pOVar4;
+  
+  FUN_00105c10(7,0xe,0x91b);
+  if (param_3 == (void *)0x0) {
+    uVar3 = 0x91f;
+  }
+  else {
+    pOVar4 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar4 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar4);
+      if (iVar1 == 0) {
+        iVar1 = GetPinFromObjMsg(param_3,pOVar4);
+        if (-1 < iVar1) {
+          *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0x80) = 0;
+          return;
+        }
+        uVar2 = 0x933;
+      }
+      else {
+        uVar2 = 0x93d;
+      }
+      FUN_00105c10(2,2,uVar2);
+      uVar3 = 0;
+      uVar2 = 3;
+      goto LAB_001074a0;
+    }
+    uVar3 = 0x928;
+  }
+  iVar1 = 2;
+  uVar2 = 2;
+LAB_001074a0:
+  FUN_00105c10(uVar2,iVar1,uVar3);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 6: jobInsertMediaEvt
+############################################################
+NAME: jobInsertMediaEvt
+ENTRY: 0010a594
+BODY: [[0010a594, 0010a6bf]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ce28 TYPE: INDIRECTION
+  FROM: 0010dcd8 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobInsertMediaEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobInsertMediaEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ObjMsg *pOVar4;
+  
+  FUN_00105c10(7,0xf,0x959);
+  if (param_3 == (void *)0x0) {
+    uVar3 = 0x95d;
+  }
+  else {
+    pOVar4 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar4 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar4);
+      if (iVar1 == 0) {
+        iVar1 = GetPinFromObjMsg(param_3,pOVar4);
+        if (-1 < iVar1) {
+          *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0xa0) = 1;
+          *(undefined4 *)((long)param_3 + (long)iVar1 * 4 + 0xc0) = 0;
+          StartFuncCmdSnd(param_1,param_2,param_3);
+          return;
+        }
+        uVar2 = 0x972;
+      }
+      else {
+        if (iVar1 == 0xffff) {
+          iVar1 = GetLunFromMediaInfo(param_3,pOVar4);
+          if (iVar1 < 0) {
+            return;
+          }
+          ReqForcedMscEvtSnd(param_3);
+          return;
+        }
+        uVar2 = 0x99a;
+      }
+      FUN_00105c10(2,2,uVar2);
+      uVar3 = 0;
+      uVar2 = 3;
+      goto LAB_0010a5d4;
+    }
+    uVar3 = 0x966;
+  }
+  iVar1 = 2;
+  uVar2 = 2;
+LAB_0010a5d4:
+  FUN_00105c10(uVar2,iVar1,uVar3);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 7: jobPullOutMediaEvt
+############################################################
+NAME: jobPullOutMediaEvt
+ENTRY: 001076f0
+BODY: [[001076f0, 0010782f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ccd0 TYPE: INDIRECTION
+  FROM: 0010d5c0 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobPullOutMediaEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobPullOutMediaEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined8 uVar3;
+  int iVar4;
+  ObjMsg *pOVar5;
+  
+  FUN_00105c10(7,0x10,0x9b7);
+  if (param_3 == (void *)0x0) {
+    iVar4 = 0x9bb;
+  }
+  else {
+    pOVar5 = *(ObjMsg **)((long)param_3 + 0x508);
+    if (pOVar5 != (ObjMsg *)0x0) {
+      iVar1 = ParseMediaInfo(param_3,pOVar5);
+      if (iVar1 == 0) {
+        iVar2 = GetPinFromObjMsg(param_3,pOVar5);
+        if (iVar2 < 0) {
+          FUN_00105c10(2,2,0x9d0);
+          iVar4 = 0;
+        }
+        else {
+          *(undefined4 *)((long)param_3 + (long)iVar2 * 4 + 0xa0) = 0;
+          *(undefined4 *)((long)param_3 + (long)iVar2 * 4 + 0xc0) = 1;
+          *(undefined4 *)((long)param_3 + (long)iVar2 * 4 + 0x13c) = 2;
+          iVar1 = GetLunFromMediaInfo(param_3,pOVar5);
+          if (iVar1 < 0) {
+            uVar3 = 0x9ef;
+            goto LAB_001077fc;
+          }
+          iVar2 = MassStorageChangeMedia(param_3,iVar1,2,iVar2);
+          if (iVar2 == 0) {
+            return;
+          }
+          FUN_00105c10(2,2,0x9ea);
+          iVar4 = iVar1;
+        }
+      }
+      else {
+        uVar3 = 0x9f4;
+LAB_001077fc:
+        FUN_00105c10(2,2,uVar3);
+        iVar4 = 0;
+        iVar2 = iVar1;
+      }
+      uVar3 = 3;
+      goto LAB_00107728;
+    }
+    iVar4 = 0x9c4;
+  }
+  iVar2 = 2;
+  uVar3 = 2;
+LAB_00107728:
+  FUN_00105c10(uVar3,iVar2,iVar4);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 8: jobUnavailableEvt
+############################################################
+NAME: jobUnavailableEvt
+ENTRY: 00109aa4
+BODY: [[00109aa4, 00109b87] [00109bb8, 00109bc7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cdd0 TYPE: INDIRECTION
+  FROM: 0010da7c TYPE: DATA
+  FROM: 0010e2f9 TYPE: DATA
+  FROM: 0010e302 TYPE: DATA
+  FROM: 0010e30c TYPE: DATA
+  FROM: 0010e317 TYPE: DATA
+  XREF COUNT: 7
+
+/* MassStorageServer::jobUnavailableEvt(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobUnavailableEvt(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  ObjMsg *this;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,10,0x7f4);
+  this = operator_new(0x10);
+                    /* try { // try from 00109af4 to 00109af7 has its CatchHandler @ 00109b88 */
+  MWF::ObjMsg::ObjMsg(this,0x3a00,0x1001007);
+  iVar1 = (int)aPStack_18;
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109b14 to 00109b17 has its CatchHandler @ 00109ba0 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109b38 to 00109b3b has its CatchHandler @ 00109bb4 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1006);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,this,0x1001007);
+  MWF::ObjMsg::~ObjMsg(this);
+  operator_delete(this,0x10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+############################################################
+CALLBACK 9: jobStartFuncCmp_Err
+############################################################
+NAME: jobStartFuncCmp_Err
+ENTRY: 001094f4
+BODY: [[001094f4, 001095cf] [00109600, 0010960f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cda0 TYPE: INDIRECTION
+  FROM: 0010d970 TYPE: DATA
+  FROM: 0010e268 TYPE: DATA
+  FROM: 0010e271 TYPE: DATA
+  FROM: 0010e27b TYPE: DATA
+  FROM: 0010e286 TYPE: DATA
+  XREF COUNT: 7
+
+/* MassStorageServer::jobStartFuncCmp_Err(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStartFuncCmp_Err(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  ObjMsg *this;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,3,0x65b);
+  this = operator_new(0x10);
+                    /* try { // try from 00109540 to 00109543 has its CatchHandler @ 001095d0 */
+  MWF::ObjMsg::ObjMsg(this,0x3a00,0x1006);
+  iVar1 = (int)aPStack_18;
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109560 to 00109563 has its CatchHandler @ 001095e8 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109584 to 00109587 has its CatchHandler @ 001095fc */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1000);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,this,0x1006);
+  MWF::ObjMsg::~ObjMsg(this);
+  operator_delete(this,0x10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+############################################################
+CALLBACK 10: jobStopFuncCmp_Err
+############################################################
+NAME: jobStopFuncCmp_Err
+ENTRY: 00109610
+BODY: [[00109610, 001096eb] [0010971c, 0010972b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cda8 TYPE: INDIRECTION
+  FROM: 0010d9a0 TYPE: DATA
+  FROM: 0010e28e TYPE: DATA
+  FROM: 0010e297 TYPE: DATA
+  FROM: 0010e2a1 TYPE: DATA
+  FROM: 0010e2ac TYPE: DATA
+  XREF COUNT: 7
+
+/* MassStorageServer::jobStopFuncCmp_Err(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStopFuncCmp_Err(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  ObjMsg *this;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,6,0x706);
+  this = operator_new(0x10);
+                    /* try { // try from 0010965c to 0010965f has its CatchHandler @ 001096ec */
+  MWF::ObjMsg::ObjMsg(this,0x3a00,0x1008);
+  iVar1 = (int)aPStack_18;
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 0010967c to 0010967f has its CatchHandler @ 00109704 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 001096a0 to 001096a3 has its CatchHandler @ 00109718 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1000);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,this,0x1008);
+  MWF::ObjMsg::~ObjMsg(this);
+  operator_delete(this,0x10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+############################################################
+CALLBACK 11: jobStopFuncCmp
+############################################################
+NAME: jobStopFuncCmp
+ENTRY: 001098dc
+BODY: [[001098dc, 0010992b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cdb8 TYPE: INDIRECTION
+  FROM: 0010da00 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobStopFuncCmp(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStopFuncCmp(Fsm *param_1,int param_2,void *param_3)
+
+{
+  FUN_00105c10(7,5,0x6e9);
+  *(undefined4 *)((long)param_3 + 0xe0) = 1;
+  StopFuncCmpSnd(param_1,param_2,param_3);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 12: GuardStartFuncConnect
+############################################################
+NAME: GuardStartFuncConnect
+ENTRY: 00107e1c
+BODY: [[00107e1c, 00107e83]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cd18 TYPE: INDIRECTION
+  FROM: 0010d720 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::GuardStartFuncConnect(UFW::Fsm*, int, void*) */
+
+bool MassStorageServer::GuardStartFuncConnect(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  
+  *(undefined4 *)((long)param_3 + 0xe0) = 0;
+  *(undefined4 *)((long)param_3 + 0x108) = 0;
+  iVar1 = DriveListMaking(param_3);
+  if (iVar1 != 0) {
+    FUN_00105c10(2,2,0x122c);
+    FUN_00105c10(3,iVar1,0);
+    *(undefined4 *)((long)param_3 + 0x104) = 1;
+  }
+  return iVar1 == 0;
+}
+
+
+
+############################################################
+CALLBACK 13: jobStartFuncCmd
+############################################################
+NAME: jobStartFuncCmd
+ENTRY: 00108f2c
+BODY: [[00108f2c, 0010931f] [0010934c, 0010936b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cd90 TYPE: INDIRECTION
+  FROM: 0010d8f4 TYPE: DATA
+  FROM: 0010e20b TYPE: DATA
+  FROM: 0010e216 TYPE: DATA
+  FROM: 0010e221 TYPE: DATA
+  FROM: 0010e22c TYPE: DATA
+  XREF COUNT: 7
+
+/* MassStorageServer::jobStartFuncCmd(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStartFuncCmd(Fsm *param_1,int param_2,void *param_3)
+
+{
+  ushort uVar1;
+  bool bVar2;
+  char cVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  uint *puVar8;
+  ulong uVar9;
+  long lVar10;
+  ObjMsg *pOVar11;
+  ulong *puVar12;
+  ulong uVar13;
+  uint local_260;
+  uint local_25c;
+  ulong local_258;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_250 [16];
+  GetMediaInfo aGStack_240 [131];
+  char local_1bd;
+  ulong local_158;
+  uint local_150;
+  ulong local_148;
+  uint local_140;
+  char local_18 [8];
+  char local_10 [8];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  pOVar11 = *(ObjMsg **)((long)param_3 + 0x508);
+  builtin_strncpy(local_10,"\x01\x01\x01\x01\x01\x01\x01\x01",8);
+  FUN_00105c10(7,1,0x52d);
+  iVar4 = ParamCheck_START_FUNC_CMD(pOVar11);
+  if (iVar4 != 0) goto LAB_00109220;
+  if (*(int *)((long)param_3 + 0x468) == 1) {
+    uVar1 = *(ushort *)((long)param_3 + 0x58);
+    *(undefined4 *)((long)param_3 + 0x104) = 0;
+    iVar4 = *(int *)((long)param_3 + 0x46c);
+    local_260 = 0;
+    local_25c = 0;
+    local_258 = 0;
+    iVar5 = UsbSyncAllocPhysBuffer(uVar1,0x190800,&local_260,&local_258,&local_25c);
+    if (iVar5 != 0) goto LAB_00109220;
+    *(uint *)((long)param_3 + 0x4e0) = local_260;
+    local_158 = local_258;
+    local_150 = local_25c;
+    iVar5 = UsbSyncAllocPhysBuffer(uVar1,0x190800,&local_260,&local_258,&local_25c);
+    if (iVar5 != 0) goto LAB_00109220;
+    *(uint *)((long)param_3 + 0x4e4) = local_260;
+    local_148 = local_258;
+    local_140 = local_25c;
+    puVar12 = &local_158;
+    puVar8 = (uint *)((long)param_3 + 0x4e8);
+    for (iVar5 = 0; iVar5 < iVar4 + 1; iVar5 = iVar5 + 1) {
+      bVar2 = false;
+      while( true ) {
+        local_260 = 0;
+        local_25c = 0;
+        local_258 = 0;
+        iVar6 = UsbSyncAllocPhysBuffer(uVar1,0x190800,&local_260,&local_258,&local_25c);
+        if (iVar6 != 0) goto LAB_00109220;
+        if (bVar2) break;
+        bVar2 = true;
+        *puVar8 = local_260;
+        puVar12[9] = local_258;
+        *(uint *)(puVar12 + 10) = local_25c;
+      }
+      puVar8[4] = local_260;
+      puVar12[0xb] = local_258;
+      *(uint *)(puVar12 + 0xc) = local_25c;
+      puVar12 = puVar12 + 9;
+      puVar8 = puVar8 + 1;
+    }
+    uVar7 = usbgmscif_init(*(undefined4 *)((long)param_3 + 0x46c),(long)param_3 + 0x4a0,
+                           PTR_mstrgInOutCb_0011ffc0,&local_158);
+    if (uVar7 >> 0x10 != 0) {
+      FUN_00105c10(2,2,0x59d);
+      FUN_00105c10(3,*(undefined2 *)((long)param_3 + 0x46c),uVar7);
+    }
+    cVar3 = UFW::ModelType::isOmodel();
+    iVar4 = *(int *)((long)param_3 + 0x46c);
+    for (lVar10 = 0; (int)lVar10 <= iVar4; lVar10 = lVar10 + 1) {
+      local_18[lVar10 + 8] = cVar3;
+    }
+    uVar13 = 0;
+    while( true ) {
+      if (*(int *)((long)param_3 + 0x46c) < (int)uVar13) break;
+      puVar8 = (uint *)GetMediaInfoFromLun(param_3,(int)uVar13);
+      if (puVar8 == (uint *)0x0) {
+        FUN_00105c10(2,2,0x5dc);
+        uVar13 = uVar13 & 0xffffffff;
+        uVar9 = (ulong)*(uint *)((long)param_3 + 0x46c);
+        goto LAB_00109218;
+      }
+      if (((char)puVar8[2] == '\x01') && (puVar8[0xd] == 6)) {
+        uVar7 = Backup_read(0xdf0000,local_18);
+        local_18[uVar13 + 8] = 1 < uVar7 || local_18[0] != '\x01';
+      }
+      iVar4 = MSCMediaMgr::getMediaInfo(*puVar8,aGStack_240,*(uint *)((long)param_3 + 0x50));
+      if (iVar4 == 0) {
+        if (local_1bd == '\x01') {
+          cVar3 = doWriteProtect();
+          local_18[uVar13 + 8] = cVar3 != '\0';
+        }
+      }
+      else {
+        FUN_00105c10(2,2,0x5d5);
+        FUN_00105c10(3,iVar4,uVar13 & 0xffffffff);
+      }
+      uVar13 = uVar13 + 1;
+    }
+    uVar9 = usbgmscif_setReadOnly(local_10);
+    uVar13 = uVar9 & 0xffffffff;
+    if ((uint)uVar9 >> 0x10 == 0) goto LAB_00109220;
+    FUN_00105c10(2,2,0x5ea);
+    uVar9 = uVar13;
+  }
+  else {
+    FUN_00105c10(2,2,0x5ef);
+    uVar13 = (ulong)*(ushort *)((long)param_3 + 0x468);
+    uVar9 = 0;
+  }
+LAB_00109218:
+  FUN_00105c10(3,uVar13,uVar9);
+LAB_00109220:
+  if (*(int *)((long)param_3 + 0x468) != 1) {
+    pOVar11 = operator_new(0x10);
+                    /* try { // try from 00109240 to 00109243 has its CatchHandler @ 00109320 */
+    MWF::ObjMsg::ObjMsg(pOVar11,0x3a00,0x1006);
+    iVar4 = (int)aPStack_250;
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar4);
+                    /* try { // try from 001092b0 to 001092b3 has its CatchHandler @ 00109338 */
+    MWF::ObjMsg::AddParam((uint)pOVar11,(Param *)0x1001);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_250);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar4);
+                    /* try { // try from 001092d4 to 001092d7 has its CatchHandler @ 00109348 */
+    MWF::ObjMsg::AddParam((uint)pOVar11,(Param *)0x1000);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_250);
+    SndMsgToUpperSync(param_3,pOVar11,0x1006);
+    MWF::ObjMsg::~ObjMsg(pOVar11);
+    operator_delete(pOVar11,0x10);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+############################################################
+CALLBACK 14: GuardStartFuncUnlink
+############################################################
+NAME: GuardStartFuncUnlink
+ENTRY: 00107e84
+BODY: [[00107e84, 00107e93]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cd20 TYPE: INDIRECTION
+  FROM: 0010d748 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::GuardStartFuncUnlink(UFW::Fsm*, int, void*) */
+
+bool MassStorageServer::GuardStartFuncUnlink(Fsm *param_1,int param_2,void *param_3)
+
+{
+  return *(int *)((long)param_3 + 0x468) == 1;
+}
+
+
+
+############################################################
+CALLBACK 15: jobConnectingEntry
+############################################################
+NAME: jobConnectingEntry
+ENTRY: 0010ac1c
+BODY: [[0010ac1c, 0010ad97] [0010addc, 0010adeb]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ce58 TYPE: INDIRECTION
+  FROM: 0010de2c TYPE: DATA
+  FROM: 0010e41e TYPE: DATA
+  FROM: 0010e427 TYPE: DATA
+  FROM: 0010e431 TYPE: DATA
+  FROM: 0010e43c TYPE: DATA
+  FROM: 0010e447 TYPE: DATA
+  FROM: 0010e453 TYPE: DATA
+  XREF COUNT: 9
+
+/* MassStorageServer::jobConnectingEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobConnectingEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  uint uVar1;
+  ObjMsg *pOVar2;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,0x15,0xcda);
+  pOVar2 = operator_new(0x10);
+                    /* try { // try from 0010ac6c to 0010ac6f has its CatchHandler @ 0010ad98 */
+  MWF::ObjMsg::ObjMsg(pOVar2,0x3a00,0x1001002);
+  uVar1 = (uint)aPStack_18;
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(uVar1);
+                    /* try { // try from 0010ac8c to 0010ac8f has its CatchHandler @ 0010adb0 */
+  MWF::ObjMsg::AddParam((uint)pOVar2,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,pOVar2,0x1001002);
+  MWF::ObjMsg::~ObjMsg(pOVar2);
+  operator_delete(pOVar2,0x10);
+  if (*(int *)((long)param_3 + 0x468) == 1) {
+    pOVar2 = operator_new(0x10);
+                    /* try { // try from 0010ace4 to 0010ace7 has its CatchHandler @ 0010adc4 */
+    MWF::ObjMsg::ObjMsg(pOVar2,0x6103,0x83001);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(uVar1);
+                    /* try { // try from 0010ad00 to 0010ad03 has its CatchHandler @ 0010adc8 */
+    MWF::ObjMsg::AddParam((uint)pOVar2,(Param *)0x1008);
+    MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+    MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::ParamStd_Template(uVar1);
+                    /* try { // try from 0010ad24 to 0010ad27 has its CatchHandler @ 0010adcc */
+    MWF::ObjMsg::AddParam((uint)pOVar2,(Param *)0x1003);
+    MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::~ParamStd_Template
+              ((ParamStd_Template<unsigned_int,(MWF::Param::Type)8> *)aPStack_18);
+    SndMsgToLowerSync(param_3,pOVar2,0x83001);
+    MWF::ObjMsg::~ObjMsg(pOVar2);
+    operator_delete(pOVar2,0x10);
+  }
+  else {
+    FUN_00105c10(2,2,0xcf9);
+    FUN_00105c10(3,*(undefined2 *)((long)param_3 + 0x468),0);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+############################################################
+CALLBACK 16: jobStartFuncCmp
+############################################################
+NAME: jobStartFuncCmp
+ENTRY: 0010936c
+BODY: [[0010936c, 001094ab] [001094e0, 001094f3]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cd98 TYPE: INDIRECTION
+  FROM: 0010d93c TYPE: DATA
+  FROM: 0010e234 TYPE: DATA
+  FROM: 0010e23f TYPE: DATA
+  FROM: 0010e24a TYPE: DATA
+  FROM: 0010e255 TYPE: DATA
+  FROM: 0010e260 TYPE: DATA
+  XREF COUNT: 8
+
+/* MassStorageServer::jobStartFuncCmp(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStartFuncCmp(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int iVar1;
+  uint uVar2;
+  int iVar3;
+  ObjMsg *this;
+  undefined8 uVar4;
+  long lVar5;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,2,0x620);
+  if (param_3 == (void *)0x0) {
+    uVar4 = 0x624;
+  }
+  else {
+    lVar5 = *(long *)((long)param_3 + 0x508);
+    if (lVar5 != 0) {
+      this = operator_new(0x10);
+                    /* try { // try from 001093fc to 001093ff has its CatchHandler @ 001094ac */
+      MWF::ObjMsg::ObjMsg(this,0x3a00,0x1006);
+      iVar1 = (int)aPStack_18;
+      MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+      uVar2 = (uint)this;
+                    /* try { // try from 0010941c to 0010941f has its CatchHandler @ 001094c4 */
+      MWF::ObjMsg::AddParam(uVar2,(Param *)0x1001);
+      MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+      lVar5 = MWF::ObjMsg::GetParam((uint)lVar5);
+      if (lVar5 == 0) {
+        MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109450 to 00109453 has its CatchHandler @ 001094d8 */
+        MWF::ObjMsg::AddParam(uVar2,(Param *)0x1000);
+      }
+      else {
+        iVar3 = MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::GetValue();
+        ChangeErrCdUsbCtrlToAPP(iVar3);
+        MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(iVar1);
+                    /* try { // try from 00109478 to 0010947b has its CatchHandler @ 001094dc */
+        MWF::ObjMsg::AddParam(uVar2,(Param *)0x1000);
+      }
+      MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+      SndMsgToUpperSync(param_3,this,0x1006);
+      MWF::ObjMsg::~ObjMsg(this);
+      operator_delete(this,0x10);
+      goto LAB_001093bc;
+    }
+    uVar4 = 0x62c;
+  }
+  FUN_00105c10(2,2,uVar4);
+LAB_001093bc:
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+############################################################
+CALLBACK 17: jobMassStorageIN
+############################################################
+NAME: jobMassStorageIN
+ENTRY: 00109e18
+BODY: [[00109e18, 00109edb]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cde8 TYPE: INDIRECTION
+  FROM: 0010db24 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobMassStorageIN(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobMassStorageIN(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  
+  FUN_00105c10(7,0x12,0xb0f);
+  FUN_00105be0((long)param_3 + 0x1a4);
+  MSC_MSTRG_ARG_SET((int *)((long)param_3 + 0x180),4,8);
+  osal_sig_sem(*(undefined4 *)((long)param_3 + 0x1a4));
+  *(undefined4 *)((long)param_3 + 0x110) = 1;
+  piVar3 = (int *)((long)param_3 + 0x430);
+  jobReqActivateByPeerEvt(param_1,param_2,param_3);
+  do {
+    piVar1 = (int *)((long)param_3 + 0x1b0);
+    iVar2 = 0;
+    do {
+      if ((-1 < piVar1[0x13]) && (*piVar3 == *piVar1)) {
+        MediaUnmountCmdSnd(param_3,iVar2);
+        break;
+      }
+      iVar2 = iVar2 + 1;
+      piVar1 = piVar1 + 0x14;
+    } while (iVar2 != 8);
+    piVar3 = piVar3 + 1;
+    if (piVar3 == (int *)((long)param_3 + 0x450)) {
+      return;
+    }
+  } while( true );
+}
+
+
+
+############################################################
+CALLBACK 18: GuardStartWaitSetFunc_MassOut
+############################################################
+NAME: GuardStartWaitSetFunc_MassOut
+ENTRY: 00107e94
+BODY: [[00107e94, 00107ee7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cd28 TYPE: INDIRECTION
+  FROM: 0010d75c TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::GuardStartWaitSetFunc_MassOut(UFW::Fsm*, int, void*) */
+
+undefined8 MassStorageServer::GuardStartWaitSetFunc_MassOut(Fsm *param_1,int param_2,void *param_3)
+
+{
+  *(undefined4 *)((long)param_3 + 0x110) = 0;
+  if (*(int *)((long)param_3 + 0xe0) == 1) {
+    return 1;
+  }
+  FUN_00105be0((long)param_3 + 0x1a4,param_2);
+  MSC_MSTRG_ARG_SET((int *)((long)param_3 + 0x180),4,8);
+  osal_sig_sem(*(undefined4 *)((long)param_3 + 0x1a4));
+  return 0;
+}
+
+
+
+############################################################
+CALLBACK 19: jobMassStorageOUT
+############################################################
+NAME: jobMassStorageOUT
+ENTRY: 0010992c
+BODY: [[0010992c, 001099a7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cdc0 TYPE: INDIRECTION
+  FROM: 0010da28 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobMassStorageOUT(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobMassStorageOUT(Fsm *param_1,int param_2,void *param_3)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  
+  FUN_00105c10(7,0x13,0xc31);
+  FUN_00105be0((long)param_3 + 0x1a4);
+  MSC_MSTRG_ARG_SET((int *)((long)param_3 + 0x180),4,8);
+  osal_sig_sem(*(undefined4 *)((long)param_3 + 0x1a4));
+  *(undefined4 *)((long)param_3 + 0x110) = 0;
+  puVar1 = (undefined4 *)((long)param_3 + 0x11c);
+  do {
+    puVar1[0xd5] = 0;
+    puVar2 = puVar1 + 1;
+    *puVar1 = 0;
+    puVar1 = puVar2;
+  } while (puVar2 != (undefined4 *)((long)param_3 + 0x13c));
+  *(undefined4 *)((long)param_3 + 0x10c) = 0;
+  StopFuncCmpSnd(param_1,0,param_3);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 20: jobStopFuncCmd
+############################################################
+NAME: jobStopFuncCmd
+ENTRY: 0010aaf4
+BODY: [[0010aaf4, 0010abd3] [0010ac08, 0010ac1b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ce50 TYPE: INDIRECTION
+  FROM: 0010ddf8 TYPE: DATA
+  FROM: 0010e3f5 TYPE: DATA
+  FROM: 0010e416 TYPE: DATA
+  XREF COUNT: 5
+
+/* MassStorageServer::jobStopFuncCmd(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobStopFuncCmd(Fsm *param_1,int param_2,void *param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  ObjMsg aOStack_28 [16];
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,4,0x6b3);
+  *(undefined4 *)((long)param_3 + 0xe0) = 0;
+  *(undefined8 *)((long)param_3 + 0x104) = 0;
+  *(undefined4 *)((long)param_3 + 0x118) = 1;
+  MWF::ObjMsg::ObjMsg(aOStack_28);
+  uVar1 = (uint)aPStack_18;
+                    /* try { // try from 0010ab5c to 0010ab5f has its CatchHandler @ 0010ac00 */
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template(uVar1);
+  uVar2 = (uint)aOStack_28;
+                    /* try { // try from 0010ab6c to 0010ab6f has its CatchHandler @ 0010abd4 */
+  MWF::ObjMsg::AddParam(uVar2,(Param *)0x1008);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+                    /* try { // try from 0010ab80 to 0010ab83 has its CatchHandler @ 0010ac00 */
+  MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::ParamStd_Template(uVar1);
+                    /* try { // try from 0010ab90 to 0010ab93 has its CatchHandler @ 0010abf0 */
+  MWF::ObjMsg::AddParam(uVar2,(Param *)0x1003);
+  MWF::ParamStd_Template<unsigned_int,(MWF::Param::Type)8>::~ParamStd_Template
+            ((ParamStd_Template<unsigned_int,(MWF::Param::Type)8> *)aPStack_18);
+                    /* try { // try from 0010abac to 0010abaf has its CatchHandler @ 0010ac00 */
+  SndMsgToLowerSync(param_3,aOStack_28,0x83002);
+  MWF::ObjMsg::~ObjMsg(aOStack_28);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+############################################################
+CALLBACK 21: GuardStartWaitSetFunc_CompStop
+############################################################
+NAME: GuardStartWaitSetFunc_CompStop
+ENTRY: 00107ee8
+BODY: [[00107ee8, 00107f07]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cd30 TYPE: INDIRECTION
+  FROM: 0010d780 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::GuardStartWaitSetFunc_CompStop(UFW::Fsm*, int, void*) */
+
+bool MassStorageServer::GuardStartWaitSetFunc_CompStop(Fsm *param_1,int param_2,void *param_3)
+
+{
+  bool bVar1;
+  
+  *(undefined4 *)((long)param_3 + 0xe0) = 1;
+  bVar1 = *(int *)((long)param_3 + 0x110) == 0;
+  if (bVar1) {
+    *(undefined4 *)((long)param_3 + 0x118) = 0;
+  }
+  return bVar1;
+}
+
+
+
+############################################################
+CALLBACK 22: jobUnlinkedEntry
+############################################################
+NAME: jobUnlinkedEntry
+ENTRY: 0010a7bc
+BODY: [[0010a7bc, 0010a87b] [0010a8a8, 0010a8b7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ce38 TYPE: INDIRECTION
+  FROM: 0010dd60 TYPE: DATA
+  FROM: 0010e3a6 TYPE: DATA
+  FROM: 0010e3af TYPE: DATA
+  FROM: 0010e3b9 TYPE: DATA
+  XREF COUNT: 6
+
+/* MassStorageServer::jobUnlinkedEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobUnlinkedEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  ObjMsg *this;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,0x16,0xd13);
+  this = operator_new(0x10);
+                    /* try { // try from 0010a80c to 0010a80f has its CatchHandler @ 0010a87c */
+  MWF::ObjMsg::ObjMsg(this,0x3a00,0x1001003);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template((int)aPStack_18);
+                    /* try { // try from 0010a82c to 0010a82f has its CatchHandler @ 0010a894 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,this,0x1001003);
+  MWF::ObjMsg::~ObjMsg(this);
+  operator_delete(this,0x10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+############################################################
+CALLBACK 23: jobReconnectingEntry
+############################################################
+NAME: jobReconnectingEntry
+ENTRY: 00106728
+BODY: [[00106728, 00106737]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cc30 TYPE: INDIRECTION
+  FROM: 0010d264 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobReconnectingEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobReconnectingEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  FUN_00105c10(7,0x17,0xd34);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 24: jobActivateEntry
+############################################################
+NAME: jobActivateEntry
+ENTRY: 00109edc
+BODY: [[00109edc, 00109f5f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cdf0 TYPE: INDIRECTION
+  FROM: 0010db50 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobActivateEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobActivateEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  
+  piVar3 = (int *)((long)param_3 + 0x430);
+  FUN_00105c10(7,0x18,0xd49);
+  do {
+    piVar1 = (int *)((long)param_3 + 0x1b0);
+    iVar2 = 0;
+    do {
+      if ((-1 < piVar1[0x13]) && (*piVar3 == *piVar1)) {
+        MediaUnmountCmdSnd(param_3,iVar2);
+        break;
+      }
+      iVar2 = iVar2 + 1;
+      piVar1 = piVar1 + 0x14;
+    } while (iVar2 != 8);
+    piVar3 = piVar3 + 1;
+    if (piVar3 == (int *)((long)param_3 + 0x450)) {
+      return;
+    }
+  } while( true );
+}
+
+
+
+############################################################
+CALLBACK 25: jobActivateExit
+############################################################
+NAME: jobActivateExit
+ENTRY: 0010a074
+BODY: [[0010a074, 0010a107]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ce00 TYPE: INDIRECTION
+  FROM: 0010dbb4 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobActivateExit(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobActivateExit(Fsm *param_1,int param_2,void *param_3)
+
+{
+  uint *puVar1;
+  int iVar2;
+  uint *puVar3;
+  
+  puVar3 = (uint *)((long)param_3 + 0x430);
+  FUN_00105c10(7,0x19,0xd93);
+  do {
+    puVar1 = (uint *)((long)param_3 + 0x1b0);
+    iVar2 = 0;
+    do {
+      if ((-1 < (int)puVar1[0x13]) && (*puVar3 == *puVar1)) {
+        if (*(int *)((long)param_3 + (long)iVar2 * 4 + 0xe4) == 1) {
+          MediaUnmountRelCmdSnd(param_3,iVar2,*puVar3);
+        }
+        break;
+      }
+      iVar2 = iVar2 + 1;
+      puVar1 = puVar1 + 0x14;
+    } while (iVar2 != 8);
+    puVar3 = puVar3 + 1;
+    if (puVar3 == (uint *)((long)param_3 + 0x450)) {
+      return;
+    }
+  } while( true );
+}
+
+
+
+############################################################
+CALLBACK 26: jobMediaUnmountCmp
+############################################################
+NAME: jobMediaUnmountCmp
+ENTRY: 00107890
+BODY: [[00107890, 001079f7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010cce8 TYPE: INDIRECTION
+  FROM: 0010d624 TYPE: DATA
+  XREF COUNT: 3
+
+/* MassStorageServer::jobMediaUnmountCmp(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobMediaUnmountCmp(Fsm *param_1,int param_2,void *param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  undefined8 uVar4;
+  uint *puVar5;
+  uint uVar6;
+  
+  FUN_00105c10(7,0x14,0xc68);
+  if (param_3 == (void *)0x0) {
+    uVar6 = 0xc6c;
+  }
+  else {
+    if (*(long *)((long)param_3 + 0x508) != 0) {
+      MWF::ObjMsg::GetParam((uint)*(long *)((long)param_3 + 0x508));
+      puVar5 = (uint *)MWF::ParamArray_Template<unsigned_int,(MWF::Param::Type)38>::GetValue();
+      uVar1 = GetLunFromMediaIdlist(param_3,*puVar5);
+      if ((int)uVar1 < 0) {
+        FUN_00105c10(2,2,0xcaa);
+        uVar6 = 0;
+      }
+      else {
+        uVar2 = GetPinFromMediaInfo(param_3,*puVar5);
+        if (uVar2 < 8) {
+          uVar6 = *(uint *)((long)param_3 + (long)(int)uVar2 * 4 + 0x13c);
+          *(undefined4 *)((long)param_3 + (long)(int)uVar2 * 4 + 0x11c) = 1;
+          if ((uVar6 == 1) || (uVar6 == 2)) {
+            iVar3 = MassStorageChangeMedia(param_3,uVar1,uVar6,uVar2);
+            if (iVar3 == 0) {
+              return;
+            }
+            FUN_00105c10(2,2,0xca4);
+            FUN_00105c10(3,iVar3,0);
+          }
+          else {
+            FUN_00105c10(2,2,0xc98);
+            FUN_00105c10(3,0,0);
+            uVar6 = 2;
+          }
+        }
+        else {
+          FUN_00105c10(2,2,0xc84);
+          uVar6 = uVar1;
+          uVar1 = uVar2;
+        }
+      }
+      uVar4 = 3;
+      goto LAB_001078c4;
+    }
+    uVar6 = 0xc74;
+  }
+  uVar1 = 2;
+  uVar4 = 2;
+LAB_001078c4:
+  FUN_00105c10(uVar4,uVar1,uVar6);
+  return;
+}
+
+
+
+############################################################
+CALLBACK 27: jobDeactivateEntry
+############################################################
+NAME: jobDeactivateEntry
+ENTRY: 0010a8b8
+BODY: [[0010a8b8, 0010a977] [0010a9a4, 0010a9b3]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: MassStorageServer
+CALLBACK XREFS:
+  FROM: Entry Point TYPE: EXTERNAL
+  FROM: 0010ce40 TYPE: INDIRECTION
+  FROM: 0010dd90 TYPE: DATA
+  FROM: 0010e3c1 TYPE: DATA
+  FROM: 0010e3ca TYPE: DATA
+  FROM: 0010e3d4 TYPE: DATA
+  XREF COUNT: 6
+
+/* MassStorageServer::jobDeactivateEntry(UFW::Fsm*, int, void*) */
+
+void MassStorageServer::jobDeactivateEntry(Fsm *param_1,int param_2,void *param_3)
+
+{
+  ObjMsg *this;
+  ParamStd_Template<int,(MWF::Param::Type)7> aPStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  FUN_00105c10(7,0x1a,0xdd7);
+  this = operator_new(0x10);
+                    /* try { // try from 0010a908 to 0010a90b has its CatchHandler @ 0010a978 */
+  MWF::ObjMsg::ObjMsg(this,0x3a00,0x1001005);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::ParamStd_Template((int)aPStack_18);
+                    /* try { // try from 0010a928 to 0010a92b has its CatchHandler @ 0010a990 */
+  MWF::ObjMsg::AddParam((uint)this,(Param *)0x1001);
+  MWF::ParamStd_Template<int,(MWF::Param::Type)7>::~ParamStd_Template(aPStack_18);
+  SndMsgToUpperSync(param_3,this,0x1001005);
+  MWF::ObjMsg::~ObjMsg(this);
+  operator_delete(this,0x10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+CALLBACK FUNCTIONS DECOMPILED: 28
+
+############################################################
+FINAL SUMMARY
+############################################################
+PROGRAM: libInfraMscServer.so
+TABLE POINTER ARRAY: 0x1203C0
+TABLE COUNT: 8
+UNIQUE CALLBACK FUNCTIONS: 28
+OUTPUT: C:\1\USBG_MSC_FSM_TABLE_RECOVERY.txt
