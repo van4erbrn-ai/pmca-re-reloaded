@@ -1,0 +1,3613 @@
+==================================================
+SONY USBG DISPATCH TABLE AUDIT
+==================================================
+Program: usbg_storage.ko
+Output: C:\1\USBG_DISPATCH_TABLE_AUDIT.txt
+
+PROGRAM: usbg_storage.ko
+IMAGE BASE: 00100000
+LANGUAGE: AARCH64:LE:64:v8A
+
+
+==================================================
+MAIN STORAGE DISPATCH
+==================================================
+ROOT TABLE: 0x000000000010D590
+SLOT COUNT: 23
+POINTER SIZE: 8
+RECORD SIZE: 0x10
+
+--------------------------------------------------
+ROOT SLOT: 0
+SLOT ADDRESS: 0x000000000010D590
+RECORD LIST: 0x000000000010BF60
+
+RECORD #0
+ROOT SLOT: 0
+RECORD ADDRESS: 0x000000000010BF60
+OPERATION ID: 0x0000000000000001
+CALLBACK FIELD: 0x000000000010BF68
+CALLBACK ADDRESS: 0x0000000000102998
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010BF70
+
+RECORDS IN THIS LIST: 1
+--------------------------------------------------
+ROOT SLOT: 1
+SLOT ADDRESS: 0x000000000010D598
+RECORD LIST: 0x000000000010BF40
+
+RECORD #0
+ROOT SLOT: 1
+RECORD ADDRESS: 0x000000000010BF40
+OPERATION ID: 0x0000000000000006
+CALLBACK FIELD: 0x000000000010BF48
+CALLBACK ADDRESS: 0x00000000001029A0
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010BF50
+
+RECORDS IN THIS LIST: 1
+--------------------------------------------------
+ROOT SLOT: 2
+SLOT ADDRESS: 0x000000000010D5A0
+RECORD LIST: 0x000000000010BF00
+
+RECORD #0
+ROOT SLOT: 2
+RECORD ADDRESS: 0x000000000010BF00
+OPERATION ID: 0x0000000000000002
+CALLBACK FIELD: 0x000000000010BF08
+CALLBACK ADDRESS: 0x0000000000102D24
+FUNCTION NAME: FUN_00102d24
+FUNCTION ENTRY: 00102d24
+FUNCTION SIZE: 72
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102d24 @ 00102d24
+==================================================
+SIGNATURE: undefined FUN_00102d24(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102d40 -> 00105c24 | storage_drvcnt_reqStopThread
+00102d50 -> 001028e8 | storage_storageOut
+00102d5c -> 00105c24 | storage_drvcnt_reqStopThread
+DIRECT CALL COUNT: 3
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102d24(int *param_1)
+
+{
+  if (*param_1 == 8) {
+    storage_storageOut();
+    storage_drvcnt_reqStopThread(FUN_00102f5c);
+    return 1;
+  }
+  storage_drvcnt_reqStopThread(FUN_00102f5c);
+  return 1;
+}
+
+
+
+RECORD #1
+ROOT SLOT: 2
+RECORD ADDRESS: 0x000000000010BF10
+OPERATION ID: 0x0000000000000003
+CALLBACK FIELD: 0x000000000010BF18
+CALLBACK ADDRESS: 0x0000000000102D90
+FUNCTION NAME: FUN_00102d90
+FUNCTION ENTRY: 00102d90
+FUNCTION SIZE: 32
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102d90 @ 00102d90
+==================================================
+SIGNATURE: undefined FUN_00102d90(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102da0 -> 00106b2c | storage_drvcnt_startDrvCnt
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102d90(void)
+
+{
+  storage_drvcnt_startDrvCnt(FUN_00102fb0);
+  return 3;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 2
+RECORD ADDRESS: 0x000000000010BF20
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BF28
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102c08 @ 00102c08
+==================================================
+SIGNATURE: undefined FUN_00102c08(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+DIRECT CALL COUNT: 0
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102c08(long param_1)
+
+{
+  storage_comp_setMediaStatus(*(undefined4 *)(param_1 + 4),*(undefined4 *)(param_1 + 0xc));
+  return 0xff;
+}
+
+
+TERMINATOR: 0x000000000010BF30
+
+RECORDS IN THIS LIST: 3
+--------------------------------------------------
+ROOT SLOT: 3
+SLOT ADDRESS: 0x000000000010D5A8
+RECORD LIST: 0x000000000010BEC0
+
+RECORD #0
+ROOT SLOT: 3
+RECORD ADDRESS: 0x000000000010BEC0
+OPERATION ID: 0x0000000000000007
+CALLBACK FIELD: 0x000000000010BEC8
+CALLBACK ADDRESS: 0x00000000001033B4
+FUNCTION NAME: FUN_001033b4
+FUNCTION ENTRY: 001033b4
+FUNCTION SIZE: 440
+
+
+==================================================
+CALLBACK DETAIL: FUN_001033b4 @ 001033b4
+==================================================
+SIGNATURE: undefined FUN_001033b4(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00103408 -> 0010e188 | rt_spin_lock
+00103440 -> 0010e130 | usb_gadgetcore_ep_align_maybe
+00103488 -> 0010e1e0 | usb_ep_queue
+0010349c -> 0010e180 | rt_spin_unlock
+001034c4 -> 0010e180 | rt_spin_unlock
+001034c8 -> 001029f0 | FUN_001029f0
+001034d4 -> 00106b88 | storage_drvcnt_stopDrvCnt
+001034fc -> 0010e180 | rt_spin_unlock
+00103518 -> 0010e188 | rt_spin_lock
+00103544 -> 0010e110 | add_timer
+00103550 -> 0010e180 | rt_spin_unlock
+00103560 -> 0010e180 | rt_spin_unlock
+DIRECT CALL COUNT: 12
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 FUN_001033b4(int *param_1)
+
+{
+  long lVar1;
+  long lVar2;
+  long lVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined8 *puVar6;
+  undefined8 uVar7;
+  undefined8 *puVar8;
+  undefined8 *puVar9;
+  
+  lVar1 = DAT_0010d9e8;
+  if (*param_1 == 7) {
+    *(char *)(DAT_0010d9e8 + 0x68) = (char)param_1[2];
+  }
+  uVar7 = 0xff;
+  if (*(char *)(lVar1 + 0x3d) == '\0') {
+    if (*(char *)(lVar1 + 0x68) == '\x01') {
+      rt_spin_lock(DAT_0010d9e0 + 0x30);
+      lVar3 = _jiffies;
+      lVar2 = DAT_0010d9e8;
+      uVar7 = 0xd;
+      lVar1 = DAT_0010d9e8 + 0x40;
+      *(undefined1 *)(DAT_0010d9e8 + 0x3d) = 1;
+      *(long *)(lVar2 + 0x50) = lVar3 + 100;
+      *(code **)(lVar2 + 0x58) = FUN_00102dfc;
+      add_timer(lVar1);
+      rt_spin_unlock(DAT_0010d9e0 + 0x30);
+    }
+    else {
+      rt_spin_lock(DAT_0010d9e0 + 0x30);
+      puVar9 = *(undefined8 **)(DAT_0010d9e8 + 0x20);
+      if (puVar9 == (undefined8 *)0x0) {
+        rt_spin_unlock(DAT_0010d9e0 + 0x30);
+        FUN_001029f0();
+        storage_drvcnt_stopDrvCnt(FUN_0010300c);
+        return 7;
+      }
+      puVar6 = *(undefined8 **)(DAT_0010d9e8 + 8);
+      puVar8 = (undefined8 *)**(undefined8 **)*puVar9;
+      *puVar6 = 0;
+      *(undefined4 *)(puVar6 + 1) = 0;
+      *(undefined1 *)((long)puVar6 + 0xc) = 0;
+      *puVar8 = puVar6;
+      uVar4 = usb_gadgetcore_ep_align_maybe(puVar9,0x1f);
+      *(undefined4 *)(puVar8 + 1) = uVar4;
+      lVar1 = DAT_0010d9e8;
+      puVar8[2] = 0;
+      *(byte *)((long)puVar8 + 0x2a) = *(byte *)((long)puVar8 + 0x2a) & 0xf1;
+      puVar8[6] = &DAT_00103384;
+      if ((*(char *)(lVar1 + 0x3c) != '\0') || ((*(uint *)(lVar1 + 0x68) & 0xffff00) != 0)) {
+        rt_spin_unlock(DAT_0010d9e0 + 0x30);
+        return 0xff;
+      }
+      iVar5 = usb_ep_queue(puVar9,puVar8,0xa20);
+      if (iVar5 == 0) {
+        uVar7 = 0xd;
+        rt_spin_unlock(DAT_0010d9e0 + 0x30);
+      }
+      else {
+        rt_spin_unlock(DAT_0010d9e0 + 0x30);
+      }
+    }
+  }
+  return uVar7;
+}
+
+
+
+RECORD #1
+ROOT SLOT: 3
+RECORD ADDRESS: 0x000000000010BED0
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010BED8
+CALLBACK ADDRESS: 0x0000000000102CD4
+FUNCTION NAME: FUN_00102cd4
+FUNCTION ENTRY: 00102cd4
+FUNCTION SIZE: 24
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102cd4 @ 00102cd4
+==================================================
+SIGNATURE: undefined FUN_00102cd4(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102cdc -> 00106b0c | storage_drvcnt_extcmdCancel
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102cd4(void)
+
+{
+  storage_drvcnt_extcmdCancel();
+  return 4;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 3
+RECORD ADDRESS: 0x000000000010BEE0
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BEE8
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BEF0
+
+RECORDS IN THIS LIST: 3
+--------------------------------------------------
+ROOT SLOT: 4
+SLOT ADDRESS: 0x000000000010D5B0
+RECORD LIST: 0x000000000010BE70
+
+RECORD #0
+ROOT SLOT: 4
+RECORD ADDRESS: 0x000000000010BE70
+OPERATION ID: 0x0000000000000002
+CALLBACK FIELD: 0x000000000010BE78
+CALLBACK ADDRESS: 0x00000000001029B8
+FUNCTION: <NOT DEFINED>
+
+RECORD #1
+ROOT SLOT: 4
+RECORD ADDRESS: 0x000000000010BE80
+OPERATION ID: 0x0000000000000003
+CALLBACK FIELD: 0x000000000010BE88
+CALLBACK ADDRESS: 0x00000000001029D0
+FUNCTION: <NOT DEFINED>
+
+RECORD #2
+ROOT SLOT: 4
+RECORD ADDRESS: 0x000000000010BE90
+OPERATION ID: 0x0000000000000007
+CALLBACK FIELD: 0x000000000010BE98
+CALLBACK ADDRESS: 0x0000000000102AC4
+FUNCTION NAME: FUN_00102ac4
+FUNCTION ENTRY: 00102ac4
+FUNCTION SIZE: 56
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102ac4 @ 00102ac4
+==================================================
+SIGNATURE: undefined FUN_00102ac4(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102adc -> 00102850 | storage_storageIn
+00102ae0 -> 001029f0 | FUN_001029f0
+00102aec -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 3
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102ac4(long param_1)
+
+{
+  *(undefined1 *)(DAT_0010d9e8 + 0x68) = *(undefined1 *)(param_1 + 8);
+  storage_storageIn();
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 7;
+}
+
+
+
+RECORD #3
+ROOT SLOT: 4
+RECORD ADDRESS: 0x000000000010BEA0
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BEA8
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BEB0
+
+RECORDS IN THIS LIST: 4
+--------------------------------------------------
+ROOT SLOT: 5
+SLOT ADDRESS: 0x000000000010D5B8
+RECORD LIST: 0x000000000010BE30
+
+RECORD #0
+ROOT SLOT: 5
+RECORD ADDRESS: 0x000000000010BE30
+OPERATION ID: 0x0000000000000007
+CALLBACK FIELD: 0x000000000010BE38
+CALLBACK ADDRESS: 0x0000000000102A8C
+FUNCTION NAME: FUN_00102a8c
+FUNCTION ENTRY: 00102a8c
+FUNCTION SIZE: 56
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102a8c @ 00102a8c
+==================================================
+SIGNATURE: undefined FUN_00102a8c(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102aa4 -> 00102850 | storage_storageIn
+00102aa8 -> 001029f0 | FUN_001029f0
+00102ab4 -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 3
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102a8c(long param_1)
+
+{
+  *(undefined1 *)(DAT_0010d9e8 + 0x68) = *(undefined1 *)(param_1 + 8);
+  storage_storageIn();
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 9;
+}
+
+
+
+RECORD #1
+ROOT SLOT: 5
+RECORD ADDRESS: 0x000000000010BE40
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010BE48
+CALLBACK ADDRESS: 0x00000000001039B8
+FUNCTION NAME: FUN_001039b8
+FUNCTION ENTRY: 001039b8
+FUNCTION SIZE: 24
+
+
+==================================================
+CALLBACK DETAIL: FUN_001039b8 @ 001039b8
+==================================================
+SIGNATURE: undefined FUN_001039b8(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+001039c0 -> 00106b0c | storage_drvcnt_extcmdCancel
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_001039b8(void)
+
+{
+  storage_drvcnt_extcmdCancel();
+  return 4;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 5
+RECORD ADDRESS: 0x000000000010BE50
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BE58
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BE60
+
+RECORDS IN THIS LIST: 3
+--------------------------------------------------
+ROOT SLOT: 6
+SLOT ADDRESS: 0x000000000010D5C0
+RECORD LIST: 0x000000000010BDD0
+
+RECORD #0
+ROOT SLOT: 6
+RECORD ADDRESS: 0x000000000010BDD0
+OPERATION ID: 0x0000000000000002
+CALLBACK FIELD: 0x000000000010BDD8
+CALLBACK ADDRESS: 0x00000000001029C0
+FUNCTION: <NOT DEFINED>
+
+RECORD #1
+ROOT SLOT: 6
+RECORD ADDRESS: 0x000000000010BDE0
+OPERATION ID: 0x0000000000000003
+CALLBACK FIELD: 0x000000000010BDE8
+CALLBACK ADDRESS: 0x00000000001029D8
+FUNCTION: <NOT DEFINED>
+
+RECORD #2
+ROOT SLOT: 6
+RECORD ADDRESS: 0x000000000010BDF0
+OPERATION ID: 0x0000000000000008
+CALLBACK FIELD: 0x000000000010BDF8
+CALLBACK ADDRESS: 0x0000000000102D0C
+FUNCTION NAME: FUN_00102d0c
+FUNCTION ENTRY: 00102d0c
+FUNCTION SIZE: 24
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102d0c @ 00102d0c
+==================================================
+SIGNATURE: undefined FUN_00102d0c(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102d14 -> 001028e8 | storage_storageOut
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102d0c(void)
+
+{
+  storage_storageOut();
+  return 2;
+}
+
+
+
+RECORD #3
+ROOT SLOT: 6
+RECORD ADDRESS: 0x000000000010BE00
+OPERATION ID: 0x000000000000000C
+CALLBACK FIELD: 0x000000000010BE08
+CALLBACK ADDRESS: 0x0000000000102A30
+FUNCTION NAME: FUN_00102a30
+FUNCTION ENTRY: 00102a30
+FUNCTION SIZE: 36
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102a30 @ 00102a30
+==================================================
+SIGNATURE: undefined FUN_00102a30(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102a38 -> 001029f0 | FUN_001029f0
+00102a44 -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 2
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102a30(void)
+
+{
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 0xff;
+}
+
+
+
+RECORD #4
+ROOT SLOT: 6
+RECORD ADDRESS: 0x000000000010BE10
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BE18
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BE20
+
+RECORDS IN THIS LIST: 5
+--------------------------------------------------
+ROOT SLOT: 7
+SLOT ADDRESS: 0x000000000010D5C8
+RECORD LIST: 0x000000000010BD70
+
+RECORD #0
+ROOT SLOT: 7
+RECORD ADDRESS: 0x000000000010BD70
+OPERATION ID: 0x0000000000000002
+CALLBACK FIELD: 0x000000000010BD78
+CALLBACK ADDRESS: 0x00000000001029C8
+FUNCTION: <NOT DEFINED>
+
+RECORD #1
+ROOT SLOT: 7
+RECORD ADDRESS: 0x000000000010BD80
+OPERATION ID: 0x0000000000000003
+CALLBACK FIELD: 0x000000000010BD88
+CALLBACK ADDRESS: 0x00000000001029E0
+FUNCTION: <NOT DEFINED>
+
+RECORD #2
+ROOT SLOT: 7
+RECORD ADDRESS: 0x000000000010BD90
+OPERATION ID: 0x0000000000000008
+CALLBACK FIELD: 0x000000000010BD98
+CALLBACK ADDRESS: 0x0000000000102D0C
+FUNCTION NAME: FUN_00102d0c
+FUNCTION ENTRY: 00102d0c
+FUNCTION SIZE: 24
+DETAILS: already analyzed
+
+RECORD #3
+ROOT SLOT: 7
+RECORD ADDRESS: 0x000000000010BDA0
+OPERATION ID: 0x000000000000000C
+CALLBACK FIELD: 0x000000000010BDA8
+CALLBACK ADDRESS: 0x00000000001039F4
+FUNCTION NAME: FUN_001039f4
+FUNCTION ENTRY: 001039f4
+FUNCTION SIZE: 36
+
+
+==================================================
+CALLBACK DETAIL: FUN_001039f4 @ 001039f4
+==================================================
+SIGNATURE: undefined FUN_001039f4(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+001039fc -> 001029f0 | FUN_001029f0
+00103a08 -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 2
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_001039f4(void)
+
+{
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 0xff;
+}
+
+
+
+RECORD #4
+ROOT SLOT: 7
+RECORD ADDRESS: 0x000000000010BDB0
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BDB8
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BDC0
+
+RECORDS IN THIS LIST: 5
+--------------------------------------------------
+ROOT SLOT: 8
+SLOT ADDRESS: 0x000000000010D5D0
+RECORD LIST: 0x000000000010BD20
+
+RECORD #0
+ROOT SLOT: 8
+RECORD ADDRESS: 0x000000000010BD20
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010BD28
+CALLBACK ADDRESS: 0x0000000000102CBC
+FUNCTION NAME: FUN_00102cbc
+FUNCTION ENTRY: 00102cbc
+FUNCTION SIZE: 24
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102cbc @ 00102cbc
+==================================================
+SIGNATURE: undefined FUN_00102cbc(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102cc4 -> 00106b0c | storage_drvcnt_extcmdCancel
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102cbc(void)
+
+{
+  storage_drvcnt_extcmdCancel();
+  return 6;
+}
+
+
+
+RECORD #1
+ROOT SLOT: 8
+RECORD ADDRESS: 0x000000000010BD30
+OPERATION ID: 0x0000000000000008
+CALLBACK FIELD: 0x000000000010BD38
+CALLBACK ADDRESS: 0x0000000000102D6C
+FUNCTION NAME: FUN_00102d6c
+FUNCTION ENTRY: 00102d6c
+FUNCTION SIZE: 36
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102d6c @ 00102d6c
+==================================================
+SIGNATURE: undefined FUN_00102d6c(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102d74 -> 001028e8 | storage_storageOut
+00102d80 -> 00106b2c | storage_drvcnt_startDrvCnt
+DIRECT CALL COUNT: 2
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102d6c(void)
+
+{
+  storage_storageOut();
+  storage_drvcnt_startDrvCnt(FUN_00102fb0);
+  return 3;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 8
+RECORD ADDRESS: 0x000000000010BD40
+OPERATION ID: 0x000000000000000C
+CALLBACK FIELD: 0x000000000010BD48
+CALLBACK ADDRESS: 0x0000000000103A18
+FUNCTION NAME: FUN_00103a18
+FUNCTION ENTRY: 00103a18
+FUNCTION SIZE: 36
+
+
+==================================================
+CALLBACK DETAIL: FUN_00103a18 @ 00103a18
+==================================================
+SIGNATURE: undefined FUN_00103a18(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00103a20 -> 001029f0 | FUN_001029f0
+00103a2c -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 2
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00103a18(void)
+
+{
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 0xff;
+}
+
+
+
+RECORD #3
+ROOT SLOT: 8
+RECORD ADDRESS: 0x000000000010BD50
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BD58
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BD60
+
+RECORDS IN THIS LIST: 4
+--------------------------------------------------
+ROOT SLOT: 9
+SLOT ADDRESS: 0x000000000010D5D8
+RECORD LIST: 0x000000000010BCD0
+
+RECORD #0
+ROOT SLOT: 9
+RECORD ADDRESS: 0x000000000010BCD0
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010BCD8
+CALLBACK ADDRESS: 0x0000000000102CA0
+FUNCTION NAME: FUN_00102ca0
+FUNCTION ENTRY: 00102ca0
+FUNCTION SIZE: 28
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102ca0 @ 00102ca0
+==================================================
+SIGNATURE: undefined FUN_00102ca0(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102ca8 -> 001029f0 | FUN_001029f0
+00102cac -> 00106b0c | storage_drvcnt_extcmdCancel
+DIRECT CALL COUNT: 2
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102ca0(void)
+
+{
+  FUN_001029f0();
+  storage_drvcnt_extcmdCancel();
+  return 7;
+}
+
+
+
+RECORD #1
+ROOT SLOT: 9
+RECORD ADDRESS: 0x000000000010BCE0
+OPERATION ID: 0x0000000000000008
+CALLBACK FIELD: 0x000000000010BCE8
+CALLBACK ADDRESS: 0x00000000001039D0
+FUNCTION NAME: FUN_001039d0
+FUNCTION ENTRY: 001039d0
+FUNCTION SIZE: 36
+
+
+==================================================
+CALLBACK DETAIL: FUN_001039d0 @ 001039d0
+==================================================
+SIGNATURE: undefined FUN_001039d0(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+001039d8 -> 001028e8 | storage_storageOut
+001039e4 -> 00106b2c | storage_drvcnt_startDrvCnt
+DIRECT CALL COUNT: 2
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_001039d0(void)
+
+{
+  storage_storageOut();
+  storage_drvcnt_startDrvCnt(FUN_00102fb0);
+  return 3;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 9
+RECORD ADDRESS: 0x000000000010BCF0
+OPERATION ID: 0x000000000000000C
+CALLBACK FIELD: 0x000000000010BCF8
+CALLBACK ADDRESS: 0x0000000000103A3C
+FUNCTION NAME: FUN_00103a3c
+FUNCTION ENTRY: 00103a3c
+FUNCTION SIZE: 36
+
+
+==================================================
+CALLBACK DETAIL: FUN_00103a3c @ 00103a3c
+==================================================
+SIGNATURE: undefined FUN_00103a3c(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00103a44 -> 001029f0 | FUN_001029f0
+00103a50 -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 2
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00103a3c(void)
+
+{
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 0xff;
+}
+
+
+
+RECORD #3
+ROOT SLOT: 9
+RECORD ADDRESS: 0x000000000010BD00
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BD08
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BD10
+
+RECORDS IN THIS LIST: 4
+--------------------------------------------------
+ROOT SLOT: 10
+SLOT ADDRESS: 0x000000000010D5E0
+RECORD LIST: 0x000000000010BCA0
+
+RECORD #0
+ROOT SLOT: 10
+RECORD ADDRESS: 0x000000000010BCA0
+OPERATION ID: 0x0000000000000007
+CALLBACK FIELD: 0x000000000010BCA8
+CALLBACK ADDRESS: 0x0000000000102A54
+FUNCTION NAME: FUN_00102a54
+FUNCTION ENTRY: 00102a54
+FUNCTION SIZE: 56
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102a54 @ 00102a54
+==================================================
+SIGNATURE: undefined FUN_00102a54(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102a6c -> 00102850 | storage_storageIn
+00102a70 -> 001029f0 | FUN_001029f0
+00102a7c -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 3
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102a54(long param_1)
+
+{
+  *(undefined1 *)(DAT_0010d9e8 + 0x68) = *(undefined1 *)(param_1 + 8);
+  storage_storageIn();
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 0xc;
+}
+
+
+
+RECORD #1
+ROOT SLOT: 10
+RECORD ADDRESS: 0x000000000010BCB0
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BCB8
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BCC0
+
+RECORDS IN THIS LIST: 2
+--------------------------------------------------
+ROOT SLOT: 11
+SLOT ADDRESS: 0x000000000010D5E8
+RECORD LIST: 0x000000000010BC60
+
+RECORD #0
+ROOT SLOT: 11
+RECORD ADDRESS: 0x000000000010BC60
+OPERATION ID: 0x0000000000000008
+CALLBACK FIELD: 0x000000000010BC68
+CALLBACK ADDRESS: 0x0000000000102D24
+FUNCTION NAME: FUN_00102d24
+FUNCTION ENTRY: 00102d24
+FUNCTION SIZE: 72
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 11
+RECORD ADDRESS: 0x000000000010BC70
+OPERATION ID: 0x000000000000000C
+CALLBACK FIELD: 0x000000000010BC78
+CALLBACK ADDRESS: 0x0000000000103A60
+FUNCTION NAME: FUN_00103a60
+FUNCTION ENTRY: 00103a60
+FUNCTION SIZE: 36
+
+
+==================================================
+CALLBACK DETAIL: FUN_00103a60 @ 00103a60
+==================================================
+SIGNATURE: undefined FUN_00103a60(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00103a68 -> 001029f0 | FUN_001029f0
+00103a74 -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 2
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00103a60(void)
+
+{
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 0xff;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 11
+RECORD ADDRESS: 0x000000000010BC80
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BC88
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BC90
+
+RECORDS IN THIS LIST: 3
+--------------------------------------------------
+ROOT SLOT: 12
+SLOT ADDRESS: 0x000000000010D5F0
+RECORD LIST: 0x000000000010BC20
+
+RECORD #0
+ROOT SLOT: 12
+RECORD ADDRESS: 0x000000000010BC20
+OPERATION ID: 0x0000000000000008
+CALLBACK FIELD: 0x000000000010BC28
+CALLBACK ADDRESS: 0x0000000000102D24
+FUNCTION NAME: FUN_00102d24
+FUNCTION ENTRY: 00102d24
+FUNCTION SIZE: 72
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 12
+RECORD ADDRESS: 0x000000000010BC30
+OPERATION ID: 0x000000000000000C
+CALLBACK FIELD: 0x000000000010BC38
+CALLBACK ADDRESS: 0x0000000000103A60
+FUNCTION NAME: FUN_00103a60
+FUNCTION ENTRY: 00103a60
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #2
+ROOT SLOT: 12
+RECORD ADDRESS: 0x000000000010BC40
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BC48
+CALLBACK ADDRESS: 0x0000000000102C08
+FUNCTION NAME: FUN_00102c08
+FUNCTION ENTRY: 00102c08
+FUNCTION SIZE: 4
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010BC50
+
+RECORDS IN THIS LIST: 3
+--------------------------------------------------
+ROOT SLOT: 13
+SLOT ADDRESS: 0x000000000010D5F8
+RECORD LIST: 0x000000000010BBB0
+
+RECORD #0
+ROOT SLOT: 13
+RECORD ADDRESS: 0x000000000010BBB0
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010BBB8
+CALLBACK ADDRESS: 0x0000000000102C50
+FUNCTION NAME: FUN_00102c50
+FUNCTION ENTRY: 00102c50
+FUNCTION SIZE: 40
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102c50 @ 00102c50
+==================================================
+SIGNATURE: undefined FUN_00102c50(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102c58 -> 00106b0c | storage_drvcnt_extcmdCancel
+00102c5c -> 001029f0 | FUN_001029f0
+00102c68 -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 3
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102c50(void)
+
+{
+  storage_drvcnt_extcmdCancel();
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 7;
+}
+
+
+
+RECORD #1
+ROOT SLOT: 13
+RECORD ADDRESS: 0x000000000010BBC0
+OPERATION ID: 0x000000000000000A
+CALLBACK FIELD: 0x000000000010BBC8
+CALLBACK ADDRESS: 0x0000000000103B5C
+FUNCTION NAME: FUN_00103b5c
+FUNCTION ENTRY: 00103b5c
+FUNCTION SIZE: 760
+
+
+==================================================
+CALLBACK DETAIL: FUN_00103b5c @ 00103b5c
+==================================================
+SIGNATURE: undefined FUN_00103b5c(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00103c74 -> 00103a84 | FUN_00103a84
+00103ca4 -> 00106e18 | storage_drvcnt_sndCmdPacket
+00103cbc -> 0010e188 | rt_spin_lock
+00103cf0 -> 00106a48 | storage_drvcnt_getReceiveBufP
+00103d00 -> 0010e130 | usb_gadgetcore_ep_align_maybe
+00103d3c -> 0010e038 | arch_va_to_cachetype
+00103d78 -> 0010e180 | rt_spin_unlock
+00103d94 -> 00106e18 | storage_drvcnt_sndCmdPacket
+00103db0 -> 0010e1e0 | usb_ep_queue
+00103de0 -> 0010e180 | rt_spin_unlock
+00103de4 -> 001029f0 | FUN_001029f0
+00103df0 -> 00106b88 | storage_drvcnt_stopDrvCnt
+00103e18 -> 0010e0c0 | __udif_cache_ctrl
+00103e4c -> 0010e098 | _printk
+DIRECT CALL COUNT: 14
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_00103b5c(long param_1)
+
+{
+  long lVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  int iVar4;
+  long lVar5;
+  int *piVar6;
+  long *plVar7;
+  uint uVar8;
+  undefined8 *puVar9;
+  
+  piVar2 = DAT_0010d9e8;
+  if ((((*(int *)(param_1 + 0x10) != 0x1f) ||
+       (piVar6 = *(int **)(param_1 + 8), *piVar6 != 0x43425355)) ||
+      (*DAT_0010d9e8 < (int)(uint)*(byte *)((long)piVar6 + 0xd))) ||
+     (0xf < (byte)(*(char *)((long)piVar6 + 0xe) - 1U))) {
+    uVar3 = FUN_00103a84();
+    return uVar3;
+  }
+  lVar5 = *(long *)(DAT_0010d9e8 + 4);
+  *(int *)(lVar5 + 4) = piVar6[1];
+  *(int *)(lVar5 + 8) = piVar6[2];
+  *(undefined1 *)(lVar5 + 0xc) = 3;
+  if (piVar6[2] == 0) {
+    *(undefined4 *)(*(long *)(piVar2 + 0xc) + 0x1c) = 0;
+  }
+  else {
+    uVar3 = 2;
+    if ((char)piVar6[3] != '\0') {
+      uVar3 = 1;
+    }
+    *(undefined4 *)(*(long *)(piVar2 + 0xc) + 0x1c) = uVar3;
+  }
+  *(undefined1 *)(*(long *)(piVar2 + 0xc) + 0x19) = *(undefined1 *)((long)piVar6 + 0xd);
+  **(int **)(piVar2 + 0xc) = piVar6[2];
+  *(int **)(*(long *)(piVar2 + 0xc) + 8) = piVar6;
+  *(long *)(*(long *)(piVar2 + 0xc) + 0x10) = (long)piVar6 + 0xf;
+  *(undefined1 *)(*(long *)(piVar2 + 0xc) + 0x18) = *(undefined1 *)((long)piVar6 + 0xe);
+  piVar2[0xe] = piVar6[2];
+  iVar4 = *(int *)(*(long *)(piVar2 + 0xc) + 0x1c);
+  if (iVar4 == 1) {
+    storage_drvcnt_sndCmdPacket(FUN_00102ef4);
+    return 0x10;
+  }
+  if (iVar4 != 2) {
+    if (iVar4 == 0) {
+      storage_drvcnt_sndCmdPacket(FUN_00102ef4);
+      return 0xf;
+    }
+    return 0xff;
+  }
+  rt_spin_lock(DAT_0010d9e0 + 0x30);
+  puVar9 = *(undefined8 **)(DAT_0010d9e8 + 8);
+  if (puVar9 == (undefined8 *)0x0) {
+    rt_spin_unlock(DAT_0010d9e0 + 0x30);
+    FUN_001029f0();
+    storage_drvcnt_stopDrvCnt(FUN_0010300c);
+    return 7;
+  }
+  uVar8 = **(uint **)(DAT_0010d9e8 + 0xc);
+  plVar7 = (long *)**(undefined8 **)*puVar9;
+  if (0x10000 < uVar8) {
+    uVar8 = 0x10000;
+  }
+  lVar5 = storage_drvcnt_getReceiveBufP(*(undefined1 *)((long)piVar6 + 0xd));
+  *plVar7 = lVar5;
+  uVar3 = usb_gadgetcore_ep_align_maybe(puVar9,uVar8);
+  *(undefined4 *)(plVar7 + 1) = uVar3;
+  lVar5 = *plVar7;
+  if (lVar5 == 0) {
+    plVar7[2] = 0;
+  }
+  else {
+    if (lVar5 + 0x8000000000U < 0x4000000000) {
+      lVar1 = _memstart_addr + 0x8000000000;
+    }
+    else {
+      lVar1 = -_kimage_voffset;
+    }
+    plVar7[2] = lVar5 + lVar1;
+    iVar4 = arch_va_to_cachetype(lVar5);
+    if (iVar4 == 0x11) {
+      lVar5 = *plVar7;
+      iVar4 = (int)plVar7[1];
+      if (lVar5 == 0 || iVar4 == 0) {
+        if (_udif_perr_enable != 0) {
+          _printk(&DAT_0010ca10,"udif_cache_ctrl",0x2d,lVar5,iVar4);
+        }
+      }
+      else {
+        __udif_cache_ctrl(lVar5,iVar4,2);
+      }
+    }
+  }
+  piVar2 = DAT_0010d9e8;
+  *(byte *)((long)plVar7 + 0x2a) = *(byte *)((long)plVar7 + 0x2a) & 0xf1;
+  plVar7[6] = (long)FUN_00103130;
+  if ((char)piVar2[0xf] == '\0') {
+    uVar3 = 0x14;
+    iVar4 = usb_ep_queue(puVar9,plVar7,0xa20);
+    if (iVar4 == 0) goto LAB_00103d70;
+  }
+  uVar3 = 0xff;
+LAB_00103d70:
+  rt_spin_unlock(DAT_0010d9e0 + 0x30);
+  return uVar3;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 13
+RECORD ADDRESS: 0x000000000010BBD0
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010BBD8
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102c2c @ 00102c2c
+==================================================
+SIGNATURE: undefined FUN_00102c2c(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102c40 -> 00106be4 | storage_drvcnt_reqSetMediaStatus
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102c2c(long param_1)
+
+{
+  storage_drvcnt_reqSetMediaStatus(FUN_00102e94,param_1 + 0x10);
+  return 0xff;
+}
+
+
+
+RECORD #3
+ROOT SLOT: 13
+RECORD ADDRESS: 0x000000000010BBE0
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BBE8
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+
+RECORD #4
+ROOT SLOT: 13
+RECORD ADDRESS: 0x000000000010BBF0
+OPERATION ID: 0x0000000000000011
+CALLBACK FIELD: 0x000000000010BBF8
+CALLBACK ADDRESS: 0x00000000001029E8
+FUNCTION: <NOT DEFINED>
+
+RECORD #5
+ROOT SLOT: 13
+RECORD ADDRESS: 0x000000000010BC00
+OPERATION ID: 0x0000000000000015
+CALLBACK FIELD: 0x000000000010BC08
+CALLBACK ADDRESS: 0x0000000000102AFC
+FUNCTION NAME: FUN_00102afc
+FUNCTION ENTRY: 00102afc
+FUNCTION SIZE: 268
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102afc @ 00102afc
+==================================================
+SIGNATURE: undefined FUN_00102afc(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102b1c -> 0010e188 | rt_spin_lock
+00102b54 -> 0010e130 | usb_gadgetcore_ep_align_maybe
+00102b8c -> 0010e180 | rt_spin_unlock
+00102bbc -> 0010e1e0 | usb_ep_queue
+00102bcc -> 0010e180 | rt_spin_unlock
+00102be0 -> 0010e180 | rt_spin_unlock
+00102be4 -> 001029f0 | FUN_001029f0
+00102bf0 -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 8
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102afc(void)
+
+{
+  long lVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  undefined8 *puVar6;
+  undefined8 *puVar7;
+  
+  rt_spin_lock(DAT_0010d9e0 + 0x30);
+  puVar7 = *(undefined8 **)(DAT_0010d9e8 + 0x20);
+  if (puVar7 == (undefined8 *)0x0) {
+    rt_spin_unlock(DAT_0010d9e0 + 0x30);
+    FUN_001029f0();
+    storage_drvcnt_stopDrvCnt(FUN_0010300c);
+    return 7;
+  }
+  puVar5 = *(undefined8 **)(DAT_0010d9e8 + 8);
+  puVar6 = (undefined8 *)**(undefined8 **)*puVar7;
+  *puVar5 = 0;
+  *(undefined4 *)(puVar5 + 1) = 0;
+  *(undefined1 *)((long)puVar5 + 0xc) = 0;
+  *puVar6 = puVar5;
+  uVar2 = usb_gadgetcore_ep_align_maybe(puVar7,0x1f);
+  *(undefined4 *)(puVar6 + 1) = uVar2;
+  lVar1 = DAT_0010d9e8;
+  puVar6[2] = 0;
+  *(byte *)((long)puVar6 + 0x2a) = *(byte *)((long)puVar6 + 0x2a) & 0xf1;
+  puVar6[6] = &DAT_00103384;
+  if (((*(char *)(lVar1 + 0x3c) == '\0') && ((*(uint *)(lVar1 + 0x68) & 0xffff00) == 0)) &&
+     (iVar3 = usb_ep_queue(puVar7,puVar6,0xa20), iVar3 == 0)) {
+    rt_spin_unlock(DAT_0010d9e0 + 0x30);
+    uVar4 = 0xd;
+  }
+  else {
+    rt_spin_unlock(DAT_0010d9e0 + 0x30);
+    uVar4 = 0xff;
+  }
+  return uVar4;
+}
+
+
+TERMINATOR: 0x000000000010BC10
+
+RECORDS IN THIS LIST: 6
+--------------------------------------------------
+ROOT SLOT: 14
+SLOT ADDRESS: 0x000000000010D600
+RECORD LIST: 0x000000000010BB50
+
+RECORD #0
+ROOT SLOT: 14
+RECORD ADDRESS: 0x000000000010BB50
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010BB58
+CALLBACK ADDRESS: 0x0000000000102C50
+FUNCTION NAME: FUN_00102c50
+FUNCTION ENTRY: 00102c50
+FUNCTION SIZE: 40
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 14
+RECORD ADDRESS: 0x000000000010BB60
+OPERATION ID: 0x000000000000000B
+CALLBACK FIELD: 0x000000000010BB68
+CALLBACK ADDRESS: 0x00000000001033B4
+FUNCTION NAME: FUN_001033b4
+FUNCTION ENTRY: 001033b4
+FUNCTION SIZE: 440
+DETAILS: already analyzed
+
+RECORD #2
+ROOT SLOT: 14
+RECORD ADDRESS: 0x000000000010BB70
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010BB78
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #3
+ROOT SLOT: 14
+RECORD ADDRESS: 0x000000000010BB80
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BB88
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+
+RECORD #4
+ROOT SLOT: 14
+RECORD ADDRESS: 0x000000000010BB90
+OPERATION ID: 0x0000000000000011
+CALLBACK FIELD: 0x000000000010BB98
+CALLBACK ADDRESS: 0x00000000001029E8
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010BBA0
+
+RECORDS IN THIS LIST: 5
+--------------------------------------------------
+ROOT SLOT: 15
+SLOT ADDRESS: 0x000000000010D608
+RECORD LIST: 0x000000000010BAF0
+
+RECORD #0
+ROOT SLOT: 15
+RECORD ADDRESS: 0x000000000010BAF0
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010BAF8
+CALLBACK ADDRESS: 0x0000000000102C78
+FUNCTION NAME: FUN_00102c78
+FUNCTION ENTRY: 00102c78
+FUNCTION SIZE: 40
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102c78 @ 00102c78
+==================================================
+SIGNATURE: undefined FUN_00102c78(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102c80 -> 00106b0c | storage_drvcnt_extcmdCancel
+00102c84 -> 001029f0 | FUN_001029f0
+00102c90 -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 3
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102c78(void)
+
+{
+  storage_drvcnt_extcmdCancel();
+  FUN_001029f0();
+  storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  return 6;
+}
+
+
+
+RECORD #1
+ROOT SLOT: 15
+RECORD ADDRESS: 0x000000000010BB00
+OPERATION ID: 0x000000000000000C
+CALLBACK FIELD: 0x000000000010BB08
+CALLBACK ADDRESS: 0x0000000000103944
+FUNCTION NAME: FUN_00103944
+FUNCTION ENTRY: 00103944
+FUNCTION SIZE: 48
+
+
+==================================================
+CALLBACK DETAIL: FUN_00103944 @ 00103944
+==================================================
+SIGNATURE: undefined FUN_00103944(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00103968 -> 00103700 | FUN_00103700
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+void FUN_00103944(long param_1)
+
+{
+  long lVar1;
+  
+  lVar1 = *(long *)(DAT_0010d9e8 + 0x10);
+  *(undefined4 *)(lVar1 + 8) = *(undefined4 *)(param_1 + 8);
+  *(undefined1 *)(lVar1 + 0xc) = *(undefined1 *)(param_1 + 0xc);
+  FUN_00103700();
+  return;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 15
+RECORD ADDRESS: 0x000000000010BB10
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010BB18
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #3
+ROOT SLOT: 15
+RECORD ADDRESS: 0x000000000010BB20
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BB28
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+
+RECORD #4
+ROOT SLOT: 15
+RECORD ADDRESS: 0x000000000010BB30
+OPERATION ID: 0x0000000000000011
+CALLBACK FIELD: 0x000000000010BB38
+CALLBACK ADDRESS: 0x00000000001029E8
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010BB40
+
+RECORDS IN THIS LIST: 5
+--------------------------------------------------
+ROOT SLOT: 16
+SLOT ADDRESS: 0x000000000010D610
+RECORD LIST: 0x000000000010BA90
+
+RECORD #0
+ROOT SLOT: 16
+RECORD ADDRESS: 0x000000000010BA90
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010BA98
+CALLBACK ADDRESS: 0x0000000000102C78
+FUNCTION NAME: FUN_00102c78
+FUNCTION ENTRY: 00102c78
+FUNCTION SIZE: 40
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 16
+RECORD ADDRESS: 0x000000000010BAA0
+OPERATION ID: 0x000000000000000C
+CALLBACK FIELD: 0x000000000010BAA8
+CALLBACK ADDRESS: 0x0000000000104044
+FUNCTION NAME: FUN_00104044
+FUNCTION ENTRY: 00104044
+FUNCTION SIZE: 776
+
+
+==================================================
+CALLBACK DETAIL: FUN_00104044 @ 00104044
+==================================================
+SIGNATURE: undefined FUN_00104044(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+0010406c -> 0010e188 | rt_spin_lock
+001040b8 -> 0010e180 | rt_spin_unlock
+001040bc -> 0010325c | FUN_0010325c
+00104120 -> 0010e038 | arch_va_to_cachetype
+0010419c -> 0010e038 | arch_va_to_cachetype
+001041d4 -> 0010e180 | rt_spin_unlock
+0010420c -> 0010e180 | rt_spin_unlock
+00104244 -> 0010e180 | rt_spin_unlock
+00104248 -> 001029f0 | FUN_001029f0
+00104254 -> 00106b88 | storage_drvcnt_stopDrvCnt
+0010429c -> 0010e1e0 | usb_ep_queue
+001042bc -> 0010e0c0 | __udif_cache_ctrl
+001042dc -> 0010e0c0 | __udif_cache_ctrl
+00104310 -> 0010e098 | _printk
+00104344 -> 0010e098 | _printk
+DIRECT CALL COUNT: 15
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8 FUN_00104044(long param_1)
+
+{
+  long lVar1;
+  long lVar2;
+  undefined8 *puVar3;
+  uint uVar4;
+  char cVar5;
+  undefined1 uVar6;
+  int iVar7;
+  int iVar8;
+  undefined8 uVar9;
+  long lVar10;
+  uint uVar11;
+  long *plVar12;
+  
+  rt_spin_lock(DAT_0010d9e0 + 0x30);
+  lVar2 = *(long *)(DAT_0010d9e8 + 0x10);
+  puVar3 = *(undefined8 **)(DAT_0010d9e8 + 0x18);
+  if (puVar3 == (undefined8 *)0x0) {
+    rt_spin_unlock(DAT_0010d9e0 + 0x30);
+    FUN_001029f0();
+    storage_drvcnt_stopDrvCnt(FUN_0010300c);
+    return 7;
+  }
+  cVar5 = *(char *)(param_1 + 0xc);
+  plVar12 = (long *)**(undefined8 **)*puVar3;
+  uVar6 = 1;
+  if (cVar5 == '\x01') {
+LAB_001040a4:
+    *(undefined1 *)(lVar2 + 0xc) = uVar6;
+  }
+  else {
+    if (cVar5 == '\x03') {
+      lVar10 = *(long *)(param_1 + 0x10);
+      *plVar12 = lVar10;
+      uVar4 = *(uint *)(lVar2 + 8);
+      uVar11 = uVar4;
+      if (0x80000 < uVar4) {
+        uVar11 = 0x80000;
+      }
+      *(uint *)(plVar12 + 1) = uVar11;
+      if (lVar10 == 0) {
+        plVar12[2] = 0;
+      }
+      else {
+        if (lVar10 + 0x8000000000U < 0x4000000000) {
+          lVar1 = _memstart_addr + 0x8000000000;
+        }
+        else {
+          lVar1 = -_kimage_voffset;
+        }
+        plVar12[2] = lVar10 + lVar1;
+        iVar8 = arch_va_to_cachetype();
+        if (iVar8 == 0x11) {
+          lVar10 = *plVar12;
+          iVar8 = (int)plVar12[1];
+          if (lVar10 == 0 || iVar8 == 0) {
+            if (_udif_perr_enable != 0) {
+              _printk(&DAT_0010ca10,"udif_cache_ctrl",0x2d,lVar10,iVar8);
+            }
+          }
+          else {
+            __udif_cache_ctrl(lVar10,iVar8,1);
+          }
+        }
+      }
+      plVar12[6] = (long)&DAT_00104020;
+      *(byte *)((long)plVar12 + 0x2a) = *(byte *)((long)plVar12 + 0x2a) & 0xf1;
+      lVar10 = DAT_0010d9e0;
+      if (uVar4 == 0) {
+        *(undefined4 *)(lVar2 + 8) = *(undefined4 *)(param_1 + 8);
+        rt_spin_unlock(lVar10 + 0x30);
+        goto LAB_001040bc;
+      }
+LAB_001041f0:
+      if (*(char *)(DAT_0010d9e8 + 0x3c) == '\0') {
+        usb_ep_queue(puVar3,plVar12,0xa20);
+      }
+      lVar10 = DAT_0010d9e0;
+      *(undefined4 *)(lVar2 + 8) = *(undefined4 *)(param_1 + 8);
+      rt_spin_unlock(lVar10 + 0x30);
+      if ((*(char *)(param_1 + 0xc) == '\0') || (*(char *)(param_1 + 0xc) == '\x03')) {
+        return 0x11;
+      }
+      goto LAB_001040bc;
+    }
+    if (cVar5 != '\0') {
+      uVar6 = 2;
+      goto LAB_001040a4;
+    }
+    *(undefined1 *)(lVar2 + 0xc) = 0;
+    lVar10 = *(long *)(param_1 + 0x10);
+    *plVar12 = lVar10;
+    iVar8 = *(int *)(lVar2 + 8) - *(int *)(param_1 + 8);
+    *(int *)(plVar12 + 1) = iVar8;
+    if (lVar10 == 0) {
+      plVar12[2] = 0;
+    }
+    else {
+      if (lVar10 + 0x8000000000U < 0x4000000000) {
+        lVar1 = _memstart_addr + 0x8000000000;
+      }
+      else {
+        lVar1 = -_kimage_voffset;
+      }
+      plVar12[2] = lVar10 + lVar1;
+      iVar7 = arch_va_to_cachetype();
+      if (iVar7 == 0x11) {
+        lVar10 = *plVar12;
+        iVar7 = (int)plVar12[1];
+        if (lVar10 == 0 || iVar7 == 0) {
+          if (_udif_perr_enable != 0) {
+            _printk(&DAT_0010ca10,"udif_cache_ctrl",0x2d,lVar10,iVar7);
+          }
+        }
+        else {
+          __udif_cache_ctrl(lVar10,iVar7,1);
+        }
+      }
+    }
+    plVar12[6] = (long)&DAT_00103f28;
+    *(byte *)((long)plVar12 + 0x2a) = *(byte *)((long)plVar12 + 0x2a) & 0xf1;
+    if (iVar8 != 0) goto LAB_001041f0;
+  }
+  lVar10 = DAT_0010d9e0;
+  *(undefined4 *)(lVar2 + 8) = *(undefined4 *)(param_1 + 8);
+  rt_spin_unlock(lVar10 + 0x30);
+LAB_001040bc:
+  uVar9 = FUN_0010325c();
+  return uVar9;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 16
+RECORD ADDRESS: 0x000000000010BAB0
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010BAB8
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #3
+ROOT SLOT: 16
+RECORD ADDRESS: 0x000000000010BAC0
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BAC8
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+
+RECORD #4
+ROOT SLOT: 16
+RECORD ADDRESS: 0x000000000010BAD0
+OPERATION ID: 0x0000000000000011
+CALLBACK FIELD: 0x000000000010BAD8
+CALLBACK ADDRESS: 0x00000000001029E8
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010BAE0
+
+RECORDS IN THIS LIST: 5
+--------------------------------------------------
+ROOT SLOT: 17
+SLOT ADDRESS: 0x000000000010D618
+RECORD LIST: 0x000000000010BA20
+
+RECORD #0
+ROOT SLOT: 17
+RECORD ADDRESS: 0x000000000010BA20
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010BA28
+CALLBACK ADDRESS: 0x0000000000102C50
+FUNCTION NAME: FUN_00102c50
+FUNCTION ENTRY: 00102c50
+FUNCTION SIZE: 40
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 17
+RECORD ADDRESS: 0x000000000010BA30
+OPERATION ID: 0x000000000000000D
+CALLBACK FIELD: 0x000000000010BA38
+CALLBACK ADDRESS: 0x0000000000103974
+FUNCTION NAME: FUN_00103974
+FUNCTION ENTRY: 00103974
+FUNCTION SIZE: 68
+
+
+==================================================
+CALLBACK DETAIL: FUN_00103974 @ 00103974
+==================================================
+SIGNATURE: undefined FUN_00103974(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00103990 -> 00103700 | FUN_00103700
+001039a0 -> 0010e208 | msleep
+001039a4 -> 0010325c | FUN_0010325c
+DIRECT CALL COUNT: 3
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+ulong FUN_00103974(void)
+
+{
+  uint uVar1;
+  ulong uVar2;
+  
+  if (*(int *)(*(long *)(DAT_0010d9e8 + 0x10) + 8) == 0) {
+    uVar2 = FUN_00103700();
+    return uVar2;
+  }
+  msleep(3);
+  uVar1 = FUN_0010325c();
+  return (ulong)uVar1;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 17
+RECORD ADDRESS: 0x000000000010BA40
+OPERATION ID: 0x000000000000000E
+CALLBACK FIELD: 0x000000000010BA48
+CALLBACK ADDRESS: 0x0000000000102CEC
+FUNCTION NAME: FUN_00102cec
+FUNCTION ENTRY: 00102cec
+FUNCTION SIZE: 32
+
+
+==================================================
+CALLBACK DETAIL: FUN_00102cec @ 00102cec
+==================================================
+SIGNATURE: undefined FUN_00102cec(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00102cfc -> 00106e88 | storage_drvcnt_sndCmdContinue
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00102cec(void)
+
+{
+  storage_drvcnt_sndCmdContinue(FUN_00102ef4);
+  return 0x10;
+}
+
+
+
+RECORD #3
+ROOT SLOT: 17
+RECORD ADDRESS: 0x000000000010BA50
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010BA58
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #4
+ROOT SLOT: 17
+RECORD ADDRESS: 0x000000000010BA60
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010BA68
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+
+RECORD #5
+ROOT SLOT: 17
+RECORD ADDRESS: 0x000000000010BA70
+OPERATION ID: 0x0000000000000011
+CALLBACK FIELD: 0x000000000010BA78
+CALLBACK ADDRESS: 0x00000000001029E8
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010BA80
+
+RECORDS IN THIS LIST: 6
+--------------------------------------------------
+ROOT SLOT: 18
+SLOT ADDRESS: 0x000000000010D620
+RECORD LIST: 0x000000000010B9C0
+
+RECORD #0
+ROOT SLOT: 18
+RECORD ADDRESS: 0x000000000010B9C0
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010B9C8
+CALLBACK ADDRESS: 0x0000000000102C50
+FUNCTION NAME: FUN_00102c50
+FUNCTION ENTRY: 00102c50
+FUNCTION SIZE: 40
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 18
+RECORD ADDRESS: 0x000000000010B9D0
+OPERATION ID: 0x0000000000000013
+CALLBACK FIELD: 0x000000000010B9D8
+CALLBACK ADDRESS: 0x0000000000103700
+FUNCTION NAME: FUN_00103700
+FUNCTION ENTRY: 00103700
+FUNCTION SIZE: 208
+
+
+==================================================
+CALLBACK DETAIL: FUN_00103700 @ 00103700
+==================================================
+SIGNATURE: undefined FUN_00103700(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+0010391c | UNCONDITIONAL_CALL | FUN_001038cc -> FUN_00103700
+00103968 | UNCONDITIONAL_CALL | FUN_00103944 -> FUN_00103700
+00103990 | UNCONDITIONAL_CALL | FUN_00103974 -> FUN_00103700
+00103828 | UNCONDITIONAL_CALL | FUN_001037d0 -> FUN_00103700
+00103878 | UNCONDITIONAL_CALL | FUN_001037d0 -> FUN_00103700
+0010446c | UNCONDITIONAL_CALL | FUN_0010434c -> FUN_00103700
+REFERENCE COUNT: 6
+
+
+==================================================
+DIRECT CALLS
+==================================================
+0010371c -> 0010e188 | rt_spin_lock
+00103784 -> 0010e180 | rt_spin_unlock
+001037a0 -> 0010e1e0 | usb_ep_queue
+001037b8 -> 0010e180 | rt_spin_unlock
+001037bc -> 001029f0 | FUN_001029f0
+001037c8 -> 00106b88 | storage_drvcnt_stopDrvCnt
+DIRECT CALL COUNT: 6
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00103700(void)
+
+{
+  long lVar1;
+  int iVar2;
+  undefined8 *puVar3;
+  undefined8 *puVar4;
+  undefined4 *puVar5;
+  undefined8 uVar6;
+  
+  rt_spin_lock(DAT_0010d9e0 + 0x30);
+  lVar1 = DAT_0010d9e8;
+  puVar3 = *(undefined8 **)(DAT_0010d9e8 + 0x18);
+  if (puVar3 == (undefined8 *)0x0) {
+    rt_spin_unlock(DAT_0010d9e0 + 0x30);
+    FUN_001029f0();
+    storage_drvcnt_stopDrvCnt(FUN_0010300c);
+    return 7;
+  }
+  puVar5 = *(undefined4 **)(DAT_0010d9e8 + 0x10);
+  puVar4 = (undefined8 *)**(undefined8 **)*puVar3;
+  *puVar5 = 0x53425355;
+  *puVar4 = puVar5;
+  *(undefined4 *)(puVar4 + 1) = 0xd;
+  puVar4[2] = 0;
+  *(byte *)((long)puVar4 + 0x2a) = *(byte *)((long)puVar4 + 0x2a) & 0xf1;
+  puVar4[6] = &DAT_001036dc;
+  if (*(char *)(lVar1 + 0x3c) == '\0') {
+    uVar6 = 0xe;
+    iVar2 = usb_ep_queue(puVar3,puVar4,0xa20);
+    if (iVar2 == 0) goto LAB_0010377c;
+  }
+  uVar6 = 0xff;
+LAB_0010377c:
+  rt_spin_unlock(DAT_0010d9e0 + 0x30);
+  return uVar6;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 18
+RECORD ADDRESS: 0x000000000010B9E0
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010B9E8
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #3
+ROOT SLOT: 18
+RECORD ADDRESS: 0x000000000010B9F0
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010B9F8
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+
+RECORD #4
+ROOT SLOT: 18
+RECORD ADDRESS: 0x000000000010BA00
+OPERATION ID: 0x0000000000000011
+CALLBACK FIELD: 0x000000000010BA08
+CALLBACK ADDRESS: 0x00000000001029E8
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010BA10
+
+RECORDS IN THIS LIST: 5
+--------------------------------------------------
+ROOT SLOT: 19
+SLOT ADDRESS: 0x000000000010D628
+RECORD LIST: 0x000000000010B960
+
+RECORD #0
+ROOT SLOT: 19
+RECORD ADDRESS: 0x000000000010B960
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010B968
+CALLBACK ADDRESS: 0x0000000000102C50
+FUNCTION NAME: FUN_00102c50
+FUNCTION ENTRY: 00102c50
+FUNCTION SIZE: 40
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 19
+RECORD ADDRESS: 0x000000000010B970
+OPERATION ID: 0x0000000000000013
+CALLBACK FIELD: 0x000000000010B978
+CALLBACK ADDRESS: 0x000000000010356C
+FUNCTION: <NOT DEFINED>
+
+RECORD #2
+ROOT SLOT: 19
+RECORD ADDRESS: 0x000000000010B980
+OPERATION ID: 0x0000000000000014
+CALLBACK FIELD: 0x000000000010B988
+CALLBACK ADDRESS: 0x000000000010356C
+FUNCTION: <NOT DEFINED>
+
+RECORD #3
+ROOT SLOT: 19
+RECORD ADDRESS: 0x000000000010B990
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010B998
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #4
+ROOT SLOT: 19
+RECORD ADDRESS: 0x000000000010B9A0
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010B9A8
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010B9B0
+
+RECORDS IN THIS LIST: 5
+--------------------------------------------------
+ROOT SLOT: 20
+SLOT ADDRESS: 0x000000000010D630
+RECORD LIST: 0x000000000010B8F0
+
+RECORD #0
+ROOT SLOT: 20
+RECORD ADDRESS: 0x000000000010B8F0
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010B8F8
+CALLBACK ADDRESS: 0x0000000000102C50
+FUNCTION NAME: FUN_00102c50
+FUNCTION ENTRY: 00102c50
+FUNCTION SIZE: 40
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 20
+RECORD ADDRESS: 0x000000000010B900
+OPERATION ID: 0x000000000000000F
+CALLBACK FIELD: 0x000000000010B908
+CALLBACK ADDRESS: 0x00000000001038CC
+FUNCTION NAME: FUN_001038cc
+FUNCTION ENTRY: 001038cc
+FUNCTION SIZE: 120
+
+
+==================================================
+CALLBACK DETAIL: FUN_001038cc @ 001038cc
+==================================================
+SIGNATURE: undefined FUN_001038cc(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+0010391c -> 00103700 | FUN_00103700
+00103934 -> 00106e18 | storage_drvcnt_sndCmdPacket
+DIRECT CALL COUNT: 2
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_001038cc(long param_1)
+
+{
+  long *plVar1;
+  int iVar2;
+  long lVar3;
+  undefined8 uVar4;
+  uint uVar5;
+  
+  lVar3 = DAT_0010d9e8;
+  plVar1 = (long *)(DAT_0010d9e8 + 0x10);
+  uVar5 = *(uint *)(*plVar1 + 8);
+  iVar2 = *(uint *)(DAT_0010d9e8 + 0x38) - *(uint *)(param_1 + 0x10);
+  if (0x10000 < uVar5) {
+    uVar5 = 0x10000;
+  }
+  if (*(uint *)(DAT_0010d9e8 + 0x38) < *(uint *)(param_1 + 0x10)) {
+    iVar2 = 0;
+  }
+  *(int *)(DAT_0010d9e8 + 0x38) = iVar2;
+  if (*(uint *)(param_1 + 0x10) == uVar5) {
+    storage_drvcnt_sndCmdPacket(FUN_00102ef4,*(undefined8 *)(lVar3 + 0x30));
+    return 0x15;
+  }
+  *(undefined1 *)(*plVar1 + 0xc) = 2;
+  uVar4 = FUN_00103700();
+  return uVar4;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 20
+RECORD ADDRESS: 0x000000000010B910
+OPERATION ID: 0x0000000000000010
+CALLBACK FIELD: 0x000000000010B918
+CALLBACK ADDRESS: 0x00000000001037D0
+FUNCTION NAME: FUN_001037d0
+FUNCTION ENTRY: 001037d0
+FUNCTION SIZE: 252
+
+
+==================================================
+CALLBACK DETAIL: FUN_001037d0 @ 001037d0
+==================================================
+SIGNATURE: undefined FUN_001037d0(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00103828 -> 00103700 | FUN_00103700
+00103840 -> 00106a48 | storage_drvcnt_getReceiveBufP
+00103854 -> 00102ef4 | FUN_00102ef4
+00103878 -> 00103700 | FUN_00103700
+00103898 -> 00106a48 | storage_drvcnt_getReceiveBufP
+001038ac -> 00102ef4 | FUN_00102ef4
+001038c0 -> 00106e88 | storage_drvcnt_sndCmdContinue
+DIRECT CALL COUNT: 7
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_001037d0(long param_1)
+
+{
+  long *plVar1;
+  long lVar2;
+  char cVar3;
+  int iVar4;
+  undefined1 uVar5;
+  undefined8 uVar6;
+  uint uVar7;
+  
+  plVar1 = (long *)(DAT_0010d9e8 + 8);
+  lVar2 = *(long *)(DAT_0010d9e8 + 0x10);
+  iVar4 = *(uint *)(DAT_0010d9e8 + 0x38) - *(uint *)(param_1 + 0x10);
+  uVar7 = *(uint *)(lVar2 + 8);
+  if (0x10000 < uVar7) {
+    uVar7 = 0x10000;
+  }
+  if (*(uint *)(DAT_0010d9e8 + 0x38) < *(uint *)(param_1 + 0x10)) {
+    iVar4 = 0;
+  }
+  *(int *)(DAT_0010d9e8 + 0x38) = iVar4;
+  cVar3 = *(char *)(lVar2 + 0xc);
+  if (cVar3 == '\x03') {
+    if (*(uint *)(param_1 + 0x10) != uVar7) {
+      *(undefined1 *)(lVar2 + 0xc) = 2;
+      uVar6 = FUN_00103700();
+      return uVar6;
+    }
+    storage_drvcnt_sndCmdContinue(FUN_00102ef4);
+    uVar6 = 0x15;
+  }
+  else {
+    if (*(uint *)(param_1 + 0x10) == uVar7) {
+      if (cVar3 == '\0') {
+        uVar6 = storage_drvcnt_getReceiveBufP(*(undefined1 *)(*plVar1 + 0xd));
+        FUN_00102ef4(0,*(undefined4 *)(lVar2 + 8),0,uVar6);
+      }
+      else {
+        uVar5 = 1;
+        if (cVar3 != '\x01') {
+          uVar5 = 2;
+        }
+        uVar6 = storage_drvcnt_getReceiveBufP(*(undefined1 *)(*plVar1 + 0xd));
+        FUN_00102ef4(0,*(undefined4 *)(lVar2 + 8),uVar5,uVar6);
+      }
+      return 0x15;
+    }
+    uVar6 = FUN_00103700();
+  }
+  return uVar6;
+}
+
+
+
+RECORD #3
+ROOT SLOT: 20
+RECORD ADDRESS: 0x000000000010B920
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010B928
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #4
+ROOT SLOT: 20
+RECORD ADDRESS: 0x000000000010B930
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010B938
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+
+RECORD #5
+ROOT SLOT: 20
+RECORD ADDRESS: 0x000000000010B940
+OPERATION ID: 0x0000000000000011
+CALLBACK FIELD: 0x000000000010B948
+CALLBACK ADDRESS: 0x00000000001029E8
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010B950
+
+RECORDS IN THIS LIST: 6
+--------------------------------------------------
+ROOT SLOT: 21
+SLOT ADDRESS: 0x000000000010D638
+RECORD LIST: 0x000000000010B890
+
+RECORD #0
+ROOT SLOT: 21
+RECORD ADDRESS: 0x000000000010B890
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010B898
+CALLBACK ADDRESS: 0x0000000000102C78
+FUNCTION NAME: FUN_00102c78
+FUNCTION ENTRY: 00102c78
+FUNCTION SIZE: 40
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 21
+RECORD ADDRESS: 0x000000000010B8A0
+OPERATION ID: 0x000000000000000C
+CALLBACK FIELD: 0x000000000010B8A8
+CALLBACK ADDRESS: 0x000000000010434C
+FUNCTION NAME: FUN_0010434c
+FUNCTION ENTRY: 0010434c
+FUNCTION SIZE: 856
+
+
+==================================================
+CALLBACK DETAIL: FUN_0010434c @ 0010434c
+==================================================
+SIGNATURE: undefined FUN_0010434c(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+001043a4 -> 0010e188 | rt_spin_lock
+00104408 -> 0010e038 | arch_va_to_cachetype
+00104444 -> 0010e180 | rt_spin_unlock
+0010446c -> 00103700 | FUN_00103700
+001044d4 -> 0010e188 | rt_spin_lock
+0010450c -> 0010e130 | usb_gadgetcore_ep_align_maybe
+00104544 -> 0010e038 | arch_va_to_cachetype
+00104584 -> 0010e1e0 | usb_ep_queue
+001045ac -> 0010e180 | rt_spin_unlock
+001045b0 -> 001029f0 | FUN_001029f0
+001045bc -> 00106b88 | storage_drvcnt_stopDrvCnt
+00104600 -> 0010e0c0 | __udif_cache_ctrl
+00104634 -> 0010e0c0 | __udif_cache_ctrl
+00104668 -> 0010e098 | _printk
+0010469c -> 0010e098 | _printk
+DIRECT CALL COUNT: 15
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 FUN_0010434c(long param_1)
+
+{
+  char cVar1;
+  int iVar2;
+  undefined4 uVar3;
+  long lVar4;
+  long lVar5;
+  undefined1 uVar6;
+  uint uVar7;
+  long *plVar8;
+  undefined8 *puVar9;
+  
+  lVar5 = DAT_0010d9e8;
+  lVar4 = *(long *)(DAT_0010d9e8 + 0x10);
+  *(undefined4 *)(lVar4 + 8) = *(undefined4 *)(param_1 + 8);
+  cVar1 = *(char *)(param_1 + 0xc);
+  if (cVar1 == '\x03') {
+    rt_spin_lock(DAT_0010d9e0 + 0x30);
+    puVar9 = *(undefined8 **)(DAT_0010d9e8 + 0x20);
+    if (puVar9 == (undefined8 *)0x0) goto LAB_001045a0;
+    uVar7 = *(uint *)(param_1 + 8);
+    if (0x10000 < uVar7) {
+      uVar7 = 0x10000;
+    }
+    plVar8 = (long *)**(undefined8 **)*puVar9;
+    *plVar8 = *(long *)(param_1 + 0x10);
+    uVar3 = usb_gadgetcore_ep_align_maybe(puVar9,uVar7);
+    *(undefined4 *)(plVar8 + 1) = uVar3;
+    lVar5 = *plVar8;
+    if (lVar5 == 0) {
+      plVar8[2] = 0;
+    }
+    else {
+      if (lVar5 + 0x8000000000U < 0x4000000000) {
+        lVar4 = _memstart_addr + 0x8000000000;
+      }
+      else {
+        lVar4 = -_kimage_voffset;
+      }
+      plVar8[2] = lVar5 + lVar4;
+      iVar2 = arch_va_to_cachetype(lVar5);
+      if (iVar2 == 0x11) {
+        lVar5 = *plVar8;
+        iVar2 = (int)plVar8[1];
+        if (lVar5 == 0 || iVar2 == 0) {
+          if (_udif_perr_enable != 0) {
+            _printk(&DAT_0010ca10,"udif_cache_ctrl",0x2d,lVar5,iVar2);
+          }
+        }
+        else {
+          __udif_cache_ctrl(lVar5,iVar2,2);
+        }
+      }
+    }
+    lVar5 = DAT_0010d9e8;
+    *(byte *)((long)plVar8 + 0x2a) = *(byte *)((long)plVar8 + 0x2a) & 0xf1;
+    plVar8[6] = (long)FUN_001030b0;
+    cVar1 = *(char *)(lVar5 + 0x3c);
+joined_r0x00104570:
+    if (cVar1 == '\0') {
+      uVar3 = 0x14;
+      iVar2 = usb_ep_queue(puVar9,plVar8,0xa20);
+      if (iVar2 != 0) goto LAB_00104438;
+    }
+    else {
+LAB_00104438:
+      uVar3 = 0xff;
+    }
+    rt_spin_unlock(DAT_0010d9e0 + 0x30);
+  }
+  else {
+    if (*(char *)(lVar4 + 0xc) == '\x03') {
+      if (cVar1 == '\0') {
+        *(undefined1 *)(lVar4 + 0xc) = 0;
+      }
+      else {
+        uVar6 = 1;
+        if (cVar1 != '\x01') {
+          uVar6 = 2;
+        }
+        *(undefined1 *)(lVar4 + 0xc) = uVar6;
+      }
+      if (*(int *)(lVar5 + 0x38) == 0) {
+        if (*(char *)(param_1 + 0xc) == '\x03') {
+          return 0xff;
+        }
+        goto LAB_00104468;
+      }
+    }
+    else if (*(int *)(lVar5 + 0x38) == 0) goto LAB_00104468;
+    rt_spin_lock(DAT_0010d9e0 + 0x30);
+    lVar5 = DAT_0010d9e8;
+    puVar9 = *(undefined8 **)(DAT_0010d9e8 + 0x20);
+    if (puVar9 != (undefined8 *)0x0) {
+      lVar4 = *(long *)(param_1 + 0x10);
+      plVar8 = (long *)**(undefined8 **)*puVar9;
+      *plVar8 = lVar4;
+      uVar7 = *(uint *)(lVar5 + 0x38);
+      if (0x10000 < uVar7) {
+        uVar7 = 0x10000;
+      }
+      *(uint *)(plVar8 + 1) = uVar7;
+      if (lVar4 == 0) {
+        plVar8[2] = 0;
+      }
+      else {
+        if (lVar4 + 0x8000000000U < 0x4000000000) {
+          lVar5 = _memstart_addr + 0x8000000000;
+        }
+        else {
+          lVar5 = -_kimage_voffset;
+        }
+        plVar8[2] = lVar4 + lVar5;
+        iVar2 = arch_va_to_cachetype();
+        if (iVar2 == 0x11) {
+          lVar5 = *plVar8;
+          iVar2 = (int)plVar8[1];
+          if (lVar5 != 0 && iVar2 != 0) {
+            __udif_cache_ctrl(lVar5,iVar2,2);
+            lVar5 = DAT_0010d9e8;
+            goto LAB_00104418;
+          }
+          if (_udif_perr_enable != 0) {
+            _printk(&DAT_0010ca10,"udif_cache_ctrl",0x2d,lVar5,iVar2);
+          }
+        }
+        lVar5 = DAT_0010d9e8;
+      }
+LAB_00104418:
+      plVar8[6] = (long)FUN_001030b0;
+      *(byte *)((long)plVar8 + 0x2a) = *(byte *)((long)plVar8 + 0x2a) & 0xf1;
+      cVar1 = *(char *)(lVar5 + 0x3c);
+      goto joined_r0x00104570;
+    }
+LAB_001045a0:
+    uVar3 = 7;
+    rt_spin_unlock(DAT_0010d9e0 + 0x30);
+    FUN_001029f0();
+    storage_drvcnt_stopDrvCnt(FUN_0010300c);
+  }
+  if (*(char *)(param_1 + 0xc) == '\x03') {
+    return uVar3;
+  }
+  if (*(int *)(DAT_0010d9e8 + 0x38) != 0) {
+    return uVar3;
+  }
+LAB_00104468:
+  uVar3 = FUN_00103700(param_1);
+  return uVar3;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 21
+RECORD ADDRESS: 0x000000000010B8B0
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010B8B8
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #3
+ROOT SLOT: 21
+RECORD ADDRESS: 0x000000000010B8C0
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010B8C8
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+
+RECORD #4
+ROOT SLOT: 21
+RECORD ADDRESS: 0x000000000010B8D0
+OPERATION ID: 0x0000000000000011
+CALLBACK FIELD: 0x000000000010B8D8
+CALLBACK ADDRESS: 0x00000000001029E8
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010B8E0
+
+RECORDS IN THIS LIST: 5
+--------------------------------------------------
+ROOT SLOT: 22
+SLOT ADDRESS: 0x000000000010D640
+RECORD LIST: 0x000000000010B840
+
+RECORD #0
+ROOT SLOT: 22
+RECORD ADDRESS: 0x000000000010B840
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010B848
+CALLBACK ADDRESS: 0x0000000000102C50
+FUNCTION NAME: FUN_00102c50
+FUNCTION ENTRY: 00102c50
+FUNCTION SIZE: 40
+DETAILS: already analyzed
+
+RECORD #1
+ROOT SLOT: 22
+RECORD ADDRESS: 0x000000000010B850
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010B858
+CALLBACK ADDRESS: 0x0000000000102C2C
+FUNCTION NAME: FUN_00102c2c
+FUNCTION ENTRY: 00102c2c
+FUNCTION SIZE: 36
+DETAILS: already analyzed
+
+RECORD #2
+ROOT SLOT: 22
+RECORD ADDRESS: 0x000000000010B860
+OPERATION ID: 0x0000000000000009
+CALLBACK FIELD: 0x000000000010B868
+CALLBACK ADDRESS: 0x00000000001035D4
+FUNCTION: <NOT DEFINED>
+
+RECORD #3
+ROOT SLOT: 22
+RECORD ADDRESS: 0x000000000010B870
+OPERATION ID: 0x0000000000000012
+CALLBACK FIELD: 0x000000000010B878
+CALLBACK ADDRESS: 0x00000000001033B4
+FUNCTION NAME: FUN_001033b4
+FUNCTION ENTRY: 001033b4
+FUNCTION SIZE: 440
+DETAILS: already analyzed
+TERMINATOR: 0x000000000010B880
+
+RECORDS IN THIS LIST: 4
+
+
+==================================================
+DRIVER CONTROL DISPATCH
+==================================================
+ROOT TABLE: 0x000000000010D648
+SLOT COUNT: 2
+POINTER SIZE: 8
+RECORD SIZE: 0x10
+
+--------------------------------------------------
+ROOT SLOT: 0
+SLOT ADDRESS: 0x000000000010D648
+RECORD LIST: 0x000000000010C048
+
+RECORD #0
+ROOT SLOT: 0
+RECORD ADDRESS: 0x000000000010C048
+OPERATION ID: 0x0000000000000002
+CALLBACK FIELD: 0x000000000010C050
+CALLBACK ADDRESS: 0x00000000001059E8
+FUNCTION: <NOT DEFINED>
+
+RECORD #1
+ROOT SLOT: 0
+RECORD ADDRESS: 0x000000000010C058
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010C060
+CALLBACK ADDRESS: 0x000000000010589C
+FUNCTION NAME: FUN_0010589c
+FUNCTION ENTRY: 0010589c
+FUNCTION SIZE: 160
+
+
+==================================================
+CALLBACK DETAIL: FUN_0010589c @ 0010589c
+==================================================
+SIGNATURE: undefined FUN_0010589c(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+001058dc -> 0010503c | FUN_0010503c
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+00105920 | 60 00 3F D6 | blr x3
+INDIRECT INSTRUCTION COUNT: 1
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_0010589c(long param_1)
+
+{
+  long lVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  uint uVar4;
+  undefined8 uVar5;
+  
+  uVar3 = 0;
+  if (*(int *)(*(long *)(*(long *)(DAT_0010da00 + (long)*(int *)(param_1 + 0x10) * 2 + 2) + 0x28) +
+              8) != 4) {
+    uVar3 = FUN_0010503c(param_1 + 0x10);
+  }
+  uVar4 = 0;
+  do {
+    lVar1 = (long)(int)uVar4;
+    uVar2 = uVar4 + 1;
+    uVar4 = uVar2 & 0xff;
+    if (*(int *)(*(long *)(DAT_0010da00 + lVar1 * 2 + 2) + 0x4c) == 0) {
+      uVar5 = 1;
+      goto LAB_00105914;
+    }
+  } while ((uVar2 & 0xff) <= *DAT_0010da00);
+  uVar5 = 0;
+LAB_00105914:
+  if (*(code **)(param_1 + 8) != (code *)0x0) {
+    (**(code **)(param_1 + 8))(uVar3,uVar5,*(undefined4 *)(param_1 + 0x10));
+  }
+  return 0xff;
+}
+
+
+
+RECORD #2
+ROOT SLOT: 0
+RECORD ADDRESS: 0x000000000010C068
+OPERATION ID: 0x0000000000000001
+CALLBACK FIELD: 0x000000000010C070
+CALLBACK ADDRESS: 0x0000000000104EC0
+FUNCTION: <NOT DEFINED>
+TERMINATOR: 0x000000000010C078
+
+RECORDS IN THIS LIST: 3
+--------------------------------------------------
+ROOT SLOT: 1
+SLOT ADDRESS: 0x000000000010D650
+RECORD LIST: 0x000000000010BFF8
+
+RECORD #0
+ROOT SLOT: 1
+RECORD ADDRESS: 0x000000000010BFF8
+OPERATION ID: 0x0000000000000003
+CALLBACK FIELD: 0x000000000010C000
+CALLBACK ADDRESS: 0x000000000010593C
+FUNCTION: <NOT DEFINED>
+
+RECORD #1
+ROOT SLOT: 1
+RECORD ADDRESS: 0x000000000010C008
+OPERATION ID: 0x0000000000000004
+CALLBACK FIELD: 0x000000000010C010
+CALLBACK ADDRESS: 0x000000000010589C
+FUNCTION NAME: FUN_0010589c
+FUNCTION ENTRY: 0010589c
+FUNCTION SIZE: 160
+DETAILS: already analyzed
+
+RECORD #2
+ROOT SLOT: 1
+RECORD ADDRESS: 0x000000000010C018
+OPERATION ID: 0x0000000000000005
+CALLBACK FIELD: 0x000000000010C020
+CALLBACK ADDRESS: 0x0000000000104F48
+FUNCTION NAME: FUN_00104f48
+FUNCTION ENTRY: 00104f48
+FUNCTION SIZE: 244
+
+
+==================================================
+CALLBACK DETAIL: FUN_00104f48 @ 00104f48
+==================================================
+SIGNATURE: undefined FUN_00104f48(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00104fec -> 00109f54 | storage_cmd_cmdPacket
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+00105010 | A0 00 3F D6 | blr x5
+00105028 | 20 00 3F D6 | blr x1
+INDIRECT INSTRUCTION COUNT: 2
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00104f48(long param_1)
+
+{
+  undefined8 uVar1;
+  code *pcVar2;
+  long lVar3;
+  
+  lVar3 = DAT_0010da00;
+  **(undefined8 **)(DAT_0010da00 + 0x48) =
+       *(undefined8 *)(DAT_0010da00 + (ulong)*(byte *)(*(long *)(param_1 + 0x18) + 0xd) * 8 + 8);
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 8) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 0x10) = *(undefined8 *)(param_1 + 0x20);
+  *(uint *)(*(long *)(lVar3 + 0x48) + 0x18) = (uint)*(byte *)(param_1 + 0x28);
+  *(undefined4 *)(*(long *)(lVar3 + 0x48) + 0x1c) = *(undefined4 *)(param_1 + 0x2c);
+  *(undefined4 *)(*(long *)(lVar3 + 0x48) + 0x20) = *(undefined4 *)(param_1 + 0x10);
+  (*(long **)(lVar3 + 0x48))[5] = *(long *)(**(long **)(lVar3 + 0x48) + 8);
+  *(undefined1 *)(*(long *)(lVar3 + 0x48) + 0x30) = 0;
+  *(undefined4 *)(*(long *)(lVar3 + 0x48) + 0x34) = 0;
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 0x38) = 0;
+  *(undefined8 *)(*(long *)(lVar3 + 0x48) + 0x40) = 0;
+  uVar1 = storage_cmd_cmdPacket(*(undefined8 *)(lVar3 + 0x48));
+  lVar3 = *(long *)(DAT_0010da00 + 0x48);
+  (**(code **)(param_1 + 8))
+            (uVar1,*(int *)(lVar3 + 0x20) - *(int *)(lVar3 + 0x34),*(undefined1 *)(lVar3 + 0x30),
+             *(undefined8 *)(lVar3 + 0x28));
+  pcVar2 = *(code **)(*(long *)(DAT_0010da00 + 0x48) + 0x38);
+  if (pcVar2 != (code *)0x0) {
+    (*pcVar2)(*(undefined8 *)(*(long *)(DAT_0010da00 + 0x48) + 0x40));
+  }
+  return 0xff;
+}
+
+
+
+RECORD #3
+ROOT SLOT: 1
+RECORD ADDRESS: 0x000000000010C028
+OPERATION ID: 0x0000000000000006
+CALLBACK FIELD: 0x000000000010C030
+CALLBACK ADDRESS: 0x0000000000104ED8
+FUNCTION NAME: FUN_00104ed8
+FUNCTION ENTRY: 00104ed8
+FUNCTION SIZE: 112
+
+
+==================================================
+CALLBACK DETAIL: FUN_00104ed8 @ 00104ed8
+==================================================
+SIGNATURE: undefined FUN_00104ed8(void)
+THUNK: false
+
+
+==================================================
+REFERENCES TO CALLBACK
+==================================================
+REFERENCE COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00104ef8 -> 001071c0 | storage_cmd_cmdContinue
+DIRECT CALL COUNT: 1
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+00104f1c | A0 00 3F D6 | blr x5
+00104f34 | 20 00 3F D6 | blr x1
+INDIRECT INSTRUCTION COUNT: 2
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00104ed8(long param_1)
+
+{
+  undefined8 uVar1;
+  code *pcVar2;
+  long lVar3;
+  
+  uVar1 = storage_cmd_cmdContinue(*(undefined8 *)(DAT_0010da00 + 0x48));
+  lVar3 = *(long *)(DAT_0010da00 + 0x48);
+  (**(code **)(param_1 + 8))
+            (uVar1,*(int *)(lVar3 + 0x20) - *(int *)(lVar3 + 0x34),*(undefined1 *)(lVar3 + 0x30),
+             *(undefined8 *)(lVar3 + 0x28));
+  pcVar2 = *(code **)(*(long *)(DAT_0010da00 + 0x48) + 0x38);
+  if (pcVar2 != (code *)0x0) {
+    (*pcVar2)(*(undefined8 *)(*(long *)(DAT_0010da00 + 0x48) + 0x40));
+  }
+  return 0xff;
+}
+
+
+TERMINATOR: 0x000000000010C038
+
+RECORDS IN THIS LIST: 4
+
+
+==================================================
+MAIN WORKER
+==================================================
+ADDRESS: 0x00000000001031B0
+NAME: FUN_001031b0
+ENTRY: 001031b0
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_001031b0(long param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_90 [136];
+  long local_8;
+  
+  uVar3 = 0;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  DAT_0010d9e0 = param_1;
+  while( true ) {
+    do {
+      iVar2 = rcv_mbf(DAT_0010d9f0,auStack_90);
+    } while (iVar2 == 0);
+    if (iVar2 < 0) break;
+    uVar3 = storage_execFunc(auStack_90,uVar3,&PTR_DAT_0010d590);
+    if (*(int *)(DAT_0010d9e0 + 0x70) != 0) {
+      storage_exec_remove();
+LAB_00103224:
+      lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+      if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail(lVar1,0);
+      }
+      return 0;
+    }
+  }
+  FUN_0010b634();
+  goto LAB_00103224;
+}
+
+
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+INDIRECT INSTRUCTION COUNT: 0
+
+
+==================================================
+DIRECT CALLS
+==================================================
+001031f0 -> 00100208 | rcv_mbf
+0010320c -> 00102688 | storage_execFunc
+00103220 -> 001026ec | storage_exec_remove
+00103250 -> 0010e0b0 | __stack_chk_fail
+00103254 -> 0010b634 | FUN_0010b634
+DIRECT CALL COUNT: 5
+
+
+==================================================
+DRIVER CONTROL WORKER
+==================================================
+ADDRESS: 0x0000000000105B70
+NAME: FUN_00105b70
+ENTRY: 00105b70
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00105b70(long param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_90 [8];
+  code *local_88;
+  long local_8;
+  
+  uVar3 = 0;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  DAT_0010d9f8 = param_1;
+  while( true ) {
+    do {
+      iVar2 = rcv_mbf(DAT_0010da08,auStack_90);
+    } while (iVar2 == 0);
+    if (iVar2 < 0) break;
+    uVar3 = storage_execFunc(auStack_90,uVar3,&PTR_DAT_0010d648);
+    if (*(int *)(DAT_0010d9f8 + 0x70) != 0) {
+      (*local_88)(0);
+LAB_00105bec:
+      lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+      if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail(lVar1,0);
+      }
+      return 0;
+    }
+  }
+  FUN_0010b668();
+  goto LAB_00105bec;
+}
+
+
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+00105be8 | 20 00 3F D6 | blr x1
+INDIRECT INSTRUCTION COUNT: 1
+
+
+==================================================
+DIRECT CALLS
+==================================================
+00105bb0 -> 00100208 | rcv_mbf
+00105bcc -> 00102688 | storage_execFunc
+00105c18 -> 0010e0b0 | __stack_chk_fail
+00105c1c -> 0010b668 | FUN_0010b668
+DIRECT CALL COUNT: 4
+
+
+==================================================
+SPECIAL DRIVER CALLBACK
+==================================================
+POINTER LOAD ADDRESS: 0x0000000000105BE0
+INDIRECT CALL ADDRESS: 0x0000000000105BE8
+LOAD: ldr x1,[sp, #0x38]
+CALL: blr x1
+CALL BYTES: 20 00 3F D6
+OWNER FUNCTION: FUN_00105b70
+OWNER ENTRY: 00105b70
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+undefined8 FUN_00105b70(long param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined1 auStack_90 [8];
+  code *local_88;
+  long local_8;
+  
+  uVar3 = 0;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  DAT_0010d9f8 = param_1;
+  while( true ) {
+    do {
+      iVar2 = rcv_mbf(DAT_0010da08,auStack_90);
+    } while (iVar2 == 0);
+    if (iVar2 < 0) break;
+    uVar3 = storage_execFunc(auStack_90,uVar3,&PTR_DAT_0010d648);
+    if (*(int *)(DAT_0010d9f8 + 0x70) != 0) {
+      (*local_88)(0);
+LAB_00105bec:
+      lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+      if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+        __stack_chk_fail(lVar1,0);
+      }
+      return 0;
+    }
+  }
+  FUN_0010b668();
+  goto LAB_00105bec;
+}
+
+
+NOTE: the runtime value loaded into x1 is not assumed to be a statically resolved function.
+
+
+==================================================
+STORAGE_EXECFUNC DISPATCHER
+==================================================
+NAME: storage_execFunc
+ENTRY: 00102688
+
+
+==================================================
+DECOMPILATION
+==================================================
+
+uint storage_execFunc(int *param_1,uint param_2,long param_3)
+
+{
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+  
+  piVar3 = *(int **)(param_3 + (ulong)param_2 * 8);
+  iVar1 = *piVar3;
+  do {
+    if (*param_1 == iVar1) {
+      uVar2 = (**(code **)(piVar3 + 2))();
+      if (uVar2 == 0xff) {
+        uVar2 = param_2;
+      }
+      return uVar2;
+    }
+    piVar3 = piVar3 + 4;
+    iVar1 = *piVar3;
+  } while (iVar1 != 0);
+  return param_2;
+}
+
+
+
+
+==================================================
+INDIRECT BRANCH / CALL INSTRUCTIONS
+==================================================
+001026bc | 20 00 3F D6 | blr x1
+INDIRECT INSTRUCTION COUNT: 1
+
+
+==================================================
+DIRECT CALLS
+==================================================
+DIRECT CALL COUNT: 0
+
+
+==================================================
+FINAL SUMMARY
+==================================================
+TOTAL RECORDS: 100
+RESOLVED CALLBACKS: 69
+UNRESOLVED CALLBACKS: 31
+UNIQUE FUNCTIONS ANALYZED: 35
+
+MAIN TABLE: 0x000000000010D590
+MAIN SLOTS: 23
+DRIVER TABLE: 0x000000000010D648
+DRIVER SLOTS: 2
+
+OUTPUT: C:\1\USBG_DISPATCH_TABLE_AUDIT.txt
