@@ -1,0 +1,3415 @@
+==================================================
+SONY A7V NORMAL MODE EXECUTION PATH AUDIT
+==================================================
+PROGRAM: sen.elf
+LANGUAGE: AARCH64:LE:64:v8A
+IMAGE BASE: 00100000
+MODE: READ ONLY
+
+--------------------------------------------------
+CODE REFERENCES TO 00102ce0
+--------------------------------------------------
+REF FROM: 001043f0 TYPE: INDIRECTION SOURCE: ANALYSIS
+REF FROM: 00104978 TYPE: DATA SOURCE: ANALYSIS
+REF FROM: 00102d00 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102cec @ 00102cec
+
+==================================================
+FUNCTION: FUN_00102cec
+ENTRY: 00102cec
+BODY: [[00102cec, 00102d3f]]
+==================================================
+00102cec  stp x29,x30,[sp, #-0x20]!
+00102cf0  mov x29,sp
+00102cf4  stp x19,x20,[sp, #0x10]
+00102cf8  mov x20,x0
+00102cfc  mov x19,x1
+00102d00  bl 0x00102ce0
+00102d04  tst w0,#0xff
+00102d08  b.eq 0x00102d30
+00102d0c  mov x0,x20
+00102d10  adrp x1,0x104000
+00102d14  add x1,x1,#0x1b8
+00102d18  bl 0x00103ca0
+00102d1c  mov x16,x0
+00102d20  mov x0,x19
+00102d24  ldp x19,x20,[sp, #0x10]
+00102d28  ldp x29,x30,[sp], #0x20
+00102d2c  br x16
+00102d30  mov w0,#0x0
+00102d34  ldp x19,x20,[sp, #0x10]
+00102d38  ldp x29,x30,[sp], #0x20
+00102d3c  ret
+
+--- DECOMPILED C ---
+
+undefined8 FUN_00102cec(undefined8 param_1,undefined8 param_2)
+
+{
+  char cVar1;
+  code *UNRECOVERED_JUMPTABLE;
+  undefined8 uVar2;
+  
+  cVar1 = FUN_00102ce0();
+  if (cVar1 == '\0') {
+    return 0;
+  }
+  UNRECOVERED_JUMPTABLE = (code *)FUN_00103ca0(param_1,"senser_usb_mode_start");
+                    /* WARNING: Could not recover jumptable at 0x00102d2c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  uVar2 = (*UNRECOVERED_JUMPTABLE)(param_2);
+  return uVar2;
+}
+
+
+REF FROM: 00102d5c TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102d40 @ 00102d40
+
+==================================================
+FUNCTION: FUN_00102d40
+ENTRY: 00102d40
+BODY: [[00102d40, 00102da7]]
+==================================================
+00102d40  stp x29,x30,[sp, #-0x30]!
+00102d44  mov x29,sp
+00102d48  stp x19,x20,[sp, #0x10]
+00102d4c  mov x19,x1
+00102d50  mov x20,x2
+00102d54  str x21,[sp, #0x20]
+00102d58  mov x21,x0
+00102d5c  bl 0x00102ce0
+00102d60  tst w0,#0xff
+00102d64  b.eq 0x00102d94
+00102d68  mov x0,x21
+00102d6c  adrp x1,0x104000
+00102d70  add x1,x1,#0x1ce
+00102d74  bl 0x00103ca0
+00102d78  mov x1,x20
+00102d7c  mov x16,x0
+00102d80  mov x0,x19
+00102d84  ldp x19,x20,[sp, #0x10]
+00102d88  ldr x21,[sp, #0x20]
+00102d8c  ldp x29,x30,[sp], #0x30
+00102d90  br x16
+00102d94  mov w0,#0x0
+00102d98  ldp x19,x20,[sp, #0x10]
+00102d9c  ldr x21,[sp, #0x20]
+00102da0  ldp x29,x30,[sp], #0x30
+00102da4  ret
+
+--- DECOMPILED C ---
+
+undefined8 FUN_00102d40(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  char cVar1;
+  code *UNRECOVERED_JUMPTABLE;
+  undefined8 uVar2;
+  
+  cVar1 = FUN_00102ce0();
+  if (cVar1 == '\0') {
+    return 0;
+  }
+  UNRECOVERED_JUMPTABLE = (code *)FUN_00103ca0(param_1,"senser_normal_mode_start");
+                    /* WARNING: Could not recover jumptable at 0x00102d90. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  uVar2 = (*UNRECOVERED_JUMPTABLE)(param_2,param_3);
+  return uVar2;
+}
+
+
+REF FROM: 00102e80 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102e4c @ 00102e4c
+
+==================================================
+FUNCTION: FUN_00102e4c
+ENTRY: 00102e4c
+BODY: [[00102e4c, 00102edf]]
+==================================================
+00102e4c  stp x29,x30,[sp, #-0x40]!
+00102e50  mov x29,sp
+00102e54  stp x19,x20,[sp, #0x10]
+00102e58  adrp x19,0x115000
+00102e5c  mov x20,x1
+00102e60  ldr x1,[x19, #0xfc0]
+00102e64  ldr x2,[x1]
+00102e68  str x2,[sp, #0x38]
+00102e6c  mov x2,#0x0
+00102e70  mov x1,#-0x1
+00102e74  str x21,[sp, #0x20]
+00102e78  mov x21,x0
+00102e7c  str x1,[sp, #0x30]
+00102e80  bl 0x00102ce0
+00102e84  tst w0,#0xff
+00102e88  b.eq 0x00102eb0
+00102e8c  mov x0,x21
+00102e90  adrp x1,0x104000
+00102e94  add x1,x1,#0x215
+00102e98  bl 0x00103ca0
+00102e9c  mov x2,x20
+00102ea0  mov x1,x0
+00102ea4  mov x3,#0x0
+00102ea8  add x0,sp,#0x30
+00102eac  bl 0x00103af0
+00102eb0  ldr x19,[x19, #0xfc0]
+00102eb4  ldr x0,[sp, #0x30]
+00102eb8  ldr x1,[sp, #0x38]
+00102ebc  ldr x2,[x19]
+00102ec0  subs x1,x1,x2
+00102ec4  mov x2,#0x0
+00102ec8  b.eq 0x00102ed0
+00102ecc  bl 0x00101910
+00102ed0  ldp x19,x20,[sp, #0x10]
+00102ed4  ldr x21,[sp, #0x20]
+00102ed8  ldp x29,x30,[sp], #0x40
+00102edc  ret
+
+--- DECOMPILED C ---
+
+void FUN_00102e4c(undefined8 param_1,undefined8 param_2)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  undefined8 local_10;
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00115fc0;
+  local_10 = 0xffffffffffffffff;
+  cVar1 = FUN_00102ce0(param_1,0xffffffffffffffff,0);
+  if (cVar1 != '\0') {
+    uVar2 = FUN_00103ca0(param_1,"NinThread");
+    FUN_00103af0(&local_10,uVar2,param_2,0);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_00115fc0 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_10,local_8 - *(long *)PTR___stack_chk_guard_00115fc0,0);
+  }
+  return;
+}
+
+
+TOTAL REFERENCES: 5
+RELEVANT REFERENCES: 3
+
+--------------------------------------------------
+CODE REFERENCES TO 00102cec
+--------------------------------------------------
+REF FROM: 001043f8 TYPE: INDIRECTION SOURCE: ANALYSIS
+REF FROM: 0010498c TYPE: DATA SOURCE: ANALYSIS
+REF FROM: 00102034 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00101fd0 @ 00101fd0
+
+==================================================
+FUNCTION: FUN_00101fd0
+ENTRY: 00101fd0
+BODY: [[00101fd0, 0010206f]]
+==================================================
+00101fd0  stp x29,x30,[sp, #-0x20]!
+00101fd4  adrp x0,0x116000
+00101fd8  add x1,x0,#0x78
+00101fdc  mov x29,sp
+00101fe0  ldr x0,[x0, #0x78]
+00101fe4  str x19,[sp, #0x10]
+00101fe8  cbnz x0,0x00102018
+00101fec  mov x3,#0x32e
+00101ff0  adrp x2,0x102000
+00101ff4  movk x3,#0x3d, LSL #16
+00101ff8  add x2,x2,#0x70
+00101ffc  mov w0,w3
+00102000  bl 0x00101c00
+00102004  cbz w0,0x00102018
+00102008  adrp x1,0x103000
+0010200c  mov w0,#0xffffff81
+00102010  add x1,x1,#0xf3c
+00102014  bl 0x00101f68
+00102018  bl 0x00102cc8
+0010201c  cbz w0,0x00102064
+00102020  adrp x19,0x116000
+00102024  add x19,x19,#0x28
+00102028  mov x0,x19
+0010202c  adrp x1,0x116000
+00102030  add x1,x1,#0x30
+00102034  bl 0x00102cec
+00102038  tst w0,#0xff
+0010203c  b.ne 0x00102054
+00102040  adrp x1,0x103000
+00102044  add x1,x1,#0xf57
+00102048  mov w0,#0xffffff81
+0010204c  bl 0x00101f68
+00102050  bl 0x00101be0
+00102054  mov x0,x19
+00102058  ldr x19,[sp, #0x10]
+0010205c  ldp x29,x30,[sp], #0x20
+00102060  b 0x00102df4
+00102064  ldr x19,[sp, #0x10]
+00102068  ldp x29,x30,[sp], #0x20
+0010206c  ret
+
+--- DECOMPILED C ---
+
+void FUN_00101fd0(void)
+
+{
+  char cVar1;
+  int iVar2;
+  
+  if ((DAT_00116078 == 0) &&
+     (iVar2 = osal_reg_sync_msg_queue_cb(0x3d032e,&DAT_00116078,FUN_00102070), iVar2 != 0)) {
+    FUN_00101f68(0xffffff81,"Failed to regist callback.");
+  }
+  iVar2 = FUN_00102cc8();
+  if (iVar2 == 0) {
+    return;
+  }
+  cVar1 = FUN_00102cec(&DAT_00116028,&DAT_00116030);
+  if (cVar1 == '\0') {
+    FUN_00101f68(0xffffff81,"SENSER CORE module start failed!");
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  FUN_00102df4(&DAT_00116028);
+  return;
+}
+
+
+TOTAL REFERENCES: 3
+RELEVANT REFERENCES: 1
+
+--------------------------------------------------
+CODE REFERENCES TO 00102d40
+--------------------------------------------------
+REF FROM: 00104400 TYPE: INDIRECTION SOURCE: ANALYSIS
+REF FROM: 001049bc TYPE: DATA SOURCE: ANALYSIS
+TOTAL REFERENCES: 2
+RELEVANT REFERENCES: 0
+
+--------------------------------------------------
+CODE REFERENCES TO 00102da8
+--------------------------------------------------
+REF FROM: 00104408 TYPE: INDIRECTION SOURCE: ANALYSIS
+REF FROM: 001049f0 TYPE: DATA SOURCE: ANALYSIS
+REF FROM: 001020d8 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102070 @ 00102070
+
+==================================================
+FUNCTION: FUN_00102070
+ENTRY: 00102070
+BODY: [[00102070, 0010210f]]
+==================================================
+00102070  stp x29,x30,[sp, #-0x20]!
+00102074  mov x29,sp
+00102078  str x19,[sp, #0x10]
+0010207c  ldrb w0,[x0]
+00102080  cbz w0,0x00102098
+00102084  cmp w0,#0x1
+00102088  b.eq 0x001020b4
+0010208c  adrp x1,0x103000
+00102090  add x1,x1,#0xfb7
+00102094  b 0x001020ec
+00102098  mov w0,#0xffffff84
+0010209c  adrp x1,0x103000
+001020a0  add x1,x1,#0xf78
+001020a4  bl 0x00101f68
+001020a8  ldr x19,[sp, #0x10]
+001020ac  ldp x29,x30,[sp], #0x20
+001020b0  b 0x00101fd0
+001020b4  bl 0x00102cc8
+001020b8  cbz w0,0x001020f8
+001020bc  adrp x19,0x116000
+001020c0  add x19,x19,#0x28
+001020c4  mov x0,x19
+001020c8  bl 0x00102e20
+001020cc  mov x0,x19
+001020d0  adrp x1,0x116000
+001020d4  add x1,x1,#0x30
+001020d8  bl 0x00102da8
+001020dc  tst w0,#0xff
+001020e0  b.ne 0x001020f8
+001020e4  adrp x1,0x103000
+001020e8  add x1,x1,#0xf87
+001020ec  mov w0,#0xffffff81
+001020f0  bl 0x00101f68
+001020f4  bl 0x00101be0
+001020f8  ldr x19,[sp, #0x10]
+001020fc  adrp x1,0x103000
+00102100  ldp x29,x30,[sp], #0x20
+00102104  add x1,x1,#0xfa7
+00102108  mov w0,#0xffffff84
+0010210c  b 0x00101f68
+
+--- DECOMPILED C ---
+
+void FUN_00102070(char *param_1)
+
+{
+  char cVar1;
+  int iVar2;
+  char *pcVar3;
+  
+  if (*param_1 == '\0') {
+    FUN_00101f68(0xffffff84,"PROCESS_RESUME");
+    FUN_00101fd0();
+    return;
+  }
+  if (*param_1 != '\x01') {
+    pcVar3 = "get power status failed";
+LAB_001020ec:
+    FUN_00101f68(0xffffff81,pcVar3);
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  iVar2 = FUN_00102cc8();
+  if (iVar2 != 0) {
+    FUN_00102e20(&DAT_00116028);
+    cVar1 = FUN_00102da8(&DAT_00116028,&DAT_00116030);
+    if (cVar1 == '\0') {
+      pcVar3 = "SENSER CORE module stop failed!";
+      goto LAB_001020ec;
+    }
+  }
+  FUN_00101f68(0xffffff84,"PROCESS_SUSPEND");
+  return;
+}
+
+
+TOTAL REFERENCES: 3
+RELEVANT REFERENCES: 1
+
+--------------------------------------------------
+CODE REFERENCES TO 00102df4
+--------------------------------------------------
+REF FROM: 00104410 TYPE: INDIRECTION SOURCE: ANALYSIS
+REF FROM: 00104a14 TYPE: DATA SOURCE: ANALYSIS
+REF FROM: 00102060 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00101fd0 @ 00101fd0
+TOTAL REFERENCES: 3
+RELEVANT REFERENCES: 1
+
+--------------------------------------------------
+CODE REFERENCES TO 00102e20
+--------------------------------------------------
+REF FROM: 00104418 TYPE: INDIRECTION SOURCE: ANALYSIS
+REF FROM: 00104a34 TYPE: DATA SOURCE: ANALYSIS
+REF FROM: 001020c8 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102070 @ 00102070
+TOTAL REFERENCES: 3
+RELEVANT REFERENCES: 1
+
+--------------------------------------------------
+CODE REFERENCES TO 00102e4c
+--------------------------------------------------
+REF FROM: 00104420 TYPE: INDIRECTION SOURCE: ANALYSIS
+REF FROM: 00104a54 TYPE: DATA SOURCE: ANALYSIS
+TOTAL REFERENCES: 2
+RELEVANT REFERENCES: 0
+
+--------------------------------------------------
+CODE REFERENCES TO 0010305c
+--------------------------------------------------
+REF FROM: 00104448 TYPE: INDIRECTION SOURCE: ANALYSIS
+REF FROM: 00104af0 TYPE: DATA SOURCE: ANALYSIS
+REF FROM: 00101db4 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00101cd0 @ 00101cd0
+
+==================================================
+FUNCTION: FUN_00101cd0
+ENTRY: 00101cd0
+BODY: [[00101cd0, 00101ddf]]
+==================================================
+00101cd0  stp x29,x30,[sp, #-0x60]!
+00101cd4  cmp w0,#0x2
+00101cd8  mov x29,sp
+00101cdc  str x19,[sp, #0x10]
+00101ce0  adrp x19,0x115000
+00101ce4  ldr x19,[x19, #0xfc0]
+00101ce8  ldr x2,[x19]
+00101cec  str x2,[sp, #0x58]
+00101cf0  mov x2,#0x0
+00101cf4  b.ne 0x00101d68
+00101cf8  ldr x19,[x1, #0x8]
+00101cfc  adrp x1,0x103000
+00101d00  add x1,x1,#0xfcf
+00101d04  mov x0,x19
+00101d08  bl 0x00101ba0
+00101d0c  cbnz w0,0x00101d24
+00101d10  adrp x0,0x103000
+00101d14  add x0,x0,#0xfd2
+00101d18  bl 0x001018b0
+00101d1c  mov w0,#0x0
+00101d20  bl 0x00101c10
+00101d24  adrp x1,0x103000
+00101d28  mov x0,x19
+00101d2c  add x1,x1,#0xfe5
+00101d30  bl 0x00101ba0
+00101d34  cbnz w0,0x00101d50
+00101d38  adrp x0,0x103000
+00101d3c  add x0,x0,#0xfe8
+00101d40  bl 0x001018b0
+00101d44  adrp x0,0x103000
+00101d48  add x0,x0,#0xffb
+00101d4c  b 0x00101d18
+00101d50  adrp x0,0x104000
+00101d54  add x0,x0,#0x10
+00101d58  bl 0x001018b0
+00101d5c  adrp x0,0x104000
+00101d60  add x0,x0,#0x1b
+00101d64  b 0x00101d18
+00101d68  bl 0x00101a80
+00101d6c  stp xzr,xzr,[sp, #0x28]
+00101d70  str w0,[sp, #0x48]
+00101d74  mov w0,#0x184
+00101d78  strh w0,[sp, #0x28]
+00101d7c  adrp x0,0x104000
+00101d80  add x0,x0,#0x2c
+00101d84  str x0,[sp, #0x30]
+00101d88  add x0,sp,#0x48
+00101d8c  stp xzr,xzr,[sp, #0x38]
+00101d90  str x0,[sp, #0x38]
+00101d94  mov w0,#0x4
+00101d98  str w0,[sp, #0x40]
+00101d9c  add x0,sp,#0x28
+00101da0  bl 0x00102520
+00101da4  bl 0x00102ba4
+00101da8  bl 0x00101fd0
+00101dac  adrp x0,0x116000
+00101db0  add x0,x0,#0x30
+00101db4  bl 0x0010305c
+00101db8  ldr x0,[sp, #0x58]
+00101dbc  ldr x1,[x19]
+00101dc0  subs x0,x0,x1
+00101dc4  mov x1,#0x0
+00101dc8  b.eq 0x00101dd0
+00101dcc  bl 0x00101910
+00101dd0  mov w0,#0x0
+00101dd4  ldr x19,[sp, #0x10]
+00101dd8  ldp x29,x30,[sp], #0x60
+00101ddc  ret
+
+--- DECOMPILED C ---
+
+undefined8 FUN_00101cd0(int param_1,long param_2)
+
+{
+  undefined *puVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined8 local_38;
+  char *local_30;
+  __pid_t *local_28;
+  undefined8 local_20;
+  __pid_t local_18 [4];
+  long local_8;
+  
+  puVar1 = PTR___stack_chk_guard_00115fc0;
+  local_8 = *(long *)PTR___stack_chk_guard_00115fc0;
+  if (param_1 == 2) {
+    pcVar3 = *(char **)(param_2 + 8);
+    iVar2 = strcmp(pcVar3,"-v");
+    if (iVar2 == 0) {
+      pcVar3 = " 1.3.4 / 2012.8.23";
+    }
+    else {
+      iVar2 = strcmp(pcVar3,"-b");
+      if (iVar2 == 0) {
+        puts(" [ built options ]");
+        pcVar3 = " PRINT_METHOD : OSAL";
+      }
+      else {
+        puts(" v\tVERSION");
+        pcVar3 = " b\tBUILT OPTIONS";
+      }
+    }
+    puts(pcVar3);
+                    /* WARNING: Subroutine does not return */
+    exit(0);
+  }
+  local_18[0] = getpid();
+  local_38 = 0x184;
+  local_30 = "PROCESS_START-%d";
+  local_28 = local_18;
+  local_20 = 4;
+  FUN_00102520(&local_38);
+  FUN_00102ba4();
+  FUN_00101fd0();
+  FUN_0010305c(&DAT_00116030);
+  if (local_8 - *(long *)puVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)puVar1,0);
+  }
+  return 0;
+}
+
+
+TOTAL REFERENCES: 3
+RELEVANT REFERENCES: 1
+
+--------------------------------------------------
+CODE REFERENCES TO 00103ca0
+--------------------------------------------------
+REF FROM: 00104530 TYPE: INDIRECTION SOURCE: ANALYSIS
+REF FROM: 00104f38 TYPE: DATA SOURCE: ANALYSIS
+REF FROM: 00102e0c TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102df4 @ 00102df4
+
+==================================================
+FUNCTION: FUN_00102df4
+ENTRY: 00102df4
+BODY: [[00102df4, 00102e1f]]
+==================================================
+00102df4  ldr x1,[x0]
+00102df8  cbz x1,0x00102e1c
+00102dfc  stp x29,x30,[sp, #-0x10]!
+00102e00  adrp x1,0x104000
+00102e04  add x1,x1,#0x1f3
+00102e08  mov x29,sp
+00102e0c  bl 0x00103ca0
+00102e10  mov x16,x0
+00102e14  ldp x29,x30,[sp], #0x10
+00102e18  br x16
+00102e1c  ret
+
+--- DECOMPILED C ---
+
+void FUN_00102df4(long *param_1)
+
+{
+  code *UNRECOVERED_JUMPTABLE;
+  
+  if (*param_1 == 0) {
+    return;
+  }
+  UNRECOVERED_JUMPTABLE = (code *)FUN_00103ca0(param_1,"sens_adjCmd_init");
+                    /* WARNING: Could not recover jumptable at 0x00102e18. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)();
+  return;
+}
+
+
+REF FROM: 00102d18 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102cec @ 00102cec
+REF FROM: 00102dcc TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102da8 @ 00102da8
+
+==================================================
+FUNCTION: FUN_00102da8
+ENTRY: 00102da8
+BODY: [[00102da8, 00102df3]]
+==================================================
+00102da8  stp x29,x30,[sp, #-0x20]!
+00102dac  mov x29,sp
+00102db0  stp x19,x20,[sp, #0x10]
+00102db4  mov x20,x1
+00102db8  ldr x1,[x0]
+00102dbc  cbz x1,0x00102de4
+00102dc0  adrp x1,0x104000
+00102dc4  add x1,x1,#0x1e7
+00102dc8  mov x19,x0
+00102dcc  bl 0x00103ca0
+00102dd0  mov x1,x0
+00102dd4  mov x0,x20
+00102dd8  blr x1
+00102ddc  mov x0,x19
+00102de0  bl 0x00103c08
+00102de4  mov w0,#0x1
+00102de8  ldp x19,x20,[sp, #0x10]
+00102dec  ldp x29,x30,[sp], #0x20
+00102df0  ret
+
+--- DECOMPILED C ---
+
+undefined8 FUN_00102da8(long *param_1,undefined8 param_2)
+
+{
+  code *pcVar1;
+  
+  if (*param_1 != 0) {
+    pcVar1 = (code *)FUN_00103ca0(param_1,"senser_stop");
+    (*pcVar1)(param_2);
+    FUN_00103c08(param_1);
+  }
+  return 1;
+}
+
+
+REF FROM: 00102e38 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102e20 @ 00102e20
+
+==================================================
+FUNCTION: FUN_00102e20
+ENTRY: 00102e20
+BODY: [[00102e20, 00102e4b]]
+==================================================
+00102e20  ldr x1,[x0]
+00102e24  cbz x1,0x00102e48
+00102e28  stp x29,x30,[sp, #-0x10]!
+00102e2c  adrp x1,0x104000
+00102e30  add x1,x1,#0x204
+00102e34  mov x29,sp
+00102e38  bl 0x00103ca0
+00102e3c  mov x16,x0
+00102e40  ldp x29,x30,[sp], #0x10
+00102e44  br x16
+00102e48  ret
+
+--- DECOMPILED C ---
+
+void FUN_00102e20(long *param_1)
+
+{
+  code *UNRECOVERED_JUMPTABLE;
+  
+  if (*param_1 == 0) {
+    return;
+  }
+  UNRECOVERED_JUMPTABLE = (code *)FUN_00103ca0(param_1,"sens_adjCmd_exit");
+                    /* WARNING: Could not recover jumptable at 0x00102e44. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)();
+  return;
+}
+
+
+REF FROM: 00102d74 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102d40 @ 00102d40
+REF FROM: 00102e98 TYPE: UNCONDITIONAL_CALL SOURCE: DEFAULT
+CALLER FUNCTION: FUN_00102e4c @ 00102e4c
+TOTAL REFERENCES: 8
+RELEVANT REFERENCES: 6
+
+==================================================
+FUNCTIONS REFERENCING 00102ce0
+==================================================
+FUNCTION #1: FUN_00102cec @ 00102cec
+FUNCTION #2: FUN_00102d40 @ 00102d40
+FUNCTION #3: FUN_00102e4c @ 00102e4c
+UNIQUE REFERENCING FUNCTIONS: 3
+
+==================================================
+FUNCTIONS REFERENCING 00102cec
+==================================================
+FUNCTION #1: FUN_00101fd0 @ 00101fd0
+UNIQUE REFERENCING FUNCTIONS: 1
+
+==================================================
+FUNCTIONS REFERENCING 00102d40
+==================================================
+UNIQUE REFERENCING FUNCTIONS: 0
+
+==================================================
+FUNCTIONS REFERENCING 00102da8
+==================================================
+FUNCTION #1: FUN_00102070 @ 00102070
+UNIQUE REFERENCING FUNCTIONS: 1
+
+==================================================
+FUNCTIONS REFERENCING 00102df4
+==================================================
+FUNCTION #1: FUN_00101fd0 @ 00101fd0
+UNIQUE REFERENCING FUNCTIONS: 1
+
+==================================================
+FUNCTIONS REFERENCING 00102e20
+==================================================
+FUNCTION #1: FUN_00102070 @ 00102070
+UNIQUE REFERENCING FUNCTIONS: 1
+
+==================================================
+FUNCTIONS REFERENCING 00102e4c
+==================================================
+UNIQUE REFERENCING FUNCTIONS: 0
+
+==================================================
+FUNCTIONS REFERENCING 0010305c
+==================================================
+FUNCTION #1: FUN_00101cd0 @ 00101cd0
+UNIQUE REFERENCING FUNCTIONS: 1
+
+==================================================
+FUNCTIONS REFERENCING 00103ca0
+==================================================
+FUNCTION #1: FUN_00102df4 @ 00102df4
+FUNCTION #2: FUN_00102cec @ 00102cec
+FUNCTION #3: FUN_00102da8 @ 00102da8
+FUNCTION #4: FUN_00102e20 @ 00102e20
+FUNCTION #5: FUN_00102d40 @ 00102d40
+FUNCTION #6: FUN_00102e4c @ 00102e4c
+UNIQUE REFERENCING FUNCTIONS: 6
+
+==================================================
+MAIN / POST START ANALYSIS
+==================================================
+
+==================================================
+FUNCTION: FUN_0010305c
+ENTRY: 0010305c
+BODY: [[0010305c, 0010327f]]
+==================================================
+0010305c  stp x29,x30,[sp, #-0x60]!
+00103060  mov x29,sp
+00103064  stp x19,x20,[sp, #0x10]
+00103068  mov x19,x0
+0010306c  stp x21,x22,[sp, #0x20]
+00103070  add x22,x0,#0x30
+00103074  stp x23,x24,[sp, #0x30]
+00103078  adrp x23,0x104000
+0010307c  adrp x24,0x104000
+00103080  add x23,x23,#0x239
+00103084  add x24,x24,#0x248
+00103088  stp x25,x26,[sp, #0x40]
+0010308c  str x27,[sp, #0x50]
+00103090  bl 0x00101c20
+00103094  ldr x27,[x19, #0x28]
+00103098  cbnz x27,0x001030a8
+0010309c  mov w0,#0x1
+001030a0  bl 0x00101930
+001030a4  b 0x00103090
+001030a8  ldp x1,x0,[x22]
+001030ac  sub x20,x0,x1
+001030b0  asr x2,x20,#0x3
+001030b4  cmp x27,x2
+001030b8  b.ls 0x001031cc
+001030bc  ldr x3,[x22, #0x10]
+001030c0  sub x1,x27,x2
+001030c4  mov x21,#0xfffffffffffffff
+001030c8  sub x4,x21,x2
+001030cc  sub x3,x3,x0
+001030d0  lsl x26,x1,#0x3
+001030d4  cmp x1,x3, ASR #0x3
+001030d8  b.hi 0x00103130
+001030dc  add x26,x0,x26
+001030e0  str wzr,[x0]
+001030e4  add x0,x0,#0x8
+001030e8  sturh wzr,[x0, #-0x4]
+001030ec  sturh wzr,[x0, #-0x2]
+001030f0  cmp x26,x0
+001030f4  b.ne 0x001030e0
+001030f8  str x26,[x22, #0x8]
+001030fc  ldr x0,[x19, #0x18]
+00103100  add x21,x19,#0x8
+00103104  ldr x20,[x19, #0x30]
+00103108  mov w25,#0x1
+0010310c  cmp x21,x0
+00103110  b.eq 0x001031e4
+00103114  ldr w1,[x0, #0x20]
+00103118  add x20,x20,#0x8
+0010311c  stur w1,[x20, #-0x8]
+00103120  sturh w25,[x20, #-0x4]
+00103124  sturh wzr,[x20, #-0x2]
+00103128  bl 0x001019f0
+0010312c  b 0x0010310c
+00103130  cmp x1,x4
+00103134  b.ls 0x00103144
+00103138  adrp x0,0x104000
+0010313c  add x0,x0,#0x21f
+00103140  bl 0x00101960
+00103144  cmp x2,x1
+00103148  csel x1,x2,x1,cs
+0010314c  adds x1,x1,x2
+00103150  b.cs 0x0010315c
+00103154  cmp x1,x21
+00103158  csel x21,x1,x21,ls
+0010315c  lsl x21,x21,#0x3
+00103160  mov x0,x21
+00103164  bl 0x00101ab0
+00103168  add x1,x0,x20
+0010316c  mov x25,x0
+00103170  add x26,x1,x26
+00103174  str wzr,[x1]
+00103178  add x1,x1,#0x8
+0010317c  sturh wzr,[x1, #-0x4]
+00103180  sturh wzr,[x1, #-0x2]
+00103184  cmp x1,x26
+00103188  b.ne 0x00103174
+0010318c  ldp x20,x2,[x22]
+00103190  sub x2,x2,x20
+00103194  cmp x2,#0x0
+00103198  b.le 0x001031b4
+0010319c  mov x1,x20
+001031a0  mov x0,x25
+001031a4  bl 0x00101b40
+001031a8  mov x0,x20
+001031ac  bl 0x00101a90
+001031b0  b 0x001031b8
+001031b4  cbnz x20,0x001031a8
+001031b8  add x27,x25,x27, LSL #0x3
+001031bc  add x21,x25,x21
+001031c0  stp x25,x27,[x22]
+001031c4  str x21,[x22, #0x10]
+001031c8  b 0x001030fc
+001031cc  b.cs 0x001030fc
+001031d0  add x27,x1,x27, LSL #0x3
+001031d4  cmp x0,x27
+001031d8  b.eq 0x001030fc
+001031dc  str x27,[x19, #0x38]
+001031e0  b 0x001030fc
+001031e4  bl 0x00101c20
+001031e8  ldr x1,[x22, #0x8]
+001031ec  mov w2,#0xffffffff
+001031f0  ldr x0,[x19, #0x30]
+001031f4  sub x1,x1,x0
+001031f8  asr x1,x1,#0x3
+001031fc  bl 0x00101c40
+00103200  mov x1,x23
+00103204  mov w20,w0
+00103208  mov w2,w0
+0010320c  mov w0,#0x4
+00103210  bl 0x00102ee4
+00103214  cmp w20,#0x0
+00103218  b.le 0x00103264
+0010321c  ldr x20,[x19, #0x30]
+00103220  ldr x0,[x19, #0x38]
+00103224  cmp x0,x20
+00103228  b.eq 0x00103090
+0010322c  ldrh w0,[x20, #0x6]
+00103230  tbz w0,#0x0,0x0010325c
+00103234  mov x1,x20
+00103238  mov x0,x19
+0010323c  bl 0x00102f58
+00103240  cmp x0,x21
+00103244  b.eq 0x0010325c
+00103248  ldr x0,[x0, #0x28]
+0010324c  ldr x1,[x0]
+00103250  ldr x2,[x1, #0x10]
+00103254  mov x1,x19
+00103258  blr x2
+0010325c  add x20,x20,#0x8
+00103260  b 0x00103220
+00103264  bl 0x00101c20
+00103268  bl 0x00101b60
+0010326c  ldr w2,[x0]
+00103270  mov x1,x24
+00103274  mov w0,#0xffffff81
+00103278  bl 0x00102ee4
+0010327c  b 0x00103090
+
+--- DECOMPILED C ---
+
+void FUN_0010305c(long param_1)
+
+{
+  long *plVar1;
+  undefined4 *puVar2;
+  ulong uVar3;
+  void *__src;
+  int iVar4;
+  undefined4 *puVar5;
+  _Rb_tree_node_base *p_Var6;
+  void *__dest;
+  int *piVar7;
+  ulong uVar8;
+  ulong extraout_x1;
+  ulong uVar9;
+  ulong uVar10;
+  size_t __n;
+  long lVar11;
+  undefined4 *puVar12;
+  ulong uVar13;
+  ulong uVar14;
+  
+  plVar1 = (long *)(param_1 + 0x30);
+  do {
+    while( true ) {
+      pthread_testcancel();
+      uVar14 = *(ulong *)(param_1 + 0x28);
+      if (uVar14 != 0) break;
+      sleep(1);
+    }
+    puVar12 = *(undefined4 **)(param_1 + 0x38);
+    lVar11 = (long)puVar12 - *plVar1;
+    uVar10 = lVar11 >> 3;
+    if (uVar10 < uVar14) {
+      uVar8 = uVar14 - uVar10;
+      if ((ulong)(*(long *)(param_1 + 0x40) - (long)puVar12 >> 3) < uVar8) {
+        uVar9 = uVar8;
+        if (0xfffffffffffffff - uVar10 < uVar8) {
+          std::__throw_length_error("vector::_M_default_append");
+          uVar9 = extraout_x1;
+        }
+        uVar3 = uVar10;
+        if (uVar10 < uVar9) {
+          uVar3 = uVar9;
+        }
+        uVar9 = uVar3 + uVar10;
+        uVar13 = 0xfffffffffffffff;
+        if (!CARRY8(uVar3,uVar10)) {
+          if (0xfffffffffffffff < uVar9) {
+            uVar9 = 0xfffffffffffffff;
+          }
+          uVar13 = uVar9;
+        }
+        __dest = operator_new(uVar13 * 8);
+        puVar12 = (undefined4 *)((long)__dest + lVar11);
+        puVar5 = puVar12;
+        do {
+          *puVar5 = 0;
+          puVar2 = puVar5 + 2;
+          *(undefined2 *)(puVar5 + 1) = 0;
+          *(undefined2 *)((long)puVar5 + 6) = 0;
+          puVar5 = puVar2;
+        } while (puVar2 != puVar12 + uVar8 * 2);
+        __src = (void *)*plVar1;
+        __n = *(long *)(param_1 + 0x38) - (long)__src;
+        if ((long)__n < 1) {
+          if (__src != (void *)0x0) goto LAB_001031a8;
+        }
+        else {
+          memmove(__dest,__src,__n);
+LAB_001031a8:
+          operator_delete(__src);
+        }
+        *plVar1 = (long)__dest;
+        *(void **)(param_1 + 0x38) = (void *)((long)__dest + uVar14 * 8);
+        *(void **)(param_1 + 0x40) = (void *)((long)__dest + uVar13 * 8);
+      }
+      else {
+        puVar5 = puVar12;
+        do {
+          *puVar5 = 0;
+          puVar2 = puVar5 + 2;
+          *(undefined2 *)(puVar5 + 1) = 0;
+          *(undefined2 *)((long)puVar5 + 6) = 0;
+          puVar5 = puVar2;
+        } while (puVar12 + uVar8 * 2 != puVar2);
+        *(undefined4 **)(param_1 + 0x38) = puVar12 + uVar8 * 2;
+      }
+    }
+    else if ((uVar14 < uVar10) && (puVar5 = (undefined4 *)(*plVar1 + uVar14 * 8), puVar12 != puVar5)
+            ) {
+      *(undefined4 **)(param_1 + 0x38) = puVar5;
+    }
+    p_Var6 = *(_Rb_tree_node_base **)(param_1 + 0x18);
+    puVar12 = *(undefined4 **)(param_1 + 0x30);
+    while ((_Rb_tree_node_base *)(param_1 + 8) != p_Var6) {
+      *puVar12 = *(undefined4 *)(p_Var6 + 0x20);
+      *(undefined2 *)(puVar12 + 1) = 1;
+      *(undefined2 *)((long)puVar12 + 6) = 0;
+      p_Var6 = (_Rb_tree_node_base *)std::_Rb_tree_increment(p_Var6);
+      puVar12 = puVar12 + 2;
+    }
+    pthread_testcancel();
+    iVar4 = poll(*(pollfd **)(param_1 + 0x30),
+                 *(long *)(param_1 + 0x38) - (long)*(pollfd **)(param_1 + 0x30) >> 3,-1);
+    FUN_00102ee4(4,"EVENT ready:%d",iVar4);
+    if (iVar4 < 1) {
+      pthread_testcancel();
+      piVar7 = __errno_location();
+      FUN_00102ee4(0xffffff81,"poll error! - errno is %d",*piVar7);
+    }
+    else {
+      for (lVar11 = *(long *)(param_1 + 0x30); *(long *)(param_1 + 0x38) != lVar11;
+          lVar11 = lVar11 + 8) {
+        if (((*(ushort *)(lVar11 + 6) & 1) != 0) &&
+           (p_Var6 = (_Rb_tree_node_base *)FUN_00102f58(param_1,lVar11),
+           p_Var6 != (_Rb_tree_node_base *)(param_1 + 8))) {
+          (**(code **)(**(long **)(p_Var6 + 0x28) + 0x10))(*(long **)(p_Var6 + 0x28),param_1);
+        }
+      }
+    }
+  } while( true );
+}
+
+
+
+==================================================
+ALL FUNCTIONS WITH BLR / BR
+==================================================
+
+INDIRECT FUNCTION #1: FUN_00101860 @ 00101860
+
+==================================================
+FUNCTION: FUN_00101860
+ENTRY: 00101860
+BODY: [[00101860, 00101873]]
+==================================================
+00101860  stp x16,x30,[sp, #-0x10]!
+00101864  adrp x16,0x115000
+00101868  ldr x17,[x16, #0xd88]
+0010186c  add x16,x16,#0xd88
+00101870  br x17
+
+--- DECOMPILED C ---
+
+void FUN_00101860(void)
+
+{
+  (*(code *)PTR_00115d88)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #2: __fxstat @ 00101880
+
+==================================================
+FUNCTION: __fxstat
+ENTRY: 00101880
+BODY: [[00101880, 0010188f]]
+==================================================
+00101880  adrp x16,0x115000
+00101884  ldr x17,[x16, #0xd90]
+00101888  add x16,x16,#0xd90
+0010188c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int __fxstat(int __ver,int __fildes,stat *__stat_buf)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR___fxstat_00115d90)(__ver,__fildes);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #3: memcpy @ 00101890
+
+==================================================
+FUNCTION: memcpy
+ENTRY: 00101890
+BODY: [[00101890, 0010189f]]
+==================================================
+00101890  adrp x16,0x115000
+00101894  ldr x17,[x16, #0xd98]
+00101898  add x16,x16,#0xd98
+0010189c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * memcpy(void *__dest,void *__src,size_t __n)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = (void *)(*(code *)PTR_memcpy_00115d98)();
+  return pvVar1;
+}
+
+
+
+INDIRECT FUNCTION #4: _Rb_tree_insert_and_rebalance @ 001018a0
+
+==================================================
+FUNCTION: _Rb_tree_insert_and_rebalance
+ENTRY: 001018a0
+BODY: [[001018a0, 001018af]]
+==================================================
+001018a0  adrp x16,0x115000
+001018a4  ldr x17,[x16, #0xda0]
+001018a8  add x16,x16,#0xda0
+001018ac  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void std::_Rb_tree_insert_and_rebalance
+               (bool param_1,_Rb_tree_node_base *param_2,_Rb_tree_node_base *param_3,
+               _Rb_tree_node_base *param_4)
+
+{
+  (*(code *)PTR__Rb_tree_insert_and_rebalance_00115da0)(param_1);
+  return;
+}
+
+
+
+INDIRECT FUNCTION #5: puts @ 001018b0
+
+==================================================
+FUNCTION: puts
+ENTRY: 001018b0
+BODY: [[001018b0, 001018bf]]
+==================================================
+001018b0  adrp x16,0x115000
+001018b4  ldr x17,[x16, #0xda8]
+001018b8  add x16,x16,#0xda8
+001018bc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int puts(char *__s)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_puts_00115da8)((int)__s);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #6: osal_set_msg_src @ 001018c0
+
+==================================================
+FUNCTION: osal_set_msg_src
+ENTRY: 001018c0
+BODY: [[001018c0, 001018cf]]
+==================================================
+001018c0  adrp x16,0x115000
+001018c4  ldr x17,[x16, #0xdb0]
+001018c8  add x16,x16,#0xdb0
+001018cc  br x17
+
+--- DECOMPILED C ---
+
+void osal_set_msg_src(void)
+
+{
+  (*(code *)PTR_osal_set_msg_src_00115db0)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #7: pthread_join @ 001018d0
+
+==================================================
+FUNCTION: pthread_join
+ENTRY: 001018d0
+BODY: [[001018d0, 001018df]]
+==================================================
+001018d0  adrp x16,0x115000
+001018d4  ldr x17,[x16, #0xdb8]
+001018d8  add x16,x16,#0xdb8
+001018dc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int pthread_join(pthread_t __th,void **__thread_return)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_pthread_join_00115db8)((int)__th);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #8: osal_snd_sync_direct @ 001018e0
+
+==================================================
+FUNCTION: osal_snd_sync_direct
+ENTRY: 001018e0
+BODY: [[001018e0, 001018ef]]
+==================================================
+001018e0  adrp x16,0x115000
+001018e4  ldr x17,[x16, #0xdc0]
+001018e8  add x16,x16,#0xdc0
+001018ec  br x17
+
+--- DECOMPILED C ---
+
+void osal_snd_sync_direct(void)
+
+{
+  (*(code *)PTR_osal_snd_sync_direct_00115dc0)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #9: strlen @ 001018f0
+
+==================================================
+FUNCTION: strlen
+ENTRY: 001018f0
+BODY: [[001018f0, 001018ff]]
+==================================================
+001018f0  adrp x16,0x115000
+001018f4  ldr x17,[x16, #0xdc8]
+001018f8  add x16,x16,#0xdc8
+001018fc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+size_t strlen(char *__s)
+
+{
+  size_t sVar1;
+  
+  sVar1 = (*(code *)PTR_strlen_00115dc8)();
+  return sVar1;
+}
+
+
+
+INDIRECT FUNCTION #10: __open_2 @ 00101900
+
+==================================================
+FUNCTION: __open_2
+ENTRY: 00101900
+BODY: [[00101900, 0010190f]]
+==================================================
+00101900  adrp x16,0x115000
+00101904  ldr x17,[x16, #0xdd0]
+00101908  add x16,x16,#0xdd0
+0010190c  br x17
+
+--- DECOMPILED C ---
+
+void __open_2(void)
+
+{
+  (*(code *)PTR___open_2_00115dd0)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #11: __stack_chk_fail @ 00101910
+
+==================================================
+FUNCTION: __stack_chk_fail
+ENTRY: 00101910
+BODY: [[00101910, 0010191f]]
+==================================================
+00101910  adrp x16,0x115000
+00101914  ldr x17,[x16, #0xdd8]
+00101918  add x16,x16,#0xdd8
+0010191c  br x17
+
+--- DECOMPILED C ---
+
+void __stack_chk_fail(void)
+
+{
+  (*(code *)PTR___stack_chk_fail_00115dd8)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #12: open @ 00101920
+
+==================================================
+FUNCTION: open
+ENTRY: 00101920
+BODY: [[00101920, 0010192f]]
+==================================================
+00101920  adrp x16,0x115000
+00101924  ldr x17,[x16, #0xde0]
+00101928  add x16,x16,#0xde0
+0010192c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int open(char *__file,int __oflag,...)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_open_00115de0)((int)__file,__oflag);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #13: sleep @ 00101930
+
+==================================================
+FUNCTION: sleep
+ENTRY: 00101930
+BODY: [[00101930, 0010193f]]
+==================================================
+00101930  adrp x16,0x115000
+00101934  ldr x17,[x16, #0xde8]
+00101938  add x16,x16,#0xde8
+0010193c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+uint sleep(uint __seconds)
+
+{
+  uint uVar1;
+  
+  uVar1 = (*(code *)PTR_sleep_00115de8)(__seconds);
+  return uVar1;
+}
+
+
+
+INDIRECT FUNCTION #14: sync @ 00101940
+
+==================================================
+FUNCTION: sync
+ENTRY: 00101940
+BODY: [[00101940, 0010194f]]
+==================================================
+00101940  adrp x16,0x115000
+00101944  ldr x17,[x16, #0xdf0]
+00101948  add x16,x16,#0xdf0
+0010194c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void sync(void)
+
+{
+  (*(code *)PTR_sync_00115df0)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #15: dlsym @ 00101950
+
+==================================================
+FUNCTION: dlsym
+ENTRY: 00101950
+BODY: [[00101950, 0010195f]]
+==================================================
+00101950  adrp x16,0x115000
+00101954  ldr x17,[x16, #0xdf8]
+00101958  add x16,x16,#0xdf8
+0010195c  br x17
+
+--- DECOMPILED C ---
+
+void dlsym(void)
+
+{
+  (*(code *)PTR_dlsym_00115df8)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #16: __throw_length_error @ 00101960
+
+==================================================
+FUNCTION: __throw_length_error
+ENTRY: 00101960
+BODY: [[00101960, 0010196f]]
+==================================================
+00101960  adrp x16,0x115000
+00101964  ldr x17,[x16, #0xe00]
+00101968  add x16,x16,#0xe00
+0010196c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void std::__throw_length_error(char *param_1)
+
+{
+  (*(code *)PTR___throw_length_error_00115e00)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #17: free @ 00101970
+
+==================================================
+FUNCTION: free
+ENTRY: 00101970
+BODY: [[00101970, 0010197f]]
+==================================================
+00101970  adrp x16,0x115000
+00101974  ldr x17,[x16, #0xe08]
+00101978  add x16,x16,#0xe08
+0010197c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void free(void *__ptr)
+
+{
+  (*(code *)PTR_free_00115e08)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #18: memset @ 00101980
+
+==================================================
+FUNCTION: memset
+ENTRY: 00101980
+BODY: [[00101980, 0010198f]]
+==================================================
+00101980  adrp x16,0x115000
+00101984  ldr x17,[x16, #0xe10]
+00101988  add x16,x16,#0xe10
+0010198c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * memset(void *__s,int __c,size_t __n)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = (void *)(*(code *)PTR_memset_00115e10)(__s,__c);
+  return pvVar1;
+}
+
+
+
+INDIRECT FUNCTION #19: osal_snd_msg @ 00101990
+
+==================================================
+FUNCTION: osal_snd_msg
+ENTRY: 00101990
+BODY: [[00101990, 0010199f]]
+==================================================
+00101990  adrp x16,0x115000
+00101994  ldr x17,[x16, #0xe18]
+00101998  add x16,x16,#0xe18
+0010199c  br x17
+
+--- DECOMPILED C ---
+
+void osal_snd_msg(void)
+
+{
+  (*(code *)PTR_osal_snd_msg_00115e18)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #20: dlerror @ 001019a0
+
+==================================================
+FUNCTION: dlerror
+ENTRY: 001019a0
+BODY: [[001019a0, 001019af]]
+==================================================
+001019a0  adrp x16,0x115000
+001019a4  ldr x17,[x16, #0xe20]
+001019a8  add x16,x16,#0xe20
+001019ac  br x17
+
+--- DECOMPILED C ---
+
+void dlerror(void)
+
+{
+  (*(code *)PTR_dlerror_00115e20)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #21: __cxa_finalize @ 001019b0
+
+==================================================
+FUNCTION: __cxa_finalize
+ENTRY: 001019b0
+BODY: [[001019b0, 001019bf]]
+==================================================
+001019b0  adrp x16,0x115000
+001019b4  ldr x17,[x16, #0xe28]
+001019b8  add x16,x16,#0xe28
+001019bc  br x17
+
+--- DECOMPILED C ---
+
+void __cxa_finalize(void)
+
+{
+  (*(code *)PTR___cxa_finalize_00115e28)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #22: _Rb_tree_rebalance_for_erase @ 001019c0
+
+==================================================
+FUNCTION: _Rb_tree_rebalance_for_erase
+ENTRY: 001019c0
+BODY: [[001019c0, 001019cf]]
+==================================================
+001019c0  adrp x16,0x115000
+001019c4  ldr x17,[x16, #0xe30]
+001019c8  add x16,x16,#0xe30
+001019cc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void std::_Rb_tree_rebalance_for_erase(_Rb_tree_node_base *param_1,_Rb_tree_node_base *param_2)
+
+{
+  (*(code *)PTR__Rb_tree_rebalance_for_erase_00115e30)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #23: access @ 001019d0
+
+==================================================
+FUNCTION: access
+ENTRY: 001019d0
+BODY: [[001019d0, 001019df]]
+==================================================
+001019d0  adrp x16,0x115000
+001019d4  ldr x17,[x16, #0xe38]
+001019d8  add x16,x16,#0xe38
+001019dc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int access(char *__name,int __type)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_access_00115e38)((int)__name,__type);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #24: read @ 001019e0
+
+==================================================
+FUNCTION: read
+ENTRY: 001019e0
+BODY: [[001019e0, 001019ef]]
+==================================================
+001019e0  adrp x16,0x115000
+001019e4  ldr x17,[x16, #0xe40]
+001019e8  add x16,x16,#0xe40
+001019ec  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+ssize_t read(int __fd,void *__buf,size_t __nbytes)
+
+{
+  ssize_t sVar1;
+  
+  sVar1 = (*(code *)PTR_read_00115e40)(__fd);
+  return sVar1;
+}
+
+
+
+INDIRECT FUNCTION #25: _Rb_tree_increment @ 001019f0
+
+==================================================
+FUNCTION: _Rb_tree_increment
+ENTRY: 001019f0
+BODY: [[001019f0, 001019ff]]
+==================================================
+001019f0  adrp x16,0x115000
+001019f4  ldr x17,[x16, #0xe48]
+001019f8  add x16,x16,#0xe48
+001019fc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void std::_Rb_tree_increment(_Rb_tree_node_base *param_1)
+
+{
+  (*(code *)PTR__Rb_tree_increment_00115e48)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #26: osal_valloc_msg_wait @ 00101a00
+
+==================================================
+FUNCTION: osal_valloc_msg_wait
+ENTRY: 00101a00
+BODY: [[00101a00, 00101a0f]]
+==================================================
+00101a00  adrp x16,0x115000
+00101a04  ldr x17,[x16, #0xe50]
+00101a08  add x16,x16,#0xe50
+00101a0c  br x17
+
+--- DECOMPILED C ---
+
+void osal_valloc_msg_wait(void)
+
+{
+  (*(code *)PTR_osal_valloc_msg_wait_00115e50)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #27: closedir @ 00101a10
+
+==================================================
+FUNCTION: closedir
+ENTRY: 00101a10
+BODY: [[00101a10, 00101a1f]]
+==================================================
+00101a10  adrp x16,0x115000
+00101a14  ldr x17,[x16, #0xe58]
+00101a18  add x16,x16,#0xe58
+00101a1c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int closedir(DIR *__dirp)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_closedir_00115e58)((int)__dirp);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #28: ioctl @ 00101a20
+
+==================================================
+FUNCTION: ioctl
+ENTRY: 00101a20
+BODY: [[00101a20, 00101a2f]]
+==================================================
+00101a20  adrp x16,0x115000
+00101a24  ldr x17,[x16, #0xe60]
+00101a28  add x16,x16,#0xe60
+00101a2c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int ioctl(int __fd,ulong __request,...)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_ioctl_00115e60)(__fd);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #29: dlopen @ 00101a30
+
+==================================================
+FUNCTION: dlopen
+ENTRY: 00101a30
+BODY: [[00101a30, 00101a3f]]
+==================================================
+00101a30  adrp x16,0x115000
+00101a34  ldr x17,[x16, #0xe68]
+00101a38  add x16,x16,#0xe68
+00101a3c  br x17
+
+--- DECOMPILED C ---
+
+void dlopen(void)
+
+{
+  (*(code *)PTR_dlopen_00115e68)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #30: remove @ 00101a40
+
+==================================================
+FUNCTION: remove
+ENTRY: 00101a40
+BODY: [[00101a40, 00101a4f]]
+==================================================
+00101a40  adrp x16,0x115000
+00101a44  ldr x17,[x16, #0xe70]
+00101a48  add x16,x16,#0xe70
+00101a4c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int remove(char *__filename)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_remove_00115e70)((int)__filename);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #31: localtime @ 00101a50
+
+==================================================
+FUNCTION: localtime
+ENTRY: 00101a50
+BODY: [[00101a50, 00101a5f]]
+==================================================
+00101a50  adrp x16,0x115000
+00101a54  ldr x17,[x16, #0xe78]
+00101a58  add x16,x16,#0xe78
+00101a5c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+tm * localtime(time_t *__timer)
+
+{
+  tm *ptVar1;
+  
+  ptVar1 = (tm *)(*(code *)PTR_localtime_00115e78)();
+  return ptVar1;
+}
+
+
+
+INDIRECT FUNCTION #32: __libc_start_main @ 00101a60
+
+==================================================
+FUNCTION: __libc_start_main
+ENTRY: 00101a60
+BODY: [[00101a60, 00101a6f]]
+==================================================
+00101a60  adrp x16,0x115000
+00101a64  ldr x17,[x16, #0xe80]
+00101a68  add x16,x16,#0xe80
+00101a6c  br x17
+
+--- DECOMPILED C ---
+
+void __libc_start_main(void)
+
+{
+  (*(code *)PTR___libc_start_main_00115e80)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #33: dlclose @ 00101a70
+
+==================================================
+FUNCTION: dlclose
+ENTRY: 00101a70
+BODY: [[00101a70, 00101a7f]]
+==================================================
+00101a70  adrp x16,0x115000
+00101a74  ldr x17,[x16, #0xe88]
+00101a78  add x16,x16,#0xe88
+00101a7c  br x17
+
+--- DECOMPILED C ---
+
+void dlclose(void)
+
+{
+  (*(code *)PTR_dlclose_00115e88)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #34: getpid @ 00101a80
+
+==================================================
+FUNCTION: getpid
+ENTRY: 00101a80
+BODY: [[00101a80, 00101a8f]]
+==================================================
+00101a80  adrp x16,0x115000
+00101a84  ldr x17,[x16, #0xe90]
+00101a88  add x16,x16,#0xe90
+00101a8c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+__pid_t getpid(void)
+
+{
+  __pid_t _Var1;
+  
+  _Var1 = (*(code *)PTR_getpid_00115e90)();
+  return _Var1;
+}
+
+
+
+INDIRECT FUNCTION #35: operator.delete @ 00101a90
+
+==================================================
+FUNCTION: operator.delete
+ENTRY: 00101a90
+BODY: [[00101a90, 00101a9f]]
+==================================================
+00101a90  adrp x16,0x115000
+00101a94  ldr x17,[x16, #0xe98]
+00101a98  add x16,x16,#0xe98
+00101a9c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void operator_delete(void *param_1)
+
+{
+  (*(code *)PTR_operator_delete_00115e98)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #36: mmap @ 00101aa0
+
+==================================================
+FUNCTION: mmap
+ENTRY: 00101aa0
+BODY: [[00101aa0, 00101aaf]]
+==================================================
+00101aa0  adrp x16,0x115000
+00101aa4  ldr x17,[x16, #0xea0]
+00101aa8  add x16,x16,#0xea0
+00101aac  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * mmap(void *__addr,size_t __len,int __prot,int __flags,int __fd,__off_t __offset)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = (void *)(*(code *)PTR_mmap_00115ea0)(__addr,__len,__prot,__flags,__fd);
+  return pvVar1;
+}
+
+
+
+INDIRECT FUNCTION #37: operator.new @ 00101ab0
+
+==================================================
+FUNCTION: operator.new
+ENTRY: 00101ab0
+BODY: [[00101ab0, 00101abf]]
+==================================================
+00101ab0  adrp x16,0x115000
+00101ab4  ldr x17,[x16, #0xea8]
+00101ab8  add x16,x16,#0xea8
+00101abc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * operator_new(ulong param_1)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = (void *)(*(code *)PTR_operator_new_00115ea8)();
+  return pvVar1;
+}
+
+
+
+INDIRECT FUNCTION #38: strncmp @ 00101ac0
+
+==================================================
+FUNCTION: strncmp
+ENTRY: 00101ac0
+BODY: [[00101ac0, 00101acf]]
+==================================================
+00101ac0  adrp x16,0x115000
+00101ac4  ldr x17,[x16, #0xeb0]
+00101ac8  add x16,x16,#0xeb0
+00101acc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int strncmp(char *__s1,char *__s2,size_t __n)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_strncmp_00115eb0)((int)__s1);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #39: readdir @ 00101ad0
+
+==================================================
+FUNCTION: readdir
+ENTRY: 00101ad0
+BODY: [[00101ad0, 00101adf]]
+==================================================
+00101ad0  adrp x16,0x115000
+00101ad4  ldr x17,[x16, #0xeb8]
+00101ad8  add x16,x16,#0xeb8
+00101adc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+dirent * readdir(DIR *__dirp)
+
+{
+  dirent *pdVar1;
+  
+  pdVar1 = (dirent *)(*(code *)PTR_readdir_00115eb8)();
+  return pdVar1;
+}
+
+
+
+INDIRECT FUNCTION #40: _Rb_tree_decrement @ 00101ae0
+
+==================================================
+FUNCTION: _Rb_tree_decrement
+ENTRY: 00101ae0
+BODY: [[00101ae0, 00101aef]]
+==================================================
+00101ae0  adrp x16,0x115000
+00101ae4  ldr x17,[x16, #0xec0]
+00101ae8  add x16,x16,#0xec0
+00101aec  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void std::_Rb_tree_decrement(_Rb_tree_node_base *param_1)
+
+{
+  (*(code *)PTR__Rb_tree_decrement_00115ec0)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #41: munmap @ 00101af0
+
+==================================================
+FUNCTION: munmap
+ENTRY: 00101af0
+BODY: [[00101af0, 00101aff]]
+==================================================
+00101af0  adrp x16,0x115000
+00101af4  ldr x17,[x16, #0xec8]
+00101af8  add x16,x16,#0xec8
+00101afc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int munmap(void *__addr,size_t __len)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_munmap_00115ec8)((int)__addr);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #42: fsync @ 00101b00
+
+==================================================
+FUNCTION: fsync
+ENTRY: 00101b00
+BODY: [[00101b00, 00101b0f]]
+==================================================
+00101b00  adrp x16,0x115000
+00101b04  ldr x17,[x16, #0xed0]
+00101b08  add x16,x16,#0xed0
+00101b0c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int fsync(int __fd)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_fsync_00115ed0)(__fd);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #43: opendir @ 00101b10
+
+==================================================
+FUNCTION: opendir
+ENTRY: 00101b10
+BODY: [[00101b10, 00101b1f]]
+==================================================
+00101b10  adrp x16,0x115000
+00101b14  ldr x17,[x16, #0xed8]
+00101b18  add x16,x16,#0xed8
+00101b1c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+DIR * opendir(char *__name)
+
+{
+  DIR *pDVar1;
+  
+  pDVar1 = (DIR *)(*(code *)PTR_opendir_00115ed8)();
+  return pDVar1;
+}
+
+
+
+INDIRECT FUNCTION #44: __cxa_atexit @ 00101b20
+
+==================================================
+FUNCTION: __cxa_atexit
+ENTRY: 00101b20
+BODY: [[00101b20, 00101b2f]]
+==================================================
+00101b20  adrp x16,0x115000
+00101b24  ldr x17,[x16, #0xee0]
+00101b28  add x16,x16,#0xee0
+00101b2c  br x17
+
+--- DECOMPILED C ---
+
+void __cxa_atexit(void)
+
+{
+  (*(code *)PTR___cxa_atexit_00115ee0)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #45: pthread_create @ 00101b30
+
+==================================================
+FUNCTION: pthread_create
+ENTRY: 00101b30
+BODY: [[00101b30, 00101b3f]]
+==================================================
+00101b30  adrp x16,0x115000
+00101b34  ldr x17,[x16, #0xee8]
+00101b38  add x16,x16,#0xee8
+00101b3c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int pthread_create(pthread_t *__newthread,pthread_attr_t *__attr,__start_routine *__start_routine,
+                  void *__arg)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_pthread_create_00115ee8)((int)__newthread);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #46: memmove @ 00101b40
+
+==================================================
+FUNCTION: memmove
+ENTRY: 00101b40
+BODY: [[00101b40, 00101b4f]]
+==================================================
+00101b40  adrp x16,0x115000
+00101b44  ldr x17,[x16, #0xef0]
+00101b48  add x16,x16,#0xef0
+00101b4c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * memmove(void *__dest,void *__src,size_t __n)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = (void *)(*(code *)PTR_memmove_00115ef0)();
+  return pvVar1;
+}
+
+
+
+INDIRECT FUNCTION #47: time @ 00101b50
+
+==================================================
+FUNCTION: time
+ENTRY: 00101b50
+BODY: [[00101b50, 00101b5f]]
+==================================================
+00101b50  adrp x16,0x115000
+00101b54  ldr x17,[x16, #0xef8]
+00101b58  add x16,x16,#0xef8
+00101b5c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+time_t time(time_t *__timer)
+
+{
+  time_t tVar1;
+  
+  tVar1 = (*(code *)PTR_time_00115ef8)();
+  return tVar1;
+}
+
+
+
+INDIRECT FUNCTION #48: __errno_location @ 00101b60
+
+==================================================
+FUNCTION: __errno_location
+ENTRY: 00101b60
+BODY: [[00101b60, 00101b6f]]
+==================================================
+00101b60  adrp x16,0x115000
+00101b64  ldr x17,[x16, #0xf00]
+00101b68  add x16,x16,#0xf00
+00101b6c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int * __errno_location(void)
+
+{
+  int *piVar1;
+  
+  piVar1 = (int *)(*(code *)PTR___errno_location_00115f00)();
+  return piVar1;
+}
+
+
+
+INDIRECT FUNCTION #49: sched_yield @ 00101b70
+
+==================================================
+FUNCTION: sched_yield
+ENTRY: 00101b70
+BODY: [[00101b70, 00101b7f]]
+==================================================
+00101b70  adrp x16,0x115000
+00101b74  ldr x17,[x16, #0xf08]
+00101b78  add x16,x16,#0xf08
+00101b7c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int sched_yield(void)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_sched_yield_00115f08)();
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #50: mkdir @ 00101b80
+
+==================================================
+FUNCTION: mkdir
+ENTRY: 00101b80
+BODY: [[00101b80, 00101b8f]]
+==================================================
+00101b80  adrp x16,0x115000
+00101b84  ldr x17,[x16, #0xf10]
+00101b88  add x16,x16,#0xf10
+00101b8c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int mkdir(char *__path,__mode_t __mode)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_mkdir_00115f10)((int)__path,__mode);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #51: close @ 00101b90
+
+==================================================
+FUNCTION: close
+ENTRY: 00101b90
+BODY: [[00101b90, 00101b9f]]
+==================================================
+00101b90  adrp x16,0x115000
+00101b94  ldr x17,[x16, #0xf18]
+00101b98  add x16,x16,#0xf18
+00101b9c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int close(int __fd)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_close_00115f18)(__fd);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #52: strcmp @ 00101ba0
+
+==================================================
+FUNCTION: strcmp
+ENTRY: 00101ba0
+BODY: [[00101ba0, 00101baf]]
+==================================================
+00101ba0  adrp x16,0x115000
+00101ba4  ldr x17,[x16, #0xf20]
+00101ba8  add x16,x16,#0xf20
+00101bac  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int strcmp(char *__s1,char *__s2)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_strcmp_00115f20)((int)__s1);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #53: pthread_cancel @ 00101bb0
+
+==================================================
+FUNCTION: pthread_cancel
+ENTRY: 00101bb0
+BODY: [[00101bb0, 00101bbf]]
+==================================================
+00101bb0  adrp x16,0x115000
+00101bb4  ldr x17,[x16, #0xf28]
+00101bb8  add x16,x16,#0xf28
+00101bbc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int pthread_cancel(pthread_t __th)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_pthread_cancel_00115f28)((int)__th);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #54: write @ 00101bc0
+
+==================================================
+FUNCTION: write
+ENTRY: 00101bc0
+BODY: [[00101bc0, 00101bcf]]
+==================================================
+00101bc0  adrp x16,0x115000
+00101bc4  ldr x17,[x16, #0xf30]
+00101bc8  add x16,x16,#0xf30
+00101bcc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+ssize_t write(int __fd,void *__buf,size_t __n)
+
+{
+  ssize_t sVar1;
+  
+  sVar1 = (*(code *)PTR_write_00115f30)(__fd);
+  return sVar1;
+}
+
+
+
+INDIRECT FUNCTION #55: malloc @ 00101bd0
+
+==================================================
+FUNCTION: malloc
+ENTRY: 00101bd0
+BODY: [[00101bd0, 00101bdf]]
+==================================================
+00101bd0  adrp x16,0x115000
+00101bd4  ldr x17,[x16, #0xf38]
+00101bd8  add x16,x16,#0xf38
+00101bdc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * malloc(size_t __size)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = (void *)(*(code *)PTR_malloc_00115f38)();
+  return pvVar1;
+}
+
+
+
+INDIRECT FUNCTION #56: abort @ 00101be0
+
+==================================================
+FUNCTION: abort
+ENTRY: 00101be0
+BODY: [[00101be0, 00101bef]]
+==================================================
+00101be0  adrp x16,0x115000
+00101be4  ldr x17,[x16, #0xf40]
+00101be8  add x16,x16,#0xf40
+00101bec  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void abort(void)
+
+{
+  (*(code *)PTR_abort_00115f40)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #57: __gxx_personality_v0 @ 00101bf0
+
+==================================================
+FUNCTION: __gxx_personality_v0
+ENTRY: 00101bf0
+BODY: [[00101bf0, 00101bff]]
+==================================================
+00101bf0  adrp x16,0x115000
+00101bf4  ldr x17,[x16, #0xf48]
+00101bf8  add x16,x16,#0xf48
+00101bfc  br x17
+
+--- DECOMPILED C ---
+
+void __gxx_personality_v0(void)
+
+{
+  (*(code *)PTR___gxx_personality_v0_00115f48)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #58: osal_reg_sync_msg_queue_cb @ 00101c00
+
+==================================================
+FUNCTION: osal_reg_sync_msg_queue_cb
+ENTRY: 00101c00
+BODY: [[00101c00, 00101c0f]]
+==================================================
+00101c00  adrp x16,0x115000
+00101c04  ldr x17,[x16, #0xf50]
+00101c08  add x16,x16,#0xf50
+00101c0c  br x17
+
+--- DECOMPILED C ---
+
+void osal_reg_sync_msg_queue_cb(void)
+
+{
+  (*(code *)PTR_osal_reg_sync_msg_queue_cb_00115f50)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #59: exit @ 00101c10
+
+==================================================
+FUNCTION: exit
+ENTRY: 00101c10
+BODY: [[00101c10, 00101c1f]]
+==================================================
+00101c10  adrp x16,0x115000
+00101c14  ldr x17,[x16, #0xf58]
+00101c18  add x16,x16,#0xf58
+00101c1c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void exit(int __status)
+
+{
+  (*(code *)PTR_exit_00115f58)(__status);
+  return;
+}
+
+
+
+INDIRECT FUNCTION #60: pthread_testcancel @ 00101c20
+
+==================================================
+FUNCTION: pthread_testcancel
+ENTRY: 00101c20
+BODY: [[00101c20, 00101c2f]]
+==================================================
+00101c20  adrp x16,0x115000
+00101c24  ldr x17,[x16, #0xf60]
+00101c28  add x16,x16,#0xf60
+00101c2c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void pthread_testcancel(void)
+
+{
+  (*(code *)PTR_pthread_testcancel_00115f60)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #61: osal_snd_sync_msg @ 00101c30
+
+==================================================
+FUNCTION: osal_snd_sync_msg
+ENTRY: 00101c30
+BODY: [[00101c30, 00101c3f]]
+==================================================
+00101c30  adrp x16,0x115000
+00101c34  ldr x17,[x16, #0xf68]
+00101c38  add x16,x16,#0xf68
+00101c3c  br x17
+
+--- DECOMPILED C ---
+
+void osal_snd_sync_msg(void)
+
+{
+  (*(code *)PTR_osal_snd_sync_msg_00115f68)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #62: poll @ 00101c40
+
+==================================================
+FUNCTION: poll
+ENTRY: 00101c40
+BODY: [[00101c40, 00101c4f]]
+==================================================
+00101c40  adrp x16,0x115000
+00101c44  ldr x17,[x16, #0xf70]
+00101c48  add x16,x16,#0xf70
+00101c4c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int poll(pollfd *__fds,nfds_t __nfds,int __timeout)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_poll_00115f70)((int)__fds,__nfds,__timeout);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #63: _Unwind_Resume @ 00101c50
+
+==================================================
+FUNCTION: _Unwind_Resume
+ENTRY: 00101c50
+BODY: [[00101c50, 00101c5f]]
+==================================================
+00101c50  adrp x16,0x115000
+00101c54  ldr x17,[x16, #0xf78]
+00101c58  add x16,x16,#0xf78
+00101c5c  br x17
+
+--- DECOMPILED C ---
+
+void _Unwind_Resume(void)
+
+{
+  (*(code *)PTR__Unwind_Resume_00115f78)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #64: getpagesize @ 00101c60
+
+==================================================
+FUNCTION: getpagesize
+ENTRY: 00101c60
+BODY: [[00101c60, 00101c6f]]
+==================================================
+00101c60  adrp x16,0x115000
+00101c64  ldr x17,[x16, #0xf80]
+00101c68  add x16,x16,#0xf80
+00101c6c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int getpagesize(void)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_getpagesize_00115f80)();
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #65: __printf_chk @ 00101c70
+
+==================================================
+FUNCTION: __printf_chk
+ENTRY: 00101c70
+BODY: [[00101c70, 00101c7f]]
+==================================================
+00101c70  adrp x16,0x115000
+00101c74  ldr x17,[x16, #0xf88]
+00101c78  add x16,x16,#0xf88
+00101c7c  br x17
+
+--- DECOMPILED C ---
+
+void __printf_chk(void)
+
+{
+  (*(code *)PTR___printf_chk_00115f88)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #66: lseek @ 00101c80
+
+==================================================
+FUNCTION: lseek
+ENTRY: 00101c80
+BODY: [[00101c80, 00101c8f]]
+==================================================
+00101c80  adrp x16,0x115000
+00101c84  ldr x17,[x16, #0xf90]
+00101c88  add x16,x16,#0xf90
+00101c8c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+__off_t lseek(int __fd,__off_t __offset,int __whence)
+
+{
+  __off_t _Var1;
+  
+  _Var1 = (*(code *)PTR_lseek_00115f90)(__fd,__offset,__whence);
+  return _Var1;
+}
+
+
+
+INDIRECT FUNCTION #67: fcntl @ 00101c90
+
+==================================================
+FUNCTION: fcntl
+ENTRY: 00101c90
+BODY: [[00101c90, 00101c9f]]
+==================================================
+00101c90  adrp x16,0x115000
+00101c94  ldr x17,[x16, #0xf98]
+00101c98  add x16,x16,#0xf98
+00101c9c  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int fcntl(int __fd,int __cmd,...)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_fcntl_00115f98)(__fd,__cmd);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #68: __gmon_start__ @ 00101ca0
+
+==================================================
+FUNCTION: __gmon_start__
+ENTRY: 00101ca0
+BODY: [[00101ca0, 00101caf]]
+==================================================
+00101ca0  adrp x16,0x115000
+00101ca4  ldr x17,[x16, #0xfa0]
+00101ca8  add x16,x16,#0xfa0
+00101cac  br x17
+
+--- DECOMPILED C ---
+
+void __gmon_start__(void)
+
+{
+  (*(code *)PTR___gmon_start___00115fa0)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #69: osal_free_msg @ 00101cb0
+
+==================================================
+FUNCTION: osal_free_msg
+ENTRY: 00101cb0
+BODY: [[00101cb0, 00101cbf]]
+==================================================
+00101cb0  adrp x16,0x115000
+00101cb4  ldr x17,[x16, #0xfa8]
+00101cb8  add x16,x16,#0xfa8
+00101cbc  br x17
+
+--- DECOMPILED C ---
+
+void osal_free_msg(void)
+
+{
+  (*(code *)PTR_osal_free_msg_00115fa8)();
+  return;
+}
+
+
+
+INDIRECT FUNCTION #70: rmdir @ 00101cc0
+
+==================================================
+FUNCTION: rmdir
+ENTRY: 00101cc0
+BODY: [[00101cc0, 00101ccf]]
+==================================================
+00101cc0  adrp x16,0x115000
+00101cc4  ldr x17,[x16, #0xfb0]
+00101cc8  add x16,x16,#0xfb0
+00101ccc  br x17
+
+--- DECOMPILED C ---
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int rmdir(char *__path)
+
+{
+  int iVar1;
+  
+  iVar1 = (*(code *)PTR_rmdir_00115fb0)((int)__path);
+  return iVar1;
+}
+
+
+
+INDIRECT FUNCTION #71: FUN_00101e98 @ 00101e98
+
+==================================================
+FUNCTION: FUN_00101e98
+ENTRY: 00101e98
+BODY: [[00101e98, 00101ec7]]
+==================================================
+00101e98  adrp x0,0x116000
+00101e9c  add x0,x0,#0x20
+00101ea0  adrp x1,0x116000
+00101ea4  add x1,x1,#0x20
+00101ea8  cmp x1,x0
+00101eac  b.eq 0x00101ec4
+00101eb0  adrp x1,0x115000
+00101eb4  ldr x1,[x1, #0xfe0]
+00101eb8  cbz x1,0x00101ec4
+00101ebc  mov x16,x1
+00101ec0  br x16
+00101ec4  ret
+
+--- DECOMPILED C ---
+
+/* WARNING: Removing unreachable block (ram,0x00101eb0) */
+/* WARNING: Removing unreachable block (ram,0x00101ebc) */
+
+void FUN_00101e98(void)
+
+{
+  return;
+}
+
+
+
+INDIRECT FUNCTION #72: FUN_00101ec8 @ 00101ec8
+
+==================================================
+FUNCTION: FUN_00101ec8
+ENTRY: 00101ec8
+BODY: [[00101ec8, 00101f07]]
+==================================================
+00101ec8  adrp x0,0x116000
+00101ecc  add x0,x0,#0x20
+00101ed0  adrp x1,0x116000
+00101ed4  add x1,x1,#0x20
+00101ed8  sub x1,x1,x0
+00101edc  lsr x2,x1,#0x3f
+00101ee0  add x1,x2,x1, ASR #0x3
+00101ee4  negs xzr,x1, ASR #0x1
+00101ee8  asr x1,x1,#0x1
+00101eec  b.eq 0x00101f04
+00101ef0  adrp x2,0x115000
+00101ef4  ldr x2,[x2, #0xff8]
+00101ef8  cbz x2,0x00101f04
+00101efc  mov x16,x2
+00101f00  br x16
+00101f04  ret
+
+--- DECOMPILED C ---
+
+/* WARNING: Removing unreachable block (ram,0x00101ef0) */
+/* WARNING: Removing unreachable block (ram,0x00101efc) */
+
+void FUN_00101ec8(void)
+
+{
+  return;
+}
+
+
+
+INDIRECT FUNCTION #73: FUN_00102cec @ 00102cec
+
+INDIRECT FUNCTION #74: FUN_00102d40 @ 00102d40
+
+INDIRECT FUNCTION #75: FUN_00102da8 @ 00102da8
+
+INDIRECT FUNCTION #76: FUN_00102df4 @ 00102df4
+
+INDIRECT FUNCTION #77: FUN_00102e20 @ 00102e20
+
+INDIRECT FUNCTION #78: FUN_00102fa8 @ 00102fa8
+
+==================================================
+FUNCTION: FUN_00102fa8
+ENTRY: 00102fa8
+BODY: [[00102fa8, 0010305b]]
+==================================================
+00102fa8  stp x29,x30,[sp, #-0x40]!
+00102fac  mov x29,sp
+00102fb0  str x21,[sp, #0x20]
+00102fb4  adrp x21,0x115000
+00102fb8  stp x19,x20,[sp, #0x10]
+00102fbc  mov x19,x0
+00102fc0  mov x20,x1
+00102fc4  ldr x21,[x21, #0xfc0]
+00102fc8  ldr x0,[x21]
+00102fcc  str x0,[sp, #0x38]
+00102fd0  mov x0,#0x0
+00102fd4  ldr x0,[x1]
+00102fd8  ldr x1,[x0, #0x18]
+00102fdc  mov x0,x20
+00102fe0  blr x1
+00102fe4  ldr w0,[x0]
+00102fe8  cmn w0,#0x1
+00102fec  b.ne 0x00102ff8
+00102ff0  bl 0x00101b70
+00102ff4  bl 0x00101be0
+00102ff8  ldr x0,[x20]
+00102ffc  ldr x1,[x0, #0x18]
+00103000  mov x0,x20
+00103004  blr x1
+00103008  ldr w0,[x0]
+0010300c  add x1,sp,#0x34
+00103010  str w0,[sp, #0x34]
+00103014  mov x0,x19
+00103018  bl 0x00102f58
+0010301c  add x1,x19,#0x8
+00103020  bl 0x001019c0
+00103024  bl 0x00101a90
+00103028  ldr x0,[x19, #0x28]
+0010302c  sub x0,x0,#0x1
+00103030  str x0,[x19, #0x28]
+00103034  ldr x0,[sp, #0x38]
+00103038  ldr x1,[x21]
+0010303c  subs x0,x0,x1
+00103040  mov x1,#0x0
+00103044  b.eq 0x0010304c
+00103048  bl 0x00101910
+0010304c  ldp x19,x20,[sp, #0x10]
+00103050  ldr x21,[sp, #0x20]
+00103054  ldp x29,x30,[sp], #0x40
+00103058  ret
+
+--- DECOMPILED C ---
+
+void FUN_00102fa8(long param_1,long *param_2)
+
+{
+  undefined *puVar1;
+  int *piVar2;
+  undefined4 *puVar3;
+  _Rb_tree_node_base *p_Var4;
+  void *pvVar5;
+  undefined4 local_c;
+  long local_8;
+  
+  puVar1 = PTR___stack_chk_guard_00115fc0;
+  local_8 = *(long *)PTR___stack_chk_guard_00115fc0;
+  piVar2 = (int *)(**(code **)(*param_2 + 0x18))(param_2);
+  if (*piVar2 == -1) {
+    sched_yield();
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  puVar3 = (undefined4 *)(**(code **)(*param_2 + 0x18))(param_2);
+  local_c = *puVar3;
+  p_Var4 = (_Rb_tree_node_base *)FUN_00102f58(param_1,&local_c);
+  pvVar5 = (void *)std::_Rb_tree_rebalance_for_erase(p_Var4,(_Rb_tree_node_base *)(param_1 + 8));
+  operator_delete(pvVar5);
+  *(long *)(param_1 + 0x28) = *(long *)(param_1 + 0x28) + -1;
+  if (local_8 - *(long *)puVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)puVar1,0);
+  }
+  return;
+}
+
+
+
+INDIRECT FUNCTION #79: FUN_0010305c @ 0010305c
+
+INDIRECT FUNCTION #80: FUN_00103420 @ 00103420
+
+==================================================
+FUNCTION: FUN_00103420
+ENTRY: 00103420
+BODY: [[00103420, 0010354f]]
+==================================================
+00103420  stp x29,x30,[sp, #-0x40]!
+00103424  mov x29,sp
+00103428  stp x21,x22,[sp, #0x20]
+0010342c  mov x21,x0
+00103430  ldr x0,[x1]
+00103434  stp x19,x20,[sp, #0x10]
+00103438  mov x20,x1
+0010343c  stp x23,x24,[sp, #0x30]
+00103440  ldr x1,[x0, #0x18]
+00103444  mov x0,x20
+00103448  blr x1
+0010344c  ldr w0,[x0]
+00103450  cmn w0,#0x1
+00103454  b.ne 0x00103460
+00103458  bl 0x00101b70
+0010345c  bl 0x00101be0
+00103460  ldr x0,[x20]
+00103464  add x23,x21,#0x8
+00103468  mov x19,x23
+0010346c  ldr x1,[x0, #0x18]
+00103470  mov x0,x20
+00103474  blr x1
+00103478  ldr w22,[x0]
+0010347c  ldr x0,[x21, #0x10]
+00103480  cbz x0,0x001034a4
+00103484  ldr w1,[x0, #0x20]
+00103488  cmp w22,w1
+0010348c  b.gt 0x0010349c
+00103490  mov x19,x0
+00103494  ldr x0,[x0, #0x10]
+00103498  b 0x00103480
+0010349c  ldr x0,[x0, #0x18]
+001034a0  b 0x00103480
+001034a4  cmp x23,x19
+001034a8  b.eq 0x001034b8
+001034ac  ldr w0,[x19, #0x20]
+001034b0  cmp w22,w0
+001034b4  b.ge 0x00103520
+001034b8  mov x24,x19
+001034bc  mov x0,#0x30
+001034c0  bl 0x00101ab0
+001034c4  mov x19,x0
+001034c8  add x2,x0,#0x20
+001034cc  mov x1,x24
+001034d0  mov x0,x21
+001034d4  str w22,[x19, #0x20]
+001034d8  str xzr,[x19, #0x28]
+001034dc  bl 0x0010331c
+001034e0  mov x22,x0
+001034e4  mov x2,x1
+001034e8  cbz x1,0x00103540
+001034ec  cbnz x0,0x00103538
+001034f0  cmp x23,x1
+001034f4  b.eq 0x00103538
+001034f8  ldr w0,[x1, #0x20]
+001034fc  ldr w1,[x19, #0x20]
+00103500  cmp w1,w0
+00103504  cset w0,lt
+00103508  mov x3,x23
+0010350c  mov x1,x19
+00103510  bl 0x001018a0
+00103514  ldr x0,[x21, #0x28]
+00103518  add x0,x0,#0x1
+0010351c  str x0,[x21, #0x28]
+00103520  ldp x21,x22,[sp, #0x20]
+00103524  ldp x23,x24,[sp, #0x30]
+00103528  str x20,[x19, #0x28]
+0010352c  ldp x19,x20,[sp, #0x10]
+00103530  ldp x29,x30,[sp], #0x40
+00103534  ret
+00103538  mov w0,#0x1
+0010353c  b 0x00103508
+00103540  mov x0,x19
+00103544  mov x19,x22
+00103548  bl 0x00101a90
+0010354c  b 0x00103520
+
+--- DECOMPILED C ---
+
+void FUN_00103420(long param_1,long *param_2)
+
+{
+  _Rb_tree_node_base *p_Var1;
+  int iVar2;
+  bool bVar3;
+  int *piVar4;
+  _Rb_tree_node_base *p_Var5;
+  _Rb_tree_node_base *p_Var6;
+  _Rb_tree_node_base *p_Var7;
+  undefined1 auVar8 [16];
+  
+  piVar4 = (int *)(**(code **)(*param_2 + 0x18))(param_2);
+  if (*piVar4 == -1) {
+    sched_yield();
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  p_Var1 = (_Rb_tree_node_base *)(param_1 + 8);
+  piVar4 = (int *)(**(code **)(*param_2 + 0x18))(param_2);
+  iVar2 = *piVar4;
+  p_Var5 = *(_Rb_tree_node_base **)(param_1 + 0x10);
+  p_Var7 = p_Var1;
+  while (p_Var6 = p_Var5, p_Var6 != (_Rb_tree_node_base *)0x0) {
+    if (*(int *)(p_Var6 + 0x20) < iVar2) {
+      p_Var5 = *(_Rb_tree_node_base **)(p_Var6 + 0x18);
+    }
+    else {
+      p_Var5 = *(_Rb_tree_node_base **)(p_Var6 + 0x10);
+      p_Var7 = p_Var6;
+    }
+  }
+  if ((p_Var1 == p_Var7) || (iVar2 < *(int *)(p_Var7 + 0x20))) {
+    p_Var5 = operator_new(0x30);
+    *(int *)(p_Var5 + 0x20) = iVar2;
+    *(undefined8 *)(p_Var5 + 0x28) = 0;
+    auVar8 = FUN_0010331c(param_1,p_Var7,p_Var5 + 0x20);
+    p_Var6 = auVar8._8_8_;
+    p_Var7 = auVar8._0_8_;
+    if (p_Var6 == (_Rb_tree_node_base *)0x0) {
+      operator_delete(p_Var5);
+    }
+    else {
+      if ((p_Var7 == (_Rb_tree_node_base *)0x0) && (p_Var1 != p_Var6)) {
+        bVar3 = *(int *)(p_Var5 + 0x20) < *(int *)(p_Var6 + 0x20);
+      }
+      else {
+        bVar3 = true;
+      }
+      std::_Rb_tree_insert_and_rebalance(bVar3,p_Var5,p_Var6,p_Var1);
+      *(long *)(param_1 + 0x28) = *(long *)(param_1 + 0x28) + 1;
+      p_Var7 = p_Var5;
+    }
+  }
+  *(long **)(p_Var7 + 0x28) = param_2;
+  return;
+}
+
+
+
+INDIRECT FUNCTION #81: FUN_00103e90 @ 00103e90
+
+==================================================
+FUNCTION: FUN_00103e90
+ENTRY: 00103e90
+BODY: [[00103e90, 00103f0b]]
+==================================================
+00103e90  stp x29,x30,[sp, #-0x40]!
+00103e94  mov x29,sp
+00103e98  stp x19,x20,[sp, #0x10]
+00103e9c  adrp x20,0x115000
+00103ea0  add x20,x20,#0xb00
+00103ea4  stp x21,x22,[sp, #0x20]
+00103ea8  adrp x21,0x115000
+00103eac  add x21,x21,#0xaf0
+00103eb0  sub x20,x20,x21
+00103eb4  mov w22,w0
+00103eb8  stp x23,x24,[sp, #0x30]
+00103ebc  mov x23,x1
+00103ec0  mov x24,x2
+00103ec4  bl 0x00101840
+00103ec8  negs xzr,x20, ASR #0x3
+00103ecc  b.eq 0x00103ef8
+00103ed0  asr x20,x20,#0x3
+00103ed4  mov x19,#0x0
+00103ed8  ldr x3,[x21, x19, LSL #0x3]
+00103edc  mov x2,x24
+00103ee0  add x19,x19,#0x1
+00103ee4  mov x1,x23
+00103ee8  mov w0,w22
+00103eec  blr x3
+00103ef0  cmp x20,x19
+00103ef4  b.ne 0x00103ed8
+00103ef8  ldp x19,x20,[sp, #0x10]
+00103efc  ldp x21,x22,[sp, #0x20]
+00103f00  ldp x23,x24,[sp, #0x30]
+00103f04  ldp x29,x30,[sp], #0x40
+00103f08  ret
+
+--- DECOMPILED C ---
+
+void FUN_00103e90(undefined4 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined **ppuVar1;
+  long lVar2;
+  
+  _DT_INIT();
+  lVar2 = 0;
+  do {
+    ppuVar1 = &__DT_INIT_ARRAY + lVar2;
+    lVar2 = lVar2 + 1;
+    (*(code *)*ppuVar1)(param_1,param_2,param_3);
+  } while (lVar2 != 2);
+  return;
+}
+
+
+
+TOTAL FUNCTIONS WITH INDIRECT TRANSFERS: 81
+
+==================================================
+INSTRUCTION OPERAND ADDRESS SCAN
+==================================================
+MATCH #1 INSTRUCTION: 00101db4  bl 0x0010305c  OPERAND: 0  ADDRESS: 0010305c
+MATCH #2 INSTRUCTION: 00101f5c  bl 0x00103c08  OPERAND: 0  ADDRESS: 00103c08
+MATCH #3 INSTRUCTION: 00102018  bl 0x00102cc8  OPERAND: 0  ADDRESS: 00102cc8
+MATCH #4 INSTRUCTION: 00102034  bl 0x00102cec  OPERAND: 0  ADDRESS: 00102cec
+MATCH #5 INSTRUCTION: 00102060  b 0x00102df4  OPERAND: 0  ADDRESS: 00102df4
+MATCH #6 INSTRUCTION: 001020b4  bl 0x00102cc8  OPERAND: 0  ADDRESS: 00102cc8
+MATCH #7 INSTRUCTION: 001020c8  bl 0x00102e20  OPERAND: 0  ADDRESS: 00102e20
+MATCH #8 INSTRUCTION: 001020d8  bl 0x00102da8  OPERAND: 0  ADDRESS: 00102da8
+MATCH #9 INSTRUCTION: 00102574  bl 0x00103970  OPERAND: 0  ADDRESS: 00103970
+MATCH #10 INSTRUCTION: 0010259c  bl 0x00103670  OPERAND: 0  ADDRESS: 00103670
+MATCH #11 INSTRUCTION: 001025c0  bl 0x001036d8  OPERAND: 0  ADDRESS: 001036d8
+MATCH #12 INSTRUCTION: 001025cc  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #13 INSTRUCTION: 001025fc  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #14 INSTRUCTION: 00102664  bl 0x00103970  OPERAND: 0  ADDRESS: 00103970
+MATCH #15 INSTRUCTION: 00102674  bl 0x0010363c  OPERAND: 0  ADDRESS: 0010363c
+MATCH #16 INSTRUCTION: 00102680  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #17 INSTRUCTION: 001026cc  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #18 INSTRUCTION: 001027b8  bl 0x00103e5c  OPERAND: 0  ADDRESS: 00103e5c
+MATCH #19 INSTRUCTION: 001027d4  bl 0x00103e5c  OPERAND: 0  ADDRESS: 00103e5c
+MATCH #20 INSTRUCTION: 001027ec  bl 0x00103e5c  OPERAND: 0  ADDRESS: 00103e5c
+MATCH #21 INSTRUCTION: 00102804  bl 0x00103e5c  OPERAND: 0  ADDRESS: 00103e5c
+MATCH #22 INSTRUCTION: 0010281c  bl 0x00103e5c  OPERAND: 0  ADDRESS: 00103e5c
+MATCH #23 INSTRUCTION: 0010287c  bl 0x00103970  OPERAND: 0  ADDRESS: 00103970
+MATCH #24 INSTRUCTION: 0010288c  bl 0x00103670  OPERAND: 0  ADDRESS: 00103670
+MATCH #25 INSTRUCTION: 001028ac  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #26 INSTRUCTION: 001028fc  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #27 INSTRUCTION: 001029ac  bl 0x00103970  OPERAND: 0  ADDRESS: 00103970
+MATCH #28 INSTRUCTION: 001029c4  bl 0x0010363c  OPERAND: 0  ADDRESS: 0010363c
+MATCH #29 INSTRUCTION: 001029d4  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #30 INSTRUCTION: 001029fc  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #31 INSTRUCTION: 00102afc  bl 0x00103970  OPERAND: 0  ADDRESS: 00103970
+MATCH #32 INSTRUCTION: 00102b18  bl 0x00103670  OPERAND: 0  ADDRESS: 00103670
+MATCH #33 INSTRUCTION: 00102b2c  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #34 INSTRUCTION: 00102b50  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #35 INSTRUCTION: 00102b60  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #36 INSTRUCTION: 00102bd4  cbnz w0,0x00102c58  OPERAND: 1  ADDRESS: 00102c58
+MATCH #37 INSTRUCTION: 00102c50  b.eq 0x00102c64  OPERAND: 0  ADDRESS: 00102c64
+MATCH #38 INSTRUCTION: 00102c90  cbnz w0,0x00102cb4  OPERAND: 1  ADDRESS: 00102cb4
+MATCH #39 INSTRUCTION: 00102cc4  b 0x00102ca4  OPERAND: 0  ADDRESS: 00102ca4
+MATCH #40 INSTRUCTION: 00102ce8  b 0x00103c54  OPERAND: 0  ADDRESS: 00103c54
+MATCH #41 INSTRUCTION: 00102d00  bl 0x00102ce0  OPERAND: 0  ADDRESS: 00102ce0
+MATCH #42 INSTRUCTION: 00102d08  b.eq 0x00102d30  OPERAND: 0  ADDRESS: 00102d30
+MATCH #43 INSTRUCTION: 00102d18  bl 0x00103ca0  OPERAND: 0  ADDRESS: 00103ca0
+MATCH #44 INSTRUCTION: 00102d5c  bl 0x00102ce0  OPERAND: 0  ADDRESS: 00102ce0
+MATCH #45 INSTRUCTION: 00102d64  b.eq 0x00102d94  OPERAND: 0  ADDRESS: 00102d94
+MATCH #46 INSTRUCTION: 00102d74  bl 0x00103ca0  OPERAND: 0  ADDRESS: 00103ca0
+MATCH #47 INSTRUCTION: 00102dbc  cbz x1,0x00102de4  OPERAND: 1  ADDRESS: 00102de4
+MATCH #48 INSTRUCTION: 00102dcc  bl 0x00103ca0  OPERAND: 0  ADDRESS: 00103ca0
+MATCH #49 INSTRUCTION: 00102de0  bl 0x00103c08  OPERAND: 0  ADDRESS: 00103c08
+MATCH #50 INSTRUCTION: 00102df8  cbz x1,0x00102e1c  OPERAND: 1  ADDRESS: 00102e1c
+MATCH #51 INSTRUCTION: 00102e0c  bl 0x00103ca0  OPERAND: 0  ADDRESS: 00103ca0
+MATCH #52 INSTRUCTION: 00102e24  cbz x1,0x00102e48  OPERAND: 1  ADDRESS: 00102e48
+MATCH #53 INSTRUCTION: 00102e38  bl 0x00103ca0  OPERAND: 0  ADDRESS: 00103ca0
+MATCH #54 INSTRUCTION: 00102e80  bl 0x00102ce0  OPERAND: 0  ADDRESS: 00102ce0
+MATCH #55 INSTRUCTION: 00102e88  b.eq 0x00102eb0  OPERAND: 0  ADDRESS: 00102eb0
+MATCH #56 INSTRUCTION: 00102e98  bl 0x00103ca0  OPERAND: 0  ADDRESS: 00103ca0
+MATCH #57 INSTRUCTION: 00102eac  bl 0x00103af0  OPERAND: 0  ADDRESS: 00103af0
+MATCH #58 INSTRUCTION: 00102ec8  b.eq 0x00102ed0  OPERAND: 0  ADDRESS: 00102ed0
+MATCH #59 INSTRUCTION: 00102ee0  b 0x00103c08  OPERAND: 0  ADDRESS: 00103c08
+MATCH #60 INSTRUCTION: 00102f44  b.eq 0x00102f4c  OPERAND: 0  ADDRESS: 00102f4c
+MATCH #61 INSTRUCTION: 00102f64  cbz x3,0x00102f8c  OPERAND: 1  ADDRESS: 00102f8c
+MATCH #62 INSTRUCTION: 00102f74  b.lt 0x00102f84  OPERAND: 0  ADDRESS: 00102f84
+MATCH #63 INSTRUCTION: 00102f80  b 0x00102f64  OPERAND: 0  ADDRESS: 00102f64
+MATCH #64 INSTRUCTION: 00102f88  b 0x00102f64  OPERAND: 0  ADDRESS: 00102f64
+MATCH #65 INSTRUCTION: 00102f90  b.eq 0x00102fa4  OPERAND: 0  ADDRESS: 00102fa4
+MATCH #66 INSTRUCTION: 00102fec  b.ne 0x00102ff8  OPERAND: 0  ADDRESS: 00102ff8
+MATCH #67 INSTRUCTION: 00103018  bl 0x00102f58  OPERAND: 0  ADDRESS: 00102f58
+MATCH #68 INSTRUCTION: 00103044  b.eq 0x0010304c  OPERAND: 0  ADDRESS: 0010304c
+MATCH #69 INSTRUCTION: 00103098  cbnz x27,0x001030a8  OPERAND: 1  ADDRESS: 001030a8
+MATCH #70 INSTRUCTION: 001030a4  b 0x00103090  OPERAND: 0  ADDRESS: 00103090
+MATCH #71 INSTRUCTION: 001030b8  b.ls 0x001031cc  OPERAND: 0  ADDRESS: 001031cc
+MATCH #72 INSTRUCTION: 001030d8  b.hi 0x00103130  OPERAND: 0  ADDRESS: 00103130
+MATCH #73 INSTRUCTION: 001030f4  b.ne 0x001030e0  OPERAND: 0  ADDRESS: 001030e0
+MATCH #74 INSTRUCTION: 00103110  b.eq 0x001031e4  OPERAND: 0  ADDRESS: 001031e4
+MATCH #75 INSTRUCTION: 0010312c  b 0x0010310c  OPERAND: 0  ADDRESS: 0010310c
+MATCH #76 INSTRUCTION: 00103134  b.ls 0x00103144  OPERAND: 0  ADDRESS: 00103144
+MATCH #77 INSTRUCTION: 00103150  b.cs 0x0010315c  OPERAND: 0  ADDRESS: 0010315c
+MATCH #78 INSTRUCTION: 00103188  b.ne 0x00103174  OPERAND: 0  ADDRESS: 00103174
+MATCH #79 INSTRUCTION: 00103198  b.le 0x001031b4  OPERAND: 0  ADDRESS: 001031b4
+MATCH #80 INSTRUCTION: 001031b0  b 0x001031b8  OPERAND: 0  ADDRESS: 001031b8
+MATCH #81 INSTRUCTION: 001031b4  cbnz x20,0x001031a8  OPERAND: 1  ADDRESS: 001031a8
+MATCH #82 INSTRUCTION: 001031c8  b 0x001030fc  OPERAND: 0  ADDRESS: 001030fc
+MATCH #83 INSTRUCTION: 001031cc  b.cs 0x001030fc  OPERAND: 0  ADDRESS: 001030fc
+MATCH #84 INSTRUCTION: 001031d8  b.eq 0x001030fc  OPERAND: 0  ADDRESS: 001030fc
+MATCH #85 INSTRUCTION: 001031e0  b 0x001030fc  OPERAND: 0  ADDRESS: 001030fc
+MATCH #86 INSTRUCTION: 00103210  bl 0x00102ee4  OPERAND: 0  ADDRESS: 00102ee4
+MATCH #87 INSTRUCTION: 00103218  b.le 0x00103264  OPERAND: 0  ADDRESS: 00103264
+MATCH #88 INSTRUCTION: 00103228  b.eq 0x00103090  OPERAND: 0  ADDRESS: 00103090
+MATCH #89 INSTRUCTION: 00103230  tbz w0,#0x0,0x0010325c  OPERAND: 2  ADDRESS: 0010325c
+MATCH #90 INSTRUCTION: 0010323c  bl 0x00102f58  OPERAND: 0  ADDRESS: 00102f58
+MATCH #91 INSTRUCTION: 00103244  b.eq 0x0010325c  OPERAND: 0  ADDRESS: 0010325c
+MATCH #92 INSTRUCTION: 00103260  b 0x00103220  OPERAND: 0  ADDRESS: 00103220
+MATCH #93 INSTRUCTION: 00103278  bl 0x00102ee4  OPERAND: 0  ADDRESS: 00102ee4
+MATCH #94 INSTRUCTION: 0010327c  b 0x00103090  OPERAND: 0  ADDRESS: 00103090
+MATCH #95 INSTRUCTION: 0010329c  cbz x2,0x001032d0  OPERAND: 1  ADDRESS: 001032d0
+MATCH #96 INSTRUCTION: 001032ac  b.ge 0x001032c4  OPERAND: 0  ADDRESS: 001032c4
+MATCH #97 INSTRUCTION: 001032c0  b 0x0010329c  OPERAND: 0  ADDRESS: 0010329c
+MATCH #98 INSTRUCTION: 001032cc  b 0x001032b8  OPERAND: 0  ADDRESS: 001032b8
+MATCH #99 INSTRUCTION: 001032d0  cbz w1,0x00103314  OPERAND: 1  ADDRESS: 00103314
+MATCH #100 INSTRUCTION: 001032dc  b.ne 0x001032f4  OPERAND: 0  ADDRESS: 001032f4
+MATCH #101 INSTRUCTION: 00103310  b 0x001032e8  OPERAND: 0  ADDRESS: 001032e8
+MATCH #102 INSTRUCTION: 00103318  b 0x001032fc  OPERAND: 0  ADDRESS: 001032fc
+MATCH #103 INSTRUCTION: 0010333c  b.ne 0x00103368  OPERAND: 0  ADDRESS: 00103368
+MATCH #104 INSTRUCTION: 00103344  cbz x0,0x001033fc  OPERAND: 1  ADDRESS: 001033fc
+MATCH #105 INSTRUCTION: 00103358  b.ge 0x001033fc  OPERAND: 0  ADDRESS: 001033fc
+MATCH #106 INSTRUCTION: 00103364  b 0x001033cc  OPERAND: 0  ADDRESS: 001033cc
+MATCH #107 INSTRUCTION: 00103378  b.ge 0x001033b8  OPERAND: 0  ADDRESS: 001033b8
+MATCH #108 INSTRUCTION: 00103384  b.ne 0x00103390  OPERAND: 0  ADDRESS: 00103390
+MATCH #109 INSTRUCTION: 0010338c  b 0x001033cc  OPERAND: 0  ADDRESS: 001033cc
+MATCH #110 INSTRUCTION: 001033a4  b.le 0x001033fc  OPERAND: 0  ADDRESS: 001033fc
+MATCH #111 INSTRUCTION: 001033ac  cbz x0,0x001033cc  OPERAND: 1  ADDRESS: 001033cc
+MATCH #112 INSTRUCTION: 001033b4  b 0x00103388  OPERAND: 0  ADDRESS: 00103388
+MATCH #113 INSTRUCTION: 001033b8  b.le 0x00103414  OPERAND: 0  ADDRESS: 00103414
+MATCH #114 INSTRUCTION: 001033c4  b.ne 0x001033dc  OPERAND: 0  ADDRESS: 001033dc
+MATCH #115 INSTRUCTION: 001033ec  b.ge 0x001033fc  OPERAND: 0  ADDRESS: 001033fc
+MATCH #116 INSTRUCTION: 001033f4  cbnz x1,0x00103388  OPERAND: 1  ADDRESS: 00103388
+MATCH #117 INSTRUCTION: 001033f8  b 0x0010335c  OPERAND: 0  ADDRESS: 0010335c
+MATCH #118 INSTRUCTION: 00103410  b 0x00103280  OPERAND: 0  ADDRESS: 00103280
+MATCH #119 INSTRUCTION: 0010341c  b 0x001033cc  OPERAND: 0  ADDRESS: 001033cc
+MATCH #120 INSTRUCTION: 00103454  b.ne 0x00103460  OPERAND: 0  ADDRESS: 00103460
+MATCH #121 INSTRUCTION: 00103480  cbz x0,0x001034a4  OPERAND: 1  ADDRESS: 001034a4
+MATCH #122 INSTRUCTION: 0010348c  b.gt 0x0010349c  OPERAND: 0  ADDRESS: 0010349c
+MATCH #123 INSTRUCTION: 00103498  b 0x00103480  OPERAND: 0  ADDRESS: 00103480
+MATCH #124 INSTRUCTION: 001034a0  b 0x00103480  OPERAND: 0  ADDRESS: 00103480
+MATCH #125 INSTRUCTION: 001034a8  b.eq 0x001034b8  OPERAND: 0  ADDRESS: 001034b8
+MATCH #126 INSTRUCTION: 001034b4  b.ge 0x00103520  OPERAND: 0  ADDRESS: 00103520
+MATCH #127 INSTRUCTION: 001034dc  bl 0x0010331c  OPERAND: 0  ADDRESS: 0010331c
+MATCH #128 INSTRUCTION: 001034e8  cbz x1,0x00103540  OPERAND: 1  ADDRESS: 00103540
+MATCH #129 INSTRUCTION: 001034ec  cbnz x0,0x00103538  OPERAND: 1  ADDRESS: 00103538
+MATCH #130 INSTRUCTION: 001034f4  b.eq 0x00103538  OPERAND: 0  ADDRESS: 00103538
+MATCH #131 INSTRUCTION: 0010353c  b 0x00103508  OPERAND: 0  ADDRESS: 00103508
+MATCH #132 INSTRUCTION: 0010354c  b 0x00103520  OPERAND: 0  ADDRESS: 00103520
+MATCH #133 INSTRUCTION: 00103570  b 0x00102ee4  OPERAND: 0  ADDRESS: 00102ee4
+MATCH #134 INSTRUCTION: 001035d4  b.eq 0x001035dc  OPERAND: 0  ADDRESS: 001035dc
+MATCH #135 INSTRUCTION: 00103614  b.eq 0x00103630  OPERAND: 0  ADDRESS: 00103630
+MATCH #136 INSTRUCTION: 00103620  b.ne 0x00103628  OPERAND: 0  ADDRESS: 00103628
+MATCH #137 INSTRUCTION: 00103624  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #138 INSTRUCTION: 00103658  b.ne 0x00103660  OPERAND: 0  ADDRESS: 00103660
+MATCH #139 INSTRUCTION: 0010365c  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #140 INSTRUCTION: 0010368c  b.ne 0x00103694  OPERAND: 0  ADDRESS: 00103694
+MATCH #141 INSTRUCTION: 00103690  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #142 INSTRUCTION: 001036c0  b.ne 0x001036c8  OPERAND: 0  ADDRESS: 001036c8
+MATCH #143 INSTRUCTION: 001036c4  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #144 INSTRUCTION: 001036f4  b.ne 0x001036fc  OPERAND: 0  ADDRESS: 001036fc
+MATCH #145 INSTRUCTION: 001036f8  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #146 INSTRUCTION: 0010371c  bl 0x00103f18  OPERAND: 0  ADDRESS: 00103f18
+MATCH #147 INSTRUCTION: 00103728  b.ne 0x00103730  OPERAND: 0  ADDRESS: 00103730
+MATCH #148 INSTRUCTION: 0010372c  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #149 INSTRUCTION: 00103760  b.ne 0x00103768  OPERAND: 0  ADDRESS: 00103768
+MATCH #150 INSTRUCTION: 00103764  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #151 INSTRUCTION: 00103798  b.ne 0x001037a0  OPERAND: 0  ADDRESS: 001037a0
+MATCH #152 INSTRUCTION: 0010379c  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #153 INSTRUCTION: 001037d8  bl 0x0010370c  OPERAND: 0  ADDRESS: 0010370c
+MATCH #154 INSTRUCTION: 001037dc  cbnz w0,0x0010384c  OPERAND: 1  ADDRESS: 0010384c
+MATCH #155 INSTRUCTION: 001037ec  b.ne 0x00103810  OPERAND: 0  ADDRESS: 00103810
+MATCH #156 INSTRUCTION: 00103808  b.eq 0x00103854  OPERAND: 0  ADDRESS: 00103854
+MATCH #157 INSTRUCTION: 00103814  b.ne 0x0010383c  OPERAND: 0  ADDRESS: 0010383c
+MATCH #158 INSTRUCTION: 00103828  bl 0x00103778  OPERAND: 0  ADDRESS: 00103778
+MATCH #159 INSTRUCTION: 0010382c  cbnz w0,0x0010384c  OPERAND: 1  ADDRESS: 0010384c
+MATCH #160 INSTRUCTION: 00103838  b 0x001037f4  OPERAND: 0  ADDRESS: 001037f4
+MATCH #161 INSTRUCTION: 00103850  b 0x001037f4  OPERAND: 0  ADDRESS: 001037f4
+MATCH #162 INSTRUCTION: 001038a4  b.eq 0x001038d0  OPERAND: 0  ADDRESS: 001038d0
+MATCH #163 INSTRUCTION: 001038ac  b.eq 0x001038d8  OPERAND: 0  ADDRESS: 001038d8
+MATCH #164 INSTRUCTION: 001038c8  b.eq 0x001038ec  OPERAND: 0  ADDRESS: 001038ec
+MATCH #165 INSTRUCTION: 001038d0  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #166 INSTRUCTION: 001038d4  b 0x001038b0  OPERAND: 0  ADDRESS: 001038b0
+MATCH #167 INSTRUCTION: 001038e8  b 0x001038b4  OPERAND: 0  ADDRESS: 001038b4
+MATCH #168 INSTRUCTION: 00103914  b.ne 0x0010391c  OPERAND: 0  ADDRESS: 0010391c
+MATCH #169 INSTRUCTION: 00103918  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #170 INSTRUCTION: 00103940  bl 0x001035fc  OPERAND: 0  ADDRESS: 001035fc
+MATCH #171 INSTRUCTION: 0010394c  b.eq 0x00103960  OPERAND: 0  ADDRESS: 00103960
+MATCH #172 INSTRUCTION: 0010395c  bl 0x001038f8  OPERAND: 0  ADDRESS: 001038f8
+MATCH #173 INSTRUCTION: 00103990  b.ne 0x001039dc  OPERAND: 0  ADDRESS: 001039dc
+MATCH #174 INSTRUCTION: 001039a0  b.eq 0x001039f4  OPERAND: 0  ADDRESS: 001039f4
+MATCH #175 INSTRUCTION: 001039b4  b.ne 0x001039bc  OPERAND: 0  ADDRESS: 001039bc
+MATCH #176 INSTRUCTION: 001039b8  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #177 INSTRUCTION: 001039c8  b.eq 0x001039dc  OPERAND: 0  ADDRESS: 001039dc
+MATCH #178 INSTRUCTION: 001039d8  bl 0x001038f8  OPERAND: 0  ADDRESS: 001038f8
+MATCH #179 INSTRUCTION: 001039f8  b 0x001039ac  OPERAND: 0  ADDRESS: 001039ac
+MATCH #180 INSTRUCTION: 00103a60  b.ne 0x00103a7c  OPERAND: 0  ADDRESS: 00103a7c
+MATCH #181 INSTRUCTION: 00103a78  bl 0x00102ee4  OPERAND: 0  ADDRESS: 00102ee4
+MATCH #182 INSTRUCTION: 00103aa0  b.eq 0x00103acc  OPERAND: 0  ADDRESS: 00103acc
+MATCH #183 INSTRUCTION: 00103abc  b.ne 0x00103ac4  OPERAND: 0  ADDRESS: 00103ac4
+MATCH #184 INSTRUCTION: 00103ac0  bl 0x00103550  OPERAND: 0  ADDRESS: 00103550
+MATCH #185 INSTRUCTION: 00103ad8  b.eq 0x00103ae8  OPERAND: 0  ADDRESS: 00103ae8
+MATCH #186 INSTRUCTION: 00103aec  b 0x00103ae4  OPERAND: 0  ADDRESS: 00103ae4
+MATCH #187 INSTRUCTION: 00103b04  b.ne 0x00103b3c  OPERAND: 0  ADDRESS: 00103b3c
+MATCH #188 INSTRUCTION: 00103b24  cbz w0,0x00103b4c  OPERAND: 1  ADDRESS: 00103b4c
+MATCH #189 INSTRUCTION: 00103b38  bl 0x00102ee4  OPERAND: 0  ADDRESS: 00102ee4
+MATCH #190 INSTRUCTION: 00103b50  b 0x00103b40  OPERAND: 0  ADDRESS: 00103b40
+MATCH #191 INSTRUCTION: 00103b6c  b.eq 0x00103b90  OPERAND: 0  ADDRESS: 00103b90
+MATCH #192 INSTRUCTION: 00103b78  cbz w0,0x00103ba0  OPERAND: 1  ADDRESS: 00103ba0
+MATCH #193 INSTRUCTION: 00103b8c  bl 0x00103574  OPERAND: 0  ADDRESS: 00103574
+MATCH #194 INSTRUCTION: 00103ba4  b 0x00103b94  OPERAND: 0  ADDRESS: 00103b94
+MATCH #195 INSTRUCTION: 00103bc0  b.eq 0x00103be8  OPERAND: 0  ADDRESS: 00103be8
+MATCH #196 INSTRUCTION: 00103bd0  cbz w0,0x00103bf0  OPERAND: 1  ADDRESS: 00103bf0
+MATCH #197 INSTRUCTION: 00103be4  bl 0x00103574  OPERAND: 0  ADDRESS: 00103574
+MATCH #198 INSTRUCTION: 00103bec  b 0x00103bfc  OPERAND: 0  ADDRESS: 00103bfc
+MATCH #199 INSTRUCTION: 00103c1c  cbz x0,0x00103c28  OPERAND: 1  ADDRESS: 00103c28
+MATCH #200 INSTRUCTION: 00103c6c  cbnz x1,0x00103c88  OPERAND: 1  ADDRESS: 00103c88
+MATCH #201 INSTRUCTION: 00103c7c  cbnz x0,0x00103c88  OPERAND: 1  ADDRESS: 00103c88
+MATCH #202 INSTRUCTION: 00103c84  bl 0x00103c34  OPERAND: 0  ADDRESS: 00103c34
+MATCH #203 INSTRUCTION: 00103cbc  cbnz x0,0x00103cc8  OPERAND: 1  ADDRESS: 00103cc8
+MATCH #204 INSTRUCTION: 00103cc4  bl 0x00103c34  OPERAND: 0  ADDRESS: 00103c34
+MATCH #205 INSTRUCTION: 00103d04  cbz x0,0x00103d1c  OPERAND: 1  ADDRESS: 00103d1c
+MATCH #206 INSTRUCTION: 00103d40  cbz x0,0x00103d48  OPERAND: 1  ADDRESS: 00103d48
+MATCH #207 INSTRUCTION: 00103d5c  cbz w1,0x00103dc0  OPERAND: 1  ADDRESS: 00103dc0
+MATCH #208 INSTRUCTION: 00103d68  cbz w2,0x00103d5c  OPERAND: 1  ADDRESS: 00103d5c
+MATCH #209 INSTRUCTION: 00103d7c  b.ls 0x00103d98  OPERAND: 0  ADDRESS: 00103d98
+MATCH #210 INSTRUCTION: 00103d8c  b.hi 0x00103da4  OPERAND: 0  ADDRESS: 00103da4
+MATCH #211 INSTRUCTION: 00103da0  b 0x00103d5c  OPERAND: 0  ADDRESS: 00103d5c
+MATCH #212 INSTRUCTION: 00103dbc  b 0x00103d98  OPERAND: 0  ADDRESS: 00103d98
+MATCH #213 INSTRUCTION: 00103dd0  cbz w1,0x00103e28  OPERAND: 1  ADDRESS: 00103e28
+MATCH #214 INSTRUCTION: 00103de4  b.ls 0x00103e00  OPERAND: 0  ADDRESS: 00103e00
+MATCH #215 INSTRUCTION: 00103df4  b.hi 0x00103e0c  OPERAND: 0  ADDRESS: 00103e0c
+MATCH #216 INSTRUCTION: 00103e08  b 0x00103dcc  OPERAND: 0  ADDRESS: 00103dcc
+MATCH #217 INSTRUCTION: 00103e24  b 0x00103e00  OPERAND: 0  ADDRESS: 00103e00
+MATCH #218 INSTRUCTION: 00103e54  b.ne 0x00103e40  OPERAND: 0  ADDRESS: 00103e40
+MATCH #219 INSTRUCTION: 00103e88  b.ne 0x00103e6c  OPERAND: 0  ADDRESS: 00103e6c
+MATCH #220 INSTRUCTION: 00103ecc  b.eq 0x00103ef8  OPERAND: 0  ADDRESS: 00103ef8
+MATCH #221 INSTRUCTION: 00103ef4  b.ne 0x00103ed8  OPERAND: 0  ADDRESS: 00103ed8
+TOTAL ADDRESS OPERAND MATCHES: 221
+
+==================================================
+AUDIT COMPLETE
+UNIQUE FUNCTIONS DUMPED: 85
+OUTPUT: C:\1\A7V_SEN_NORMAL_MODE_EXECUTION_PATH.txt
+==================================================
