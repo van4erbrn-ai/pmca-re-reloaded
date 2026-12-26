@@ -1,0 +1,1888 @@
+
+##################################################
+USB MSC FSM EXECUTION ENGINE DEEP ANALYSIS
+##################################################
+PROGRAM: libUsbControl.so
+IMAGE BASE: 00100000
+LANGUAGE: AARCH64:LE:64:v8A
+OUTPUT: C:\1\USBG_MSC_EXECUTE_ENGINE.txt
+
+
+##################################################
+1. THUNK POINTER SLOT RESOLUTION
+##################################################
+
+--------------------------------------------------
+NAME: execute
+THUNK: 0010b5d0
+POINTER SLOT: 001336b8
+RAW POINTER: 0x10c944
+RESOLVED ADDRESS: 0010c944
+FUNCTION: execute
+ENTRY: 0010c944
+BODY: [[0010c944, 0010c9c7]]
+
+--------------------------------------------------
+NAME: pushEvent
+THUNK: 0010b660
+POINTER SLOT: 00133700
+RAW POINTER: 0x10c578
+RESOLVED ADDRESS: 0010c578
+FUNCTION: pushEvent
+ENTRY: 0010c578
+BODY: [[0010c578, 0010c5e3]]
+
+--------------------------------------------------
+NAME: popEvent
+THUNK: 0010b240
+POINTER SLOT: 001334f0
+RAW POINTER: 0x10c614
+RESOLVED ADDRESS: 0010c614
+FUNCTION: popEvent
+ENTRY: 0010c614
+BODY: [[0010c614, 0010c663]]
+
+--------------------------------------------------
+NAME: handleEvent
+THUNK: 0010b860
+POINTER SLOT: 00133800
+RAW POINTER: 0x10c664
+RESOLVED ADDRESS: 0010c664
+FUNCTION: handleEvent
+ENTRY: 0010c664
+BODY: [[0010c664, 0010c6f3]]
+
+--------------------------------------------------
+NAME: getStateDispatchTable
+THUNK: 0010b9a0
+POINTER SLOT: 001338a0
+RAW POINTER: 0x10c550
+RESOLVED ADDRESS: 0010c550
+FUNCTION: getStateDispatchTable
+ENTRY: 0010c550
+BODY: [[0010c550, 0010c55b]]
+
+--------------------------------------------------
+NAME: DispatchEventMain
+THUNK: 0010b080
+POINTER SLOT: 00133410
+RAW POINTER: 0x10c9c8
+RESOLVED ADDRESS: 0010c9c8
+FUNCTION: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+
+--------------------------------------------------
+NAME: DispatchImEvent
+THUNK: 0010b1e0
+POINTER SLOT: 001334c0
+RAW POINTER: 0x10ca24
+RESOLVED ADDRESS: 0010ca24
+FUNCTION: DispatchImEvent
+ENTRY: 0010ca24
+BODY: [[0010ca24, 0010ca5f]]
+
+--------------------------------------------------
+NAME: Fsm_constructor
+THUNK: 0010b790
+POINTER SLOT: 00133798
+RAW POINTER: 0x10c4a4
+RESOLVED ADDRESS: 0010c4a4
+FUNCTION: Fsm
+ENTRY: 0010c4a4
+BODY: [[0010c4a4, 0010c547]]
+
+--------------------------------------------------
+NAME: Init
+THUNK: 0010ad90
+POINTER SLOT: 00133298
+RAW POINTER: 0x10c548
+RESOLVED ADDRESS: 0010c548
+FUNCTION: Init
+ENTRY: 0010c548
+BODY: [[0010c548, 0010c54f]]
+
+##################################################
+2. RESOLVED FUNCTION ANALYSIS
+##################################################
+
+==================================================
+FUNCTION: execute
+POINTER SLOT: 001336b8
+TARGET: 0010c944
+NAME: execute
+ENTRY: 0010c944
+BODY: [[0010c944, 0010c9c7]]
+PARAMETERS: 1
+THUNK: false
+
+--- PARAMETERS ---
+PARAM 0: this TYPE=Fsm *
+
+--- DECOMPILE ---
+
+/* UFW::Fsm::execute() */
+
+void __thiscall UFW::Fsm::execute(Fsm *this)
+
+{
+  int *piVar1;
+  undefined8 uVar2;
+  
+  piVar1 = (int *)popEvent(this,(list *)(this + 0x60));
+  *(int **)(this + 0x20) = piVar1;
+  if (piVar1 != (int *)0x0) {
+    executeMain(this,*piVar1,piVar1[1]);
+  }
+  if (*(void **)(this + 0x20) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x20),0x10);
+  }
+  while( true ) {
+    uVar2 = popEvent(this,(list *)(this + 0x48));
+    *(undefined8 *)(this + 0x20) = uVar2;
+    piVar1 = *(int **)(this + 0x20);
+    if (piVar1 == (int *)0x0) break;
+    executeMain(this,*piVar1,piVar1[1]);
+    if (*(void **)(this + 0x20) != (void *)0x0) {
+      operator_delete(*(void **)(this + 0x20),0x10);
+    }
+  }
+  return;
+}
+
+
+
+--- DISASSEMBLY ---
+0010c944  stp x29,x30,[sp, #-0x20]!
+0010c948  add x1,x0,#0x60
+0010c94c  mov x29,sp
+0010c950  stp x19,x20,[sp, #0x10]
+0010c954  mov x19,x0
+0010c958  bl 0x0010b240
+0010c95c  str x0,[x19, #0x20]
+0010c960  cbz x0,0x0010c970
+0010c964  ldp w1,w2,[x0]
+0010c968  mov x0,x19
+0010c96c  bl 0x0010b470
+0010c970  ldr x0,[x19, #0x20]
+0010c974  cbz x0,0x0010c980
+0010c978  mov x1,#0x10
+0010c97c  bl 0x0010b130
+0010c980  add x20,x19,#0x48
+0010c984  mov x1,x20
+0010c988  mov x0,x19
+0010c98c  bl 0x0010b240
+0010c990  str x0,[x19, #0x20]
+0010c994  ldr x0,[x19, #0x20]
+0010c998  cbz x0,0x0010c9bc
+0010c99c  ldp w1,w2,[x0]
+0010c9a0  mov x0,x19
+0010c9a4  bl 0x0010b470
+0010c9a8  ldr x0,[x19, #0x20]
+0010c9ac  cbz x0,0x0010c984
+0010c9b0  mov x1,#0x10
+0010c9b4  bl 0x0010b130
+0010c9b8  b 0x0010c984
+0010c9bc  ldp x19,x20,[sp, #0x10]
+0010c9c0  ldp x29,x30,[sp], #0x20
+0010c9c4  ret
+
+--- REFERENCES FROM FUNCTION ---
+0010c944 -> Stack[-0x20] TYPE=WRITE
+0010c950 -> Stack[-0x10] TYPE=WRITE
+0010c958 -> 0010b240 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: popEvent @ 0010b240
+0010c960 -> 0010c970 TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: execute @ 0010c944
+0010c96c -> 0010b470 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: executeMain @ 0010b470
+0010c974 -> 0010c980 TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: execute @ 0010c944
+0010c97c -> 0010b130 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: operator.delete @ 0010b130
+0010c98c -> 0010b240 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: popEvent @ 0010b240
+0010c998 -> 0010c9bc TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: execute @ 0010c944
+0010c9a4 -> 0010b470 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: executeMain @ 0010b470
+0010c9ac -> 0010c984 TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: execute @ 0010c944
+0010c9b4 -> 0010b130 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: operator.delete @ 0010b130
+0010c9b8 -> 0010c984 TYPE=UNCONDITIONAL_JUMP
+    TARGET FUNCTION: execute @ 0010c944
+0010c9bc -> Stack[-0x10] TYPE=READ
+0010c9c0 -> Stack[-0x20] TYPE=DATA
+
+==================================================
+FUNCTION: pushEvent
+POINTER SLOT: 00133700
+TARGET: 0010c578
+NAME: pushEvent
+ENTRY: 0010c578
+BODY: [[0010c578, 0010c5e3]]
+PARAMETERS: 5
+THUNK: false
+
+--- PARAMETERS ---
+PARAM 0: this TYPE=Fsm *
+PARAM 1: param_1 TYPE=list *
+PARAM 2: param_2 TYPE=int
+PARAM 3: param_3 TYPE=uint
+PARAM 4: param_4 TYPE=void *
+
+--- DECOMPILE ---
+
+/* UFW::Fsm::pushEvent(std::__cxx11::list<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >&,
+   int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::pushEvent(Fsm *this,list *param_1,int param_2,uint param_3,void *param_4)
+
+{
+  int *piVar1;
+  _List_node_base *p_Var2;
+  
+  piVar1 = operator_new(0x10);
+  *piVar1 = param_2;
+  piVar1[1] = param_3;
+  *(void **)(piVar1 + 2) = param_4;
+  p_Var2 = operator_new(0x18);
+  *(int **)(p_Var2 + 0x10) = piVar1;
+  std::__detail::_List_node_base::_M_hook(p_Var2);
+  *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + 1;
+  return;
+}
+
+
+
+--- DISASSEMBLY ---
+0010c578  stp x29,x30,[sp, #-0x40]!
+0010c57c  mov x0,#0x10
+0010c580  mov x29,sp
+0010c584  stp x19,x20,[sp, #0x10]
+0010c588  mov x20,x1
+0010c58c  stp x21,x22,[sp, #0x20]
+0010c590  mov w22,w3
+0010c594  mov x21,x4
+0010c598  str x23,[sp, #0x30]
+0010c59c  mov w23,w2
+0010c5a0  bl 0x0010b120
+0010c5a4  mov x19,x0
+0010c5a8  mov x0,#0x18
+0010c5ac  stp w23,w22,[x19]
+0010c5b0  str x21,[x19, #0x8]
+0010c5b4  bl 0x0010b120
+0010c5b8  str x19,[x0, #0x10]
+0010c5bc  mov x1,x20
+0010c5c0  bl 0x0010a8e0
+0010c5c4  ldr x0,[x20, #0x10]
+0010c5c8  ldp x21,x22,[sp, #0x20]
+0010c5cc  add x0,x0,#0x1
+0010c5d0  ldr x23,[sp, #0x30]
+0010c5d4  str x0,[x20, #0x10]
+0010c5d8  ldp x19,x20,[sp, #0x10]
+0010c5dc  ldp x29,x30,[sp], #0x40
+0010c5e0  ret
+
+--- REFERENCES FROM FUNCTION ---
+0010c578 -> Stack[-0x40] TYPE=WRITE
+0010c584 -> Stack[-0x30] TYPE=WRITE
+0010c58c -> Stack[-0x20] TYPE=WRITE
+0010c598 -> Stack[-0x10] TYPE=WRITE
+0010c5a0 -> 0010b120 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: operator.new @ 0010b120
+0010c5b4 -> 0010b120 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: operator.new @ 0010b120
+0010c5c0 -> 0010a8e0 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: _M_hook @ 0010a8e0
+0010c5c8 -> Stack[-0x20] TYPE=READ
+0010c5d0 -> Stack[-0x10] TYPE=READ
+0010c5d8 -> Stack[-0x30] TYPE=READ
+0010c5dc -> Stack[-0x40] TYPE=DATA
+
+==================================================
+FUNCTION: popEvent
+POINTER SLOT: 001334f0
+TARGET: 0010c614
+NAME: popEvent
+ENTRY: 0010c614
+BODY: [[0010c614, 0010c663]]
+PARAMETERS: 2
+THUNK: false
+
+--- PARAMETERS ---
+PARAM 0: this TYPE=Fsm *
+PARAM 1: param_1 TYPE=list *
+
+--- DECOMPILE ---
+
+/* UFW::Fsm::popEvent(std::__cxx11::list<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >&) */
+
+undefined8 __thiscall UFW::Fsm::popEvent(Fsm *this,list *param_1)
+
+{
+  list *plVar1;
+  undefined8 uVar2;
+  
+  plVar1 = *(list **)param_1;
+  if (param_1 == plVar1) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = *(undefined8 *)(plVar1 + 0x10);
+    *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + -1;
+    std::__detail::_List_node_base::_M_unhook();
+    operator_delete(plVar1);
+  }
+  return uVar2;
+}
+
+
+
+--- DISASSEMBLY ---
+0010c614  stp x29,x30,[sp, #-0x20]!
+0010c618  mov x29,sp
+0010c61c  stp x19,x20,[sp, #0x10]
+0010c620  ldr x19,[x1]
+0010c624  cmp x1,x19
+0010c628  b.eq 0x0010c65c
+0010c62c  ldr x0,[x1, #0x10]
+0010c630  ldr x20,[x19, #0x10]
+0010c634  sub x0,x0,#0x1
+0010c638  str x0,[x1, #0x10]
+0010c63c  mov x0,x19
+0010c640  bl 0x0010b650
+0010c644  mov x0,x19
+0010c648  bl 0x0010b090
+0010c64c  mov x0,x20
+0010c650  ldp x19,x20,[sp, #0x10]
+0010c654  ldp x29,x30,[sp], #0x20
+0010c658  ret
+0010c65c  mov x20,#0x0
+0010c660  b 0x0010c64c
+
+--- REFERENCES FROM FUNCTION ---
+0010c614 -> Stack[-0x20] TYPE=WRITE
+0010c61c -> Stack[-0x10] TYPE=WRITE
+0010c628 -> 0010c65c TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: popEvent @ 0010c614
+0010c640 -> 0010b650 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: _M_unhook @ 0010b650
+0010c648 -> 0010b090 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: operator.delete @ 0010b090
+0010c650 -> Stack[-0x10] TYPE=READ
+0010c654 -> Stack[-0x20] TYPE=DATA
+0010c660 -> 0010c64c TYPE=UNCONDITIONAL_JUMP
+    TARGET FUNCTION: popEvent @ 0010c614
+
+==================================================
+FUNCTION: handleEvent
+POINTER SLOT: 00133800
+TARGET: 0010c664
+NAME: handleEvent
+ENTRY: 0010c664
+BODY: [[0010c664, 0010c6f3]]
+PARAMETERS: 5
+THUNK: false
+
+--- PARAMETERS ---
+PARAM 0: this TYPE=Fsm *
+PARAM 1: param_1 TYPE=FsmEventDispatcher *
+PARAM 2: param_2 TYPE=int
+PARAM 3: param_3 TYPE=int *
+PARAM 4: param_4 TYPE=_func_void_Fsm_ptr_int_void_ptr *
+
+--- DECOMPILE ---
+
+/* UFW::Fsm::handleEvent(UFW::FsmEventDispatcher const*, int, int*, void (**)(UFW::Fsm*, int,
+   void*)) */
+
+undefined8 __thiscall
+UFW::Fsm::handleEvent
+          (Fsm *this,FsmEventDispatcher *param_1,int param_2,int *param_3,
+          _func_void_Fsm_ptr_int_void_ptr *param_4)
+
+{
+  char cVar1;
+  
+  while ((*(int *)param_1 != param_2 ||
+         ((*(code **)(param_1 + 8) != (code *)0x0 &&
+          (cVar1 = (**(code **)(param_1 + 8))(this,param_2,*(undefined8 *)(this + 0x38)),
+          cVar1 == '\0'))))) {
+    param_1 = param_1 + 0x18;
+    if (*(int *)param_1 == -3) {
+      return 0xffffffff;
+    }
+  }
+  *param_3 = *(int *)(param_1 + 4);
+  *(undefined8 *)param_4 = *(undefined8 *)(param_1 + 0x10);
+  return 0;
+}
+
+
+
+--- DISASSEMBLY ---
+0010c664  stp x29,x30,[sp, #-0x40]!
+0010c668  mov x29,sp
+0010c66c  stp x19,x20,[sp, #0x10]
+0010c670  mov x20,x0
+0010c674  mov x19,x1
+0010c678  stp x21,x22,[sp, #0x20]
+0010c67c  mov w21,w2
+0010c680  mov x22,x3
+0010c684  str x23,[sp, #0x30]
+0010c688  mov x23,x4
+0010c68c  ldr w0,[x19]
+0010c690  cmp w0,w21
+0010c694  b.ne 0x0010c6e0
+0010c698  ldr x3,[x19, #0x8]
+0010c69c  cbnz x3,0x0010c6c8
+0010c6a0  ldr w0,[x19, #0x4]
+0010c6a4  str w0,[x22]
+0010c6a8  ldr x0,[x19, #0x10]
+0010c6ac  str x0,[x23]
+0010c6b0  mov w0,#0x0
+0010c6b4  ldp x19,x20,[sp, #0x10]
+0010c6b8  ldp x21,x22,[sp, #0x20]
+0010c6bc  ldr x23,[sp, #0x30]
+0010c6c0  ldp x29,x30,[sp], #0x40
+0010c6c4  ret
+0010c6c8  ldr x2,[x20, #0x38]
+0010c6cc  mov w1,w21
+0010c6d0  mov x0,x20
+0010c6d4  blr x3
+0010c6d8  tst w0,#0xff
+0010c6dc  b.ne 0x0010c6a0
+0010c6e0  ldr w0,[x19, #0x18]!
+0010c6e4  cmn w0,#0x3
+0010c6e8  b.ne 0x0010c68c
+0010c6ec  mov w0,#0xffffffff
+0010c6f0  b 0x0010c6b4
+
+--- REFERENCES FROM FUNCTION ---
+0010c664 -> Stack[-0x40] TYPE=WRITE
+0010c66c -> Stack[-0x30] TYPE=WRITE
+0010c678 -> Stack[-0x20] TYPE=WRITE
+0010c684 -> Stack[-0x10] TYPE=WRITE
+0010c694 -> 0010c6e0 TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: handleEvent @ 0010c664
+0010c69c -> 0010c6c8 TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: handleEvent @ 0010c664
+0010c6b4 -> Stack[-0x30] TYPE=READ
+0010c6b8 -> Stack[-0x20] TYPE=READ
+0010c6bc -> Stack[-0x10] TYPE=READ
+0010c6c0 -> Stack[-0x40] TYPE=DATA
+0010c6dc -> 0010c6a0 TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: handleEvent @ 0010c664
+0010c6e8 -> 0010c68c TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: handleEvent @ 0010c664
+0010c6f0 -> 0010c6b4 TYPE=UNCONDITIONAL_JUMP
+    TARGET FUNCTION: handleEvent @ 0010c664
+
+==================================================
+FUNCTION: getStateDispatchTable
+POINTER SLOT: 001338a0
+TARGET: 0010c550
+NAME: getStateDispatchTable
+ENTRY: 0010c550
+BODY: [[0010c550, 0010c55b]]
+PARAMETERS: 2
+THUNK: false
+
+--- PARAMETERS ---
+PARAM 0: this TYPE=Fsm *
+PARAM 1: param_1 TYPE=int
+
+--- DECOMPILE ---
+
+/* UFW::Fsm::getStateDispatchTable(int) const */
+
+undefined8 __thiscall UFW::Fsm::getStateDispatchTable(Fsm *this,int param_1)
+
+{
+  return *(undefined8 *)(*(long *)(this + 0x28) + (long)param_1 * 8);
+}
+
+
+
+--- DISASSEMBLY ---
+0010c550  ldr x0,[x0, #0x28]
+0010c554  ldr x0,[x0, w1, SXTW #0x3]
+0010c558  ret
+
+--- REFERENCES FROM FUNCTION ---
+
+==================================================
+FUNCTION: DispatchEventMain
+POINTER SLOT: 00133410
+TARGET: 0010c9c8
+NAME: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+PARAMETERS: 4
+THUNK: false
+
+--- PARAMETERS ---
+PARAM 0: this TYPE=Fsm *
+PARAM 1: param_1 TYPE=int
+PARAM 2: param_2 TYPE=uint
+PARAM 3: param_3 TYPE=void *
+
+--- DECOMPILE ---
+
+/* UFW::Fsm::DispatchEventMain(int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  uint uVar1;
+  
+  if (param_2 == 1) {
+    uVar1 = 0;
+  }
+  else {
+    if (param_2 != 2) {
+      return;
+    }
+    uVar1 = 1;
+  }
+  pushEvent(this,(list *)(this + 0x60),param_1,uVar1,param_3);
+  execute(this);
+  return;
+}
+
+
+
+--- DISASSEMBLY ---
+0010c9c8  stp x29,x30,[sp, #-0x20]!
+0010c9cc  mov x4,x3
+0010c9d0  cmp w2,#0x1
+0010c9d4  mov x29,sp
+0010c9d8  str x19,[sp, #0x10]
+0010c9dc  mov x19,x0
+0010c9e0  b.eq 0x0010ca10
+0010c9e4  cmp w2,#0x2
+0010c9e8  b.ne 0x0010ca18
+0010c9ec  mov w3,#0x1
+0010c9f0  mov w2,w1
+0010c9f4  mov x0,x19
+0010c9f8  add x1,x19,#0x60
+0010c9fc  bl 0x0010b660
+0010ca00  mov x0,x19
+0010ca04  ldr x19,[sp, #0x10]
+0010ca08  ldp x29,x30,[sp], #0x20
+0010ca0c  b 0x0010b5d0
+0010ca10  mov w3,#0x0
+0010ca14  b 0x0010c9f0
+0010ca18  ldr x19,[sp, #0x10]
+0010ca1c  ldp x29,x30,[sp], #0x20
+0010ca20  ret
+
+--- REFERENCES FROM FUNCTION ---
+0010c9c8 -> Stack[-0x20] TYPE=WRITE
+0010c9d8 -> Stack[-0x10] TYPE=WRITE
+0010c9e0 -> 0010ca10 TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: DispatchEventMain @ 0010c9c8
+0010c9e8 -> 0010ca18 TYPE=CONDITIONAL_JUMP
+    TARGET FUNCTION: DispatchEventMain @ 0010c9c8
+0010c9fc -> 0010b660 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: pushEvent @ 0010b660
+0010ca04 -> Stack[-0x10] TYPE=READ
+0010ca08 -> Stack[-0x20] TYPE=DATA
+0010ca0c -> 0010b5d0 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: execute @ 0010b5d0
+0010ca14 -> 0010c9f0 TYPE=UNCONDITIONAL_JUMP
+    TARGET FUNCTION: DispatchEventMain @ 0010c9c8
+0010ca18 -> Stack[-0x10] TYPE=READ
+0010ca1c -> Stack[-0x20] TYPE=DATA
+
+==================================================
+FUNCTION: DispatchImEvent
+POINTER SLOT: 001334c0
+TARGET: 0010ca24
+NAME: DispatchImEvent
+ENTRY: 0010ca24
+BODY: [[0010ca24, 0010ca5f]]
+PARAMETERS: 3
+THUNK: false
+
+--- PARAMETERS ---
+PARAM 0: this TYPE=Fsm *
+PARAM 1: param_1 TYPE=int
+PARAM 2: param_2 TYPE=void *
+
+--- DECOMPILE ---
+
+/* UFW::Fsm::DispatchImEvent(int, void*) */
+
+void __thiscall UFW::Fsm::DispatchImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  this[0x42] = (Fsm)0x1;
+  pushEvent(this,(list *)(this + 0x60),param_1,0,param_2);
+  execute(this);
+  return;
+}
+
+
+
+--- DISASSEMBLY ---
+0010ca24  stp x29,x30,[sp, #-0x20]!
+0010ca28  mov w3,#0x1
+0010ca2c  mov x4,x2
+0010ca30  mov x29,sp
+0010ca34  str x19,[sp, #0x10]
+0010ca38  mov w2,w1
+0010ca3c  strb w3,[x0, #0x42]
+0010ca40  mov x19,x0
+0010ca44  add x1,x0,#0x60
+0010ca48  mov w3,#0x0
+0010ca4c  bl 0x0010b660
+0010ca50  mov x0,x19
+0010ca54  ldr x19,[sp, #0x10]
+0010ca58  ldp x29,x30,[sp], #0x20
+0010ca5c  b 0x0010b5d0
+
+--- REFERENCES FROM FUNCTION ---
+0010ca24 -> Stack[-0x20] TYPE=WRITE
+0010ca34 -> Stack[-0x10] TYPE=WRITE
+0010ca4c -> 0010b660 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: pushEvent @ 0010b660
+0010ca54 -> Stack[-0x10] TYPE=READ
+0010ca58 -> Stack[-0x20] TYPE=DATA
+0010ca5c -> 0010b5d0 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: execute @ 0010b5d0
+
+==================================================
+FUNCTION: Fsm_constructor
+POINTER SLOT: 00133798
+TARGET: 0010c4a4
+NAME: Fsm
+ENTRY: 0010c4a4
+BODY: [[0010c4a4, 0010c547]]
+PARAMETERS: 5
+THUNK: false
+
+--- PARAMETERS ---
+PARAM 0: this TYPE=Fsm *
+PARAM 1: param_1 TYPE=char *
+PARAM 2: param_2 TYPE=FsmEventDispatcher * *
+PARAM 3: param_3 TYPE=void *
+PARAM 4: param_4 TYPE=ushort
+
+--- DECOMPILE ---
+
+/* UFW::Fsm::Fsm(char const*, UFW::FsmEventDispatcher const**, void*, unsigned short) */
+
+void __thiscall
+UFW::Fsm::Fsm(Fsm *this,char *param_1,FsmEventDispatcher **param_2,void *param_3,ushort param_4)
+
+{
+  *(undefined **)this = PTR_vtable_00132fb8 + 0x10;
+  *(ushort *)(this + 8) = param_4;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(char **)(this + 0x10) = param_1;
+  osal_dynamic_id(0x31,param_4,this + 0xc);
+  *(FsmEventDispatcher ***)(this + 0x28) = param_2;
+  *(char **)(this + 0x30) = param_1;
+  *(void **)(this + 0x38) = param_3;
+  *(ushort *)(this + 0x40) = param_4;
+  this[0x42] = (Fsm)0x0;
+  *(Fsm **)(this + 0x50) = this + 0x48;
+  *(Fsm **)(this + 0x48) = this + 0x48;
+  *(undefined8 *)(this + 0x58) = 0;
+  *(Fsm **)(this + 0x68) = this + 0x60;
+  *(Fsm **)(this + 0x60) = this + 0x60;
+  *(undefined8 *)(this + 0x70) = 0;
+  *(undefined8 *)(this + 0x18) = 0xffffffffffffffff;
+  *(undefined8 *)(this + 0x20) = 0;
+  return;
+}
+
+
+
+--- DISASSEMBLY ---
+0010c4a4  stp x29,x30,[sp, #-0x40]!
+0010c4a8  mov x5,x0
+0010c4ac  mov x29,sp
+0010c4b0  stp x19,x20,[sp, #0x10]
+0010c4b4  mov x19,x0
+0010c4b8  adrp x0,0x132000
+0010c4bc  stp x21,x22,[sp, #0x20]
+0010c4c0  and w21,w4,#0xffff
+0010c4c4  mov x20,x1
+0010c4c8  ldr x0,[x0, #0xfb8]
+0010c4cc  str x23,[sp, #0x30]
+0010c4d0  mov x22,x3
+0010c4d4  mov w1,w21
+0010c4d8  add x0,x0,#0x10
+0010c4dc  str x0,[x5], #0x8
+0010c4e0  strh w21,[x19, #0x8]
+0010c4e4  mov x23,x2
+0010c4e8  str wzr,[x5, #0x4]
+0010c4ec  add x2,x19,#0xc
+0010c4f0  str x20,[x5, #0x8]
+0010c4f4  mov w0,#0x31
+0010c4f8  bl 0x0010b1c0
+0010c4fc  stp x23,x20,[x19, #0x28]
+0010c500  add x0,x19,#0x48
+0010c504  str x22,[x19, #0x38]
+0010c508  strh w21,[x19, #0x40]
+0010c50c  strb wzr,[x19, #0x42]
+0010c510  ldp x21,x22,[sp, #0x20]
+0010c514  ldr x23,[sp, #0x30]
+0010c518  str x0,[x0, #0x8]
+0010c51c  str x0,[x19, #0x48]
+0010c520  str xzr,[x0, #0x10]
+0010c524  add x0,x19,#0x60
+0010c528  str x0,[x0, #0x8]
+0010c52c  str x0,[x19, #0x60]
+0010c530  str xzr,[x0, #0x10]
+0010c534  mov x0,#-0x1
+0010c538  stp x0,xzr,[x19, #0x18]
+0010c53c  ldp x19,x20,[sp, #0x10]
+0010c540  ldp x29,x30,[sp], #0x40
+0010c544  ret
+
+--- REFERENCES FROM FUNCTION ---
+0010c4a4 -> Stack[-0x40] TYPE=WRITE
+0010c4b0 -> Stack[-0x30] TYPE=WRITE
+0010c4bc -> Stack[-0x20] TYPE=WRITE
+0010c4c8 -> 00132fb8 TYPE=READ
+0010c4cc -> Stack[-0x10] TYPE=WRITE
+0010c4dc -> 00132750 TYPE=DATA
+0010c4f8 -> 0010b1c0 TYPE=UNCONDITIONAL_CALL
+    TARGET FUNCTION: osal_dynamic_id @ 0010b1c0
+0010c510 -> Stack[-0x20] TYPE=READ
+0010c514 -> Stack[-0x10] TYPE=READ
+0010c53c -> Stack[-0x30] TYPE=READ
+0010c540 -> Stack[-0x40] TYPE=DATA
+
+==================================================
+FUNCTION: Init
+POINTER SLOT: 00133298
+TARGET: 0010c548
+NAME: Init
+ENTRY: 0010c548
+BODY: [[0010c548, 0010c54f]]
+PARAMETERS: 2
+THUNK: false
+
+--- PARAMETERS ---
+PARAM 0: this TYPE=Fsm *
+PARAM 1: param_1 TYPE=int
+
+--- DECOMPILE ---
+
+/* UFW::Fsm::Init(int) */
+
+void __thiscall UFW::Fsm::Init(Fsm *this,int param_1)
+
+{
+  *(int *)(this + 0x18) = param_1;
+  *(int *)(this + 0x1c) = param_1;
+  return;
+}
+
+
+
+--- DISASSEMBLY ---
+0010c548  stp w1,w1,[x0, #0x18]
+0010c54c  ret
+
+--- REFERENCES FROM FUNCTION ---
+
+##################################################
+3. EXECUTE CALLERS
+##################################################
+EXECUTE TARGET: 0010c944
+
+REFERENCES TO: 0010c944
+FROM: Entry Point
+TYPE: EXTERNAL
+FROM: 001336b8
+TYPE: DATA
+FROM: 0010b5dc
+TYPE: COMPUTED_CALL
+CALLER: execute
+CALLER ENTRY: 0010b5d0
+FROM: 0011cea8
+TYPE: INDIRECTION
+FROM: 0011dcc4
+TYPE: DATA
+REFERENCE COUNT: 5
+
+REFERENCES TO: 0010c944
+FROM: Entry Point
+TYPE: EXTERNAL
+FROM: 001336b8
+TYPE: DATA
+FROM: 0010b5dc
+TYPE: COMPUTED_CALL
+CALLER: execute
+CALLER ENTRY: 0010b5d0
+FROM: 0011cea8
+TYPE: INDIRECTION
+FROM: 0011dcc4
+TYPE: DATA
+REFERENCE COUNT: 5
+
+##################################################
+4. FSM ENGINE RELATED SYMBOLS
+##################################################
+
+SYMBOL: __cxa_atexit
+ADDRESS: EXTERNAL:00000023
+TYPE: Function
+FUNCTION ENTRY: EXTERNAL:00000023
+FUNCTION BODY: [empty]
+
+
+SYMBOL: osal_wait_thread_exit
+ADDRESS: EXTERNAL:0000004d
+TYPE: Function
+FUNCTION ENTRY: EXTERNAL:0000004d
+FUNCTION BODY: [empty]
+
+
+SYMBOL: osal_exit_thread
+ADDRESS: EXTERNAL:00000070
+TYPE: Function
+FUNCTION ENTRY: EXTERNAL:00000070
+FUNCTION BODY: [empty]
+
+
+SYMBOL: DispatchImEvent
+ADDRESS: 0010a9b0
+TYPE: Function
+FUNCTION ENTRY: 0010a9b0
+FUNCTION BODY: [[0010a9b0, 0010a9bf]]
+
+SYMBOL: doExit
+ADDRESS: 0010ab30
+TYPE: Function
+FUNCTION ENTRY: 0010ab30
+FUNCTION BODY: [[0010ab30, 0010ab3f]]
+
+SYMBOL: MsgId2EventId
+ADDRESS: 0010ac00
+TYPE: Function
+FUNCTION ENTRY: 0010ac00
+FUNCTION BODY: [[0010ac00, 0010ac0f]]
+
+SYMBOL: osal_wait_thread_exit
+ADDRESS: 0010ac20
+TYPE: Function
+FUNCTION ENTRY: 0010ac20
+FUNCTION BODY: [[0010ac20, 0010ac2f]]
+
+SYMBOL: exitPortStatusThread
+ADDRESS: 0010af30
+TYPE: Function
+FUNCTION ENTRY: 0010af30
+FUNCTION BODY: [[0010af30, 0010af3f]]
+
+SYMBOL: DispatchEventMain
+ADDRESS: 0010b080
+TYPE: Function
+FUNCTION ENTRY: 0010b080
+FUNCTION BODY: [[0010b080, 0010b08f]]
+
+SYMBOL: entryPortStatusThread
+ADDRESS: 0010b1b0
+TYPE: Function
+FUNCTION ENTRY: 0010b1b0
+FUNCTION BODY: [[0010b1b0, 0010b1bf]]
+
+SYMBOL: DispatchImEvent
+ADDRESS: 0010b1e0
+TYPE: Function
+FUNCTION ENTRY: 0010b1e0
+FUNCTION BODY: [[0010b1e0, 0010b1ef]]
+
+SYMBOL: popEvent
+ADDRESS: 0010b240
+TYPE: Function
+FUNCTION ENTRY: 0010b240
+FUNCTION BODY: [[0010b240, 0010b24f]]
+
+SYMBOL: __cxa_atexit
+ADDRESS: 0010b270
+TYPE: Function
+FUNCTION ENTRY: 0010b270
+FUNCTION BODY: [[0010b270, 0010b27f]]
+
+SYMBOL: doEntry
+ADDRESS: 0010b380
+TYPE: Function
+FUNCTION ENTRY: 0010b380
+FUNCTION BODY: [[0010b380, 0010b38f]]
+
+SYMBOL: InternalImEvent
+ADDRESS: 0010b440
+TYPE: Function
+FUNCTION ENTRY: 0010b440
+FUNCTION BODY: [[0010b440, 0010b44f]]
+
+SYMBOL: executeMain
+ADDRESS: 0010b470
+TYPE: Function
+FUNCTION ENTRY: 0010b470
+FUNCTION BODY: [[0010b470, 0010b47f]]
+
+SYMBOL: EventListner
+ADDRESS: 0010b530
+TYPE: Function
+FUNCTION ENTRY: 0010b530
+FUNCTION BODY: [[0010b530, 0010b53f]]
+
+SYMBOL: execute
+ADDRESS: 0010b5d0
+TYPE: Function
+FUNCTION ENTRY: 0010b5d0
+FUNCTION BODY: [[0010b5d0, 0010b5df]]
+
+SYMBOL: DispatchEvent
+ADDRESS: 0010b5e0
+TYPE: Function
+FUNCTION ENTRY: 0010b5e0
+FUNCTION BODY: [[0010b5e0, 0010b5ef]]
+
+SYMBOL: osal_exit_thread
+ADDRESS: 0010b600
+TYPE: Function
+FUNCTION ENTRY: 0010b600
+FUNCTION BODY: [[0010b600, 0010b60f]]
+
+SYMBOL: pushEvent
+ADDRESS: 0010b660
+TYPE: Function
+FUNCTION ENTRY: 0010b660
+FUNCTION BODY: [[0010b660, 0010b66f]]
+
+SYMBOL: ~Fsm
+ADDRESS: 0010b680
+TYPE: Function
+FUNCTION ENTRY: 0010b680
+FUNCTION BODY: [[0010b680, 0010b68f]]
+
+SYMBOL: Fsm
+ADDRESS: 0010b790
+TYPE: Function
+FUNCTION ENTRY: 0010b790
+FUNCTION BODY: [[0010b790, 0010b79f]]
+
+SYMBOL: handleEvent
+ADDRESS: 0010b860
+TYPE: Function
+FUNCTION ENTRY: 0010b860
+FUNCTION BODY: [[0010b860, 0010b86f]]
+
+SYMBOL: getStateDispatchTable
+ADDRESS: 0010b9a0
+TYPE: Function
+FUNCTION ENTRY: 0010b9a0
+FUNCTION BODY: [[0010b9a0, 0010b9af]]
+
+SYMBOL: entry
+ADDRESS: 0010b9b0
+TYPE: Function
+FUNCTION ENTRY: 0010b9b0
+FUNCTION BODY: [[0010b9b0, 0010b9c3]]
+
+SYMBOL: Fsm
+ADDRESS: 0010c4a4
+TYPE: Function
+FUNCTION ENTRY: 0010c4a4
+FUNCTION BODY: [[0010c4a4, 0010c547]]
+
+SYMBOL: _ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt
+ADDRESS: 0010c4a4
+TYPE: Label
+FUNCTION ENTRY: 0010c4a4
+FUNCTION BODY: [[0010c4a4, 0010c547]]
+
+SYMBOL: _ZN3UFW3FsmC2EPKcPPKNS_18FsmEventDispatcherEPvt
+ADDRESS: 0010c4a4
+TYPE: Label
+FUNCTION ENTRY: 0010c4a4
+FUNCTION BODY: [[0010c4a4, 0010c547]]
+
+SYMBOL: _ZN3UFW3Fsm4InitEi
+ADDRESS: 0010c548
+TYPE: Label
+FUNCTION ENTRY: 0010c548
+FUNCTION BODY: [[0010c548, 0010c54f]]
+
+SYMBOL: getStateDispatchTable
+ADDRESS: 0010c550
+TYPE: Function
+FUNCTION ENTRY: 0010c550
+FUNCTION BODY: [[0010c550, 0010c55b]]
+
+SYMBOL: _ZNK3UFW3Fsm21getStateDispatchTableEi
+ADDRESS: 0010c550
+TYPE: Label
+FUNCTION ENTRY: 0010c550
+FUNCTION BODY: [[0010c550, 0010c55b]]
+
+SYMBOL: _ZN3UFW3Fsm8doActionEPFvPS0_iPvEij
+ADDRESS: 0010c55c
+TYPE: Label
+FUNCTION ENTRY: 0010c55c
+FUNCTION BODY: [[0010c55c, 0010c577]]
+
+SYMBOL: pushEvent
+ADDRESS: 0010c578
+TYPE: Function
+FUNCTION ENTRY: 0010c578
+FUNCTION BODY: [[0010c578, 0010c5e3]]
+
+SYMBOL: _ZN3UFW3Fsm9pushEventERNSt7__cxx114listIPNS0_5EventESaIS4_EEEijPv
+ADDRESS: 0010c578
+TYPE: Label
+FUNCTION ENTRY: 0010c578
+FUNCTION BODY: [[0010c578, 0010c5e3]]
+
+SYMBOL: InternalEvent
+ADDRESS: 0010c5e4
+TYPE: Function
+FUNCTION ENTRY: 0010c5e4
+FUNCTION BODY: [[0010c5e4, 0010c5f7]]
+
+SYMBOL: _ZN3UFW3Fsm13InternalEventEiPv
+ADDRESS: 0010c5e4
+TYPE: Label
+FUNCTION ENTRY: 0010c5e4
+FUNCTION BODY: [[0010c5e4, 0010c5f7]]
+
+SYMBOL: InternalImEvent
+ADDRESS: 0010c5f8
+TYPE: Function
+FUNCTION ENTRY: 0010c5f8
+FUNCTION BODY: [[0010c5f8, 0010c613]]
+
+SYMBOL: _ZN3UFW3Fsm15InternalImEventEiPv
+ADDRESS: 0010c5f8
+TYPE: Label
+FUNCTION ENTRY: 0010c5f8
+FUNCTION BODY: [[0010c5f8, 0010c613]]
+
+SYMBOL: popEvent
+ADDRESS: 0010c614
+TYPE: Function
+FUNCTION ENTRY: 0010c614
+FUNCTION BODY: [[0010c614, 0010c663]]
+
+SYMBOL: _ZN3UFW3Fsm8popEventERNSt7__cxx114listIPNS0_5EventESaIS4_EEE
+ADDRESS: 0010c614
+TYPE: Label
+FUNCTION ENTRY: 0010c614
+FUNCTION BODY: [[0010c614, 0010c663]]
+
+SYMBOL: handleEvent
+ADDRESS: 0010c664
+TYPE: Function
+FUNCTION ENTRY: 0010c664
+FUNCTION BODY: [[0010c664, 0010c6f3]]
+
+SYMBOL: _ZN3UFW3Fsm11handleEventEPKNS_18FsmEventDispatcherEiPiPPFvPS0_iPvE
+ADDRESS: 0010c664
+TYPE: Label
+FUNCTION ENTRY: 0010c664
+FUNCTION BODY: [[0010c664, 0010c6f3]]
+
+SYMBOL: doExit
+ADDRESS: 0010c6f4
+TYPE: Function
+FUNCTION ENTRY: 0010c6f4
+FUNCTION BODY: [[0010c6f4, 0010c773]]
+
+SYMBOL: _ZN3UFW3Fsm6doExitEPKNS_18FsmEventDispatcherEj
+ADDRESS: 0010c6f4
+TYPE: Label
+FUNCTION ENTRY: 0010c6f4
+FUNCTION BODY: [[0010c6f4, 0010c773]]
+
+SYMBOL: doEntry
+ADDRESS: 0010c774
+TYPE: Function
+FUNCTION ENTRY: 0010c774
+FUNCTION BODY: [[0010c774, 0010c7f3]]
+
+SYMBOL: _ZN3UFW3Fsm7doEntryEPKNS_18FsmEventDispatcherEj
+ADDRESS: 0010c774
+TYPE: Label
+FUNCTION ENTRY: 0010c774
+FUNCTION BODY: [[0010c774, 0010c7f3]]
+
+SYMBOL: executeMain
+ADDRESS: 0010c7f4
+TYPE: Function
+FUNCTION ENTRY: 0010c7f4
+FUNCTION BODY: [[0010c7f4, 0010c943]]
+
+SYMBOL: _ZN3UFW3Fsm11executeMainEij
+ADDRESS: 0010c7f4
+TYPE: Label
+FUNCTION ENTRY: 0010c7f4
+FUNCTION BODY: [[0010c7f4, 0010c943]]
+
+SYMBOL: execute
+ADDRESS: 0010c944
+TYPE: Function
+FUNCTION ENTRY: 0010c944
+FUNCTION BODY: [[0010c944, 0010c9c7]]
+
+SYMBOL: _ZN3UFW3Fsm7executeEv
+ADDRESS: 0010c944
+TYPE: Label
+FUNCTION ENTRY: 0010c944
+FUNCTION BODY: [[0010c944, 0010c9c7]]
+
+SYMBOL: DispatchEventMain
+ADDRESS: 0010c9c8
+TYPE: Function
+FUNCTION ENTRY: 0010c9c8
+FUNCTION BODY: [[0010c9c8, 0010ca23]]
+
+SYMBOL: _ZN3UFW3Fsm17DispatchEventMainEijPv
+ADDRESS: 0010c9c8
+TYPE: Label
+FUNCTION ENTRY: 0010c9c8
+FUNCTION BODY: [[0010c9c8, 0010ca23]]
+
+SYMBOL: DispatchImEvent
+ADDRESS: 0010ca24
+TYPE: Function
+FUNCTION ENTRY: 0010ca24
+FUNCTION BODY: [[0010ca24, 0010ca5f]]
+
+SYMBOL: _ZN3UFW3Fsm15DispatchImEventEiPv
+ADDRESS: 0010ca24
+TYPE: Label
+FUNCTION ENTRY: 0010ca24
+FUNCTION BODY: [[0010ca24, 0010ca5f]]
+
+SYMBOL: _ZNSt7__cxx1110_List_baseIPN3UFW3Fsm5EventESaIS4_EE8_M_clearEv
+ADDRESS: 0010ca60
+TYPE: Label
+FUNCTION ENTRY: 0010ca60
+FUNCTION BODY: [[0010ca60, 0010ca97]]
+
+SYMBOL: ~Fsm
+ADDRESS: 0010ca98
+TYPE: Function
+FUNCTION ENTRY: 0010ca98
+FUNCTION BODY: [[0010ca98, 0010cadf]]
+
+SYMBOL: _ZN3UFW3FsmD2Ev
+ADDRESS: 0010ca98
+TYPE: Label
+FUNCTION ENTRY: 0010ca98
+FUNCTION BODY: [[0010ca98, 0010cadf]]
+
+SYMBOL: _ZN3UFW3FsmD1Ev
+ADDRESS: 0010ca98
+TYPE: Label
+FUNCTION ENTRY: 0010ca98
+FUNCTION BODY: [[0010ca98, 0010cadf]]
+
+SYMBOL: ~Fsm
+ADDRESS: 0010cae0
+TYPE: Function
+FUNCTION ENTRY: 0010cae0
+FUNCTION BODY: [[0010cae0, 0010cb07]]
+
+SYMBOL: _ZN3UFW3FsmD0Ev
+ADDRESS: 0010cae0
+TYPE: Label
+FUNCTION ENTRY: 0010cae0
+FUNCTION BODY: [[0010cae0, 0010cb07]]
+
+SYMBOL: getEntryPosInHandle
+ADDRESS: 0010ee04
+TYPE: Function
+FUNCTION ENTRY: 0010ee04
+FUNCTION BODY: [[0010ee04, 0010ef6b] [0010efb8, 0010efd3]]
+
+SYMBOL: _ZN11IfDbWrapper19getEntryPosInHandleEijb
+ADDRESS: 0010ee04
+TYPE: Label
+FUNCTION ENTRY: 0010ee04
+FUNCTION BODY: [[0010ee04, 0010ef6b] [0010efb8, 0010efd3]]
+
+SYMBOL: convHndl2EntryId
+ADDRESS: 0010efd4
+TYPE: Function
+FUNCTION ENTRY: 0010efd4
+FUNCTION BODY: [[0010efd4, 0010f167] [0010f1b4, 0010f1cf]]
+
+SYMBOL: _ZN11IfDbWrapper16convHndl2EntryIdEjib
+ADDRESS: 0010efd4
+TYPE: Label
+FUNCTION ENTRY: 0010efd4
+FUNCTION BODY: [[0010efd4, 0010f167] [0010f1b4, 0010f1cf]]
+
+SYMBOL: Entry
+ADDRESS: 00112bd0
+TYPE: Function
+FUNCTION ENTRY: 00112bd0
+FUNCTION BODY: [[00112bd0, 00112bd3]]
+
+SYMBOL: _ZN11FsysWrapper5EntryEPv
+ADDRESS: 00112bd0
+TYPE: Label
+FUNCTION ENTRY: 00112bd0
+FUNCTION BODY: [[00112bd0, 00112bd3]]
+
+SYMBOL: UsbControl_Exit
+ADDRESS: 00114bec
+TYPE: Function
+FUNCTION ENTRY: 00114bec
+FUNCTION BODY: [[00114bec, 00114c1f]]
+
+SYMBOL: MsgId2EventId
+ADDRESS: 00114df8
+TYPE: Function
+FUNCTION ENTRY: 00114df8
+FUNCTION BODY: [[00114df8, 00114fe7]]
+
+SYMBOL: _ZN10UsbControl13MsgId2EventIdEj
+ADDRESS: 00114df8
+TYPE: Label
+FUNCTION ENTRY: 00114df8
+FUNCTION BODY: [[00114df8, 00114fe7]]
+
+SYMBOL: DispatchImEvent
+ADDRESS: 001150d4
+TYPE: Function
+FUNCTION ENTRY: 001150d4
+FUNCTION BODY: [[001150d4, 00115113]]
+
+SYMBOL: _ZN10UsbControl15DispatchImEventEPN3MWF6ObjMsgE
+ADDRESS: 001150d4
+TYPE: Label
+FUNCTION ENTRY: 001150d4
+FUNCTION BODY: [[001150d4, 00115113]]
+
+SYMBOL: DispatchEvent
+ADDRESS: 00115a0c
+TYPE: Function
+FUNCTION ENTRY: 00115a0c
+FUNCTION BODY: [[00115a0c, 00115a93]]
+
+SYMBOL: _ZN10UsbControl13DispatchEventEPN3MWF6ObjMsgEj
+ADDRESS: 00115a0c
+TYPE: Label
+FUNCTION ENTRY: 00115a0c
+FUNCTION BODY: [[00115a0c, 00115a93]]
+
+SYMBOL: _ZN10UsbControl17actionOnChangeCidEPN3UFW3FsmEiPv
+ADDRESS: 00117ed0
+TYPE: Label
+FUNCTION ENTRY: 00117ed0
+FUNCTION BODY: [[00117ed0, 00117ed3]]
+
+SYMBOL: _ZN10UsbControl18actionOnChangeVbusEPN3UFW3FsmEiPv
+ADDRESS: 00117ed4
+TYPE: Label
+FUNCTION ENTRY: 00117ed4
+FUNCTION BODY: [[00117ed4, 00117ed7]]
+
+SYMBOL: actionWUsbRsrcEntry
+ADDRESS: 00117ed8
+TYPE: Function
+FUNCTION ENTRY: 00117ed8
+FUNCTION BODY: [[00117ed8, 00117f0f]]
+
+SYMBOL: _ZN10UsbControl19actionWUsbRsrcEntryEPN3UFW3FsmEiPv
+ADDRESS: 00117ed8
+TYPE: Label
+FUNCTION ENTRY: 00117ed8
+FUNCTION BODY: [[00117ed8, 00117f0f]]
+
+SYMBOL: _ZN10UsbControl16actionInitToStopEPN3UFW3FsmEiPv
+ADDRESS: 00117f10
+TYPE: Label
+FUNCTION ENTRY: 00117f10
+FUNCTION BODY: [[00117f10, 00117f2b]]
+
+SYMBOL: actionStopEntry
+ADDRESS: 00117f2c
+TYPE: Function
+FUNCTION ENTRY: 00117f2c
+FUNCTION BODY: [[00117f2c, 00118053] [00118068, 00118077]]
+
+SYMBOL: _ZN10UsbControl15actionStopEntryEPN3UFW3FsmEiPv
+ADDRESS: 00117f2c
+TYPE: Label
+FUNCTION ENTRY: 00117f2c
+FUNCTION BODY: [[00117f2c, 00118053] [00118068, 00118077]]
+
+SYMBOL: _ZN10UsbControl21actionStopToStartHostEPN3UFW3FsmEiPv
+ADDRESS: 00118078
+TYPE: Label
+FUNCTION ENTRY: 00118078
+FUNCTION BODY: [[00118078, 001180c3] [001180dc, 001180df]]
+
+SYMBOL: actionHRsrcAcqEntry
+ADDRESS: 001180e0
+TYPE: Function
+FUNCTION ENTRY: 001180e0
+FUNCTION BODY: [[001180e0, 001181f7] [0011823c, 0011824f]]
+
+SYMBOL: _ZN10UsbControl19actionHRsrcAcqEntryEPN3UFW3FsmEiPv
+ADDRESS: 001180e0
+TYPE: Label
+FUNCTION ENTRY: 001180e0
+FUNCTION BODY: [[001180e0, 001181f7] [0011823c, 0011824f]]
+
+SYMBOL: actionHRsrcNoAcqEntry
+ADDRESS: 00118250
+TYPE: Function
+FUNCTION ENTRY: 00118250
+FUNCTION BODY: [[00118250, 00118347] [0011838c, 0011839f]]
+
+SYMBOL: _ZN10UsbControl21actionHRsrcNoAcqEntryEPN3UFW3FsmEiPv
+ADDRESS: 00118250
+TYPE: Label
+FUNCTION ENTRY: 00118250
+FUNCTION BODY: [[00118250, 00118347] [0011838c, 0011839f]]
+
+SYMBOL: _ZN10UsbControl21actionStartHostToStopEPN3UFW3FsmEiPv
+ADDRESS: 001183a0
+TYPE: Label
+FUNCTION ENTRY: 001183a0
+FUNCTION BODY: [[001183a0, 001183a3]]
+
+SYMBOL: _ZN10UsbControl17actionIfStartHostEPN3UFW3FsmEiPv
+ADDRESS: 001183a4
+TYPE: Label
+FUNCTION ENTRY: 001183a4
+FUNCTION BODY: [[001183a4, 0011854f] [00118584, 0011859b]]
+
+SYMBOL: _ZN10UsbControl16actionIfStopHostEPN3UFW3FsmEiPv
+ADDRESS: 0011859c
+TYPE: Label
+FUNCTION ENTRY: 0011859c
+FUNCTION BODY: [[0011859c, 00118733] [00118778, 0011878f]]
+
+SYMBOL: _ZN10UsbControl19actionStartFunctionEPN3UFW3FsmEiPv
+ADDRESS: 00118790
+TYPE: Label
+FUNCTION ENTRY: 00118790
+FUNCTION BODY: [[00118790, 001188a7] [001188cc, 001188df]]
+
+SYMBOL: _ZN10UsbControl18actionStopFunctionEPN3UFW3FsmEiPv
+ADDRESS: 001188e0
+TYPE: Label
+FUNCTION ENTRY: 001188e0
+FUNCTION BODY: [[001188e0, 001189fb] [00118a20, 00118a33]]
+
+SYMBOL: _ZN10UsbControl18actionPauseUsbRsrcEPN3UFW3FsmEiPv
+ADDRESS: 00118a34
+TYPE: Label
+FUNCTION ENTRY: 00118a34
+FUNCTION BODY: [[00118a34, 00118aef]]
+
+SYMBOL: _ZN10UsbControl19actionDeleteUsbRsrcEPN3UFW3FsmEiPv
+ADDRESS: 00118af0
+TYPE: Label
+FUNCTION ENTRY: 00118af0
+FUNCTION BODY: [[00118af0, 00118b33]]
+
+SYMBOL: _ZN10UsbControl15actionNopAndCmpEPN3UFW3FsmEiPv
+ADDRESS: 00118b34
+TYPE: Label
+FUNCTION ENTRY: 00118b34
+FUNCTION BODY: [[00118b34, 00118c1f] [00118c44, 00118c57]]
+
+SYMBOL: _ZN10UsbControl14guardStartHostEPN3UFW3FsmEiPv
+ADDRESS: 00118c58
+TYPE: Label
+FUNCTION ENTRY: 00118c58
+FUNCTION BODY: [[00118c58, 00118c5f]]
+
+SYMBOL: _ZN10UsbControl13guardStopHostEPN3UFW3FsmEiPv
+ADDRESS: 00118c60
+TYPE: Label
+FUNCTION ENTRY: 00118c60
+FUNCTION BODY: [[00118c60, 00118cbf]]
+
+SYMBOL: _ZN10UsbControl17guardHostRsrcNeedEPN3UFW3FsmEiPv
+ADDRESS: 00118cc0
+TYPE: Label
+FUNCTION ENTRY: 00118cc0
+FUNCTION BODY: [[00118cc0, 00118cc7]]
+
+SYMBOL: _ZN10UsbControl19guardHostRsrcNoNeedEPN3UFW3FsmEiPv
+ADDRESS: 00118cc8
+TYPE: Label
+FUNCTION ENTRY: 00118cc8
+FUNCTION BODY: [[00118cc8, 00118ccf]]
+
+SYMBOL: _ZN10UsbControl19guardOtherFuncStartEPN3UFW3FsmEiPv
+ADDRESS: 00118cd0
+TYPE: Label
+FUNCTION ENTRY: 00118cd0
+FUNCTION BODY: [[00118cd0, 00118dcb] [00118df0, 00118e03]]
+
+SYMBOL: _ZN10UsbControl18actionGStartGadgetEPN3UFW3FsmEiPv
+ADDRESS: 00118e04
+TYPE: Label
+FUNCTION ENTRY: 00118e04
+FUNCTION BODY: [[00118e04, 00118f6b]]
+
+SYMBOL: _ZN10UsbControl20actionGConfigureFuncEPN3UFW3FsmEiPv
+ADDRESS: 00118f6c
+TYPE: Label
+FUNCTION ENTRY: 00118f6c
+FUNCTION BODY: [[00118f6c, 001190ff] [00119124, 00119137]]
+
+SYMBOL: _ZN10UsbControl23actionGConfigureFuncErrEPN3UFW3FsmEiPv
+ADDRESS: 00119138
+TYPE: Label
+FUNCTION ENTRY: 00119138
+FUNCTION BODY: [[00119138, 00119223] [00119248, 0011925b]]
+
+SYMBOL: _ZN10UsbControl25actionGConfigureResetFuncEPN3UFW3FsmEiPv
+ADDRESS: 0011925c
+TYPE: Label
+FUNCTION ENTRY: 0011925c
+FUNCTION BODY: [[0011925c, 00119317] [0011933c, 0011934f]]
+
+SYMBOL: _ZN10UsbControl23actionGSetconfigTimeoutEPN3UFW3FsmEiPv
+ADDRESS: 00119350
+TYPE: Label
+FUNCTION ENTRY: 00119350
+FUNCTION BODY: [[00119350, 00119353]]
+
+SYMBOL: _ZN10UsbControl13actionGVbusONEPN3UFW3FsmEiPv
+ADDRESS: 00119354
+TYPE: Label
+FUNCTION ENTRY: 00119354
+FUNCTION BODY: [[00119354, 00119357]]
+
+SYMBOL: _ZN10UsbControl14actionGVbusOFFEPN3UFW3FsmEiPv
+ADDRESS: 00119358
+TYPE: Label
+FUNCTION ENTRY: 00119358
+FUNCTION BODY: [[00119358, 0011935b]]
+
+SYMBOL: _ZN10UsbControl16actionGSetConfigEPN3UFW3FsmEiPv
+ADDRESS: 0011935c
+TYPE: Label
+FUNCTION ENTRY: 0011935c
+FUNCTION BODY: [[0011935c, 0011935f]]
+
+SYMBOL: actionGGadgetStartEntry
+ADDRESS: 00119360
+TYPE: Function
+FUNCTION ENTRY: 00119360
+FUNCTION BODY: [[00119360, 001193bf]]
+
+SYMBOL: _ZN10UsbControl23actionGGadgetStartEntryEPN3UFW3FsmEiPv
+ADDRESS: 00119360
+TYPE: Label
+FUNCTION ENTRY: 00119360
+FUNCTION BODY: [[00119360, 001193bf]]
+
+SYMBOL: actionGGadgetStartExit
+ADDRESS: 001193c0
+TYPE: Function
+FUNCTION ENTRY: 001193c0
+FUNCTION BODY: [[001193c0, 00119403]]
+
+SYMBOL: _ZN10UsbControl22actionGGadgetStartExitEPN3UFW3FsmEiPv
+ADDRESS: 001193c0
+TYPE: Label
+FUNCTION ENTRY: 001193c0
+FUNCTION BODY: [[001193c0, 00119403]]
+
+SYMBOL: _ZN10UsbControl17actionGStopGadgetEPN3UFW3FsmEiPv
+ADDRESS: 00119404
+TYPE: Label
+FUNCTION ENTRY: 00119404
+FUNCTION BODY: [[00119404, 0011952f] [00119564, 00119577]]
+
+SYMBOL: _ZN10UsbControl21actionGStartGadgetCmpEPN3UFW3FsmEiPv
+ADDRESS: 00119578
+TYPE: Label
+FUNCTION ENTRY: 00119578
+FUNCTION BODY: [[00119578, 0011964b] [00119670, 00119683]]
+
+SYMBOL: EventListner
+ADDRESS: 0011b4fc
+TYPE: Function
+FUNCTION ENTRY: 0011b4fc
+FUNCTION BODY: [[0011b4fc, 0011b503]]
+
+SYMBOL: _ZN12UsbIfWrapper12EventListnerEPN3MWF6ObjMsgE
+ADDRESS: 0011b4fc
+TYPE: Label
+FUNCTION ENTRY: 0011b4fc
+FUNCTION BODY: [[0011b4fc, 0011b503]]
+
+SYMBOL: exitPortStatusThread
+ADDRESS: 0011c0e8
+TYPE: Function
+FUNCTION ENTRY: 0011c0e8
+FUNCTION BODY: [[0011c0e8, 0011c1c7]]
+
+SYMBOL: _ZN12UsbIfWrapper20exitPortStatusThreadEv
+ADDRESS: 0011c0e8
+TYPE: Label
+FUNCTION ENTRY: 0011c0e8
+FUNCTION BODY: [[0011c0e8, 0011c1c7]]
+
+SYMBOL: entryPortStatusThread
+ADDRESS: 0011c208
+TYPE: Function
+FUNCTION ENTRY: 0011c208
+FUNCTION BODY: [[0011c208, 0011c2ff]]
+
+SYMBOL: _ZN12UsbIfWrapper21entryPortStatusThreadEv
+ADDRESS: 0011c208
+TYPE: Label
+FUNCTION ENTRY: 0011c208
+FUNCTION BODY: [[0011c208, 0011c2ff]]
+
+SYMBOL: _ZTSN3UFW3FsmE
+ADDRESS: 0011c596
+TYPE: Label
+
+SYMBOL: s_FsysWrapper.m_semFsysState_0011c624
+ADDRESS: 0011c624
+TYPE: Label
+
+SYMBOL: s_:MSGID_EXIT_0011cad1
+ADDRESS: 0011cad1
+TYPE: Label
+
+SYMBOL: s_usbctrl.eventSnder_0011cc69
+ADDRESS: 0011cc69
+TYPE: Label
+
+SYMBOL: _ZN10UsbControl28s_tbl_STATE_ID_HOST_ERR_STOPE
+ADDRESS: 0011cca0
+TYPE: Label
+
+SYMBOL: s_tbl_STATE_ID_HOST_ERR_STOP
+ADDRESS: 0011cca0
+TYPE: Label
+
+SYMBOL: _ZTIN3UFW3FsmE
+ADDRESS: 00132730
+TYPE: Label
+
+SYMBOL: _ZTVN3UFW3FsmE
+ADDRESS: 00132740
+TYPE: Label
+
+SYMBOL: PTR_~Fsm_00132750
+ADDRESS: 00132750
+TYPE: Label
+
+SYMBOL: _ZN10UsbControl19s_tbl_STATE_ID_STOPE
+ADDRESS: 001328b8
+TYPE: Label
+
+SYMBOL: s_tbl_STATE_ID_STOP
+ADDRESS: 001328b8
+TYPE: Label
+
+SYMBOL: _ZN10UsbControl22s_tbl_STATE_ID_G_STARTE
+ADDRESS: 00132990
+TYPE: Label
+
+SYMBOL: s_tbl_STATE_ID_G_START
+ADDRESS: 00132990
+TYPE: Label
+
+SYMBOL: _ZN10UsbControl25s_tbl_STATE_ID_HOST_STARTE
+ADDRESS: 00132a20
+TYPE: Label
+
+SYMBOL: s_tbl_STATE_ID_HOST_START
+ADDRESS: 00132a20
+TYPE: Label
+
+SYMBOL: _ZN10UsbControl25s_tbl_STATE_ID_H_RSRC_ACQE
+ADDRESS: 00132b10
+TYPE: Label
+
+SYMBOL: s_tbl_STATE_ID_H_RSRC_ACQ
+ADDRESS: 00132b10
+TYPE: Label
+
+SYMBOL: _ZN10UsbControl25s_tbl_STATE_ID_W_USB_RSRCE
+ADDRESS: 00132b70
+TYPE: Label
+
+SYMBOL: s_tbl_STATE_ID_W_USB_RSRC
+ADDRESS: 00132b70
+TYPE: Label
+
+SYMBOL: _ZN10UsbControl31s_tbl_STATE_ID_G_WAIT_CONFIGUREE
+ADDRESS: 00132c00
+TYPE: Label
+
+SYMBOL: s_tbl_STATE_ID_G_WAIT_CONFIGURE
+ADDRESS: 00132c00
+TYPE: Label
+
+SYMBOL: _ZN10UsbControl32s_tbl_STATE_ID_G_WAIT_START_FUNCE
+ADDRESS: 00132c78
+TYPE: Label
+
+SYMBOL: s_tbl_STATE_ID_G_WAIT_START_FUNC
+ADDRESS: 00132c78
+TYPE: Label
+
+SYMBOL: PTR_s_stateTbl_00132f78
+ADDRESS: 00132f78
+TYPE: Label
+
+SYMBOL: PTR_Entry_00132fa0
+ADDRESS: 00132fa0
+TYPE: Label
+
+SYMBOL: PTR_DispatchImEvent_001330a8
+ADDRESS: 001330a8
+TYPE: Label
+
+SYMBOL: PTR_doExit_00133168
+ADDRESS: 00133168
+TYPE: Label
+
+SYMBOL: PTR_MsgId2EventId_001331d0
+ADDRESS: 001331d0
+TYPE: Label
+
+SYMBOL: PTR_osal_wait_thread_exit_001331e0
+ADDRESS: 001331e0
+TYPE: Label
+
+SYMBOL: PTR_exitPortStatusThread_00133368
+ADDRESS: 00133368
+TYPE: Label
+
+SYMBOL: PTR_DispatchEventMain_00133410
+ADDRESS: 00133410
+TYPE: Label
+
+SYMBOL: PTR_entryPortStatusThread_001334a8
+ADDRESS: 001334a8
+TYPE: Label
+
+SYMBOL: PTR_DispatchImEvent_001334c0
+ADDRESS: 001334c0
+TYPE: Label
+
+SYMBOL: PTR_popEvent_001334f0
+ADDRESS: 001334f0
+TYPE: Label
+
+SYMBOL: PTR___cxa_atexit_00133508
+ADDRESS: 00133508
+TYPE: Label
+
+SYMBOL: PTR_doEntry_00133590
+ADDRESS: 00133590
+TYPE: Label
+
+SYMBOL: PTR_InternalImEvent_001335f0
+ADDRESS: 001335f0
+TYPE: Label
+
+SYMBOL: PTR_executeMain_00133608
+ADDRESS: 00133608
+TYPE: Label
+
+SYMBOL: PTR_EventListner_00133668
+ADDRESS: 00133668
+TYPE: Label
+
+SYMBOL: PTR_execute_001336b8
+ADDRESS: 001336b8
+TYPE: Label
+
+SYMBOL: PTR_DispatchEvent_001336c0
+ADDRESS: 001336c0
+TYPE: Label
+
+SYMBOL: PTR_osal_exit_thread_001336d0
+ADDRESS: 001336d0
+TYPE: Label
+
+SYMBOL: PTR_pushEvent_00133700
+ADDRESS: 00133700
+TYPE: Label
+
+SYMBOL: PTR_~Fsm_00133710
+ADDRESS: 00133710
+TYPE: Label
+
+SYMBOL: PTR_Fsm_00133798
+ADDRESS: 00133798
+TYPE: Label
+
+SYMBOL: PTR_handleEvent_00133800
+ADDRESS: 00133800
+TYPE: Label
+
+SYMBOL: PTR_getStateDispatchTable_001338a0
+ADDRESS: 001338a0
+TYPE: Label
+
+SYMBOL: _ZN10UsbControl10s_stateTblE
+ADDRESS: 001338b8
+TYPE: Label
+
+SYMBOL: s_stateTbl
+ADDRESS: 001338b8
+TYPE: Label
+
+SYMBOL: osal_wait_thread_exit
+ADDRESS: 00134100
+TYPE: Function
+FUNCTION ENTRY: 00134100
+FUNCTION BODY: [[00134100, 00134100]]
+
+SYMBOL: __cxa_atexit
+ADDRESS: 001342a0
+TYPE: Function
+FUNCTION ENTRY: 001342a0
+FUNCTION BODY: [[001342a0, 001342a0]]
+
+SYMBOL: osal_exit_thread
+ADDRESS: 00134338
+TYPE: Function
+FUNCTION ENTRY: 00134338
+FUNCTION BODY: [[00134338, 00134338]]
+
+MATCHED SYMBOLS: 171
+
+##################################################
+5. CALL GRAPH OF RESOLVED ENGINE FUNCTIONS
+##################################################
+
+FUNCTION: execute
+ENTRY: 0010c944
+CALLSITE: 0010c958
+TARGET: 0010b240
+CALLEE: popEvent
+CALLEE ENTRY: 0010b240
+CALLSITE: 0010c96c
+TARGET: 0010b470
+CALLEE: executeMain
+CALLEE ENTRY: 0010b470
+CALLSITE: 0010c97c
+TARGET: 0010b130
+CALLEE: operator.delete
+CALLEE ENTRY: 0010b130
+CALLSITE: 0010c98c
+TARGET: 0010b240
+CALLEE: popEvent
+CALLEE ENTRY: 0010b240
+CALLSITE: 0010c9a4
+TARGET: 0010b470
+CALLEE: executeMain
+CALLEE ENTRY: 0010b470
+CALLSITE: 0010c9b4
+TARGET: 0010b130
+CALLEE: operator.delete
+CALLEE ENTRY: 0010b130
+DIRECT CALL COUNT: 6
+
+FUNCTION: pushEvent
+ENTRY: 0010c578
+CALLSITE: 0010c5a0
+TARGET: 0010b120
+CALLEE: operator.new
+CALLEE ENTRY: 0010b120
+CALLSITE: 0010c5b4
+TARGET: 0010b120
+CALLEE: operator.new
+CALLEE ENTRY: 0010b120
+CALLSITE: 0010c5c0
+TARGET: 0010a8e0
+CALLEE: _M_hook
+CALLEE ENTRY: 0010a8e0
+DIRECT CALL COUNT: 3
+
+FUNCTION: popEvent
+ENTRY: 0010c614
+CALLSITE: 0010c640
+TARGET: 0010b650
+CALLEE: _M_unhook
+CALLEE ENTRY: 0010b650
+CALLSITE: 0010c648
+TARGET: 0010b090
+CALLEE: operator.delete
+CALLEE ENTRY: 0010b090
+DIRECT CALL COUNT: 2
+
+FUNCTION: handleEvent
+ENTRY: 0010c664
+DIRECT CALL COUNT: 0
+
+FUNCTION: getStateDispatchTable
+ENTRY: 0010c550
+DIRECT CALL COUNT: 0
+
+FUNCTION: DispatchEventMain
+ENTRY: 0010c9c8
+CALLSITE: 0010c9fc
+TARGET: 0010b660
+CALLEE: pushEvent
+CALLEE ENTRY: 0010b660
+CALLSITE: 0010ca0c
+TARGET: 0010b5d0
+CALLEE: execute
+CALLEE ENTRY: 0010b5d0
+DIRECT CALL COUNT: 2
+
+FUNCTION: DispatchImEvent
+ENTRY: 0010ca24
+CALLSITE: 0010ca4c
+TARGET: 0010b660
+CALLEE: pushEvent
+CALLEE ENTRY: 0010b660
+CALLSITE: 0010ca5c
+TARGET: 0010b5d0
+CALLEE: execute
+CALLEE ENTRY: 0010b5d0
+DIRECT CALL COUNT: 2
+
+FUNCTION: Fsm_constructor
+ENTRY: 0010c4a4
+CALLSITE: 0010c4f8
+TARGET: 0010b1c0
+CALLEE: osal_dynamic_id
+CALLEE ENTRY: 0010b1c0
+DIRECT CALL COUNT: 1
+
+FUNCTION: Init
+ENTRY: 0010c548
+DIRECT CALL COUNT: 0
+
+##################################################
+6. FSM OBJECT FIELD REFERENCES
+##################################################
+Looking for accesses to known FSM object offsets.
+Expected object base is usually X0 / this.
+0010c948  add x1,x0,#0x60  [POSSIBLE FIELD +0x60]
+0010c950  stp x19,x20,[sp, #0x10]  [POSSIBLE FIELD +0x10]
+0010c95c  str x0,[x19, #0x20]  [POSSIBLE FIELD +0x20]
+0010c970  ldr x0,[x19, #0x20]  [POSSIBLE FIELD +0x20]
+0010c978  mov x1,#0x10  [POSSIBLE FIELD +0x10]
+0010c980  add x20,x19,#0x48  [POSSIBLE FIELD +0x48]
+0010c990  str x0,[x19, #0x20]  [POSSIBLE FIELD +0x20]
+0010c994  ldr x0,[x19, #0x20]  [POSSIBLE FIELD +0x20]
+0010c9a8  ldr x0,[x19, #0x20]  [POSSIBLE FIELD +0x20]
+0010c9b0  mov x1,#0x10  [POSSIBLE FIELD +0x10]
+0010c9bc  ldp x19,x20,[sp, #0x10]  [POSSIBLE FIELD +0x10]
+0010c9c0  ldp x29,x30,[sp], #0x20  [POSSIBLE FIELD +0x20]
