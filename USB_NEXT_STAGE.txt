@@ -1,0 +1,1337 @@
+﻿
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3:Architecture expected: ELF64 AArch64 Little Endian
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4:
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5:===========================================================================
+=========================
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:6:FILE: usbg_storage.ko
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:7:===========================================================================
+=========================
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:8:File size: 112392 bytes (0x1B708)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:9:
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:10:[ELF HEADER]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:11:Class: ELF64
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:12:Endian: Little Endian
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:13:Machine: AArch64 (183)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:14:Type: REL (Relocatable) (1)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:135:[0096] GLOBAL   FUNC     shndx=3    value=0x0000000000000564 size=0x98 bd
+io_init
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:136:[0097] GLOBAL   FUNC     shndx=7    value=0x0000000000000000 size=0x34 cl
+eanup_module
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:137:[0098] GLOBAL   FUNC     shndx=3    value=0x000000000000B164 size=0x244 e
+xtCmd_exec
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:138:[0099] GLOBAL   FUNC     shndx=3    value=0x00000000000027F8 size=0x98 st
+orage_storageIn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:139:[0100] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+g_cmn_clear_ep_list
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:140:[0101] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 mem
+cpy
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:141:[0102] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 kfr
+ee
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:142:[0103] GLOBAL   FUNC     shndx=3    value=0x0000000000004E60 size=0x4 put
+_log_data
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:143:[0104] GLOBAL   FUNC     shndx=3    value=0x0000000000004D94 size=0xC sto
+rage_maincnt_getThread
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:144:[0105] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 kma
+lloc_add_trace
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:145:[0106] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 I_B
+DEV
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:146:[0107] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 pre
+pare_to_wait_event
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:176:[0137] GLOBAL   FUNC     shndx=3    value=0x0000000000006B8C size=0xA4 st
+orage_drvcnt_reqSetMediaStatus
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:177:[0138] GLOBAL   FUNC     shndx=3    value=0x0000000000008A90 size=0x14 se
+tSense
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:178:[0139] GLOBAL   FUNC     shndx=3    value=0x0000000000008AC0 size=0x78 st
+orage_read_cmn
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:179:[0140] GLOBAL   FUNC     shndx=3    value=0x000000000000720C size=0x23C i
+nquiry_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:180:[0141] GLOBAL   FUNC     shndx=3    value=0x000000000000911C size=0xB8 wr
+iteMedia
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:181:[0142] GLOBAL   FUNC     shndx=3    value=0x000000000000A5B4 size=0x288 a
+tapi_dvd_read_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:182:[0143] GLOBAL   FUNC     shndx=3    value=0x0000000000000000 size=0xB0 cr
+e_mbf
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:183:[0144] GLOBAL   FUNC     shndx=3    value=0x0000000000004900 size=0x64 st
+orage_maincnt_reqStart
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:184:[0145] GLOBAL   FUNC     shndx=3    value=0x0000000000007078 size=0x4 pri
+ntMediaInfo
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:185:[0146] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 sub
+mit_bio
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:186:[0147] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+_ep_dequeue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:187:[0148] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+g_cmn_delete
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:196:[0157] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 ini
+t_wait_entry
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:197:[0158] GLOBAL   FUNC     shndx=3    value=0x000000000000B3E4 size=0x48 ex
+tCmd_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:198:[0159] GLOBAL   FUNC     shndx=3    value=0x00000000000046F4 size=0x1B8 s
+torage_maincnt_setInitInfo
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:199:[0160] GLOBAL   FUNC     shndx=3    value=0x0000000000009CA4 size=0x12C e
+xecPacketCmd_ms
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:200:[0161] GLOBAL   FUNC     shndx=3    value=0x0000000000000620 size=0x11C b
+dio_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:201:[0162] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+_ep_clear_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:202:[0163] GLOBAL   FUNC     shndx=3    value=0x0000000000008CF0 size=0x2B8 r
+ead_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:203:[0164] GLOBAL   FUNC     shndx=3    value=0x000000000000ACC8 size=0xC4 ex
+ecPacketCmd_dvd
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:204:[0165] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 add
+_timer
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:205:[0166] GLOBAL   FUNC     shndx=3    value=0x0000000000009084 size=0x20 st
+orage_read_cdev
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:206:[0167] GLOBAL   FUNC     shndx=3    value=0x000000000000464C size=0x54 st
+orage_probeMassStorage
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:207:[0168] GLOBAL   FUNC     shndx=3    value=0x0000000000002890 size=0x74 st
+orage_storageOut
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:208:[0169] GLOBAL   FUNC     shndx=3    value=0x00000000000076C4 size=0x290 m
+odeSense10_ms
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:209:[0170] GLOBAL   FUNC     shndx=3    value=0x00000000000069F0 size=0x18 st
+orage_drvcnt_getReceiveBufP
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:210:[0171] GLOBAL   FUNC     shndx=3    value=0x000000000000AF94 size=0x168 e
+xtCmd_readMedia
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:211:[0172] GLOBAL   FUNC     shndx=3    value=0x0000000000009B5C size=0x148 s
+tartStop_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:212:[0173] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 kim
+age_voffset
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:213:[0174] GLOBAL   FUNC     shndx=3    value=0x00000000000091D4 size=0x60 wr
+ite_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:214:[0175] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 mem
+start_addr
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:215:[0176] GLOBAL   FUNC     shndx=3    value=0x000000000000B0FC size=0x68 ex
+tCmd_read_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:216:[0177] GLOBAL   FUNC     shndx=3    value=0x0000000000007070 size=0x4 pri
+ntDevCtx
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:217:[0178] GLOBAL   FUNC     shndx=3    value=0x0000000000008424 size=0xF4 sy
+nchronize_cache_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:218:[0179] GLOBAL   FUNC     shndx=3    value=0x0000000000004DA0 size=0x24 st
+orage_maincnt_getEp
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:219:[0180] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 bio
+_add_page
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:220:[0181] GLOBAL   FUNC     shndx=3    value=0x00000000000095D4 size=0x24 st
+orage_ata_idleImmediate
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:221:[0182] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+_gadgetcore_ep_align_maybe
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:248:[0209] GLOBAL   FUNC     shndx=3    value=0x0000000000004A60 size=0xB0 st
+orage_maincnt_compMassStorageReset
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:249:[0210] GLOBAL   FUNC     shndx=3    value=0x00000000000095AC size=0x28 st
+andbyImmediate_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:250:[0211] GLOBAL   FUNC     shndx=3    value=0x0000000000006E30 size=0x5C st
+orage_drvcnt_sndCmdContinue
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:251:[0212] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+_ep_set_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:252:[0213] GLOBAL   FUNC     shndx=3    value=0x0000000000004B10 size=0x54 st
+orage_maincnt_compResetRecovery
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:253:[0214] GLOBAL   FUNC     shndx=3    value=0x0000000000002694 size=0x64 st
+orage_exec_remove
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:254:[0215] GLOBAL   FUNC     shndx=3    value=0x0000000000008A10 size=0x20 se
+tDriveNotReady
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:255:[0216] GLOBAL   FUNC     shndx=3    value=0x0000000000002904 size=0x1C st
+orage_set_waitResetRecovery
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:256:[0217] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 ini
+t_timer_key
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:257:[0218] GLOBAL   FUNC     shndx=3    value=0x0000000000009560 size=0x4C st
+andbyImmediate_ata_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:258:[0219] GLOBAL   FUNC     shndx=3    value=0x0000000000006B30 size=0x5C st
+orage_drvcnt_stopDrvCnt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:259:[0220] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 fil
+p_close
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:260:[0221] GLOBAL   FUNC     shndx=3    value=0x0000000000002630 size=0x64 st
+orage_execFunc
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:261:[0222] GLOBAL   FUNC     shndx=3    value=0x0000000000009234 size=0x2D4 w
+rite_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:262:[0223] GLOBAL   FUNC     shndx=3    value=0x000000000000073C size=0x11C b
+dio_read
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:263:[0224] GLOBAL   FUNC     shndx=3    value=0x00000000000095F8 size=0x4C id
+leImmediate_ata_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:264:[0225] GLOBAL   FUNC     shndx=3    value=0x000000000000B3A8 size=0x3C ex
+tCmd_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:265:[0226] GLOBAL   FUNC     shndx=3    value=0x0000000000006C30 size=0x7C st
+orage_drvcnt_checkMediaAccess
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:266:[0227] GLOBAL   FUNC     shndx=3    value=0x0000000000004E5C size=0x4 set
+_log_data
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:267:[0228] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 __a
+rch_copy_from_user
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:268:[0229] GLOBAL   FUNC     shndx=3    value=0x00000000000085D0 size=0x1C4 r
+eadCapa_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:269:[0230] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+g_cmn_make_ep_list
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:274:[0235] GLOBAL   FUNC     shndx=3    value=0x0000000000008794 size=0x114 t
+estUnit_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:275:[0236] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+g_cmn_reg
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:276:[0237] GLOBAL   FUNC     shndx=3    value=0x0000000000000858 size=0x74 bd
+io_ioctl
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:277:[0238] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+_ep_queue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:278:[0239] GLOBAL   FUNC     shndx=3    value=0x0000000000006AB4 size=0x20 st
+orage_drvcnt_extcmdCancel
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:279:[0240] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+g_cmn_dereg
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:280:[0241] GLOBAL   FUNC     shndx=3    value=0x0000000000008540 size=0x20 ge
+tTransLength
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:281:[0242] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 str
+len
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:282:[0243] GLOBAL   FUNC     shndx=3    value=0x0000000000007954 size=0x1D0 m
+odeSense6_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:283:[0244] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 del
+_timer
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:284:[0245] GLOBAL   FUNC     shndx=3    value=0x0000000000006DC0 size=0x70 st
+orage_drvcnt_sndCmdPacket
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:285:[0246] GLOBAL   FUNC     shndx=3    value=0x0000000000008168 size=0x164 r
+equestSense_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:288:[0249] GLOBAL   FUNC     shndx=3    value=0x00000000000005FC size=0x24 bd
+io_fin
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:289:[0250] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 msl
+eep
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:290:[0251] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 blk
+dev_ioctl
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:291:[0252] GLOBAL   FUNC     shndx=3    value=0x000000000000AF2C size=0x68 ex
+tCmd_write_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:292:[0253] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 __k
+malloc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:293:[0254] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 kma
+lloc_caches
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:294:[0255] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 usb
+_gadgetcore_unregister_driver
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:295:[0256] GLOBAL   FUNC     shndx=3    value=0x0000000000008A50 size=0x20 se
+tMediaChanged
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:296:[0257] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 ker
+nel_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:297:[0258] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 fs_
+bio_set
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:298:[0259] GLOBAL   FUNC     shndx=3    value=0x000000000000953C size=0x24 st
+orage_ata_standbyImmediate
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:299:[0260] GLOBAL   FUNC     shndx=3    value=0x0000000000008FA8 size=0xC8 pr
+eRead_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:300:
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:301:[UNDEFINED SYMBOLS / IMPORTS]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:302:filp_open
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:303:usbg_cmn_copy_probe_info
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:304:proc_create
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:305:complete
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:306:__init_swait_queue_head
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:307:rt_mutex_base_init
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:308:finish_wait
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:309:arch_va_to_cachetype
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:353:kthread_create_on_node
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:354:strncpy_from_user
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:355:usb_ep_alloc_request
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:356:usb_ep_set_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:357:init_timer_key
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:358:filp_close
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:359:__arch_copy_from_user
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:360:usbg_cmn_make_ep_list
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:361:usbg_cmn_reg
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:362:usb_ep_queue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:363:usbg_cmn_dereg
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:364:strlen
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:365:del_timer
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:366:bio_alloc_bioset
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:367:msleep
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:368:blkdev_ioctl
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:369:__kmalloc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:370:kmalloc_caches
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:372:kernel_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:373:fs_bio_set
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:374:
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:375:[DEFINED GLOBAL / WEAK SYMBOLS]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:376:0x000000000000A084 GLOBAL   FUNC     atapi_dvd_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:377:0x0000000000004DC4 GLOBAL   FUNC     storage_maincnt_setEp
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:378:0x000000000000974C GLOBAL   FUNC     preventAllow_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:379:0x0000000000008AA4 GLOBAL   FUNC     getSense
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:380:0x000000000000951C GLOBAL   FUNC     storage_write_cdev
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:381:0x000000000000992C GLOBAL   FUNC     startStop_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:382:0x0000000000006D5C GLOBAL   FUNC     storage_drvcnt_setMediaAccess
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:383:0x00000000000096C8 GLOBAL   FUNC     flushCache_ata_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:406:0x0000000000000564 GLOBAL   FUNC     bdio_init
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:407:0x0000000000000000 GLOBAL   FUNC     cleanup_module
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:408:0x000000000000B164 GLOBAL   FUNC     extCmd_exec
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:409:0x00000000000027F8 GLOBAL   FUNC     storage_storageIn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:410:0x0000000000004E60 GLOBAL   FUNC     put_log_data
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:411:0x0000000000004D94 GLOBAL   FUNC     storage_maincnt_getThread
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:412:0x0000000000006A6C GLOBAL   FUNC     storage_drvcnt_extcmdClose
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:413:0x0000000000009070 GLOBAL   FUNC     storage_read
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:414:0x000000000000ADC8 GLOBAL   FUNC     extCmd_writeMedia
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:415:0x0000000000008560 GLOBAL   FUNC     setMediaCommonError
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:416:0x0000000000009508 GLOBAL   FUNC     storage_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:417:0x0000000000004C14 GLOBAL   FUNC     storage_maincnt_allocThread
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:430:0x0000000000006B8C GLOBAL   FUNC     storage_drvcnt_reqSetMediaStatus
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:431:0x0000000000008A90 GLOBAL   FUNC     setSense
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:432:0x0000000000008AC0 GLOBAL   FUNC     storage_read_cmn
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:433:0x000000000000720C GLOBAL   FUNC     inquiry_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:434:0x000000000000911C GLOBAL   FUNC     writeMedia
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:435:0x000000000000A5B4 GLOBAL   FUNC     atapi_dvd_read_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:436:0x0000000000000000 GLOBAL   FUNC     cre_mbf
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:437:0x0000000000004900 GLOBAL   FUNC     storage_maincnt_reqStart
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:438:0x0000000000007078 GLOBAL   FUNC     printMediaInfo
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:439:0x000000000000688C GLOBAL   FUNC     storage_drvcnt_clearInitInfo
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:440:0x000000000000AA18 GLOBAL   FUNC     atapi_dvd_set_dma
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:441:0x0000000000000058 GLOBAL   OBJECT   sony_storage_dev
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:442:0x00000000000046A0 GLOBAL   FUNC     storage_reqRemoveMassStorage
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:443:0x000000000000B3E4 GLOBAL   FUNC     extCmd_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:444:0x00000000000046F4 GLOBAL   FUNC     storage_maincnt_setInitInfo
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:445:0x0000000000009CA4 GLOBAL   FUNC     execPacketCmd_ms
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:446:0x0000000000000620 GLOBAL   FUNC     bdio_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:447:0x0000000000008CF0 GLOBAL   FUNC     read_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:448:0x000000000000ACC8 GLOBAL   FUNC     execPacketCmd_dvd
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:449:0x0000000000009084 GLOBAL   FUNC     storage_read_cdev
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:450:0x000000000000464C GLOBAL   FUNC     storage_probeMassStorage
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:451:0x0000000000002890 GLOBAL   FUNC     storage_storageOut
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:452:0x00000000000076C4 GLOBAL   FUNC     modeSense10_ms
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:453:0x00000000000069F0 GLOBAL   FUNC     storage_drvcnt_getReceiveBufP
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:454:0x000000000000AF94 GLOBAL   FUNC     extCmd_readMedia
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:455:0x0000000000009B5C GLOBAL   FUNC     startStop_std
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:456:0x00000000000091D4 GLOBAL   FUNC     write_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:457:0x000000000000B0FC GLOBAL   FUNC     extCmd_read_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:458:0x0000000000007070 GLOBAL   FUNC     printDevCtx
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:459:0x0000000000008424 GLOBAL   FUNC     synchronize_cache_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:460:0x0000000000004DA0 GLOBAL   FUNC     storage_maincnt_getEp
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:461:0x00000000000095D4 GLOBAL   FUNC     storage_ata_idleImmediate
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:462:0x0000000000006A08 GLOBAL   FUNC     storage_drvcnt_extcmdOpen
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:463:0x0000000000005C28 GLOBAL   FUNC     storage_drvcnt_setInitInfo
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:464:0x0000000000009644 GLOBAL   FUNC     idleImmediate_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:480:0x0000000000009560 GLOBAL   FUNC     standbyImmediate_ata_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:481:0x0000000000006B30 GLOBAL   FUNC     storage_drvcnt_stopDrvCnt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:482:0x0000000000002630 GLOBAL   FUNC     storage_execFunc
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:483:0x0000000000009234 GLOBAL   FUNC     write_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:484:0x000000000000073C GLOBAL   FUNC     bdio_read
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:485:0x00000000000095F8 GLOBAL   FUNC     idleImmediate_ata_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:486:0x000000000000B3A8 GLOBAL   FUNC     extCmd_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:487:0x0000000000006C30 GLOBAL   FUNC     storage_drvcnt_checkMediaAccess
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:488:0x0000000000004E5C GLOBAL   FUNC     set_log_data
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:489:0x00000000000085D0 GLOBAL   FUNC     readCapa_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:490:0x00000000000090A4 GLOBAL   FUNC     storage_write_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:491:0x0000000000009EFC GLOBAL   FUNC     storage_cmd_cmdPacket
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:500:0x0000000000008168 GLOBAL   FUNC     requestSense_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:501:0x0000000000009FF4 GLOBAL   FUNC     checkExtCommand
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:502:0x00000000000005FC GLOBAL   FUNC     bdio_fin
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:503:0x000000000000AF2C GLOBAL   FUNC     extCmd_write_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:504:0x0000000000008A50 GLOBAL   FUNC     setMediaChanged
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:505:0x000000000000953C GLOBAL   FUNC     storage_ata_standbyImmediate
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:506:0x0000000000008FA8 GLOBAL   FUNC     preRead_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:507:
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:508:[RELOCATIONS]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:509:
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:510:Relocation section: .rela.text -> target .text
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:511:offset=0x00000004 type=275  sym_index=254   symbol=kmalloc_caches addend=
+56 (0x38)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:670:offset=0x00000AF4 type=283  sym_index=227   symbol=set_log_data addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:671:offset=0x00000AF8 type=283  sym_index=104   symbol=storage_maincnt_getThr
+ead addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:672:offset=0x00000B04 type=283  sym_index=147   symbol=usb_ep_dequeue addend=
+0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:673:offset=0x00000B0C type=283  sym_index=212   symbol=usb_ep_set_halt addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:674:offset=0x00000B3C type=283  sym_index=227   symbol=set_log_data addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:675:offset=0x00000B40 type=283  sym_index=199   symbol=storage_maincnt_clearE
+p addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:676:offset=0x00000B6C type=283  sym_index=147   symbol=usb_ep_dequeue addend=
+0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:677:offset=0x00000B90 type=283  sym_index=100   symbol=usbg_cmn_clear_ep_list
+ addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:678:offset=0x00000B94 type=283  sym_index=73    symbol=storage_maincnt_reqSto
+p addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:679:offset=0x00000BD8 type=283  sym_index=227   symbol=set_log_data addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:680:offset=0x00000BEC type=283  sym_index=230   symbol=usbg_cmn_make_ep_list 
+addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:681:offset=0x00000BF4 type=275  sym_index=254   symbol=kmalloc_caches addend=
+0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:752:offset=0x00001044 type=283  sym_index=201   symbol=rt_spin_unlock addend=
+0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:753:offset=0x0000104C type=275  sym_index=1     symbol= addend=2376 (0x948)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:754:offset=0x00001050 type=277  sym_index=1     symbol= addend=2376 (0x948)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:755:offset=0x00001074 type=283  sym_index=238   symbol=usb_ep_queue addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:756:offset=0x0000107C type=283  sym_index=123   symbol=error_ep_request_put_m
+essage addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:757:offset=0x0000108C type=283  sym_index=102   symbol=kfree addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:758:offset=0x00001098 type=283  sym_index=116   symbol=usb_ep_free_request ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:759:offset=0x000010C0 type=283  sym_index=227   symbol=set_log_data addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:760:offset=0x000010D0 type=275  sym_index=6     symbol= addend=16 (0x10)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:761:offset=0x000010D4 type=275  sym_index=1     symbol= addend=2376 (0x948)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:762:offset=0x000010DC type=277  sym_index=1     symbol= addend=2376 (0x948)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:763:offset=0x000010E0 type=286  sym_index=6     symbol= addend=16 (0x10)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:764:offset=0x00001134 type=283  sym_index=238   symbol=usb_ep_queue addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:765:offset=0x000011D8 type=283  sym_index=228   symbol=__arch_copy_from_user 
+addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:766:offset=0x000011E8 type=283  sym_index=200   symbol=storage_maincnt_reqSet
+MediaStatus addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:767:offset=0x0000123C type=283  sym_index=101   symbol=memcpy addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:768:offset=0x00001254 type=283  sym_index=189   symbol=memset addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:769:offset=0x0000125C type=275  sym_index=3     symbol= addend=80 (0x50)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:770:offset=0x00001260 type=277  sym_index=3     symbol= addend=80 (0x50)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:771:offset=0x00001268 type=275  sym_index=4     symbol= addend=520 (0x208)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:772:offset=0x0000126C type=275  sym_index=4     symbol= addend=720 (0x2D0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:841:offset=0x00001AD4 type=283  sym_index=117   symbol=storage_maincnt_allocT
+hread addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:842:offset=0x00001ADC type=283  sym_index=136   symbol=storage_drvcnt_allocTh
+read addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:843:offset=0x00001AEC type=278  sym_index=6     symbol= addend=8 (0x8)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:844:offset=0x00001AF0 type=283  sym_index=167   symbol=storage_probeMassStora
+ge addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:845:offset=0x00001B20 type=283  sym_index=189   symbol=memset addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:846:offset=0x00001B64 type=283  sym_index=133   symbol=__arch_copy_to_user ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:847:offset=0x00001BB8 type=283  sym_index=189   symbol=memset addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:848:offset=0x00001BC0 type=275  sym_index=3     symbol= addend=80 (0x50)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:849:offset=0x00001BC4 type=277  sym_index=3     symbol= addend=80 (0x50)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:850:offset=0x00001BC8 type=275  sym_index=4     symbol= addend=520 (0x208)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:851:offset=0x00001BCC type=275  sym_index=4     symbol= addend=1256 (0x4E8)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:852:offset=0x00001BD4 type=277  sym_index=4     symbol= addend=520 (0x208)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1159:offset=0x000029EC type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1160:offset=0x00002A00 type=275  sym_index=6     symbol= addend=32 (0x20)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1161:offset=0x00002A08 type=286  sym_index=6     symbol= addend=32 (0x20)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1162:offset=0x00002A14 type=283  sym_index=99    symbol=storage_storageIn add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1163:offset=0x00002A1C type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1164:offset=0x00002A20 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1165:offset=0x00002A24 type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1166:offset=0x00002A38 type=275  sym_index=6     symbol= addend=32 (0x20)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1167:offset=0x00002A40 type=286  sym_index=6     symbol= addend=32 (0x20)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1168:offset=0x00002A4C type=283  sym_index=99    symbol=storage_storageIn add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1169:offset=0x00002A54 type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1170:offset=0x00002A58 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1171:offset=0x00002A5C type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1172:offset=0x00002A70 type=275  sym_index=6     symbol= addend=32 (0x20)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1173:offset=0x00002A78 type=286  sym_index=6     symbol= addend=32 (0x20)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1174:offset=0x00002A84 type=283  sym_index=99    symbol=storage_storageIn add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1175:offset=0x00002A8C type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1176:offset=0x00002A90 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1177:offset=0x00002A94 type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1178:offset=0x00002AB0 type=275  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1179:offset=0x00002AB4 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1180:offset=0x00002ABC type=277  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1181:offset=0x00002AC4 type=283  sym_index=202   symbol=rt_spin_lock addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1182:offset=0x00002AFC type=283  sym_index=182   symbol=usb_gadgetcore_ep_ali
+gn_maybe addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1184:offset=0x00002B10 type=277  sym_index=1     symbol= addend=13100 (0x332C
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1185:offset=0x00002B2C type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1186:offset=0x00002B34 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1187:offset=0x00002B64 type=283  sym_index=238   symbol=usb_ep_queue addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1188:offset=0x00002B6C type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1189:offset=0x00002B74 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1190:offset=0x00002B80 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1191:offset=0x00002B88 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1192:offset=0x00002B90 type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1193:offset=0x00002B94 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1194:offset=0x00002B98 type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1195:offset=0x00002BC4 type=283  sym_index=234   symbol=storage_comp_setMedia
+Status addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1210:offset=0x00002C98 type=275  sym_index=1     symbol= addend=11932 (0x2E9C
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1211:offset=0x00002C9C type=277  sym_index=1     symbol= addend=11932 (0x2E9C
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1212:offset=0x00002CA4 type=283  sym_index=211   symbol=storage_drvcnt_sndCmd
+Continue addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1213:offset=0x00002CBC type=283  sym_index=168   symbol=storage_storageOut ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1214:offset=0x00002CE0 type=275  sym_index=1     symbol= addend=12036 (0x2F04
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1215:offset=0x00002CE4 type=277  sym_index=1     symbol= addend=12036 (0x2F04
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1216:offset=0x00002CE8 type=283  sym_index=78    symbol=storage_drvcnt_reqSto
+pThread addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1217:offset=0x00002CF8 type=283  sym_index=168   symbol=storage_storageOut ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1218:offset=0x00002CFC type=275  sym_index=1     symbol= addend=12036 (0x2F04
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1219:offset=0x00002D00 type=277  sym_index=1     symbol= addend=12036 (0x2F04
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1220:offset=0x00002D04 type=283  sym_index=78    symbol=storage_drvcnt_reqSto
+pThread addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1221:offset=0x00002D1C type=283  sym_index=168   symbol=storage_storageOut ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1222:offset=0x00002D20 type=275  sym_index=1     symbol= addend=12120 (0x2F58
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1223:offset=0x00002D24 type=277  sym_index=1     symbol= addend=12120 (0x2F58
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1224:offset=0x00002D28 type=283  sym_index=74    symbol=storage_drvcnt_startD
+rvCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1225:offset=0x00002D3C type=275  sym_index=1     symbol= addend=12120 (0x2F58
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1226:offset=0x00002D40 type=277  sym_index=1     symbol= addend=12120 (0x2F58
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1227:offset=0x00002D48 type=283  sym_index=74    symbol=storage_drvcnt_startD
+rvCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1228:offset=0x00002D5C type=275  sym_index=6     symbol= addend=40 (0x28)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1229:offset=0x00002D6C type=286  sym_index=6     symbol= addend=40 (0x28)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1274:offset=0x0000323C type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1275:offset=0x00003240 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1276:offset=0x0000324C type=283  sym_index=202   symbol=rt_spin_lock addend=0
+ (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1277:offset=0x00003254 type=283  sym_index=212   symbol=usb_ep_set_halt adden
+d=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1278:offset=0x00003264 type=283  sym_index=250   symbol=msleep addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1279:offset=0x00003270 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1280:offset=0x00003278 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1281:offset=0x00003280 type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1282:offset=0x00003284 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1283:offset=0x00003288 type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1284:offset=0x000032A0 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1285:offset=0x000032A8 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1286:offset=0x000032E0 type=283  sym_index=99    symbol=storage_storageIn add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1287:offset=0x00003328 type=283  sym_index=132   symbol=__stack_chk_fail adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1288:offset=0x00003368 type=275  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1289:offset=0x0000336C type=277  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1290:offset=0x00003398 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1291:offset=0x000033B0 type=283  sym_index=202   symbol=rt_spin_lock addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1292:offset=0x000033E8 type=283  sym_index=182   symbol=usb_gadgetcore_ep_ali
+gn_maybe addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1293:offset=0x000033F4 type=275  sym_index=1     symbol= addend=13100 (0x332C
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1294:offset=0x000033FC type=277  sym_index=1     symbol= addend=13100 (0x332C
+)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1295:offset=0x00003430 type=283  sym_index=238   symbol=usb_ep_queue addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1296:offset=0x00003438 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1297:offset=0x00003444 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1298:offset=0x00003460 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1299:offset=0x0000346C type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1300:offset=0x00003474 type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1301:offset=0x00003478 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1302:offset=0x0000347C type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1303:offset=0x00003498 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1333:offset=0x000036F0 type=277  sym_index=1     symbol= addend=13956 (0x3684
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1334:offset=0x00003724 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1335:offset=0x0000372C type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1336:offset=0x00003748 type=283  sym_index=238   symbol=usb_ep_queue addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1337:offset=0x00003754 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1338:offset=0x00003760 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1339:offset=0x00003768 type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1340:offset=0x0000376C type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1341:offset=0x00003770 type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1342:offset=0x0000377C type=275  sym_index=6     symbol= addend=32 (0x20)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1343:offset=0x00003788 type=286  sym_index=6     symbol= addend=32 (0x20)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1344:offset=0x000037E8 type=283  sym_index=170   symbol=storage_drvcnt_getRec
+eiveBufP addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1357:offset=0x00003928 type=286  sym_index=6     symbol= addend=32 (0x20)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1358:offset=0x00003948 type=283  sym_index=250   symbol=msleep addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1359:offset=0x00003968 type=283  sym_index=239   symbol=storage_drvcnt_extcmd
+Cancel addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1360:offset=0x00003980 type=283  sym_index=168   symbol=storage_storageOut ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1361:offset=0x00003984 type=275  sym_index=1     symbol= addend=12120 (0x2F58
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1362:offset=0x00003988 type=277  sym_index=1     symbol= addend=12120 (0x2F58
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1363:offset=0x0000398C type=283  sym_index=74    symbol=storage_drvcnt_startD
+rvCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1364:offset=0x000039A8 type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1365:offset=0x000039AC type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1366:offset=0x000039B0 type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1367:offset=0x000039CC type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1368:offset=0x000039D0 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1382:offset=0x00003A6C type=283  sym_index=89    symbol=storage_dequeue_ep ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1383:offset=0x00003A70 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1384:offset=0x00003A78 type=283  sym_index=202   symbol=rt_spin_lock addend=0
+ (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1385:offset=0x00003A80 type=283  sym_index=212   symbol=usb_ep_set_halt adden
+d=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1386:offset=0x00003A88 type=283  sym_index=216   symbol=storage_set_waitReset
+Recovery addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1387:offset=0x00003A8C type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1388:offset=0x00003A94 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1389:offset=0x00003A9C type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1390:offset=0x00003AA0 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1391:offset=0x00003AA4 type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1392:offset=0x00003ACC type=283  sym_index=212   symbol=usb_ep_set_halt adden
+d=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1393:offset=0x00003AD8 type=283  sym_index=89    symbol=storage_dequeue_ep ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1394:offset=0x00003ADC type=283  sym_index=216   symbol=storage_set_waitReset
+Recovery addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1395:offset=0x00003AE0 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1396:offset=0x00003AE8 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1397:offset=0x00003B34 type=275  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1398:offset=0x00003B3C type=277  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1399:offset=0x00003C40 type=275  sym_index=1     symbol= addend=11932 (0x2E9C
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1400:offset=0x00003C48 type=277  sym_index=1     symbol= addend=11932 (0x2E9C
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1413:offset=0x00003D30 type=275  sym_index=1     symbol= addend=11932 (0x2E9C
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1414:offset=0x00003D38 type=277  sym_index=1     symbol= addend=11932 (0x2E9C
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1415:offset=0x00003D3C type=283  sym_index=245   symbol=storage_drvcnt_sndCmd
+Packet addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1416:offset=0x00003D58 type=283  sym_index=238   symbol=usb_ep_queue addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1417:offset=0x00003D6C type=275  sym_index=173   symbol=kimage_voffset addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1418:offset=0x00003D70 type=286  sym_index=173   symbol=kimage_voffset addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1419:offset=0x00003D7C type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1420:offset=0x00003D88 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1421:offset=0x00003D90 type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1422:offset=0x00003D94 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1423:offset=0x00003D98 type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1424:offset=0x00003DC0 type=283  sym_index=134   symbol=__udif_cache_ctrl add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1478:offset=0x0000421C type=286  sym_index=173   symbol=kimage_voffset addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1479:offset=0x00004228 type=275  sym_index=173   symbol=kimage_voffset addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1480:offset=0x0000422C type=286  sym_index=173   symbol=kimage_voffset addend
+=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1481:offset=0x00004244 type=283  sym_index=238   symbol=usb_ep_queue addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1482:offset=0x00004264 type=283  sym_index=134   symbol=__udif_cache_ctrl add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1483:offset=0x00004284 type=283  sym_index=134   symbol=__udif_cache_ctrl add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1484:offset=0x0000428C type=275  sym_index=188   symbol=udif_perr_enable adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1485:offset=0x00004290 type=285  sym_index=188   symbol=udif_perr_enable adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1486:offset=0x00004298 type=275  sym_index=3     symbol= addend=296 (0x128)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1487:offset=0x0000429C type=277  sym_index=3     symbol= addend=296 (0x128)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1488:offset=0x000042AC type=275  sym_index=4     symbol= addend=2376 (0x948)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1489:offset=0x000042B4 type=277  sym_index=4     symbol= addend=2376 (0x948)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1514:offset=0x000044EC type=283  sym_index=93    symbol=arch_va_to_cachetype 
+addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1515:offset=0x000044FC type=275  sym_index=1     symbol= addend=12376 (0x3058
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1516:offset=0x00004508 type=277  sym_index=1     symbol= addend=12376 (0x3058
+)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1517:offset=0x0000452C type=283  sym_index=238   symbol=usb_ep_queue addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1518:offset=0x00004548 type=286  sym_index=6     symbol= addend=24 (0x18)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1519:offset=0x00004554 type=283  sym_index=201   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1520:offset=0x0000455C type=275  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1521:offset=0x00004560 type=277  sym_index=1     symbol= addend=12212 (0x2FB4
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1522:offset=0x00004564 type=283  sym_index=219   symbol=storage_drvcnt_stopDr
+vCnt addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1523:offset=0x0000456C type=275  sym_index=173   symbol=kimage_voffset addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1524:offset=0x00004570 type=286  sym_index=173   symbol=kimage_voffset addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:1525:offset=0x0000457C type=275  sym_index=175   symbol=memstart_addr addend=
+0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2039:offset=0x0000915C type=283  sym_index=231   symbol=storage_write_cmn add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2040:offset=0x000091E4 type=283  sym_index=141   symbol=writeMedia addend=0 (
+0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2041:offset=0x0000942C type=283  sym_index=114   symbol=setMediaCommonError a
+ddend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2042:offset=0x000094BC type=275  sym_index=174   symbol=write_std_continue ad
+dend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2043:offset=0x000094C0 type=277  sym_index=174   symbol=write_std_continue ad
+dend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2044:offset=0x000094E0 type=283  sym_index=174   symbol=write_std_continue ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2045:offset=0x00009510 type=283  sym_index=161   symbol=bdio_write addend=0 (
+0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2046:offset=0x00009530 type=283  sym_index=257   symbol=kernel_write addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2047:offset=0x000096C4 type=283  sym_index=132   symbol=__stack_chk_fail adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2048:offset=0x00009748 type=283  sym_index=132   symbol=__stack_chk_fail adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2049:offset=0x000098E0 type=283  sym_index=66    symbol=flushCache_ata_cmn ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2050:offset=0x00009978 type=283  sym_index=218   symbol=standbyImmediate_ata_
+cmn addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2051:offset=0x000099CC type=283  sym_index=224   symbol=idleImmediate_ata_cmn
+ addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2052:offset=0x00009B04 type=283  sym_index=66    symbol=flushCache_ata_cmn ad
+dend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2063:offset=0x00009D0C type=283  sym_index=225   symbol=extCmd_std addend=0 (
+0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2064:offset=0x00009D1C type=283  sym_index=124   symbol=modeSense6_ms addend=
+0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2065:offset=0x00009D38 type=283  sym_index=163   symbol=read_std addend=0 (0x
+0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2066:offset=0x00009D54 type=283  sym_index=222   symbol=write_std addend=0 (0
+x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2067:offset=0x00009D70 type=283  sym_index=70    symbol=verify_std addend=0 (
+0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2068:offset=0x00009D7C type=283  sym_index=235   symbol=testUnit_std addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2069:offset=0x00009D8C type=283  sym_index=229   symbol=readCapa_std addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2070:offset=0x00009DA0 type=283  sym_index=68    symbol=readFormatCapa_ms add
+end=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2071:offset=0x00009DA8 type=283  sym_index=140   symbol=inquiry_std addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2072:offset=0x00009DB0 type=283  sym_index=172   symbol=startStop_std addend=
+0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2073:offset=0x00009DB8 type=283  sym_index=178   symbol=synchronize_cache_std
+ addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2074:offset=0x00009DC0 type=283  sym_index=169   symbol=modeSense10_ms addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2075:offset=0x00009DC8 type=283  sym_index=246   symbol=requestSense_std adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2076:offset=0x00009E0C type=283  sym_index=61    symbol=preventAllow_std adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2077:offset=0x00009E38 type=283  sym_index=225   symbol=extCmd_std addend=0 (
+0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2078:offset=0x00009E48 type=283  sym_index=243   symbol=modeSense6_ata addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2079:offset=0x00009E64 type=283  sym_index=163   symbol=read_std addend=0 (0x
+0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2080:offset=0x00009E80 type=283  sym_index=222   symbol=write_std addend=0 (0
+x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2081:offset=0x00009E9C type=283  sym_index=70    symbol=verify_std addend=0 (
+0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2082:offset=0x00009EA8 type=283  sym_index=235   symbol=testUnit_std addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2083:offset=0x00009EB8 type=283  sym_index=229   symbol=readCapa_std addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2084:offset=0x00009ECC type=283  sym_index=84    symbol=readFormatCapa_std ad
+dend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2085:offset=0x00009ED4 type=283  sym_index=140   symbol=inquiry_std addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2086:offset=0x00009EDC type=283  sym_index=172   symbol=startStop_std addend=
+0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2087:offset=0x00009EE4 type=283  sym_index=178   symbol=synchronize_cache_std
+ addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2088:offset=0x00009EEC type=283  sym_index=205   symbol=modeSense10_ata adden
+d=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2089:offset=0x00009EF4 type=283  sym_index=246   symbol=requestSense_std adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2090:offset=0x00009F2C type=283  sym_index=164   symbol=execPacketCmd_dvd add
+end=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2091:offset=0x00009F3C type=283  sym_index=160   symbol=execPacketCmd_ms adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2092:offset=0x00009F58 type=283  sym_index=72    symbol=execPacketCmd_hdd add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2093:offset=0x00009F68 type=275  sym_index=3     symbol= addend=2536 (0x9E8)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2094:offset=0x00009F6C type=277  sym_index=3     symbol= addend=2536 (0x9E8)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2095:offset=0x00009F70 type=275  sym_index=4     symbol= addend=3720 (0xE88)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2096:offset=0x00009F78 type=277  sym_index=4     symbol= addend=3720 (0xE88)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2097:offset=0x00009F84 type=275  sym_index=4     symbol= addend=3736 (0xE98)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2098:offset=0x00009F88 type=277  sym_index=4     symbol= addend=3736 (0xE98)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2099:offset=0x00009F8C type=283  sym_index=126   symbol=_printk addend=0 (0x0
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2145:offset=0x0000B250 type=275  sym_index=176   symbol=extCmd_read_std_conti
+nue addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2146:offset=0x0000B254 type=277  sym_index=176   symbol=extCmd_read_std_conti
+nue addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2147:offset=0x0000B284 type=283  sym_index=176   symbol=extCmd_read_std_conti
+nue addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2148:offset=0x0000B2E4 type=275  sym_index=252   symbol=extCmd_write_std_cont
+inue addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2149:offset=0x0000B2E8 type=277  sym_index=252   symbol=extCmd_write_std_cont
+inue addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2150:offset=0x0000B310 type=283  sym_index=252   symbol=extCmd_write_std_cont
+inue addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2151:offset=0x0000B338 type=283  sym_index=138   symbol=setSense addend=0 (0x
+0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2152:offset=0x0000B358 type=283  sym_index=138   symbol=setSense addend=0 (0x
+0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2153:offset=0x0000B370 type=283  sym_index=138   symbol=setSense addend=0 (0x
+0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2154:offset=0x0000B39C type=283  sym_index=138   symbol=setSense addend=0 (0x
+0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2155:offset=0x0000B3A4 type=283  sym_index=132   symbol=__stack_chk_fail adde
+nd=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2156:offset=0x0000B3B8 type=283  sym_index=98    symbol=extCmd_exec addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2157:offset=0x0000B3D4 type=283  sym_index=86    symbol=unknownCmd_std addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2158:offset=0x0000B3F4 type=283  sym_index=98    symbol=extCmd_exec addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2698:0x0000F643: bdio_init
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2699:0x0000F64D: cleanup_module
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2700:0x0000F65C: extCmd_exec
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2701:0x0000F668: storage_storageIn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2702:0x0000F67A: usbg_cmn_clear_ep_list
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2703:0x0000F691: memcpy
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2704:0x0000F698: kfree
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2705:0x0000F69E: put_log_data
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2706:0x0000F6AB: storage_maincnt_getThread
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2707:0x0000F6C5: kmalloc_add_trace
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2708:0x0000F6D7: I_BDEV
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2709:0x0000F6DE: prepare_to_wait_event
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2738:0x0000F904: storage_drvcnt_reqSetMediaStatus
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2739:0x0000F925: setSense
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2740:0x0000F92E: storage_read_cmn
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2741:0x0000F93F: inquiry_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2742:0x0000F94B: atapi_dvd_read_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2743:0x0000F960: cre_mbf
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2744:0x0000F968: storage_maincnt_reqStart
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2745:0x0000F981: printMediaInfo
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2746:0x0000F990: submit_bio
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2747:0x0000F99B: usb_ep_dequeue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2748:0x0000F9AA: usbg_cmn_delete
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2749:0x0000F9BA: storage_drvcnt_clearInitInfo
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2757:0x0000FA68: init_wait_entry
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2758:0x0000FA78: extCmd_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2759:0x0000FA83: storage_maincnt_setInitInfo
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2760:0x0000FA9F: execPacketCmd_ms
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2761:0x0000FAB0: bdio_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2762:0x0000FABB: usb_ep_clear_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2763:0x0000FACD: read_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2764:0x0000FAD6: execPacketCmd_dvd
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2765:0x0000FAE8: add_timer
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2766:0x0000FAF2: storage_read_cdev
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2767:0x0000FB04: storage_probeMassStorage
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2768:0x0000FB1D: storage_storageOut
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2769:0x0000FB30: modeSense10_ms
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2770:0x0000FB3F: storage_drvcnt_getReceiveBufP
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2771:0x0000FB5D: extCmd_readMedia
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2772:0x0000FB6E: startStop_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2773:0x0000FB7C: kimage_voffset
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2774:0x0000FB8B: memstart_addr
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2775:0x0000FB99: extCmd_read_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2776:0x0000FBB2: printDevCtx
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2808:0x0000FE13: storage_maincnt_compMassStorageReset
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2809:0x0000FE38: standbyImmediate_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2810:0x0000FE4D: storage_drvcnt_sndCmdContinue
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2811:0x0000FE6B: usb_ep_set_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2812:0x0000FE7B: storage_maincnt_compResetRecovery
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2813:0x0000FE9D: storage_exec_remove
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2814:0x0000FEB1: setDriveNotReady
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2815:0x0000FEC2: storage_set_waitResetRecovery
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2816:0x0000FEE0: init_timer_key
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2817:0x0000FEEF: standbyImmediate_ata_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2818:0x0000FF08: storage_drvcnt_stopDrvCnt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2819:0x0000FF22: filp_close
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2820:0x0000FF2D: storage_execFunc
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2821:0x0000FF3E: write_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2822:0x0000FF48: bdio_read
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2823:0x0000FF52: idleImmediate_ata_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2824:0x0000FF68: extCmd_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2825:0x0000FF73: storage_drvcnt_checkMediaAccess
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2826:0x0000FF93: set_log_data
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2827:0x0000FFA0: __arch_copy_from_user
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2828:0x0000FFB6: readCapa_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2829:0x0000FFC3: usbg_cmn_make_ep_list
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2834:0x00010039: testUnit_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2835:0x00010046: usbg_cmn_reg
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2836:0x00010053: bdio_ioctl
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2837:0x0001005E: usb_ep_queue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2838:0x0001006B: storage_drvcnt_extcmdCancel
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2839:0x00010087: usbg_cmn_dereg
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2840:0x00010096: getTransLength
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2841:0x000100A5: strlen
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2842:0x000100AC: modeSense6_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2843:0x000100BB: del_timer
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2844:0x000100C5: storage_drvcnt_sndCmdPacket
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2845:0x000100E1: requestSense_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2848:0x00010113: bdio_fin
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2849:0x0001011C: msleep
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2850:0x00010123: blkdev_ioctl
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2851:0x00010130: extCmd_write_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2852:0x0001014A: __kmalloc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2853:0x00010154: kmalloc_caches
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2854:0x00010163: usb_gadgetcore_unregister_driver
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2855:0x00010184: setMediaChanged
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2856:0x00010194: kernel_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2857:0x000101A1: fs_bio_set
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2858:0x000101AC: storage_ata_standbyImmediate
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2859:0x000101C9: preRead_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2953:0x0000F5B9: storage_dequeue_ep [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2954:0x0000F618: storage_drvcnt_waitMediaAccess [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2955:0x0000F64D: cleanup_module [MATCH: module]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2956:0x0000F668: storage_storageIn [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2957:0x0000F67A: usbg_cmn_clear_ep_list [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2958:0x0000F6AB: storage_maincnt_getThread [MATCH: storage, read, thread]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2959:0x0000F6F4: storage_drvcnt_extcmdClose [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2960:0x0000F72D: storage_read [MATCH: storage, read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2961:0x0000F73A: extCmd_writeMedia [MATCH: write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2962:0x0000F777: storage_write [MATCH: storage, write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2963:0x0000F785: usb_ep_free_request [MATCH: usb, request]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2964:0x0000F799: storage_maincnt_allocThread [MATCH: storage, read, thread]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2975:0x0000F904: storage_drvcnt_reqSetMediaStatus [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2976:0x0000F925: setSense [MATCH: sense]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2977:0x0000F92E: storage_read_cmn [MATCH: storage, read]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2978:0x0000F93F: inquiry_std [MATCH: inquiry]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2979:0x0000F94B: atapi_dvd_read_write [MATCH: read, write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2980:0x0000F968: storage_maincnt_reqStart [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2981:0x0000F99B: usb_ep_dequeue [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2982:0x0000F9AA: usbg_cmn_delete [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2983:0x0000F9BA: storage_drvcnt_clearInitInfo [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2984:0x0000F9D7: usb_gadgetcore_register_driver [MATCH: usb, gadget]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2985:0x0000FA18: sony_storage_dev [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2986:0x0000FA31: usbg_cmn_clear_probe_info [MATCH: usb, probe]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2990:0x0000FABB: usb_ep_clear_halt [MATCH: usb, halt]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2991:0x0000FACD: read_std [MATCH: read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2992:0x0000FAF2: storage_read_cdev [MATCH: storage, read]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2993:0x0000FB04: storage_probeMassStorage [MATCH: storage, mass, probe]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2994:0x0000FB1D: storage_storageOut [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2995:0x0000FB30: modeSense10_ms [MATCH: sense]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2996:0x0000FB3F: storage_drvcnt_getReceiveBufP [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2997:0x0000FB5D: extCmd_readMedia [MATCH: read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2998:0x0000FB99: extCmd_read_std_continue [MATCH: read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:2999:0x0000FBBE: synchronize_cache_std [MATCH: sync]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3000:0x0000FBD4: storage_maincnt_getEp [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3001:0x0000FBF7: storage_ata_idleImmediate [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3002:0x0000FC11: usb_gadgetcore_ep_align_maybe [MATCH: usb, gadget]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3017:0x0000FDFE: usb_ep_alloc_request [MATCH: usb, request]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3018:0x0000FE13: storage_maincnt_compMassStorageReset [MATCH: storage, mass, 
+reset]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3019:0x0000FE4D: storage_drvcnt_sndCmdContinue [MATCH: storage]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3020:0x0000FE6B: usb_ep_set_halt [MATCH: usb, halt]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3021:0x0000FE7B: storage_maincnt_compResetRecovery [MATCH: storage, reset]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3022:0x0000FE9D: storage_exec_remove [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3023:0x0000FEB1: setDriveNotReady [MATCH: read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3024:0x0000FEC2: storage_set_waitResetRecovery [MATCH: storage, reset]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3025:0x0000FF08: storage_drvcnt_stopDrvCnt [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3026:0x0000FF2D: storage_execFunc [MATCH: storage]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3027:0x0000FF3E: write_std [MATCH: write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3028:0x0000FF48: bdio_read [MATCH: read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3029:0x0000FF73: storage_drvcnt_checkMediaAccess [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3030:0x0000FFB6: readCapa_std [MATCH: read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3031:0x0000FFC3: usbg_cmn_make_ep_list [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3032:0x0000FFD9: storage_write_cmn [MATCH: storage, write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3033:0x0000FFEB: storage_cmd_cmdPacket [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3034:0x00010001: atapi_dvd_set_write_protect [MATCH: write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3035:0x0001001D: storage_comp_setMediaStatus [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3036:0x00010046: usbg_cmn_reg [MATCH: usb]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3037:0x0001005E: usb_ep_queue [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3038:0x0001006B: storage_drvcnt_extcmdCancel [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3039:0x00010087: usbg_cmn_dereg [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3040:0x000100AC: modeSense6_ata [MATCH: sense]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3041:0x000100C5: storage_drvcnt_sndCmdPacket [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3042:0x000100E1: requestSense_std [MATCH: request, sense]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3043:0x000100F2: checkExtCommand [MATCH: command]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3044:0x00010130: extCmd_write_std_continue [MATCH: write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3045:0x00010163: usb_gadgetcore_unregister_driver [MATCH: usb, gadget]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3046:0x00010194: kernel_write [MATCH: write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3047:0x000101AC: storage_ata_standbyImmediate [MATCH: storage]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3048:0x000101C9: preRead_std [MATCH: read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3049:0x0001AEA6: .rela.gnu.linkonce.this_module [MATCH: module]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3050:
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3051:[USB / STORAGE RELATED SYMBOLS]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3052:0x0000000000004DC4 GLOBAL   FUNC     storage_maincnt_setEp
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3068:0x0000000000002920 GLOBAL   FUNC     storage_dequeue_ep
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3069:0x0000000000006CAC GLOBAL   FUNC     storage_drvcnt_waitMediaAccess
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3070:0x0000000000000000 GLOBAL   FUNC     cleanup_module
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3071:0x00000000000027F8 GLOBAL   FUNC     storage_storageIn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3072:0x0000000000000000 GLOBAL   NOTYPE   usbg_cmn_clear_ep_list
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3073:0x0000000000004D94 GLOBAL   FUNC     storage_maincnt_getThread
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3074:0x0000000000006A6C GLOBAL   FUNC     storage_drvcnt_extcmdClose
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3075:0x0000000000009070 GLOBAL   FUNC     storage_read
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3076:0x000000000000ADC8 GLOBAL   FUNC     extCmd_writeMedia
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3077:0x0000000000009508 GLOBAL   FUNC     storage_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3078:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_free_request
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3079:0x0000000000004C14 GLOBAL   FUNC     storage_maincnt_allocThread
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3091:0x0000000000006B8C GLOBAL   FUNC     storage_drvcnt_reqSetMediaStatus
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3092:0x0000000000008A90 GLOBAL   FUNC     setSense
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3093:0x0000000000008AC0 GLOBAL   FUNC     storage_read_cmn
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3094:0x000000000000720C GLOBAL   FUNC     inquiry_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3095:0x000000000000911C GLOBAL   FUNC     writeMedia
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3096:0x000000000000A5B4 GLOBAL   FUNC     atapi_dvd_read_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3097:0x0000000000004900 GLOBAL   FUNC     storage_maincnt_reqStart
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3098:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_dequeue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3099:0x0000000000000000 GLOBAL   NOTYPE   usbg_cmn_delete
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3100:0x000000000000688C GLOBAL   FUNC     storage_drvcnt_clearInitInfo
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3101:0x0000000000000000 GLOBAL   NOTYPE   usb_gadgetcore_register_driver
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3102:0x0000000000000058 GLOBAL   OBJECT   sony_storage_dev
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3107:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_clear_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3108:0x0000000000008CF0 GLOBAL   FUNC     read_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3109:0x0000000000009084 GLOBAL   FUNC     storage_read_cdev
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3110:0x000000000000464C GLOBAL   FUNC     storage_probeMassStorage
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3111:0x0000000000002890 GLOBAL   FUNC     storage_storageOut
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3112:0x00000000000076C4 GLOBAL   FUNC     modeSense10_ms
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3113:0x00000000000069F0 GLOBAL   FUNC     storage_drvcnt_getReceiveBufP
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3114:0x000000000000AF94 GLOBAL   FUNC     extCmd_readMedia
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3115:0x00000000000091D4 GLOBAL   FUNC     write_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3116:0x000000000000B0FC GLOBAL   FUNC     extCmd_read_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3117:0x0000000000008424 GLOBAL   FUNC     synchronize_cache_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3118:0x0000000000004DA0 GLOBAL   FUNC     storage_maincnt_getEp
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3119:0x00000000000095D4 GLOBAL   FUNC     storage_ata_idleImmediate
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3120:0x0000000000000000 GLOBAL   NOTYPE   usb_gadgetcore_ep_align_maybe
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3121:0x0000000000000000 GLOBAL   NOTYPE   usb_event_add_queue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3122:0x0000000000006A08 GLOBAL   FUNC     storage_drvcnt_extcmdOpen
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3123:0x0000000000005C28 GLOBAL   FUNC     storage_drvcnt_setInitInfo
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3135:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_alloc_request
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3136:0x0000000000004A60 GLOBAL   FUNC     storage_maincnt_compMassStorageRese
+t
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3137:0x0000000000006E30 GLOBAL   FUNC     storage_drvcnt_sndCmdContinue
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3138:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_set_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3139:0x0000000000004B10 GLOBAL   FUNC     storage_maincnt_compResetRecovery
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3140:0x0000000000002694 GLOBAL   FUNC     storage_exec_remove
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3141:0x0000000000008A10 GLOBAL   FUNC     setDriveNotReady
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3142:0x0000000000002904 GLOBAL   FUNC     storage_set_waitResetRecovery
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3143:0x0000000000006B30 GLOBAL   FUNC     storage_drvcnt_stopDrvCnt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3144:0x0000000000002630 GLOBAL   FUNC     storage_execFunc
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3145:0x0000000000009234 GLOBAL   FUNC     write_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3146:0x000000000000073C GLOBAL   FUNC     bdio_read
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3147:0x0000000000006C30 GLOBAL   FUNC     storage_drvcnt_checkMediaAccess
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3148:0x00000000000085D0 GLOBAL   FUNC     readCapa_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3149:0x0000000000000000 GLOBAL   NOTYPE   usbg_cmn_make_ep_list
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3150:0x00000000000090A4 GLOBAL   FUNC     storage_write_cmn
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3151:0x0000000000009EFC GLOBAL   FUNC     storage_cmd_cmdPacket
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3152:0x000000000000A83C GLOBAL   FUNC     atapi_dvd_set_write_protect
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3153:0x00000000000026F8 GLOBAL   FUNC     storage_comp_setMediaStatus
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3154:0x0000000000000000 GLOBAL   NOTYPE   usbg_cmn_reg
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3155:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_queue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3156:0x0000000000006AB4 GLOBAL   FUNC     storage_drvcnt_extcmdCancel
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3157:0x0000000000000000 GLOBAL   NOTYPE   usbg_cmn_dereg
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3158:0x0000000000007954 GLOBAL   FUNC     modeSense6_ata
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3159:0x0000000000006DC0 GLOBAL   FUNC     storage_drvcnt_sndCmdPacket
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3160:0x0000000000008168 GLOBAL   FUNC     requestSense_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3161:0x0000000000009FF4 GLOBAL   FUNC     checkExtCommand
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3162:0x000000000000AF2C GLOBAL   FUNC     extCmd_write_std_continue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3163:0x0000000000000000 GLOBAL   NOTYPE   usb_gadgetcore_unregister_driver
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3164:0x0000000000000000 GLOBAL   NOTYPE   kernel_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3165:0x000000000000953C GLOBAL   FUNC     storage_ata_standbyImmediate
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3166:0x0000000000008FA8 GLOBAL   FUNC     preRead_std
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3167:
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3168:[MODULE METADATA]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3169:0x0000D054: license=GPL
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3170:0x0000D072: description=USB Gadget MassStorage function driver driver ve
+r 01.23.001
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3185:Relevant strings: 167
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3186:
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3187:========================================================================
+============================
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3188:FILE: usb_f_mass_storage.ko
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3189:========================================================================
+============================
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3190:File size: 53808 bytes (0xD230)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3191:
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3192:[ELF HEADER]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3193:Class: ELF64
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3194:Endian: Little Endian
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3195:Machine: AArch64 (183)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3196:Type: REL (Relocatable) (1)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3463:[0241] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 sp
+rintf
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3464:[0242] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 us
+b_ep_alloc_request
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3465:[0243] GLOBAL   OBJECT   shndx=21   value=0x0000000000000308 size=0x9 fs
+g_ss_bulk_in_desc
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3466:[0244] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 us
+b_ep_set_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3467:[0245] GLOBAL   FUNC     shndx=3    value=0x0000000000004654 size=0xF8 f
+sg_store_file
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3468:[0246] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 vf
+s_fsync
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3469:[0247] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 mu
+tex_unlock
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3470:[0248] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 fi
+le_path
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3471:[0249] GLOBAL   FUNC     shndx=3    value=0x00000000000047C8 size=0x5C s
+tore_cdrom_address
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3472:[0250] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 co
+nfig_item_put
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3473:[0251] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 us
+b_ep_set_wedge
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3474:[0252] GLOBAL   OBJECT   shndx=21   value=0x0000000000000378 size=0x9 fs
+g_fs_bulk_out_desc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3477:[0255] GLOBAL   OBJECT   shndx=21   value=0x0000000000000388 size=0x9 fs
+g_fs_bulk_in_desc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3478:[0256] GLOBAL   FUNC     shndx=3    value=0x0000000000000124 size=0x3C f
+sg_common_remove_luns
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3479:[0257] GLOBAL   OBJECT   shndx=21   value=0x0000000000000398 size=0x9 fs
+g_intf_desc
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3480:[0258] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 us
+b_ep_queue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3481:[0259] GLOBAL   OBJECT   shndx=21   value=0x0000000000000338 size=0x9 fs
+g_hs_bulk_out_desc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3482:[0260] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 st
+rlen
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3483:[0261] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 us
+b_ep_enable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3484:[0262] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 us
+b_ep_disable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3485:[0263] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 st
+rchr
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3486:[0264] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 de
+queue_signal
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3487:[0265] GLOBAL   FUNC     shndx=3    value=0x0000000000000370 size=0x84 f
+sg_common_set_inquiry_string
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3488:[0266] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 us
+b_free_all_descriptors
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3496:[0274] GLOBAL   NOTYPE   shndx=0    value=0x0000000000000000 size=0x0 ke
+rnel_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3497:[0275] GLOBAL   FUNC     shndx=3    value=0x0000000000000014 size=0xA4 f
+sg_config_from_params
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3498:
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3499:[UNDEFINED SYMBOLS / IMPORTS]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3500:filp_open
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3501:__init_rwsem
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3502:usb_ep_fifo_flush
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3503:dev_set_name
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3504:memmove
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3505:snprintf
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3506:device_unregister
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3507:usb_interface_id
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3559:usb_function_unregister
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3560:sprintf
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3561:usb_ep_alloc_request
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3562:usb_ep_set_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3563:vfs_fsync
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3564:mutex_unlock
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3565:file_path
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3566:config_item_put
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3567:usb_ep_set_wedge
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3568:system_freezing_cnt
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3569:usb_ep_queue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3570:strlen
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3571:usb_ep_enable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3572:usb_ep_disable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3573:strchr
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3574:dequeue_signal
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3575:usb_free_all_descriptors
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3576:up_read
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3577:__mutex_rt_init
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3581:kmalloc_caches
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3582:kernel_write
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3583:
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3584:[DEFINED GLOBAL / WEAK SYMBOLS]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3585:0x00000000000045D4 GLOBAL   FUNC     fsg_store_removable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3586:0x00000000000002B8 GLOBAL   OBJECT   fsg_ss_function
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3587:0x0000000000000000 GLOBAL   OBJECT   __this_module
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3588:0x00000000000002E8 GLOBAL   OBJECT   fsg_ss_bulk_out_comp_desc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3589:0x0000000000000004 GLOBAL   FUNC     fsg_common_set_sysfs
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3590:0x0000000000000300 GLOBAL   OBJECT   fsg_ss_bulk_in_comp_desc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3591:0x0000000000000358 GLOBAL   OBJECT   fsg_fs_function
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3592:0x00000000000000CC GLOBAL   FUNC     fsg_common_remove_lun
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3669:offset=0x0000046C type=283  sym_index=238   symbol=rt_spin_lock addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3670:offset=0x0000049C type=283  sym_index=175   symbol=send_sig_info addend=
+0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3671:offset=0x000004A4 type=283  sym_index=233   symbol=rt_spin_unlock addend
+=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3672:offset=0x00000518 type=283  sym_index=258   symbol=usb_ep_queue addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3673:offset=0x00000554 type=275  sym_index=4     symbol= addend=64 (0x40)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3674:offset=0x0000055C type=277  sym_index=4     symbol= addend=64 (0x40)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3675:offset=0x00000564 type=283  sym_index=226   symbol=_dev_warn addend=0 (0
+x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3676:offset=0x000005A8 type=283  sym_index=266   symbol=usb_free_all_descript
+ors addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3677:offset=0x000005F8 type=283  sym_index=205   symbol=init_wait_entry adden
+d=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3678:offset=0x00000600 type=283  sym_index=195   symbol=schedule addend=0 (0x
+0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3679:offset=0x00000610 type=283  sym_index=182   symbol=prepare_to_wait_event
+ addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3680:offset=0x00000628 type=283  sym_index=170   symbol=finish_wait addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3774:offset=0x00000FB0 type=275  sym_index=3     symbol= addend=184 (0xB8)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3775:offset=0x00000FB8 type=277  sym_index=3     symbol= addend=184 (0xB8)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3776:offset=0x00000FBC type=283  sym_index=2     symbol= addend=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3777:offset=0x00000FFC type=283  sym_index=258   symbol=usb_ep_queue addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3778:offset=0x00001044 type=275  sym_index=4     symbol= addend=64 (0x40)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3779:offset=0x00001048 type=277  sym_index=4     symbol= addend=64 (0x40)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3780:offset=0x00001050 type=283  sym_index=226   symbol=_dev_warn addend=0 (0
+x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3781:offset=0x000010D8 type=275  sym_index=3     symbol= addend=184 (0xB8)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3782:offset=0x000010DC type=277  sym_index=3     symbol= addend=184 (0xB8)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3783:offset=0x000010E8 type=283  sym_index=2     symbol= addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3784:offset=0x00001134 type=283  sym_index=238   symbol=rt_spin_lock addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3785:offset=0x00001158 type=283  sym_index=233   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3798:offset=0x000015F4 type=283  sym_index=2     symbol= addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3799:offset=0x000017B4 type=283  sym_index=228   symbol=kernel_read addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3800:offset=0x0000197C type=283  sym_index=198   symbol=__stack_chk_fail adde
+nd=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3801:offset=0x00001998 type=283  sym_index=244   symbol=usb_ep_set_halt adden
+d=0 (0x0)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3802:offset=0x000019A8 type=283  sym_index=244   symbol=usb_ep_set_halt adden
+d=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3803:offset=0x000019BC type=283  sym_index=185   symbol=msleep_interruptible 
+addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3804:offset=0x000019DC type=275  sym_index=4     symbol= addend=328 (0x148)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3805:offset=0x000019E0 type=277  sym_index=4     symbol= addend=328 (0x148)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3806:offset=0x000019E8 type=283  sym_index=226   symbol=_dev_warn addend=0 (0
+x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3807:offset=0x00001BBC type=275  sym_index=3     symbol= addend=184 (0xB8)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3808:offset=0x00001BC0 type=277  sym_index=3     symbol= addend=184 (0xB8)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3809:offset=0x00001BC8 type=275  sym_index=4     symbol= addend=352 (0x160)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3810:offset=0x00001BD0 type=277  sym_index=4     symbol= addend=352 (0x160)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3977:offset=0x00002C8C type=275  sym_index=3     symbol= addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3978:offset=0x00002C90 type=277  sym_index=3     symbol= addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3979:offset=0x00002CFC type=283  sym_index=267   symbol=up_read addend=0 (0x0
+)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3980:offset=0x00002D94 type=283  sym_index=244   symbol=usb_ep_set_halt adden
+d=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3981:offset=0x00002DC4 type=283  sym_index=238   symbol=rt_spin_lock addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3982:offset=0x00002DD0 type=283  sym_index=233   symbol=rt_spin_unlock addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3983:offset=0x00002DD8 type=283  sym_index=207   symbol=down_write addend=0 (
+0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3984:offset=0x00002DF0 type=283  sym_index=235   symbol=fsg_lun_close addend=
+0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3985:offset=0x00002E04 type=283  sym_index=210   symbol=up_write addend=0 (0x
+0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3986:offset=0x00002E10 type=283  sym_index=269   symbol=complete_and_exit add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3987:offset=0x00002EA4 type=283  sym_index=238   symbol=rt_spin_lock addend=0
+ (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:3988:offset=0x00002EB4 type=283  sym_index=264   symbol=dequeue_signal addend
+=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4006:offset=0x000031B8 type=277  sym_index=4     symbol= addend=848 (0x350)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4007:offset=0x000031BC type=277  sym_index=6     symbol= addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4008:offset=0x000031C0 type=283  sym_index=241   symbol=sprintf addend=0 (0x0
+)
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4009:offset=0x000032EC type=283  sym_index=244   symbol=usb_ep_set_halt adden
+d=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4010:offset=0x00003310 type=283  sym_index=211   symbol=usb_ep_clear_halt add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4011:offset=0x000033D4 type=283  sym_index=267   symbol=up_read addend=0 (0x0
+)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4012:offset=0x0000346C type=283  sym_index=249   symbol=store_cdrom_address a
+ddend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4013:offset=0x00003864 type=283  sym_index=202   symbol=fsg_lun_fsync_sub add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4014:offset=0x000038F8 type=283  sym_index=202   symbol=fsg_lun_fsync_sub add
+end=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4015:offset=0x00003928 type=283  sym_index=172   symbol=invalidate_mapping_pa
+ges addend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4016:offset=0x0000399C type=283  sym_index=228   symbol=kernel_read addend=0 
+(0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4017:offset=0x00003A80 type=283  sym_index=249   symbol=store_cdrom_address a
+ddend=0 (0x0)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4495:0x00005090: common->fsg is NULL in %s at %u
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4496:0x000050B9: 3%s/%s: write %u @ %llu beyond end %llu
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4497:0x000050E9: 3%s: write %u @ %llu beyond end %llu
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4498:0x00005110: usb_ep_set_halt -> %d
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4499:0x00005128: , H%c=%u
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4500:0x00005138: Mass Storage Function
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4501:0x00005150: (no medium)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4502:0x00005160: (error)
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4503:0x00005168: removable 
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4504:0x00005180: read only 
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4505:0x00005190: CD-ROM 
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4506:0x00005199: 3no file given for LUN%d
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4696:0x000084A9: usb_function_unregister
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4697:0x000084C1: sprintf
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4698:0x000084C9: usb_ep_alloc_request
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4699:0x000084DE: usb_ep_set_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4700:0x000084EE: vfs_fsync
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4701:0x000084F8: mutex_unlock
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4702:0x00008505: file_path
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4703:0x0000850F: config_item_put
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4704:0x0000851F: usb_ep_set_wedge
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4705:0x00008530: system_freezing_cnt
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4706:0x00008544: usb_ep_queue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4707:0x00008551: strlen
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4708:0x00008558: usb_ep_enable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4709:0x00008566: usb_ep_disable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4710:0x00008575: strchr
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4711:0x0000857C: dequeue_signal
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4712:0x0000858B: usb_free_all_descriptors
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4713:0x000085A4: up_read
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4714:0x000085AC: __mutex_rt_init
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4790:0x00005090: common->fsg is NULL in %s at %u [MATCH: fsg]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4791:0x000050B9: 3%s/%s: write %u @ %llu beyond end %llu [MATCH: write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4792:0x000050E9: 3%s: write %u @ %llu beyond end %llu [MATCH: write]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4793:0x00005110: usb_ep_set_halt -> %d [MATCH: usb, halt]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4794:0x00005138: Mass Storage Function [MATCH: storage, mass, function]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4795:0x00005180: read only  [MATCH: read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4796:0x00005199: 3no file given for LUN%d [MATCH: lun, file]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4797:0x000051C1: 6failed to register LUN%d: %d [MATCH: lun]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4798:0x000051E1: 6LUN: %s%s%sfile: %s [MATCH: lun, file]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4799:0x000051F8: lun%d [MATCH: lun]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4800:0x00005201: 6Number of LUNs=%d [MATCH: lun]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4801:0x00005219: 3Unable to locate . in LUN.NUMBER [MATCH: lun]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4924:0x00008492: kthread_create_on_node [MATCH: read, thread]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4925:0x000084A9: usb_function_unregister [MATCH: usb, function]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4926:0x000084C9: usb_ep_alloc_request [MATCH: usb, request]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4927:0x000084DE: usb_ep_set_halt [MATCH: usb, halt]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4928:0x000084EE: vfs_fsync [MATCH: sync]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4929:0x00008505: file_path [MATCH: file]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4930:0x0000850F: config_item_put [MATCH: config]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4931:0x0000851F: usb_ep_set_wedge [MATCH: usb]
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4932:0x00008544: usb_ep_queue [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4933:0x00008558: usb_ep_enable [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4934:0x00008566: usb_ep_disable [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4935:0x0000858B: usb_free_all_descriptors [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4936:0x000085A4: up_read [MATCH: read]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4937:0x000085CE: usb_gstrings_attach [MATCH: usb]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4938:0x000085FB: kernel_write [MATCH: write]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4939:0x0000C90B: .rela.gnu.linkonce.this_module [MATCH: module]
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:4940:
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5063:0x0000000000000000 GLOBAL   NOTYPE   usb_function_unregister
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5064:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_alloc_request
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5065:0x0000000000000308 GLOBAL   OBJECT   fsg_ss_bulk_in_desc
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5066:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_set_halt
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5067:0x0000000000004654 GLOBAL   FUNC     fsg_store_file
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5068:0x0000000000000000 GLOBAL   NOTYPE   vfs_fsync
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5069:0x0000000000000000 GLOBAL   NOTYPE   file_path
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5070:0x0000000000000000 GLOBAL   NOTYPE   config_item_put
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5071:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_set_wedge
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5072:0x0000000000000378 GLOBAL   OBJECT   fsg_fs_bulk_out_desc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5073:0x00000000000042C8 GLOBAL   FUNC     fsg_show_removable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5074:0x0000000000000388 GLOBAL   OBJECT   fsg_fs_bulk_in_desc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5075:0x0000000000000124 GLOBAL   FUNC     fsg_common_remove_luns
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5076:0x0000000000000398 GLOBAL   OBJECT   fsg_intf_desc
+> C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5077:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_queue
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5078:0x0000000000000338 GLOBAL   OBJECT   fsg_hs_bulk_out_desc
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5079:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_enable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5080:0x0000000000000000 GLOBAL   NOTYPE   usb_ep_disable
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5081:0x0000000000000370 GLOBAL   FUNC     fsg_common_set_inquiry_string
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5082:0x0000000000000000 GLOBAL   NOTYPE   usb_free_all_descriptors
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5083:0x0000000000000000 GLOBAL   NOTYPE   up_read
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5084:0x0000000000001D58 GLOBAL   FUNC     fsg_common_set_num_buffers
+  C:\1\USB_ANALYSIS\USB_MODULES_FULL_AUDIT.txt:5085:0x0000000000000000 GLOBAL   NOTYPE   usb_gstrings_attach
+
+
