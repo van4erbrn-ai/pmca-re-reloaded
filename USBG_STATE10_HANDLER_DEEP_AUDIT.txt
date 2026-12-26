@@ -1,0 +1,3206 @@
+
+====================================================
+USBG STATE 0x10 HANDLER DEEP AUDIT
+====================================================
+Program: usbg_storage.ko
+Language: AARCH64:LE:64:v8A
+Image base: 00100000
+Output: C:\1\USBG_STATE10_HANDLER_DEEP_AUDIT.txt
+
+====================================================
+1. RAW BYTES AROUND HANDLER ADDRESSES
+====================================================
+
+ADDRESS: 001029d8
+  BYTES: 00 01 80 52 C0 03 5F D6 20 01 80 52 C0 03 5F D6 
+  001029d8 : DATA / ?? 00h
+  001029dc : DATA / ?? C0h
+  001029e0 : DATA / ?? 20h     
+  001029e4 : DATA / ?? C0h
+
+ADDRESS: 001029e0
+  BYTES: 20 01 80 52 C0 03 5F D6 60 02 80 52 C0 03 5F D6 
+  001029e0 : DATA / ?? 20h     
+  001029e4 : DATA / ?? C0h
+  001029e8 : DATA / ?? 60h    `
+  001029ec : DATA / ?? C0h
+
+ADDRESS: 001029e8
+  BYTES: 60 02 80 52 C0 03 5F D6 FD 7B BE A9 FD 03 00 91 
+  001029e8 : DATA / ?? 60h    `
+  001029ec : DATA / ?? C0h
+  001029f0 : stp x29,x30,[sp, #-0x20]!
+  001029f4 : mov x29,sp
+
+ADDRESS: 001029ec
+  BYTES: C0 03 5F D6 FD 7B BE A9 FD 03 00 91 F3 53 01 A9 
+  001029ec : DATA / ?? C0h
+  001029f0 : stp x29,x30,[sp, #-0x20]!
+  001029f4 : mov x29,sp
+  001029f8 : stp x19,x20,[sp, #0x10]
+
+ADDRESS: 001029f0
+  BYTES: FD 7B BE A9 FD 03 00 91 F3 53 01 A9 53 00 00 F0 
+  001029f0 : stp x29,x30,[sp, #-0x20]!
+  001029f4 : mov x29,sp
+  001029f8 : stp x19,x20,[sp, #0x10]
+  001029fc : adrp x19,0x10d000
+
+ADDRESS: 001029f4
+  BYTES: FD 03 00 91 F3 53 01 A9 53 00 00 F0 74 82 27 91 
+  001029f4 : mov x29,sp
+  001029f8 : stp x19,x20,[sp, #0x10]
+  001029fc : adrp x19,0x10d000
+  00102a00 : add x20,x19,#0x9e0
+
+ADDRESS: 00102998
+  BYTES: 40 00 80 52 C0 03 5F D6 41 00 00 F0 22 00 80 52 
+  00102998 : mov w0,#0x2
+  0010299c : ret
+  001029a0 : DATA / ?? 41h    A
+  001029a4 : DATA / ?? 22h    "
+
+ADDRESS: 0010299c
+  BYTES: C0 03 5F D6 41 00 00 F0 22 00 80 52 00 00 80 52 
+  0010299c : ret
+  001029a0 : DATA / ?? 41h    A
+  001029a4 : DATA / ?? 22h    "
+  001029a8 : DATA / ?? 00h
+
+ADDRESS: 00102a30
+  BYTES: FD 7B BF A9 FD 03 00 91 EE FF FF 97 00 00 00 B0 
+  00102a30 : stp x29,x30,[sp, #-0x10]!
+  00102a34 : mov x29,sp
+  00102a38 : bl 0x001029f0
+  00102a3c : adrp x0,0x103000
+
+ADDRESS: 00102a54
+  BYTES: FD 7B BF A9 41 00 00 F0 FD 03 00 91 21 F4 44 F9 
+  00102a54 : stp x29,x30,[sp, #-0x10]!
+  00102a58 : adrp x1,0x10d000
+  00102a5c : mov x29,sp
+  00102a60 : ldr x1,[x1, #0x9e8]
+
+ADDRESS: 00102a8c
+  BYTES: FD 7B BF A9 41 00 00 F0 FD 03 00 91 21 F4 44 F9 
+  00102a8c : stp x29,x30,[sp, #-0x10]!
+  00102a90 : adrp x1,0x10d000
+  00102a94 : mov x29,sp
+  00102a98 : ldr x1,[x1, #0x9e8]
+
+====================================================
+2. STATE 0x10 TABLE RECORDS
+====================================================
+Table: 0010ba90
+Expected record size: 0x10
+
+RECORD 0 | MSG=0x4 | AUX=0x0 | HANDLER=0x102C78
+Handler address: 00102c78
+Function: FUN_00102c78
+  BYTES: FD 7B BF A9 FD 03 00 91 A3 0F 00 94 5B FF FF 97 
+
+RECORD 1 | MSG=0xC | AUX=0x0 | HANDLER=0x104044
+Handler address: 00104044
+Function: FUN_00104044
+  BYTES: FD 7B BB A9 FD 03 00 91 F3 53 01 A9 54 00 00 B0 
+
+RECORD 2 | MSG=0x5 | AUX=0x0 | HANDLER=0x102C2C
+Handler address: 00102c2c
+Function: FUN_00102c2c
+  BYTES: FD 7B BF A9 02 00 00 90 01 40 00 91 FD 03 00 91 
+
+RECORD 3 | MSG=0x9 | AUX=0x0 | HANDLER=0x1035D4
+Handler address: 001035d4
+Function: NOT DEFINED AT EXACT ADDRESS
+  BYTES: FD 7B BD A9 FD 03 00 91 F3 53 01 A9 F3 03 00 AA 
+
+RECORD 4 | MSG=0x11 | AUX=0x0 | HANDLER=0x1029E8
+Handler address: 001029e8
+Function: NOT DEFINED AT EXACT ADDRESS
+  BYTES: 60 02 80 52 C0 03 5F D6 FD 7B BE A9 FD 03 00 91 
+TERMINATOR at 0010bae0
+
+====================================================
+3. ALL STATE 0x10 HANDLERS
+====================================================
+
+====================================================
+MSG 0x04 HANDLER 0x00102C78
+====================================================
+Function: FUN_00102c78
+Entry: 00102c78
+Body size: 40
+
+Function instructions:
+00102c78 : stp x29,x30,[sp, #-0x10]!
+00102c7c : mov x29,sp
+00102c80 : bl 0x00106b0c
+00102c84 : bl 0x001029f0
+00102c88 : adrp x0,0x103000
+00102c8c : add x0,x0,#0xc
+00102c90 : bl 0x00106b88
+00102c94 : mov w0,#0x6
+00102c98 : ldp x29,x30,[sp], #0x10
+00102c9c : ret
+---- RET ----
+00102ca0 : stp x29,x30,[sp, #-0x10]!
+00102ca4 : mov x29,sp
+00102ca8 : bl 0x001029f0
+00102cac : bl 0x00106b0c
+00102cb0 : mov w0,#0x7
+00102cb4 : ldp x29,x30,[sp], #0x10
+00102cb8 : ret
+---- RET ----
+00102cbc : stp x29,x30,[sp, #-0x10]!
+00102cc0 : mov x29,sp
+00102cc4 : bl 0x00106b0c
+00102cc8 : mov w0,#0x6
+00102ccc : ldp x29,x30,[sp], #0x10
+00102cd0 : ret
+---- RET ----
+00102cd4 : stp x29,x30,[sp, #-0x10]!
+00102cd8 : mov x29,sp
+00102cdc : bl 0x00106b0c
+00102ce0 : mov w0,#0x4
+00102ce4 : ldp x29,x30,[sp], #0x10
+00102ce8 : ret
+---- RET ----
+00102cec : stp x29,x30,[sp, #-0x10]!
+00102cf0 : adrp x0,0x102000
+00102cf4 : add x0,x0,#0xef4
+00102cf8 : mov x29,sp
+00102cfc : bl 0x00106e88
+00102d00 : mov w0,#0x10
+00102d04 : ldp x29,x30,[sp], #0x10
+00102d08 : ret
+---- RET ----
+00102d0c : stp x29,x30,[sp, #-0x10]!
+00102d10 : mov x29,sp
+00102d14 : bl 0x001028e8
+00102d18 : mov w0,#0x2
+00102d1c : ldp x29,x30,[sp], #0x10
+00102d20 : ret
+---- RET ----
+00102d24 : stp x29,x30,[sp, #-0x10]!
+00102d28 : mov x29,sp
+00102d2c : ldr w0,[x0]
+00102d30 : cmp w0,#0x8
+00102d34 : b.eq 0x00102d50
+00102d38 : adrp x0,0x102000
+00102d3c : add x0,x0,#0xf5c
+00102d40 : bl 0x00105c24
+00102d44 : mov w0,#0x1
+00102d48 : ldp x29,x30,[sp], #0x10
+00102d4c : ret
+---- RET ----
+00102d50 : bl 0x001028e8
+00102d54 : adrp x0,0x102000
+00102d58 : add x0,x0,#0xf5c
+00102d5c : bl 0x00105c24
+00102d60 : mov w0,#0x1
+00102d64 : ldp x29,x30,[sp], #0x10
+00102d68 : ret
+---- RET ----
+00102d6c : stp x29,x30,[sp, #-0x10]!
+00102d70 : mov x29,sp
+00102d74 : bl 0x001028e8
+00102d78 : adrp x0,0x102000
+00102d7c : add x0,x0,#0xfb0
+00102d80 : bl 0x00106b2c
+00102d84 : mov w0,#0x3
+00102d88 : ldp x29,x30,[sp], #0x10
+00102d8c : ret
+---- RET ----
+00102d90 : stp x29,x30,[sp, #-0x10]!
+00102d94 : adrp x0,0x102000
+00102d98 : add x0,x0,#0xfb0
+00102d9c : mov x29,sp
+00102da0 : bl 0x00106b2c
+00102da4 : mov w0,#0x3
+00102da8 : ldp x29,x30,[sp], #0x10
+00102dac : ret
+---- RET ----
+00102db0 : stp x29,x30,[sp, #-0x10]!
+00102db4 : adrp x3,0x10d000
+00102db8 : mov w2,w1
+00102dbc : mov x29,sp
+00102dc0 : mov x1,x0
+00102dc4 : ldr x0,[x3, #0x9f0]
+00102dc8 : bl 0x0010013c
+00102dcc : cbnz w0,0x00102dd8
+00102dd0 : ldp x29,x30,[sp], #0x10
+00102dd4 : ret
+---- RET ----
+00102dd8 : adrp x3,0x10b000
+00102ddc : adrp x1,0x10c000
+00102de0 : add x3,x3,#0x7c8
+00102de4 : add x1,x1,#0x9b0
+00102de8 : adrp x0,0x10c000
+00102dec : mov w2,#0xbab
+00102df0 : add x0,x0,#0x9c0
+00102df4 : bl 0x0010e098
+00102df8 : b 0x00102dd0
+00102dfc : stp x29,x30,[sp, #-0xc0]!
+00102e00 : mov x29,sp
+00102e04 : stp x19,x20,[sp, #0x10]
+00102e08 : adrp x20,0x10d000
+00102e0c : mrs x19,sp_el0
+00102e10 : str x21,[sp, #0x20]
+00102e14 : add x21,x20,#0x9e0
+00102e18 : ldr x0,[x20, #0x9e0]
+00102e1c : ldr x2,[x19, #0x448]
+00102e20 : str x2,[sp, #0xb8]
+00102e24 : mov x2,#0x0
+00102e28 : add x0,x0,#0x30
+00102e2c : bl 0x0010e188
+00102e30 : ldr x0,[x21, #0x8]
+00102e34 : ldrb w1,[x0, #0x3d]
+00102e38 : cmp w1,#0x1
+00102e3c : b.eq 0x00102e74
+00102e40 : ldr x0,[x20, #0x9e0]
+00102e44 : add x19,x19,#0x448
+00102e48 : add x0,x0,#0x30
+00102e4c : bl 0x0010e180
+00102e50 : ldr x0,[sp, #0xb8]
+00102e54 : ldr x1,[x19]
+00102e58 : subs x0,x0,x1
+00102e5c : mov x1,#0x0
+00102e60 : b.ne 0x00102e90
+00102e64 : ldp x19,x20,[sp, #0x10]
+00102e68 : ldr x21,[sp, #0x20]
+00102e6c : ldp x29,x30,[sp], #0xc0
+00102e70 : ret
+---- RET ----
+00102e74 : mov x2,#0x15
+00102e78 : strb wzr,[x0, #0x3d]
+00102e7c : mov w1,#0x18
+00102e80 : add x0,sp,#0x30
+00102e84 : str x2,[sp, #0x30]
+00102e88 : bl 0x00102db0
+00102e8c : b 0x00102e40
+00102e90 : bl 0x0010e0b0
+00102e94 : stp x29,x30,[sp, #-0xb0]!
+00102e98 : mov w3,w0
+00102e9c : mov w4,#0x9
+00102ea0 : mov x29,sp
+00102ea4 : str x19,[sp, #0x10]
+00102ea8 : mrs x19,sp_el0
+00102eac : ldr x0,[x19, #0x448]
+00102eb0 : str x0,[sp, #0xa8]
+00102eb4 : mov x0,#0x0
+00102eb8 : strb w1,[sp, #0x28]
+00102ebc : add x0,sp,#0x20
+00102ec0 : mov w1,#0x10
+00102ec4 : stp w4,w3,[sp, #0x20]
+00102ec8 : str w2,[sp, #0x2c]
+00102ecc : bl 0x00102db0
+00102ed0 : ldr x0,[sp, #0xa8]
+00102ed4 : ldr x1,[x19, #0x448]
+00102ed8 : subs x0,x0,x1
+00102edc : mov x1,#0x0
+00102ee0 : b.ne 0x00102ef0
+00102ee4 : ldr x19,[sp, #0x10]
+00102ee8 : ldp x29,x30,[sp], #0xb0
+00102eec : ret
+---- RET ----
+00102ef0 : bl 0x0010e0b0
+00102ef4 : stp x29,x30,[sp, #-0xb0]!
+00102ef8 : mov w5,w0
+00102efc : mov w4,w1
+00102f00 : mov x29,sp
+00102f04 : str x19,[sp, #0x10]
+00102f08 : mrs x19,sp_el0
+00102f0c : mov w6,#0xc
+00102f10 : mov w1,#0x18
+00102f14 : ldr x0,[x19, #0x448]
+00102f18 : str x0,[sp, #0xa8]
+00102f1c : mov x0,#0x0
+00102f20 : stp w6,w5,[sp, #0x20]
+00102f24 : add x0,sp,#0x20
+00102f28 : str w4,[sp, #0x28]
+00102f2c : strb w2,[sp, #0x2c]
+00102f30 : str x3,[sp, #0x30]
+00102f34 : bl 0x00102db0
+00102f38 : ldr x0,[sp, #0xa8]
+00102f3c : ldr x1,[x19, #0x448]
+00102f40 : subs x0,x0,x1
+00102f44 : mov x1,#0x0
+Instructions printed: 180
+
+References to handler address:
+NO REFERENCES FOUND
+
+====================================================
+MSG 0x0C HANDLER 0x00104044
+====================================================
+Function: FUN_00104044
+Entry: 00104044
+Body size: 776
+
+Function instructions:
+00104044 : stp x29,x30,[sp, #-0x50]!
+00104048 : mov x29,sp
+0010404c : stp x19,x20,[sp, #0x10]
+00104050 : adrp x20,0x10d000
+00104054 : mov x19,x0
+00104058 : ldr x1,[x20, #0x9e0]
+0010405c : stp x23,x24,[sp, #0x30]
+00104060 : add x24,x20,#0x9e0
+00104064 : add x0,x1,#0x30
+00104068 : stp x21,x22,[sp, #0x20]
+0010406c : bl 0x0010e188
+00104070 : ldr x0,[x24, #0x8]
+00104074 : ldp x22,x23,[x0, #0x10]
+00104078 : cbz x23,0x0010423c
+0010407c : ldr x1,[x23]
+00104080 : ldrb w0,[x19, #0xc]
+00104084 : ldr x1,[x1]
+00104088 : cmp w0,#0x1
+0010408c : ldr x21,[x1]
+00104090 : b.eq 0x001040a4
+00104094 : cmp w0,#0x3
+00104098 : b.eq 0x00104150
+0010409c : cbz w0,0x001040d4
+001040a0 : mov w0,#0x2
+001040a4 : strb w0,[x22, #0xc]
+001040a8 : ldr w1,[x19, #0x8]
+001040ac : ldr x0,[x20, #0x9e0]
+001040b0 : str w1,[x22, #0x8]
+001040b4 : add x0,x0,#0x30
+001040b8 : bl 0x0010e180
+001040bc : bl 0x0010325c
+001040c0 : ldp x19,x20,[sp, #0x10]
+001040c4 : ldp x21,x22,[sp, #0x20]
+001040c8 : ldp x23,x24,[sp, #0x30]
+001040cc : ldp x29,x30,[sp], #0x50
+001040d0 : ret
+---- RET ----
+001040d4 : str x25,[sp, #0x40]
+001040d8 : strb wzr,[x22, #0xc]
+001040dc : ldr x0,[x19, #0x10]
+001040e0 : str x0,[x21]
+001040e4 : ldr w1,[x19, #0x8]
+001040e8 : ldr w25,[x22, #0x8]
+001040ec : sub w25,w25,w1
+001040f0 : str w25,[x21, #0x8]
+001040f4 : cbz x0,0x001041e8
+001040f8 : mov x2,#0x8000000000
+001040fc : add x3,x0,x2
+00104100 : orr x1,xzr,#0x3fffffffff
+00104104 : cmp x3,x1
+00104108 : b.hi 0x00104270
+0010410c : adrp x1,0x10e000
+00104110 : ldr x1,[x1, #0x120]
+00104114 : add x1,x1,x2
+00104118 : add x1,x0,x1
+0010411c : str x1,[x21, #0x10]
+00104120 : bl 0x0010e038
+00104124 : cmp w0,#0x11
+00104128 : b.eq 0x001042c4
+0010412c : ldrb w0,[x21, #0x2a]
+00104130 : adrp x1,0x103000
+00104134 : add x1,x1,#0xf28
+00104138 : str x1,[x21, #0x30]
+0010413c : and w0,w0,#0xfffffff1
+00104140 : strb w0,[x21, #0x2a]
+00104144 : cbnz w25,0x001041f0
+00104148 : ldr x25,[sp, #0x40]
+0010414c : b 0x001040a8
+00104150 : str x25,[sp, #0x40]
+00104154 : mov w1,#0x80000
+00104158 : ldr x0,[x19, #0x10]
+0010415c : str x0,[x21]
+00104160 : ldr w25,[x22, #0x8]
+00104164 : cmp w25,w1
+00104168 : csel w1,w25,w1,ls
+0010416c : str w1,[x21, #0x8]
+00104170 : cbz x0,0x001041e0
+00104174 : mov x2,#0x8000000000
+00104178 : add x3,x0,x2
+0010417c : orr x1,xzr,#0x3fffffffff
+00104180 : cmp x3,x1
+00104184 : b.hi 0x00104280
+00104188 : adrp x1,0x10e000
+0010418c : ldr x1,[x1, #0x120]
+00104190 : add x1,x1,x2
+00104194 : add x1,x0,x1
+00104198 : str x1,[x21, #0x10]
+0010419c : bl 0x0010e038
+001041a0 : cmp w0,#0x11
+001041a4 : b.eq 0x001042a4
+001041a8 : ldrb w0,[x21, #0x2a]
+001041ac : adrp x1,0x104000
+001041b0 : add x1,x1,#0x20
+001041b4 : str x1,[x21, #0x30]
+001041b8 : and w0,w0,#0xfffffff1
+001041bc : strb w0,[x21, #0x2a]
+001041c0 : cbnz w25,0x001041f0
+001041c4 : ldr w1,[x19, #0x8]
+001041c8 : ldr x0,[x20, #0x9e0]
+001041cc : str w1,[x22, #0x8]
+001041d0 : add x0,x0,#0x30
+001041d4 : bl 0x0010e180
+001041d8 : ldr x25,[sp, #0x40]
+001041dc : b 0x001040bc
+001041e0 : str xzr,[x21, #0x10]
+001041e4 : b 0x001041a8
+001041e8 : str xzr,[x21, #0x10]
+001041ec : b 0x0010412c
+001041f0 : ldr x0,[x24, #0x8]
+001041f4 : ldrb w0,[x0, #0x3c]
+001041f8 : cbz w0,0x00104290
+001041fc : ldr w1,[x19, #0x8]
+00104200 : ldr x0,[x20, #0x9e0]
+00104204 : str w1,[x22, #0x8]
+00104208 : add x0,x0,#0x30
+0010420c : bl 0x0010e180
+00104210 : ldrb w0,[x19, #0xc]
+00104214 : cbz w0,0x00104220
+00104218 : cmp w0,#0x3
+0010421c : b.ne 0x001041d8
+00104220 : mov w0,#0x11
+00104224 : ldp x19,x20,[sp, #0x10]
+00104228 : ldp x21,x22,[sp, #0x20]
+0010422c : ldp x23,x24,[sp, #0x30]
+00104230 : ldr x25,[sp, #0x40]
+00104234 : ldp x29,x30,[sp], #0x50
+00104238 : ret
+---- RET ----
+0010423c : ldr x0,[x20, #0x9e0]
+00104240 : add x0,x0,#0x30
+00104244 : bl 0x0010e180
+00104248 : bl 0x001029f0
+0010424c : adrp x0,0x103000
+00104250 : add x0,x0,#0xc
+00104254 : bl 0x00106b88
+00104258 : mov w0,#0x7
+0010425c : ldp x19,x20,[sp, #0x10]
+00104260 : ldp x21,x22,[sp, #0x20]
+00104264 : ldp x23,x24,[sp, #0x30]
+00104268 : ldp x29,x30,[sp], #0x50
+0010426c : ret
+---- RET ----
+00104270 : adrp x1,0x10e000
+00104274 : ldr x1,[x1, #0x118]
+00104278 : sub x1,x0,x1
+0010427c : b 0x0010411c
+00104280 : adrp x1,0x10e000
+00104284 : ldr x1,[x1, #0x118]
+00104288 : sub x1,x0,x1
+0010428c : b 0x00104198
+00104290 : mov x1,x21
+00104294 : mov x0,x23
+00104298 : mov w2,#0xa20
+0010429c : bl 0x0010e1e0
+001042a0 : b 0x001041fc
+001042a4 : ldr x0,[x21]
+001042a8 : ldr w1,[x21, #0x8]
+001042ac : cmp x0,#0x0
+001042b0 : ccmp x1,#0x0,#0x4,ne
+001042b4 : b.eq 0x001042e4
+001042b8 : mov w2,#0x1
+001042bc : bl 0x0010e0c0
+001042c0 : b 0x001041a8
+001042c4 : ldr x0,[x21]
+001042c8 : ldr w1,[x21, #0x8]
+001042cc : cmp x0,#0x0
+001042d0 : ccmp x1,#0x0,#0x4,ne
+001042d4 : b.eq 0x00104318
+001042d8 : mov w2,#0x1
+001042dc : bl 0x0010e0c0
+001042e0 : b 0x0010412c
+001042e4 : adrp x2,0x10e000
+001042e8 : ldr w2,[x2, #0x148]
+001042ec : cbz w2,0x001041a8
+001042f0 : adrp x2,0x10b000
+001042f4 : add x2,x2,#0x7c8
+001042f8 : mov x4,x1
+001042fc : mov x3,x0
+00104300 : add x1,x2,#0x28
+00104304 : adrp x0,0x10c000
+00104308 : mov w2,#0x2d
+0010430c : add x0,x0,#0xa10
+00104310 : bl 0x0010e098
+Instructions printed: 180
+
+References to handler address:
+NO REFERENCES FOUND
+
+====================================================
+MSG 0x05 HANDLER 0x00102C2C
+====================================================
+Function: FUN_00102c2c
+Entry: 00102c2c
+Body size: 36
+
+Function instructions:
+00102c2c : stp x29,x30,[sp, #-0x10]!
+00102c30 : adrp x2,0x102000
+00102c34 : add x1,x0,#0x10
+00102c38 : mov x29,sp
+00102c3c : add x0,x2,#0xe94
+00102c40 : bl 0x00106be4
+00102c44 : mov w0,#0xff
+00102c48 : ldp x29,x30,[sp], #0x10
+00102c4c : ret
+---- RET ----
+00102c50 : stp x29,x30,[sp, #-0x10]!
+00102c54 : mov x29,sp
+00102c58 : bl 0x00106b0c
+00102c5c : bl 0x001029f0
+00102c60 : adrp x0,0x103000
+00102c64 : add x0,x0,#0xc
+00102c68 : bl 0x00106b88
+00102c6c : mov w0,#0x7
+00102c70 : ldp x29,x30,[sp], #0x10
+00102c74 : ret
+---- RET ----
+00102c78 : stp x29,x30,[sp, #-0x10]!
+00102c7c : mov x29,sp
+00102c80 : bl 0x00106b0c
+00102c84 : bl 0x001029f0
+00102c88 : adrp x0,0x103000
+00102c8c : add x0,x0,#0xc
+00102c90 : bl 0x00106b88
+00102c94 : mov w0,#0x6
+00102c98 : ldp x29,x30,[sp], #0x10
+00102c9c : ret
+---- RET ----
+00102ca0 : stp x29,x30,[sp, #-0x10]!
+00102ca4 : mov x29,sp
+00102ca8 : bl 0x001029f0
+00102cac : bl 0x00106b0c
+00102cb0 : mov w0,#0x7
+00102cb4 : ldp x29,x30,[sp], #0x10
+00102cb8 : ret
+---- RET ----
+00102cbc : stp x29,x30,[sp, #-0x10]!
+00102cc0 : mov x29,sp
+00102cc4 : bl 0x00106b0c
+00102cc8 : mov w0,#0x6
+00102ccc : ldp x29,x30,[sp], #0x10
+00102cd0 : ret
+---- RET ----
+00102cd4 : stp x29,x30,[sp, #-0x10]!
+00102cd8 : mov x29,sp
+00102cdc : bl 0x00106b0c
+00102ce0 : mov w0,#0x4
+00102ce4 : ldp x29,x30,[sp], #0x10
+00102ce8 : ret
+---- RET ----
+00102cec : stp x29,x30,[sp, #-0x10]!
+00102cf0 : adrp x0,0x102000
+00102cf4 : add x0,x0,#0xef4
+00102cf8 : mov x29,sp
+00102cfc : bl 0x00106e88
+00102d00 : mov w0,#0x10
+00102d04 : ldp x29,x30,[sp], #0x10
+00102d08 : ret
+---- RET ----
+00102d0c : stp x29,x30,[sp, #-0x10]!
+00102d10 : mov x29,sp
+00102d14 : bl 0x001028e8
+00102d18 : mov w0,#0x2
+00102d1c : ldp x29,x30,[sp], #0x10
+00102d20 : ret
+---- RET ----
+00102d24 : stp x29,x30,[sp, #-0x10]!
+00102d28 : mov x29,sp
+00102d2c : ldr w0,[x0]
+00102d30 : cmp w0,#0x8
+00102d34 : b.eq 0x00102d50
+00102d38 : adrp x0,0x102000
+00102d3c : add x0,x0,#0xf5c
+00102d40 : bl 0x00105c24
+00102d44 : mov w0,#0x1
+00102d48 : ldp x29,x30,[sp], #0x10
+00102d4c : ret
+---- RET ----
+00102d50 : bl 0x001028e8
+00102d54 : adrp x0,0x102000
+00102d58 : add x0,x0,#0xf5c
+00102d5c : bl 0x00105c24
+00102d60 : mov w0,#0x1
+00102d64 : ldp x29,x30,[sp], #0x10
+00102d68 : ret
+---- RET ----
+00102d6c : stp x29,x30,[sp, #-0x10]!
+00102d70 : mov x29,sp
+00102d74 : bl 0x001028e8
+00102d78 : adrp x0,0x102000
+00102d7c : add x0,x0,#0xfb0
+00102d80 : bl 0x00106b2c
+00102d84 : mov w0,#0x3
+00102d88 : ldp x29,x30,[sp], #0x10
+00102d8c : ret
+---- RET ----
+00102d90 : stp x29,x30,[sp, #-0x10]!
+00102d94 : adrp x0,0x102000
+00102d98 : add x0,x0,#0xfb0
+00102d9c : mov x29,sp
+00102da0 : bl 0x00106b2c
+00102da4 : mov w0,#0x3
+00102da8 : ldp x29,x30,[sp], #0x10
+00102dac : ret
+---- RET ----
+00102db0 : stp x29,x30,[sp, #-0x10]!
+00102db4 : adrp x3,0x10d000
+00102db8 : mov w2,w1
+00102dbc : mov x29,sp
+00102dc0 : mov x1,x0
+00102dc4 : ldr x0,[x3, #0x9f0]
+00102dc8 : bl 0x0010013c
+00102dcc : cbnz w0,0x00102dd8
+00102dd0 : ldp x29,x30,[sp], #0x10
+00102dd4 : ret
+---- RET ----
+00102dd8 : adrp x3,0x10b000
+00102ddc : adrp x1,0x10c000
+00102de0 : add x3,x3,#0x7c8
+00102de4 : add x1,x1,#0x9b0
+00102de8 : adrp x0,0x10c000
+00102dec : mov w2,#0xbab
+00102df0 : add x0,x0,#0x9c0
+00102df4 : bl 0x0010e098
+00102df8 : b 0x00102dd0
+00102dfc : stp x29,x30,[sp, #-0xc0]!
+00102e00 : mov x29,sp
+00102e04 : stp x19,x20,[sp, #0x10]
+00102e08 : adrp x20,0x10d000
+00102e0c : mrs x19,sp_el0
+00102e10 : str x21,[sp, #0x20]
+00102e14 : add x21,x20,#0x9e0
+00102e18 : ldr x0,[x20, #0x9e0]
+00102e1c : ldr x2,[x19, #0x448]
+00102e20 : str x2,[sp, #0xb8]
+00102e24 : mov x2,#0x0
+00102e28 : add x0,x0,#0x30
+00102e2c : bl 0x0010e188
+00102e30 : ldr x0,[x21, #0x8]
+00102e34 : ldrb w1,[x0, #0x3d]
+00102e38 : cmp w1,#0x1
+00102e3c : b.eq 0x00102e74
+00102e40 : ldr x0,[x20, #0x9e0]
+00102e44 : add x19,x19,#0x448
+00102e48 : add x0,x0,#0x30
+00102e4c : bl 0x0010e180
+00102e50 : ldr x0,[sp, #0xb8]
+00102e54 : ldr x1,[x19]
+00102e58 : subs x0,x0,x1
+00102e5c : mov x1,#0x0
+00102e60 : b.ne 0x00102e90
+00102e64 : ldp x19,x20,[sp, #0x10]
+00102e68 : ldr x21,[sp, #0x20]
+00102e6c : ldp x29,x30,[sp], #0xc0
+00102e70 : ret
+---- RET ----
+00102e74 : mov x2,#0x15
+00102e78 : strb wzr,[x0, #0x3d]
+00102e7c : mov w1,#0x18
+00102e80 : add x0,sp,#0x30
+00102e84 : str x2,[sp, #0x30]
+00102e88 : bl 0x00102db0
+00102e8c : b 0x00102e40
+00102e90 : bl 0x0010e0b0
+00102e94 : stp x29,x30,[sp, #-0xb0]!
+00102e98 : mov w3,w0
+00102e9c : mov w4,#0x9
+00102ea0 : mov x29,sp
+00102ea4 : str x19,[sp, #0x10]
+00102ea8 : mrs x19,sp_el0
+00102eac : ldr x0,[x19, #0x448]
+00102eb0 : str x0,[sp, #0xa8]
+00102eb4 : mov x0,#0x0
+00102eb8 : strb w1,[sp, #0x28]
+00102ebc : add x0,sp,#0x20
+00102ec0 : mov w1,#0x10
+00102ec4 : stp w4,w3,[sp, #0x20]
+00102ec8 : str w2,[sp, #0x2c]
+00102ecc : bl 0x00102db0
+00102ed0 : ldr x0,[sp, #0xa8]
+00102ed4 : ldr x1,[x19, #0x448]
+00102ed8 : subs x0,x0,x1
+00102edc : mov x1,#0x0
+00102ee0 : b.ne 0x00102ef0
+00102ee4 : ldr x19,[sp, #0x10]
+00102ee8 : ldp x29,x30,[sp], #0xb0
+00102eec : ret
+---- RET ----
+00102ef0 : bl 0x0010e0b0
+00102ef4 : stp x29,x30,[sp, #-0xb0]!
+00102ef8 : mov w5,w0
+Instructions printed: 180
+
+References to handler address:
+NO REFERENCES FOUND
+
+====================================================
+MSG 0x09 HANDLER 0x001035D4
+====================================================
+NO FUNCTION DEFINED.
+Disassembly listing from requested address:
+00103678 : stp x29,x30,[sp, #-0xb0]!
+0010367c : mov x2,x0
+00103680 : mov x4,#0xb
+00103684 : mov x29,sp
+00103688 : str x19,[sp, #0x10]
+0010368c : mrs x19,sp_el0
+00103690 : mov w1,#0x18
+00103694 : ldr x3,[x2]
+00103698 : ldr x0,[x19, #0x448]
+0010369c : str x0,[sp, #0xa8]
+001036a0 : mov x0,#0x0
+001036a4 : ldr w2,[x2, #0x58]
+001036a8 : add x0,sp,#0x20
+001036ac : stp x4,x3,[sp, #0x20]
+001036b0 : str w2,[sp, #0x30]
+001036b4 : bl 0x00102db0
+001036b8 : ldr x0,[sp, #0xa8]
+001036bc : ldr x1,[x19, #0x448]
+001036c0 : subs x0,x0,x1
+001036c4 : mov x1,#0x0
+001036c8 : b.ne 0x001036d8
+001036cc : ldr x19,[sp, #0x10]
+001036d0 : ldp x29,x30,[sp], #0xb0
+001036d4 : ret
+---- RET ----
+001036d8 : bl 0x0010e0b0
+001036e8 : stp x29,x30,[sp, #-0x10]!
+001036ec : mov x0,x1
+001036f0 : mov x29,sp
+001036f4 : bl 0x00103678
+001036f8 : ldp x29,x30,[sp], #0x10
+001036fc : ret
+---- RET ----
+00103700 : stp x29,x30,[sp, #-0x20]!
+00103704 : mov x29,sp
+00103708 : stp x19,x20,[sp, #0x10]
+0010370c : adrp x19,0x10d000
+00103710 : add x20,x19,#0x9e0
+00103714 : ldr x0,[x19, #0x9e0]
+00103718 : add x0,x0,#0x30
+0010371c : bl 0x0010e188
+00103720 : ldr x2,[x20, #0x8]
+00103724 : ldr x0,[x2, #0x18]
+00103728 : cbz x0,0x001037ac
+0010372c : ldr x1,[x0]
+00103730 : mov w4,#0x5355
+00103734 : ldr x5,[x2, #0x10]
+00103738 : movk w4,#0x5342, LSL #16
+0010373c : ldr x1,[x1]
+00103740 : mov w6,#0xd
+00103744 : adrp x3,0x103000
+00103748 : add x3,x3,#0x6dc
+0010374c : ldr x1,[x1]
+00103750 : str w4,[x5]
+00103754 : ldrb w4,[x1, #0x2a]
+00103758 : str x5,[x1]
+0010375c : and w4,w4,#0xfffffff1
+00103760 : str w6,[x1, #0x8]
+00103764 : str xzr,[x1, #0x10]
+00103768 : strb w4,[x1, #0x2a]
+0010376c : str x3,[x1, #0x30]
+00103770 : ldrb w2,[x2, #0x3c]
+00103774 : cbz w2,0x00103798
+00103778 : mov w20,#0xff
+0010377c : ldr x0,[x19, #0x9e0]
+00103780 : add x0,x0,#0x30
+00103784 : bl 0x0010e180
+00103788 : mov w0,w20
+0010378c : ldp x19,x20,[sp, #0x10]
+00103790 : ldp x29,x30,[sp], #0x20
+00103794 : ret
+---- RET ----
+00103798 : mov w2,#0xa20
+0010379c : mov w20,#0xe
+001037a0 : bl 0x0010e1e0
+001037a4 : cbz w0,0x0010377c
+001037a8 : b 0x00103778
+001037ac : ldr x0,[x19, #0x9e0]
+001037b0 : mov w20,#0x7
+001037b4 : add x0,x0,#0x30
+001037b8 : bl 0x0010e180
+001037bc : bl 0x001029f0
+001037c0 : adrp x0,0x103000
+Instructions printed: 80
+
+References to handler address:
+NO REFERENCES FOUND
+
+====================================================
+MSG 0x11 HANDLER 0x001029E8
+====================================================
+NO FUNCTION DEFINED.
+Disassembly listing from requested address:
+001029f0 : stp x29,x30,[sp, #-0x20]!
+001029f4 : mov x29,sp
+001029f8 : stp x19,x20,[sp, #0x10]
+001029fc : adrp x19,0x10d000
+00102a00 : add x20,x19,#0x9e0
+00102a04 : ldr x0,[x19, #0x9e0]
+00102a08 : add x0,x0,#0x30
+00102a0c : bl 0x0010e188
+00102a10 : ldr x1,[x20, #0x8]
+00102a14 : ldr x0,[x19, #0x9e0]
+00102a18 : strb wzr,[x1, #0x3c]
+00102a1c : add x0,x0,#0x30
+00102a20 : bl 0x0010e180
+00102a24 : ldp x19,x20,[sp, #0x10]
+00102a28 : ldp x29,x30,[sp], #0x20
+00102a2c : ret
+---- RET ----
+00102a30 : stp x29,x30,[sp, #-0x10]!
+00102a34 : mov x29,sp
+00102a38 : bl 0x001029f0
+00102a3c : adrp x0,0x103000
+00102a40 : add x0,x0,#0xc
+00102a44 : bl 0x00106b88
+00102a48 : mov w0,#0xff
+00102a4c : ldp x29,x30,[sp], #0x10
+00102a50 : ret
+---- RET ----
+00102a54 : stp x29,x30,[sp, #-0x10]!
+00102a58 : adrp x1,0x10d000
+00102a5c : mov x29,sp
+00102a60 : ldr x1,[x1, #0x9e8]
+00102a64 : ldrb w0,[x0, #0x8]
+00102a68 : strb w0,[x1, #0x68]
+00102a6c : bl 0x00102850
+00102a70 : bl 0x001029f0
+00102a74 : adrp x0,0x103000
+00102a78 : add x0,x0,#0xc
+00102a7c : bl 0x00106b88
+00102a80 : mov w0,#0xc
+00102a84 : ldp x29,x30,[sp], #0x10
+00102a88 : ret
+---- RET ----
+00102a8c : stp x29,x30,[sp, #-0x10]!
+00102a90 : adrp x1,0x10d000
+00102a94 : mov x29,sp
+00102a98 : ldr x1,[x1, #0x9e8]
+00102a9c : ldrb w0,[x0, #0x8]
+00102aa0 : strb w0,[x1, #0x68]
+00102aa4 : bl 0x00102850
+00102aa8 : bl 0x001029f0
+00102aac : adrp x0,0x103000
+00102ab0 : add x0,x0,#0xc
+00102ab4 : bl 0x00106b88
+00102ab8 : mov w0,#0x9
+00102abc : ldp x29,x30,[sp], #0x10
+00102ac0 : ret
+---- RET ----
+00102ac4 : stp x29,x30,[sp, #-0x10]!
+00102ac8 : adrp x1,0x10d000
+00102acc : mov x29,sp
+00102ad0 : ldr x1,[x1, #0x9e8]
+00102ad4 : ldrb w0,[x0, #0x8]
+00102ad8 : strb w0,[x1, #0x68]
+00102adc : bl 0x00102850
+00102ae0 : bl 0x001029f0
+00102ae4 : adrp x0,0x103000
+00102ae8 : add x0,x0,#0xc
+00102aec : bl 0x00106b88
+00102af0 : mov w0,#0x7
+00102af4 : ldp x29,x30,[sp], #0x10
+00102af8 : ret
+---- RET ----
+00102afc : stp x29,x30,[sp, #-0x30]!
+00102b00 : mov x29,sp
+00102b04 : stp x19,x20,[sp, #0x10]
+00102b08 : adrp x19,0x10d000
+00102b0c : ldr x0,[x19, #0x9e0]
+00102b10 : stp x21,x22,[sp, #0x20]
+00102b14 : add x22,x19,#0x9e0
+00102b18 : add x0,x0,#0x30
+00102b1c : bl 0x0010e188
+00102b20 : ldr x0,[x22, #0x8]
+00102b24 : ldr x21,[x0, #0x20]
+00102b28 : cbz x21,0x00102bd8
+00102b2c : ldr x3,[x21]
+Instructions printed: 80
+
+References to handler address:
+NO REFERENCES FOUND
+
+====================================================
+4. MSG 0x11 DEEP ANALYSIS
+====================================================
+Table handler pointer: 001029e8
+Known function entry nearby: 001029f0
+
+Bytes at 0x29e8:
+  BYTES: 60 02 80 52 C0 03 5F D6 FD 7B BE A9 FD 03 00 91 F3 53 01 A9 53 00 00 F0 74 82 27 91 60 F2 44 F9 
+
+Instructions from 0x29e8:
+001029f0 : stp x29,x30,[sp, #-0x20]!
+001029f4 : mov x29,sp
+001029f8 : stp x19,x20,[sp, #0x10]
+001029fc : adrp x19,0x10d000
+00102a00 : add x20,x19,#0x9e0
+00102a04 : ldr x0,[x19, #0x9e0]
+00102a08 : add x0,x0,#0x30
+00102a0c : bl 0x0010e188
+00102a10 : ldr x1,[x20, #0x8]
+00102a14 : ldr x0,[x19, #0x9e0]
+00102a18 : strb wzr,[x1, #0x3c]
+00102a1c : add x0,x0,#0x30
+00102a20 : bl 0x0010e180
+00102a24 : ldp x19,x20,[sp, #0x10]
+00102a28 : ldp x29,x30,[sp], #0x20
+00102a2c : ret
+---- RET ----
+00102a30 : stp x29,x30,[sp, #-0x10]!
+00102a34 : mov x29,sp
+00102a38 : bl 0x001029f0
+00102a3c : adrp x0,0x103000
+00102a40 : add x0,x0,#0xc
+00102a44 : bl 0x00106b88
+00102a48 : mov w0,#0xff
+00102a4c : ldp x29,x30,[sp], #0x10
+00102a50 : ret
+---- RET ----
+00102a54 : stp x29,x30,[sp, #-0x10]!
+00102a58 : adrp x1,0x10d000
+00102a5c : mov x29,sp
+00102a60 : ldr x1,[x1, #0x9e8]
+00102a64 : ldrb w0,[x0, #0x8]
+00102a68 : strb w0,[x1, #0x68]
+00102a6c : bl 0x00102850
+00102a70 : bl 0x001029f0
+00102a74 : adrp x0,0x103000
+00102a78 : add x0,x0,#0xc
+00102a7c : bl 0x00106b88
+00102a80 : mov w0,#0xc
+00102a84 : ldp x29,x30,[sp], #0x10
+00102a88 : ret
+---- RET ----
+00102a8c : stp x29,x30,[sp, #-0x10]!
+Instructions printed: 40
+
+Function at 0x29f0:
+Name: FUN_001029f0
+Entry: 001029f0
+001029f0 : stp x29,x30,[sp, #-0x20]!
+001029f4 : mov x29,sp
+001029f8 : stp x19,x20,[sp, #0x10]
+001029fc : adrp x19,0x10d000
+00102a00 : add x20,x19,#0x9e0
+00102a04 : ldr x0,[x19, #0x9e0]
+00102a08 : add x0,x0,#0x30
+00102a0c : bl 0x0010e188
+00102a10 : ldr x1,[x20, #0x8]
+00102a14 : ldr x0,[x19, #0x9e0]
+00102a18 : strb wzr,[x1, #0x3c]
+00102a1c : add x0,x0,#0x30
+00102a20 : bl 0x0010e180
+00102a24 : ldp x19,x20,[sp, #0x10]
+00102a28 : ldp x29,x30,[sp], #0x20
+00102a2c : ret
+---- RET ----
+00102a30 : stp x29,x30,[sp, #-0x10]!
+00102a34 : mov x29,sp
+00102a38 : bl 0x001029f0
+00102a3c : adrp x0,0x103000
+00102a40 : add x0,x0,#0xc
+00102a44 : bl 0x00106b88
+00102a48 : mov w0,#0xff
+00102a4c : ldp x29,x30,[sp], #0x10
+00102a50 : ret
+---- RET ----
+00102a54 : stp x29,x30,[sp, #-0x10]!
+00102a58 : adrp x1,0x10d000
+00102a5c : mov x29,sp
+00102a60 : ldr x1,[x1, #0x9e8]
+00102a64 : ldrb w0,[x0, #0x8]
+00102a68 : strb w0,[x1, #0x68]
+00102a6c : bl 0x00102850
+00102a70 : bl 0x001029f0
+00102a74 : adrp x0,0x103000
+00102a78 : add x0,x0,#0xc
+00102a7c : bl 0x00106b88
+00102a80 : mov w0,#0xc
+00102a84 : ldp x29,x30,[sp], #0x10
+00102a88 : ret
+---- RET ----
+00102a8c : stp x29,x30,[sp, #-0x10]!
+00102a90 : adrp x1,0x10d000
+00102a94 : mov x29,sp
+00102a98 : ldr x1,[x1, #0x9e8]
+00102a9c : ldrb w0,[x0, #0x8]
+00102aa0 : strb w0,[x1, #0x68]
+00102aa4 : bl 0x00102850
+00102aa8 : bl 0x001029f0
+00102aac : adrp x0,0x103000
+00102ab0 : add x0,x0,#0xc
+00102ab4 : bl 0x00106b88
+00102ab8 : mov w0,#0x9
+00102abc : ldp x29,x30,[sp], #0x10
+00102ac0 : ret
+---- RET ----
+00102ac4 : stp x29,x30,[sp, #-0x10]!
+00102ac8 : adrp x1,0x10d000
+00102acc : mov x29,sp
+00102ad0 : ldr x1,[x1, #0x9e8]
+00102ad4 : ldrb w0,[x0, #0x8]
+00102ad8 : strb w0,[x1, #0x68]
+00102adc : bl 0x00102850
+00102ae0 : bl 0x001029f0
+00102ae4 : adrp x0,0x103000
+00102ae8 : add x0,x0,#0xc
+00102aec : bl 0x00106b88
+00102af0 : mov w0,#0x7
+00102af4 : ldp x29,x30,[sp], #0x10
+00102af8 : ret
+---- RET ----
+00102afc : stp x29,x30,[sp, #-0x30]!
+00102b00 : mov x29,sp
+00102b04 : stp x19,x20,[sp, #0x10]
+00102b08 : adrp x19,0x10d000
+00102b0c : ldr x0,[x19, #0x9e0]
+00102b10 : stp x21,x22,[sp, #0x20]
+00102b14 : add x22,x19,#0x9e0
+00102b18 : add x0,x0,#0x30
+00102b1c : bl 0x0010e188
+00102b20 : ldr x0,[x22, #0x8]
+00102b24 : ldr x21,[x0, #0x20]
+00102b28 : cbz x21,0x00102bd8
+00102b2c : ldr x3,[x21]
+Instructions printed: 80
+
+References to 0x29e8:
+NO REFERENCES FOUND
+
+References to 0x29f0:
+FROM 00102a38 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00102a30
+FROM 00102a70 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00102a54
+FROM 00102aa8 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00102a8c
+FROM 00102ae0 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00102ac4
+FROM 00102be4 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00102afc
+FROM 00102c5c | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00102c50
+FROM 00102c84 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00102c78
+FROM 00102ca8 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00102ca0
+FROM 001034c8 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_001033b4
+FROM 001037bc | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00103700
+FROM 001032d4 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_0010325c
+FROM 001039fc | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_001039f4
+FROM 00103a20 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00103a18
+FROM 00103a44 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00103a3c
+FROM 00103a68 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00103a60
+FROM 00103af0 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00103a84
+FROM 00103de4 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00103b5c
+FROM 00104248 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00104044
+FROM 001045b0 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_0010434c
+
+====================================================
+5. MSG 0x04 STOP HANDLER
+====================================================
+State 0x10 MSG 0x04 handler: 00102c78
+Function: FUN_00102c78
+Entry: 00102c78
+Body size: 40
+
+Function instructions:
+00102c78 : stp x29,x30,[sp, #-0x10]!
+00102c7c : mov x29,sp
+00102c80 : bl 0x00106b0c
+00102c84 : bl 0x001029f0
+00102c88 : adrp x0,0x103000
+00102c8c : add x0,x0,#0xc
+00102c90 : bl 0x00106b88
+00102c94 : mov w0,#0x6
+00102c98 : ldp x29,x30,[sp], #0x10
+00102c9c : ret
+---- RET ----
+00102ca0 : stp x29,x30,[sp, #-0x10]!
+00102ca4 : mov x29,sp
+00102ca8 : bl 0x001029f0
+00102cac : bl 0x00106b0c
+00102cb0 : mov w0,#0x7
+00102cb4 : ldp x29,x30,[sp], #0x10
+00102cb8 : ret
+---- RET ----
+00102cbc : stp x29,x30,[sp, #-0x10]!
+00102cc0 : mov x29,sp
+00102cc4 : bl 0x00106b0c
+00102cc8 : mov w0,#0x6
+00102ccc : ldp x29,x30,[sp], #0x10
+00102cd0 : ret
+---- RET ----
+00102cd4 : stp x29,x30,[sp, #-0x10]!
+00102cd8 : mov x29,sp
+00102cdc : bl 0x00106b0c
+00102ce0 : mov w0,#0x4
+00102ce4 : ldp x29,x30,[sp], #0x10
+00102ce8 : ret
+---- RET ----
+00102cec : stp x29,x30,[sp, #-0x10]!
+00102cf0 : adrp x0,0x102000
+00102cf4 : add x0,x0,#0xef4
+00102cf8 : mov x29,sp
+00102cfc : bl 0x00106e88
+00102d00 : mov w0,#0x10
+00102d04 : ldp x29,x30,[sp], #0x10
+00102d08 : ret
+---- RET ----
+00102d0c : stp x29,x30,[sp, #-0x10]!
+00102d10 : mov x29,sp
+00102d14 : bl 0x001028e8
+00102d18 : mov w0,#0x2
+00102d1c : ldp x29,x30,[sp], #0x10
+00102d20 : ret
+---- RET ----
+00102d24 : stp x29,x30,[sp, #-0x10]!
+00102d28 : mov x29,sp
+00102d2c : ldr w0,[x0]
+00102d30 : cmp w0,#0x8
+00102d34 : b.eq 0x00102d50
+00102d38 : adrp x0,0x102000
+00102d3c : add x0,x0,#0xf5c
+00102d40 : bl 0x00105c24
+00102d44 : mov w0,#0x1
+00102d48 : ldp x29,x30,[sp], #0x10
+00102d4c : ret
+---- RET ----
+00102d50 : bl 0x001028e8
+00102d54 : adrp x0,0x102000
+00102d58 : add x0,x0,#0xf5c
+00102d5c : bl 0x00105c24
+00102d60 : mov w0,#0x1
+00102d64 : ldp x29,x30,[sp], #0x10
+00102d68 : ret
+---- RET ----
+00102d6c : stp x29,x30,[sp, #-0x10]!
+00102d70 : mov x29,sp
+00102d74 : bl 0x001028e8
+00102d78 : adrp x0,0x102000
+00102d7c : add x0,x0,#0xfb0
+00102d80 : bl 0x00106b2c
+00102d84 : mov w0,#0x3
+00102d88 : ldp x29,x30,[sp], #0x10
+00102d8c : ret
+---- RET ----
+00102d90 : stp x29,x30,[sp, #-0x10]!
+00102d94 : adrp x0,0x102000
+00102d98 : add x0,x0,#0xfb0
+00102d9c : mov x29,sp
+00102da0 : bl 0x00106b2c
+00102da4 : mov w0,#0x3
+00102da8 : ldp x29,x30,[sp], #0x10
+00102dac : ret
+---- RET ----
+00102db0 : stp x29,x30,[sp, #-0x10]!
+00102db4 : adrp x3,0x10d000
+00102db8 : mov w2,w1
+00102dbc : mov x29,sp
+00102dc0 : mov x1,x0
+00102dc4 : ldr x0,[x3, #0x9f0]
+00102dc8 : bl 0x0010013c
+00102dcc : cbnz w0,0x00102dd8
+00102dd0 : ldp x29,x30,[sp], #0x10
+00102dd4 : ret
+---- RET ----
+00102dd8 : adrp x3,0x10b000
+00102ddc : adrp x1,0x10c000
+00102de0 : add x3,x3,#0x7c8
+00102de4 : add x1,x1,#0x9b0
+00102de8 : adrp x0,0x10c000
+00102dec : mov w2,#0xbab
+00102df0 : add x0,x0,#0x9c0
+00102df4 : bl 0x0010e098
+00102df8 : b 0x00102dd0
+00102dfc : stp x29,x30,[sp, #-0xc0]!
+00102e00 : mov x29,sp
+00102e04 : stp x19,x20,[sp, #0x10]
+00102e08 : adrp x20,0x10d000
+00102e0c : mrs x19,sp_el0
+00102e10 : str x21,[sp, #0x20]
+00102e14 : add x21,x20,#0x9e0
+00102e18 : ldr x0,[x20, #0x9e0]
+00102e1c : ldr x2,[x19, #0x448]
+00102e20 : str x2,[sp, #0xb8]
+00102e24 : mov x2,#0x0
+00102e28 : add x0,x0,#0x30
+00102e2c : bl 0x0010e188
+00102e30 : ldr x0,[x21, #0x8]
+00102e34 : ldrb w1,[x0, #0x3d]
+00102e38 : cmp w1,#0x1
+00102e3c : b.eq 0x00102e74
+00102e40 : ldr x0,[x20, #0x9e0]
+00102e44 : add x19,x19,#0x448
+00102e48 : add x0,x0,#0x30
+00102e4c : bl 0x0010e180
+00102e50 : ldr x0,[sp, #0xb8]
+00102e54 : ldr x1,[x19]
+00102e58 : subs x0,x0,x1
+00102e5c : mov x1,#0x0
+00102e60 : b.ne 0x00102e90
+00102e64 : ldp x19,x20,[sp, #0x10]
+00102e68 : ldr x21,[sp, #0x20]
+00102e6c : ldp x29,x30,[sp], #0xc0
+00102e70 : ret
+---- RET ----
+00102e74 : mov x2,#0x15
+00102e78 : strb wzr,[x0, #0x3d]
+00102e7c : mov w1,#0x18
+00102e80 : add x0,sp,#0x30
+00102e84 : str x2,[sp, #0x30]
+00102e88 : bl 0x00102db0
+00102e8c : b 0x00102e40
+00102e90 : bl 0x0010e0b0
+00102e94 : stp x29,x30,[sp, #-0xb0]!
+00102e98 : mov w3,w0
+00102e9c : mov w4,#0x9
+00102ea0 : mov x29,sp
+00102ea4 : str x19,[sp, #0x10]
+00102ea8 : mrs x19,sp_el0
+00102eac : ldr x0,[x19, #0x448]
+00102eb0 : str x0,[sp, #0xa8]
+00102eb4 : mov x0,#0x0
+00102eb8 : strb w1,[sp, #0x28]
+00102ebc : add x0,sp,#0x20
+00102ec0 : mov w1,#0x10
+00102ec4 : stp w4,w3,[sp, #0x20]
+00102ec8 : str w2,[sp, #0x2c]
+00102ecc : bl 0x00102db0
+00102ed0 : ldr x0,[sp, #0xa8]
+00102ed4 : ldr x1,[x19, #0x448]
+00102ed8 : subs x0,x0,x1
+00102edc : mov x1,#0x0
+00102ee0 : b.ne 0x00102ef0
+00102ee4 : ldr x19,[sp, #0x10]
+00102ee8 : ldp x29,x30,[sp], #0xb0
+00102eec : ret
+---- RET ----
+00102ef0 : bl 0x0010e0b0
+00102ef4 : stp x29,x30,[sp, #-0xb0]!
+00102ef8 : mov w5,w0
+00102efc : mov w4,w1
+00102f00 : mov x29,sp
+00102f04 : str x19,[sp, #0x10]
+00102f08 : mrs x19,sp_el0
+00102f0c : mov w6,#0xc
+00102f10 : mov w1,#0x18
+00102f14 : ldr x0,[x19, #0x448]
+00102f18 : str x0,[sp, #0xa8]
+00102f1c : mov x0,#0x0
+00102f20 : stp w6,w5,[sp, #0x20]
+00102f24 : add x0,sp,#0x20
+00102f28 : str w4,[sp, #0x28]
+00102f2c : strb w2,[sp, #0x2c]
+00102f30 : str x3,[sp, #0x30]
+00102f34 : bl 0x00102db0
+00102f38 : ldr x0,[sp, #0xa8]
+00102f3c : ldr x1,[x19, #0x448]
+00102f40 : subs x0,x0,x1
+00102f44 : mov x1,#0x0
+Instructions printed: 180
+
+References to handler address:
+NO REFERENCES FOUND
+
+storage_maincnt_reqStop:
+Function: storage_maincnt_reqStop
+Entry: 001049bc
+Body size: 100
+
+Function instructions:
+001049bc : stp x29,x30,[sp, #-0xb0]!
+001049c0 : adrp x0,0x10d000
+001049c4 : mov w3,#0x1
+001049c8 : mov x29,sp
+001049cc : ldr x2,[x0, #0x9e8]
+001049d0 : str x19,[sp, #0x10]
+001049d4 : mrs x19,sp_el0
+001049d8 : mov w4,#0x4
+001049dc : ldr x0,[x19, #0x448]
+001049e0 : str x0,[sp, #0xa8]
+001049e4 : mov x0,#0x0
+001049e8 : mov w1,#0x18
+001049ec : strb w3,[x2, #0x3c]
+001049f0 : add x0,sp,#0x20
+001049f4 : str w4,[sp, #0x20]
+001049f8 : bl 0x00102db0
+001049fc : ldr x0,[sp, #0xa8]
+00104a00 : ldr x1,[x19, #0x448]
+00104a04 : subs x0,x0,x1
+00104a08 : mov x1,#0x0
+00104a0c : b.ne 0x00104a1c
+00104a10 : ldr x19,[sp, #0x10]
+00104a14 : ldp x29,x30,[sp], #0xb0
+00104a18 : ret
+---- RET ----
+00104a1c : bl 0x0010e0b0
+00104a20 : stp x29,x30,[sp, #-0xb0]!
+00104a24 : mov x2,x0
+00104a28 : mov w4,#0x5
+00104a2c : mov x29,sp
+00104a30 : str x19,[sp, #0x10]
+00104a34 : mrs x19,sp_el0
+00104a38 : mov w1,#0x88
+00104a3c : ldp x7,x6,[x2]
+00104a40 : ldr x0,[x19, #0x448]
+00104a44 : str x0,[sp, #0xa8]
+00104a48 : mov x0,#0x0
+00104a4c : str w4,[sp, #0x20]
+00104a50 : add x0,sp,#0x20
+00104a54 : stp x7,x6,[sp, #0x30]
+00104a58 : ldr x8,[x2, #0x10]
+00104a5c : str x8,[sp, #0x40]
+00104a60 : ldp x6,x7,[x2, #0x18]
+00104a64 : stp x6,x7,[sp, #0x48]
+00104a68 : ldp x4,x5,[x2, #0x28]
+00104a6c : stp x4,x5,[sp, #0x58]
+00104a70 : ldp x8,x9,[x2, #0x38]
+00104a74 : stp x8,x9,[sp, #0x68]
+00104a78 : ldp x6,x7,[x2, #0x48]
+00104a7c : stp x6,x7,[sp, #0x78]
+00104a80 : ldp x4,x5,[x2, #0x58]
+00104a84 : stp x4,x5,[sp, #0x88]
+00104a88 : ldp x2,x3,[x2, #0x68]
+00104a8c : stp x2,x3,[sp, #0x98]
+00104a90 : bl 0x00102db0
+00104a94 : ldr x0,[sp, #0xa8]
+00104a98 : ldr x1,[x19, #0x448]
+00104a9c : subs x0,x0,x1
+00104aa0 : mov x1,#0x0
+00104aa4 : b.ne 0x00104ab4
+00104aa8 : ldr x19,[sp, #0x10]
+00104aac : ldp x29,x30,[sp], #0xb0
+00104ab0 : ret
+---- RET ----
+00104ab4 : bl 0x0010e0b0
+00104ab8 : stp x29,x30,[sp, #-0xc0]!
+00104abc : mov w1,#0x101
+00104ac0 : mov x29,sp
+00104ac4 : stp x19,x20,[sp, #0x10]
+00104ac8 : adrp x20,0x10d000
+00104acc : add x20,x20,#0x9e0
+00104ad0 : str x21,[sp, #0x20]
+00104ad4 : mov w19,#0x0
+00104ad8 : mrs x21,sp_el0
+00104adc : ldr x0,[x20, #0x8]
+00104ae0 : ldr x3,[x21, #0x448]
+00104ae4 : str x3,[sp, #0xb8]
+00104ae8 : mov x3,#0x0
+00104aec : sturh w1,[x0, #0x69]
+00104af0 : add x0,x0,w19, SXTW  #0x3
+00104af4 : ldr x0,[x0, #0x18]
+00104af8 : cbz x0,0x00104b00
+00104afc : bl 0x00102978
+00104b00 : add w19,w19,#0x1
+00104b04 : cmp w19,#0x3
+00104b08 : b.eq 0x00104b28
+00104b0c : ldr x0,[x20, #0x8]
+00104b10 : add x0,x0,w19, SXTW  #0x3
+00104b14 : ldr x0,[x0, #0x18]
+00104b18 : cbnz x0,0x00104afc
+00104b1c : add w19,w19,#0x1
+00104b20 : cmp w19,#0x3
+00104b24 : b.ne 0x00104b0c
+00104b28 : mov w2,#0x11
+00104b2c : add x0,sp,#0x30
+00104b30 : mov w1,#0x4
+00104b34 : add x21,x21,#0x448
+00104b38 : str w2,[sp, #0x30]
+00104b3c : bl 0x00102db0
+00104b40 : ldr x0,[sp, #0xb8]
+00104b44 : ldr x1,[x21]
+00104b48 : subs x0,x0,x1
+00104b4c : mov x1,#0x0
+00104b50 : b.ne 0x00104b64
+00104b54 : ldp x19,x20,[sp, #0x10]
+00104b58 : ldr x21,[sp, #0x20]
+00104b5c : ldp x29,x30,[sp], #0xc0
+00104b60 : ret
+---- RET ----
+00104b64 : bl 0x0010e0b0
+00104b68 : stp x29,x30,[sp, #-0xb0]!
+00104b6c : mov w2,#0x12
+00104b70 : mov w1,#0x4
+00104b74 : mov x29,sp
+00104b78 : str x19,[sp, #0x10]
+00104b7c : mrs x19,sp_el0
+00104b80 : ldr x0,[x19, #0x448]
+00104b84 : str x0,[sp, #0xa8]
+00104b88 : mov x0,#0x0
+00104b8c : str w2,[sp, #0x20]
+00104b90 : add x0,sp,#0x20
+00104b94 : bl 0x00102db0
+00104b98 : ldr x0,[sp, #0xa8]
+00104b9c : ldr x1,[x19, #0x448]
+00104ba0 : subs x0,x0,x1
+00104ba4 : mov x1,#0x0
+00104ba8 : b.ne 0x00104bb8
+00104bac : ldr x19,[sp, #0x10]
+00104bb0 : ldp x29,x30,[sp], #0xb0
+00104bb4 : ret
+---- RET ----
+00104bb8 : bl 0x0010e0b0
+00104bbc : stp x29,x30,[sp, #-0xb0]!
+00104bc0 : adrp x2,0x10d000
+00104bc4 : mov x3,x0
+00104bc8 : mov x29,sp
+00104bcc : ldr x2,[x2, #0x9e8]
+00104bd0 : str x19,[sp, #0x10]
+00104bd4 : mrs x19,sp_el0
+00104bd8 : mov w1,#0x18
+00104bdc : ldr x0,[x19, #0x448]
+00104be0 : str x0,[sp, #0xa8]
+00104be4 : mov x0,#0x0
+00104be8 : ldr x2,[x2, #0x18]
+00104bec : add x0,sp,#0x20
+00104bf0 : cmp x2,x3
+00104bf4 : cset w2,ne
+00104bf8 : add w2,w2,#0x13
+00104bfc : str w2,[sp, #0x20]
+00104c00 : bl 0x00102db0
+00104c04 : ldr x0,[sp, #0xa8]
+00104c08 : ldr x1,[x19, #0x448]
+00104c0c : subs x0,x0,x1
+00104c10 : mov x1,#0x0
+00104c14 : b.ne 0x00104c24
+00104c18 : ldr x19,[sp, #0x10]
+00104c1c : ldp x29,x30,[sp], #0xb0
+00104c20 : ret
+---- RET ----
+00104c24 : bl 0x0010e0b0
+00104c28 : ret
+---- RET ----
+00104c2c : stp x29,x30,[sp, #-0x20]!
+00104c30 : mov x29,sp
+00104c34 : str x19,[sp, #0x10]
+00104c38 : adrp x19,0x10d000
+00104c3c : ldr x0,[x19, #0x9e0]
+00104c40 : cbz x0,0x00104c4c
+00104c44 : bl 0x0010e050
+00104c48 : str xzr,[x19, #0x9e0]
+00104c4c : add x19,x19,#0x9e0
+00104c50 : ldr x0,[x19, #0x10]
+00104c54 : cbz x0,0x00104c60
+00104c58 : bl 0x00100108
+00104c5c : str xzr,[x19, #0x10]
+00104c60 : ldr x19,[sp, #0x10]
+00104c64 : ldp x29,x30,[sp], #0x20
+00104c68 : ret
+---- RET ----
+00104c6c : stp x29,x30,[sp, #-0x30]!
+00104c70 : mov w1,#0xa
+00104c74 : mov w0,#0x8c
+00104c78 : mov x29,sp
+00104c7c : stp x19,x20,[sp, #0x10]
+00104c80 : adrp x20,0x10d000
+00104c84 : str x21,[sp, #0x20]
+00104c88 : add x21,x20,#0x9e0
+Instructions printed: 180
+
+References to handler address:
+FROM Entry Point | TYPE=EXTERNAL | FUNCTION=<NO FUNCTION>
+FROM 00100bec | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00100b78
+
+storage_maincnt_clearEp:
+Function: FUN_00100b78
+Entry: 00100b78
+Body size: 132
+
+Function instructions:
+00100b78 : stp x29,x30,[sp, #-0x20]!
+00100b7c : mov x2,x0
+00100b80 : mov w1,#0xfe
+00100b84 : mov x29,sp
+00100b88 : stp x19,x20,[sp, #0x10]
+00100b8c : mov w0,w1
+00100b90 : ldr x20,[x2, #0x20]
+00100b94 : bl 0x00104eb4
+00100b98 : bl 0x00104e70
+00100b9c : ldrb w2,[x20, #0x170]
+00100ba0 : cbz w2,0x00100be4
+00100ba4 : mov x19,#0x0
+00100ba8 : ldr x0,[x20, #0x168]
+00100bac : ldr x1,[x0, x19, LSL #0x3]
+00100bb0 : mov x0,x1
+00100bb4 : cbz x1,0x00100bd8
+00100bb8 : ldr x1,[x1]
+00100bbc : ldr x1,[x1]
+00100bc0 : ldr x1,[x1]
+00100bc4 : bl 0x0010e0d0
+00100bc8 : ldr x0,[x20, #0x168]
+00100bcc : ldr x0,[x0, x19, LSL #0x3]
+00100bd0 : bl 0x0010093c
+00100bd4 : ldrb w2,[x20, #0x170]
+00100bd8 : add x19,x19,#0x1
+00100bdc : cmp w2,w19
+00100be0 : b.gt 0x00100ba8
+00100be4 : mov x0,x20
+00100be8 : bl 0x0010e040
+00100bec : bl 0x001049bc
+00100bf0 : ldp x19,x20,[sp, #0x10]
+00100bf4 : ldp x29,x30,[sp], #0x20
+00100bf8 : ret
+---- RET ----
+00100bfc : stp x29,x30,[sp, #-0x50]!
+00100c00 : mov x29,sp
+00100c04 : stp x19,x20,[sp, #0x10]
+00100c08 : mov x19,x2
+00100c0c : stp x21,x22,[sp, #0x20]
+00100c10 : and w21,w1,#0xff
+00100c14 : mov w1,#0xff
+00100c18 : stp x23,x24,[sp, #0x30]
+00100c1c : mov x24,x3
+00100c20 : stp x25,x26,[sp, #0x40]
+00100c24 : and w25,w2,#0xff
+00100c28 : ldr x20,[x0, #0x20]
+00100c2c : mov w0,w1
+00100c30 : bl 0x00104eb4
+00100c34 : mov x2,x19
+00100c38 : mov x3,x24
+00100c3c : mov w1,w21
+00100c40 : mov x0,x20
+00100c44 : bl 0x0010e1d0
+00100c48 : cbnz w0,0x00100d58
+00100c4c : adrp x23,0x10e000
+00100c50 : mov x20,#0x0
+00100c54 : add x23,x23,#0x220
+00100c58 : cbnz w25,0x00100c6c
+00100c5c : b 0x00100d24
+00100c60 : bl 0x00104e1c
+00100c64 : cmp w25,w20
+00100c68 : b.le 0x00100d24
+00100c6c : ldr x0,[x23, #0x38]
+00100c70 : mov x2,#0x10
+00100c74 : ldr x22,[x24, x20, LSL #0x3]
+00100c78 : mov w1,#0xa20
+00100c7c : bl 0x0010e080
+00100c80 : mov x19,x0
+00100c84 : mov w2,#0xa20
+00100c88 : mov x1,#0x10
+00100c8c : bl 0x0010e058
+00100c90 : str x19,[x22]
+00100c94 : mov w26,w20
+00100c98 : mov x2,#0x38
+00100c9c : mov w1,#0xa20
+00100ca0 : cbz x19,0x00100cf0
+00100ca4 : ldr x0,[x23, #0x38]
+00100ca8 : stp xzr,xzr,[x19]
+00100cac : bl 0x0010e080
+00100cb0 : mov x21,x0
+00100cb4 : mov x1,#0x38
+00100cb8 : mov w2,#0xa20
+00100cbc : bl 0x0010e058
+00100cc0 : str x21,[x19]
+00100cc4 : mov x0,x22
+00100cc8 : mov w1,#0xa20
+00100ccc : cbz x21,0x00100cf0
+00100cd0 : bl 0x0010e1a8
+00100cd4 : str x0,[x21]
+00100cd8 : ldr x2,[x19]
+00100cdc : mov w1,w20
+00100ce0 : mov x0,x22
+00100ce4 : add x20,x20,#0x1
+00100ce8 : ldr x2,[x2]
+00100cec : cbnz x2,0x00100c60
+00100cf0 : mov x19,#0x0
+00100cf4 : cbz w26,0x00100d0c
+00100cf8 : ldr x0,[x24, x19, LSL #0x3]
+00100cfc : add x19,x19,#0x1
+00100d00 : bl 0x0010093c
+00100d04 : cmp w26,w19
+00100d08 : b.gt 0x00100cf8
+00100d0c : ldp x19,x20,[sp, #0x10]
+00100d10 : ldp x21,x22,[sp, #0x20]
+00100d14 : ldp x23,x24,[sp, #0x30]
+00100d18 : ldp x25,x26,[sp, #0x40]
+00100d1c : ldp x29,x30,[sp], #0x50
+00100d20 : ret
+---- RET ----
+00100d24 : adrp x0,0x10d000
+00100d28 : add x0,x0,#0x9d0
+00100d2c : strb wzr,[x0, #0x1]
+00100d30 : strb wzr,[x0, #0x2]
+00100d34 : strb wzr,[x0, #0x3]
+00100d38 : strb wzr,[x0, #0x4]
+00100d3c : bl 0x00104958
+00100d40 : ldp x19,x20,[sp, #0x10]
+00100d44 : ldp x21,x22,[sp, #0x20]
+00100d48 : ldp x23,x24,[sp, #0x30]
+00100d4c : ldp x25,x26,[sp, #0x40]
+00100d50 : ldp x29,x30,[sp], #0x50
+00100d54 : ret
+---- RET ----
+00100d58 : adrp x3,0x10b000
+00100d5c : adrp x1,0x10c000
+00100d60 : add x3,x3,#0x6f0
+00100d64 : add x1,x1,#0x2d0
+00100d68 : adrp x0,0x10c000
+00100d6c : mov w2,#0x418
+00100d70 : add x0,x0,#0x2e0
+00100d74 : bl 0x0010e098
+00100d78 : b 0x00100d0c
+00100d7c : stp x29,x30,[sp, #-0x20]!
+00100d80 : mov x29,sp
+00100d84 : stp x19,x20,[sp, #0x10]
+00100d88 : mov x19,x0
+00100d8c : ldr x0,[x0, #0x8]
+00100d90 : ldr x20,[x0]
+00100d94 : ldr x0,[x20, #0x178]
+00100d98 : cbz x0,0x00100da0
+00100d9c : bl 0x0010e050
+00100da0 : mov x0,x20
+00100da4 : bl 0x0010e0d8
+00100da8 : ldr x1,[x19, #0x8]
+00100dac : mov w0,#0x0
+00100db0 : str xzr,[x1]
+00100db4 : ldp x19,x20,[sp, #0x10]
+00100db8 : ldp x29,x30,[sp], #0x20
+00100dbc : ret
+---- RET ----
+00100dc0 : stp x29,x30,[sp, #-0x170]!
+00100dc4 : mov x29,sp
+00100dc8 : stp x19,x20,[sp, #0x10]
+00100dcc : add x1,sp,#0x40
+00100dd0 : mov x19,x0
+00100dd4 : stp x21,x22,[sp, #0x20]
+00100dd8 : mrs x22,sp_el0
+00100ddc : str x23,[sp, #0x30]
+00100de0 : ldr x0,[x22, #0x448]
+00100de4 : str x0,[sp, #0x168]
+00100de8 : mov x0,#0x0
+00100dec : bl 0x0010e170
+00100df0 : cbnz w0,0x00100f28
+00100df4 : mov w21,w0
+00100df8 : adrp x20,0x10e000
+00100dfc : ldr x0,[x19, #0x8]
+00100e00 : add x20,x20,#0x220
+00100e04 : ldr x23,[sp, #0x148]
+00100e08 : mov x2,#0x1
+00100e0c : str x23,[x0]
+00100e10 : mov w1,#0xa20
+00100e14 : ldr x0,[x20, #0x38]
+00100e18 : bl 0x0010e080
+00100e1c : mov x19,x0
+00100e20 : mov w2,#0xa20
+00100e24 : mov x1,#0x1
+00100e28 : bl 0x0010e058
+00100e2c : str x19,[x23, #0x178]
+00100e30 : cbz x19,0x00100eb4
+00100e34 : ldr x0,[x20, #0x38]
+00100e38 : adrp x20,0x10d000
+00100e3c : add x20,x20,#0x9d0
+00100e40 : mov x2,#0x40
+00100e44 : mov w1,#0xa20
+Instructions printed: 180
+
+References to handler address:
+FROM 00101ac0 | TYPE=DATA | FUNCTION=FUN_001012f8
+FROM 00101a8c | TYPE=PARAM | FUNCTION=FUN_001012f8
+
+Check message sender call:
+001049bc : stp x29,x30,[sp, #-0xb0]!
+001049c0 : adrp x0,0x10d000
+001049c4 : mov w3,#0x1
+001049c8 : mov x29,sp
+001049cc : ldr x2,[x0, #0x9e8]
+001049d0 : str x19,[sp, #0x10]
+001049d4 : mrs x19,sp_el0
+001049d8 : mov w4,#0x4
+001049dc : ldr x0,[x19, #0x448]
+001049e0 : str x0,[sp, #0xa8]
+001049e4 : mov x0,#0x0
+001049e8 : mov w1,#0x18
+001049ec : strb w3,[x2, #0x3c]
+001049f0 : add x0,sp,#0x20
+001049f4 : str w4,[sp, #0x20]
+001049f8 : bl 0x00102db0
+001049fc : ldr x0,[sp, #0xa8]
+00104a00 : ldr x1,[x19, #0x448]
+00104a04 : subs x0,x0,x1
+00104a08 : mov x1,#0x0
+00104a0c : b.ne 0x00104a1c
+00104a10 : ldr x19,[sp, #0x10]
+00104a14 : ldp x29,x30,[sp], #0xb0
+00104a18 : ret
+---- RET ----
+00104a1c : bl 0x0010e0b0
+00104a20 : stp x29,x30,[sp, #-0xb0]!
+00104a24 : mov x2,x0
+00104a28 : mov w4,#0x5
+00104a2c : mov x29,sp
+00104a30 : str x19,[sp, #0x10]
+00104a34 : mrs x19,sp_el0
+00104a38 : mov w1,#0x88
+00104a3c : ldp x7,x6,[x2]
+00104a40 : ldr x0,[x19, #0x448]
+00104a44 : str x0,[sp, #0xa8]
+00104a48 : mov x0,#0x0
+00104a4c : str w4,[sp, #0x20]
+00104a50 : add x0,sp,#0x20
+00104a54 : stp x7,x6,[sp, #0x30]
+00104a58 : ldr x8,[x2, #0x10]
+00104a5c : str x8,[sp, #0x40]
+00104a60 : ldp x6,x7,[x2, #0x18]
+00104a64 : stp x6,x7,[sp, #0x48]
+00104a68 : ldp x4,x5,[x2, #0x28]
+00104a6c : stp x4,x5,[sp, #0x58]
+00104a70 : ldp x8,x9,[x2, #0x38]
+00104a74 : stp x8,x9,[sp, #0x68]
+00104a78 : ldp x6,x7,[x2, #0x48]
+00104a7c : stp x6,x7,[sp, #0x78]
+00104a80 : ldp x4,x5,[x2, #0x58]
+00104a84 : stp x4,x5,[sp, #0x88]
+00104a88 : ldp x2,x3,[x2, #0x68]
+00104a8c : stp x2,x3,[sp, #0x98]
+00104a90 : bl 0x00102db0
+00104a94 : ldr x0,[sp, #0xa8]
+00104a98 : ldr x1,[x19, #0x448]
+00104a9c : subs x0,x0,x1
+00104aa0 : mov x1,#0x0
+00104aa4 : b.ne 0x00104ab4
+00104aa8 : ldr x19,[sp, #0x10]
+Instructions printed: 60
+
+====================================================
+6. RETURN VALUE ANALYSIS
+====================================================
+
+MSG 0x04 | HANDLER 0x00102C78
+Function: FUN_00102c78
+
+RETURN at 00102c9c
+  00102c98 : ldp x29,x30,[sp], #0x10
+  00102c94 : mov w0,#0x6
+  00102c90 : bl 0x00106b88
+  00102c8c : add x0,x0,#0xc
+  00102c88 : adrp x0,0x103000
+  00102c84 : bl 0x001029f0
+  00102c80 : bl 0x00106b0c
+  00102c7c : mov x29,sp
+  00102c9c : ret
+
+MSG 0x0C | HANDLER 0x00104044
+Function: FUN_00104044
+
+RETURN at 001040d0
+  001040cc : ldp x29,x30,[sp], #0x50
+  001040c8 : ldp x23,x24,[sp, #0x30]
+  001040c4 : ldp x21,x22,[sp, #0x20]
+  001040c0 : ldp x19,x20,[sp, #0x10]
+  001040bc : bl 0x0010325c
+  001040b8 : bl 0x0010e180
+  001040b4 : add x0,x0,#0x30
+  001040b0 : str w1,[x22, #0x8]
+  001040d0 : ret
+
+RETURN at 00104238
+  00104234 : ldp x29,x30,[sp], #0x50
+  00104230 : ldr x25,[sp, #0x40]
+  0010422c : ldp x23,x24,[sp, #0x30]
+  00104228 : ldp x21,x22,[sp, #0x20]
+  00104224 : ldp x19,x20,[sp, #0x10]
+  00104220 : mov w0,#0x11
+  0010421c : b.ne 0x001041d8
+  00104218 : cmp w0,#0x3
+  00104238 : ret
+
+RETURN at 0010426c
+  00104268 : ldp x29,x30,[sp], #0x50
+  00104264 : ldp x23,x24,[sp, #0x30]
+  00104260 : ldp x21,x22,[sp, #0x20]
+  0010425c : ldp x19,x20,[sp, #0x10]
+  00104258 : mov w0,#0x7
+  00104254 : bl 0x00106b88
+  00104250 : add x0,x0,#0xc
+  0010424c : adrp x0,0x103000
+  0010426c : ret
+
+MSG 0x05 | HANDLER 0x00102C2C
+Function: FUN_00102c2c
+
+RETURN at 00102c4c
+  00102c48 : ldp x29,x30,[sp], #0x10
+  00102c44 : mov w0,#0xff
+  00102c40 : bl 0x00106be4
+  00102c3c : add x0,x2,#0xe94
+  00102c38 : mov x29,sp
+  00102c34 : add x1,x0,#0x10
+  00102c30 : adrp x2,0x102000
+  00102c2c : stp x29,x30,[sp, #-0x10]!
+  00102c4c : ret
+
+MSG 0x09 | HANDLER 0x001035D4
+No function body available.
+
+MSG 0x11 | HANDLER 0x001029E8
+No function body available.
+
+====================================================
+7. STATE 0x60 / 0xFF CONSTANT SEARCH
+====================================================
+001000d8 | cre_mbf | add x0,x19,#0x60
+00100148 | snd_mbf | add x22,x0,#0x60
+001001f8 | snd_mbf | mov w21,#0xffffffff
+00100200 | snd_mbf | mov w21,#0xffffffff
+00100208 | rcv_mbf | stp x29,x30,[sp, #-0x60]!
+00100238 | rcv_mbf | add x22,x19,#0x60
+001002cc | rcv_mbf | ldp x29,x30,[sp], #0x60
+00100338 | rcv_mbf | mov w21,#0xffffffff
+00100340 | rcv_mbf | mov w21,#0xffffffff
+00100444 | FUN_00100368 | stp x27,x28,[sp, #0x60]
+00100460 | FUN_00100368 | cmp w28,#0xfff
+001004a8 | FUN_00100368 | ldp x27,x28,[sp, #0x60]
+00100518 | FUN_00100368 | stp x27,x28,[sp, #0x60]
+0010057c | FUN_00100368 | mov w0,#0xfffffff2
+0010058c | FUN_00100368 | ldp x27,x28,[sp, #0x60]
+001005b4 | FUN_00100368 | mov w0,#0xfffffffb
+0010064c | bdio_init | mov w0,#0xfffffff4
+00100714 | bdio_write | mov w19,#0xffffffea
+00100780 | bdio_write | mov w19,#0xfffffff5
+00100830 | bdio_read | mov w19,#0xffffffea
+0010089c | bdio_read | mov w19,#0xfffffff5
+00100ab4 | FUN_001009ec | tst w0,#0xff
+00100b1c | FUN_001009ec | tst w0,#0xff
+00100c10 | FUN_00100bfc | and w21,w1,#0xff
+00100c14 | FUN_00100bfc | mov w1,#0xff
+00100c24 | FUN_00100bfc | and w25,w2,#0xff
+00100ed8 | FUN_00100dc0 | mov w21,#0xffffff97
+00100ef0 | FUN_00100dc0 | mov w21,#0xffffff97
+00100f44 | FUN_00100dc0 | mov w21,#0xffffffed
+0010102c | FUN_00100f6c | cmp w1,#0xff
+001010b0 | FUN_00100f6c | and w0,w0,#0xfffffff1
+00101180 | FUN_00100f6c | and w4,w4,#0xfffffff1
+001012d8 | FUN_001011a0 | mov w0,#0xffffff97
+001017b8 | FUN_001012f8 | ands w20,w28,#0xff
+001017d4 | FUN_001012f8 | and x20,x20,#0xff
+00101874 | FUN_001012f8 | ands w0,w28,#0xff
+00101948 | FUN_001012f8 | mov w27,#0xffffffe7
+001019c8 | FUN_001012f8 | and w1,w0,#0xff
+00101cec | FUN_001012f8 | mov w27,#0xffffff97
+00101f64 | FUN_001012f8 | mov w27,#0xffffff97
+00101ff8 | FUN_001012f8 | mov w27,#0xffffff97
+001020b8 | FUN_001012f8 | ldp x0,x1,[x19, #0x60]
+001020bc | FUN_001012f8 | stp x0,x1,[x26, #0x60]
+00102138 | FUN_001012f8 | mov w27,#0xffffff97
+0010218c | FUN_001012f8 | mov w27,#0xffffff97
+001021f0 | FUN_001012f8 | add x0,x0,#0x608
+00102248 | FUN_001012f8 | mov w27,#0xffffff97
+00102284 | FUN_001012f8 | mov w27,#0xffffffe7
+001022e4 | FUN_001012f8 | mov w27,#0xffffff97
+0010230c | FUN_001012f8 | stp xzr,xzr,[x26, #0x60]
+00102314 | FUN_001012f8 | mov w27,#0xffffff97
+001023b0 | FUN_001012f8 | mov w27,#0xffffff97
+001023ec | FUN_001012f8 | mov w27,#0xffffff97
+00102460 | FUN_001012f8 | mov w27,#0xffffff97
+001024b8 | FUN_001012f8 | mov w27,#0xffffffe7
+001024d4 | FUN_001012f8 | mov w27,#0xffffffe7
+00102510 | FUN_001012f8 | mov w27,#0xffffff97
+0010253c | FUN_001012f8 | mov w27,#0xffffff97
+00102570 | FUN_001012f8 | mov w27,#0xffffff97
+001025b0 | FUN_001012f8 | mov w27,#0xffffff97
+001025e0 | FUN_001012f8 | mov w27,#0xffffff97
+00102670 | FUN_001012f8 | mov w27,#0xffffffe7
+001026c0 | storage_execFunc | cmp w0,#0xff
+001026d8 | storage_execFunc | cmp w0,#0xff
+00102718 | storage_exec_remove | ldr x6,[x1, #0x60]
+00102784 | storage_comp_setMediaStatus | mov w0,#0xffffff97
+00102798 | storage_comp_setMediaStatus | ldr x1,[x2, #0x60]
+00102814 | storage_detect_ExtCommand | ldr x1,[x2, #0x60]
+001028a4 | storage_storageIn | ldr x0,[x21, #0x60]
+0010292c | storage_storageOut | ldr x0,[x21, #0x60]
+00102a48 | FUN_00102a30 | mov w0,#0xff
+00102b6c | FUN_00102afc | and w2,w2,#0xfffffff1
+00102b90 | FUN_00102afc | mov w0,#0xff
+00102ba8 | FUN_00102afc | tst w0,#0xffff00
+00102c20 | FUN_00102c0c | mov w0,#0xff
+00102c44 | FUN_00102c2c | mov w0,#0xff
+001030b4 | FUN_001030b0 | mov w0,#0xffffffb5
+00103134 | FUN_00103130 | mov w0,#0xffffffb5
+001033e8 | FUN_001033b4 | mov w21,#0xff
+00103458 | FUN_001033b4 | and w2,w2,#0xfffffff1
+00103474 | FUN_001033b4 | tst w0,#0xffff00
+001034f4 | FUN_001033b4 | mov w21,#0xff
+0010375c | FUN_00103700 | and w4,w4,#0xfffffff1
+00103778 | FUN_00103700 | mov w20,#0xff
+00103a0c | FUN_001039f4 | mov w0,#0xff
+00103a30 | FUN_00103a18 | mov w0,#0xff
+00103a54 | FUN_00103a3c | mov w0,#0xff
+00103a78 | FUN_00103a60 | mov w0,#0xff
+00103bb4 | FUN_00103b5c | and w1,w1,#0xff
+00103c54 | FUN_00103b5c | mov w19,#0xff
+00103d54 | FUN_00103b5c | and w0,w0,#0xfffffff1
+00103d6c | FUN_00103b5c | mov w19,#0xff
+0010413c | FUN_00104044 | and w0,w0,#0xfffffff1
+001041b8 | FUN_00104044 | and w0,w0,#0xfffffff1
+00104428 | FUN_0010434c | and w0,w0,#0xfffffff1
+00104438 | FUN_0010434c | mov w22,#0xff
+001044a8 | FUN_0010434c | mov w22,#0xff
+0010455c | FUN_0010434c | and w0,w0,#0xfffffff1
+00104cec | storage_maincnt_allocThread | stp xzr,xzr,[x19, #0x60]
+00104d24 | storage_maincnt_allocThread | mov w2,#0xffffffff
+00104f38 | FUN_00104ed8 | mov w0,#0xff
+0010502c | FUN_00104f48 | mov w0,#0xff
+0010503c | FUN_0010503c | stp x29,x30,[sp, #-0x60]!
+00105144 | FUN_0010503c | ldp x29,x30,[sp], #0x60
+00105310 | FUN_0010503c | str w3,[x2, #0x60]
+0010542c | FUN_0010503c | str w2,[x1, #0x60]
+001058fc | FUN_0010589c | and w1,w2,#0xff
+00105924 | FUN_0010589c | mov w0,#0xff
+00105b60 | FUN_00105b20 | mov w2,#0x60c
+00105ce8 | storage_drvcnt_setInitInfo | str xzr,[x20, #0x60]
+00105d34 | storage_drvcnt_setInitInfo | str x2,[sp, #0x60]
+00105d40 | storage_drvcnt_setInitInfo | ldr x2,[sp, #0x60]
+00105dd8 | storage_drvcnt_setInitInfo | mov x2,#0x60
+00105de4 | storage_drvcnt_setInitInfo | str x0,[sp, #0x60]
+00105dec | storage_drvcnt_setInitInfo | mov x1,#0x60
+00105df8 | storage_drvcnt_setInitInfo | ldr x4,[sp, #0x60]
+00105e14 | storage_drvcnt_setInitInfo | str xzr,[x20, #0x60]
+00106a78 | storage_drvcnt_extcmdOpen | ldr x0,[x20, #0x60]
+00106aa4 | storage_drvcnt_extcmdOpen | str x0,[x20, #0x60]
+00106aac | storage_drvcnt_extcmdOpen | ldr x0,[x1, #0x60]
+00106abc | storage_drvcnt_extcmdOpen | str xzr,[x1, #0x60]
+00106ae0 | storage_drvcnt_extcmdClose | ldr x1,[x1, #0x60]
+00106afc | storage_drvcnt_extcmdClose | str xzr,[x1, #0x60]
+00106d04 | storage_drvcnt_waitMediaAccess | stp x29,x30,[sp, #-0x60]!
+00106d60 | storage_drvcnt_waitMediaAccess | ldp x29,x30,[sp], #0x60
+00106fa8 | storage_drvcnt_allocThread | stp xzr,xzr,[x19, #0x60]
+00106ff4 | storage_drvcnt_allocThread | mov w2,#0xffffffff
+00107528 | modeSense6_ms | str xzr,[x1, #0x60]
+00107554 | modeSense6_ms | and w2,w2,#0xff
+00107664 | modeSense6_ms | tst w4,#0xffffffdf
+0010768c | modeSense6_ms | orr w3,w3,#0xffffff80
+001076b4 | modeSense6_ms | and w4,w4,#0xfffc007f
+001077a4 | modeSense10_ms | str xzr,[x1, #0x60]
+001077d4 | modeSense10_ms | and w2,w2,#0xff
+001078f0 | modeSense10_ms | tst w4,#0xffffffdf
+00107918 | modeSense10_ms | orr w3,w3,#0xffffff80
+00107944 | modeSense10_ms | and w4,w4,#0xfffc007f
+00107a34 | modeSense6_ata | str xzr,[x1, #0x60]
+00107ab8 | modeSense6_ata | and w2,w2,#0xff
+00107b6c | modeSense6_ata | orr w3,w3,#0xffffff80
+00107c04 | modeSense10_ata | str xzr,[x1, #0x60]
+00107c8c | modeSense10_ata | and w2,w2,#0xff
+00107cac | modeSense10_ata | mov w3,#0x600
+00107d48 | modeSense10_ata | orr w3,w3,#0xffffff80
+00108248 | requestSense_std | and w5,w2,#0xff
+001087a0 | readCapa_std | ldr x3,[x3, #0x60]
+00108f44 | read_std | and x7,x7,#0xffff
+00108f90 | read_std | mov x0,#0xffff
+001092d0 | write_std | ands w4,w3,#0xfffffffd
+00109464 | write_std | and x6,x6,#0xffff
+0010a1b4 | atapi_dvd_cmn | strb w2,[sp, #0x60]
+0010a310 | atapi_dvd_cmn | strb w2,[sp, #0x60]
+0010a3b8 | atapi_dvd_read_write_continue | and w4,w5,#0xfffffffd
+0010a3c0 | atapi_dvd_read_write_continue | and w4,w4,#0xff
+0010a4cc | atapi_dvd_read_write_continue | and w5,w5,#0xff
+0010a6a8 | atapi_dvd_read_write | and w2,w1,#0xfffffffd
+0010a6b0 | atapi_dvd_read_write | and w2,w2,#0xff
+0010a740 | atapi_dvd_read_write | and w1,w1,#0xff
+0010ac94 | requestSense_dvd | and w0,w0,#0xfffffff0
+0010ad18 | requestSense_dvd | and w2,w2,#0xff
+0010ad5c | execPacketCmd_dvd | and w0,w0,#0xff
+0010ad88 | execPacketCmd_dvd | and w0,w0,#0xff
+0010ada4 | execPacketCmd_dvd | and w1,w1,#0xff
+0010adc0 | execPacketCmd_dvd | and w0,w0,#0xff
+0010add4 | execPacketCmd_dvd | and w0,w0,#0xff
+0010ae84 | extCmd_writeMedia | stp xzr,xzr,[sp, #0x60]
+0010ae8c | extCmd_writeMedia | ldr x0,[x6, #0x60]
+0010aec8 | extCmd_writeMedia | ldr w1,[sp, #0x60]
+0010af98 | extCmd_write_std_continue | and w1,w0,#0xfffffffd
+0010b054 | extCmd_readMedia | stp xzr,xzr,[sp, #0x60]
+0010b058 | extCmd_readMedia | ldr x0,[x4, #0x60]
+0010b0a0 | extCmd_readMedia | ldr w1,[sp, #0x60]
+0010b168 | extCmd_read_std_continue | and w1,w0,#0xfffffffd
+0010b210 | extCmd_exec | stp xzr,xzr,[sp, #0x60]
+0010b214 | extCmd_exec | ldr x0,[x0, #0x60]
+0010b260 | extCmd_exec | ldr x1,[x1, #0x60]
+0010b2f0 | extCmd_exec | ldr x1,[x1, #0x60]
+0010b484 | extcmd_cancel | stp x29,x30,[sp, #-0x60]!
+0010b498 | extcmd_cancel | ldr x0,[x0, #0x60]
+0010b4f8 | extcmd_cancel | ldp x29,x30,[sp], #0x60
+0010b544 | init_module | mov w19,#0xfffffff4
+0010b590 | init_module | mov w19,#0xfffffff4
+
+Constant instruction hits: 182
+NOTE: These are candidates, not proof of state transition.
+
+====================================================
+8. RECEIVE THREAD
+====================================================
+Function: FUN_001031b0
+Entry: 001031b0
+001031b0 : stp x29,x30,[sp, #-0xc0]!
+001031b4 : adrp x1,0x10d000
+001031b8 : mov x29,sp
+001031bc : stp x19,x20,[sp, #0x10]
+001031c0 : add x19,x1,#0x9e0
+001031c4 : mov w20,#0x0
+001031c8 : stp x21,x22,[sp, #0x20]
+001031cc : mrs x22,sp_el0
+001031d0 : adrp x21,0x10d000
+001031d4 : add x21,x21,#0x590
+001031d8 : ldr x3,[x22, #0x448]
+001031dc : str x3,[sp, #0xb8]
+001031e0 : mov x3,#0x0
+001031e4 : str x0,[x1, #0x9e0]
+001031e8 : ldr x0,[x19, #0x10]
+001031ec : add x1,sp,#0x30
+001031f0 : bl 0x00100208
+001031f4 : cmp w0,#0x0
+001031f8 : cbz w0,0x001031e8
+001031fc : b.lt 0x00103254
+00103200 : mov w1,w20
+00103204 : mov x2,x21
+00103208 : add x0,sp,#0x30
+0010320c : bl 0x00102688
+00103210 : ldr x1,[x19]
+00103214 : mov w20,w0
+00103218 : ldr w0,[x1, #0x70]
+0010321c : cbz w0,0x001031e8
+00103220 : bl 0x001026ec
+00103224 : add x22,x22,#0x448
+00103228 : ldr x0,[sp, #0xb8]
+0010322c : ldr x1,[x22]
+00103230 : subs x0,x0,x1
+00103234 : mov x1,#0x0
+00103238 : b.ne 0x00103250
+0010323c : mov w0,#0x0
+00103240 : ldp x19,x20,[sp, #0x10]
+00103244 : ldp x21,x22,[sp, #0x20]
+00103248 : ldp x29,x30,[sp], #0xc0
+0010324c : ret
+---- RET ----
+00103250 : bl 0x0010e0b0
+00103254 : bl 0x0010b634
+00103258 : b 0x00103224
+0010325c : stp x29,x30,[sp, #-0x30]!
+00103260 : mov x29,sp
+00103264 : stp x19,x20,[sp, #0x10]
+00103268 : adrp x20,0x10d000
+0010326c : add x19,x20,#0x9e0
+00103270 : ldr x0,[x20, #0x9e0]
+00103274 : str x21,[sp, #0x20]
+00103278 : add x0,x0,#0x30
+0010327c : bl 0x0010e188
+00103280 : ldr x0,[x19, #0x8]
+00103284 : ldr x21,[x0, #0x18]
+00103288 : ldr x0,[x20, #0x9e0]
+0010328c : cbz x21,0x001032cc
+00103290 : add x0,x0,#0x30
+00103294 : bl 0x0010e180
+00103298 : ldr x0,[x20, #0x9e0]
+0010329c : mov w19,#0x5
+001032a0 : add x0,x0,#0x30
+001032a4 : bl 0x0010e188
+001032a8 : mov x0,x21
+001032ac : bl 0x0010e1b0
+001032b0 : mov w1,w0
+001032b4 : mov w0,#0xa
+001032b8 : cbz w1,0x001032f8
+001032bc : bl 0x0010e208
+001032c0 : subs w19,w19,#0x1
+001032c4 : b.ne 0x001032a8
+001032c8 : ldr x0,[x20, #0x9e0]
+001032cc : add x0,x0,#0x30
+001032d0 : bl 0x0010e180
+001032d4 : bl 0x001029f0
+001032d8 : adrp x0,0x103000
+001032dc : add x0,x0,#0xc
+001032e0 : bl 0x00106b88
+001032e4 : mov w0,#0x7
+001032e8 : ldp x19,x20,[sp, #0x10]
+001032ec : ldr x21,[sp, #0x20]
+001032f0 : ldp x29,x30,[sp], #0x30
+001032f4 : ret
+---- RET ----
+001032f8 : ldr x0,[x20, #0x9e0]
+001032fc : add x0,x0,#0x30
+00103300 : bl 0x0010e180
+00103304 : mov w0,#0x12
+00103308 : ldp x19,x20,[sp, #0x10]
+0010330c : ldr x21,[sp, #0x20]
+00103310 : ldp x29,x30,[sp], #0x30
+00103314 : ret
+---- RET ----
+00103318 : stp x29,x30,[sp, #-0xb0]!
+0010331c : mov x29,sp
+00103320 : stp x19,x20,[sp, #0x10]
+00103324 : mrs x20,sp_el0
+00103328 : mov x19,x0
+0010332c : ldr x0,[x20, #0x448]
+00103330 : str x0,[sp, #0xa8]
+00103334 : mov x0,#0x0
+00103338 : bl 0x00102850
+0010333c : add x0,sp,#0x20
+Instructions printed: 100
+
+References to receive thread:
+FROM 00104d20 | TYPE=PARAM | FUNCTION=storage_maincnt_allocThread
+
+====================================================
+9. THREAD LIFECYCLE
+====================================================
+
+====================================================
+freeThread
+====================================================
+Function: storage_maincnt_freeThread
+Entry: 00104c2c
+Body size: 64
+
+Function instructions:
+00104c2c : stp x29,x30,[sp, #-0x20]!
+00104c30 : mov x29,sp
+00104c34 : str x19,[sp, #0x10]
+00104c38 : adrp x19,0x10d000
+00104c3c : ldr x0,[x19, #0x9e0]
+00104c40 : cbz x0,0x00104c4c
+00104c44 : bl 0x0010e050
+00104c48 : str xzr,[x19, #0x9e0]
+00104c4c : add x19,x19,#0x9e0
+00104c50 : ldr x0,[x19, #0x10]
+00104c54 : cbz x0,0x00104c60
+00104c58 : bl 0x00100108
+00104c5c : str xzr,[x19, #0x10]
+00104c60 : ldr x19,[sp, #0x10]
+00104c64 : ldp x29,x30,[sp], #0x20
+00104c68 : ret
+---- RET ----
+00104c6c : stp x29,x30,[sp, #-0x30]!
+00104c70 : mov w1,#0xa
+00104c74 : mov w0,#0x8c
+00104c78 : mov x29,sp
+00104c7c : stp x19,x20,[sp, #0x10]
+00104c80 : adrp x20,0x10d000
+00104c84 : str x21,[sp, #0x20]
+00104c88 : add x21,x20,#0x9e0
+00104c8c : bl 0x00100058
+00104c90 : str x0,[x21, #0x10]
+00104c94 : cbz x0,0x00104dc0
+00104c98 : adrp x0,0x10e000
+00104c9c : mov x2,#0x78
+00104ca0 : mov w1,#0xa20
+00104ca4 : ldr x0,[x0, #0x258]
+00104ca8 : bl 0x0010e080
+00104cac : mov x19,x0
+00104cb0 : mov w2,#0xa20
+00104cb4 : mov x1,#0x78
+00104cb8 : bl 0x0010e058
+00104cbc : str x19,[x20, #0x9e0]
+00104cc0 : cbz x19,0x00104d88
+00104cc4 : stp xzr,xzr,[x19]
+00104cc8 : add x2,x21,#0x18
+00104ccc : mov x0,x19
+00104cd0 : stp xzr,xzr,[x19, #0x10]
+00104cd4 : adrp x1,0x10c000
+00104cd8 : add x1,x1,#0xb18
+00104cdc : stp xzr,xzr,[x19, #0x20]
+00104ce0 : stp xzr,xzr,[x19, #0x30]
+00104ce4 : stp xzr,xzr,[x19, #0x40]
+00104ce8 : stp xzr,xzr,[x19, #0x50]
+00104cec : stp xzr,xzr,[x19, #0x60]
+00104cf0 : str xzr,[x19, #0x70]
+00104cf4 : bl 0x0010e178
+00104cf8 : ldr x0,[x20, #0x9e0]
+00104cfc : add x0,x0,#0x30
+00104d00 : bl 0x0010e028
+00104d04 : ldr x0,[x20, #0x9e0]
+00104d08 : add x0,x0,#0x50
+00104d0c : bl 0x0010e028
+00104d10 : ldr x1,[x20, #0x9e0]
+00104d14 : adrp x3,0x10c000
+00104d18 : adrp x0,0x103000
+00104d1c : add x3,x3,#0xb30
+00104d20 : add x0,x0,#0x1b0
+00104d24 : mov w2,#0xffffffff
+00104d28 : str wzr,[x1, #0x70]
+00104d2c : bl 0x0010e198
+00104d30 : mov x19,x0
+00104d34 : cmn x0,#0x1, LSL #12
+00104d38 : b.hi 0x00104d54
+00104d3c : bl 0x0010e090
+00104d40 : mov w0,#0x0
+00104d44 : ldp x19,x20,[sp, #0x10]
+00104d48 : ldr x21,[sp, #0x20]
+00104d4c : ldp x29,x30,[sp], #0x30
+00104d50 : ret
+---- RET ----
+00104d54 : bl 0x00104c2c
+00104d58 : adrp x3,0x10b000
+00104d5c : add x3,x3,#0x7c8
+00104d60 : mov x4,x19
+00104d64 : add x3,x3,#0x58
+00104d68 : adrp x1,0x10c000
+00104d6c : adrp x0,0x10c000
+00104d70 : add x1,x1,#0x9b0
+00104d74 : add x0,x0,#0xb48
+00104d78 : mov w2,#0xb38
+00104d7c : bl 0x0010e098
+00104d80 : mov w0,#0x1
+00104d84 : b 0x00104d44
+00104d88 : ldr x0,[x21, #0x10]
+00104d8c : bl 0x00100108
+00104d90 : str xzr,[x21, #0x10]
+00104d94 : adrp x3,0x10b000
+00104d98 : add x3,x3,#0x7c8
+00104d9c : add x3,x3,#0x58
+00104da0 : adrp x1,0x10c000
+00104da4 : adrp x0,0x10c000
+00104da8 : add x1,x1,#0x9b0
+00104dac : add x0,x0,#0xae0
+00104db0 : mov w2,#0xb26
+00104db4 : bl 0x0010e098
+00104db8 : mov w0,#0x1
+00104dbc : b 0x00104d44
+00104dc0 : adrp x3,0x10b000
+00104dc4 : add x3,x3,#0x7c8
+00104dc8 : add x3,x3,#0x58
+00104dcc : adrp x1,0x10c000
+00104dd0 : adrp x0,0x10c000
+00104dd4 : add x1,x1,#0x9b0
+00104dd8 : add x0,x0,#0xab8
+00104ddc : mov w2,#0xb1d
+00104de0 : bl 0x0010e098
+00104de4 : mov w0,#0x1
+00104de8 : b 0x00104d44
+00104dec : adrp x0,0x10d000
+00104df0 : ldr x0,[x0, #0x9e0]
+00104df4 : ret
+---- RET ----
+00104df8 : cmp w0,#0x1
+00104dfc : b.hi 0x00104e14
+00104e00 : adrp x1,0x10d000
+00104e04 : ldr x1,[x1, #0x9e8]
+00104e08 : add x0,x1,w0, SXTW  #0x3
+00104e0c : ldr x0,[x0, #0x18]
+00104e10 : ret
+---- RET ----
+00104e14 : mov x0,#0x0
+00104e18 : ret
+---- RET ----
+00104e1c : stp x29,x30,[sp, #-0x30]!
+00104e20 : mov x29,sp
+00104e24 : stp x21,x22,[sp, #0x20]
+00104e28 : adrp x21,0x10d000
+00104e2c : add x22,x21,#0x9e0
+00104e30 : ldr x2,[x21, #0x9e0]
+00104e34 : stp x19,x20,[sp, #0x10]
+00104e38 : mov x20,x0
+00104e3c : mov w19,w1
+00104e40 : add x0,x2,#0x30
+00104e44 : bl 0x0010e188
+00104e48 : ldr x1,[x22, #0x8]
+00104e4c : ldr x0,[x21, #0x9e0]
+00104e50 : add x19,x1,w19, SXTW  #0x3
+00104e54 : add x0,x0,#0x30
+00104e58 : str x20,[x19, #0x18]
+00104e5c : bl 0x0010e180
+00104e60 : ldp x19,x20,[sp, #0x10]
+00104e64 : ldp x21,x22,[sp, #0x20]
+00104e68 : ldp x29,x30,[sp], #0x30
+00104e6c : ret
+---- RET ----
+00104e70 : stp x29,x30,[sp, #-0x20]!
+00104e74 : mov x29,sp
+00104e78 : stp x19,x20,[sp, #0x10]
+00104e7c : adrp x19,0x10d000
+00104e80 : add x20,x19,#0x9e0
+00104e84 : ldr x0,[x19, #0x9e0]
+00104e88 : add x0,x0,#0x30
+00104e8c : bl 0x0010e188
+00104e90 : ldr x1,[x20, #0x8]
+00104e94 : ldr x0,[x19, #0x9e0]
+00104e98 : stp xzr,xzr,[x1, #0x18]
+00104e9c : add x0,x0,#0x30
+00104ea0 : str xzr,[x1, #0x28]
+00104ea4 : bl 0x0010e180
+00104ea8 : ldp x19,x20,[sp, #0x10]
+00104eac : ldp x29,x30,[sp], #0x20
+00104eb0 : ret
+---- RET ----
+00104eb4 : ret
+---- RET ----
+00104eb8 : ret
+---- RET ----
+00104ec0 : adrp x1,0x10d000
+00104ec4 : mov w2,#0x1
+00104ec8 : mov w0,#0xff
+00104ecc : ldr x1,[x1, #0x9f8]
+00104ed0 : str w2,[x1, #0x70]
+00104ed4 : ret
+---- RET ----
+00104ed8 : stp x29,x30,[sp, #-0x20]!
+00104edc : mov x29,sp
+00104ee0 : stp x19,x20,[sp, #0x10]
+00104ee4 : adrp x19,0x10d000
+00104ee8 : add x19,x19,#0x9f8
+00104eec : mov x20,x0
+00104ef0 : ldr x0,[x19, #0x8]
+00104ef4 : ldr x0,[x0, #0x48]
+00104ef8 : bl 0x001071c0
+00104efc : ldr x1,[x19, #0x8]
+Instructions printed: 180
+
+References to handler address:
+FROM Entry Point | TYPE=EXTERNAL | FUNCTION=<NO FUNCTION>
+FROM 00104d54 | TYPE=UNCONDITIONAL_CALL | FUNCTION=storage_maincnt_allocThread
+FROM 00101a28 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_001012f8
+
+CALLERS:
+FROM Entry Point | TYPE=EXTERNAL | FUNCTION=<NO FUNCTION>
+FROM 00104d54 | TYPE=UNCONDITIONAL_CALL | FUNCTION=storage_maincnt_allocThread
+FROM 00101a28 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_001012f8
+
+====================================================
+allocThread
+====================================================
+Function: storage_maincnt_allocThread
+Entry: 00104c6c
+Body size: 384
+
+Function instructions:
+00104c6c : stp x29,x30,[sp, #-0x30]!
+00104c70 : mov w1,#0xa
+00104c74 : mov w0,#0x8c
+00104c78 : mov x29,sp
+00104c7c : stp x19,x20,[sp, #0x10]
+00104c80 : adrp x20,0x10d000
+00104c84 : str x21,[sp, #0x20]
+00104c88 : add x21,x20,#0x9e0
+00104c8c : bl 0x00100058
+00104c90 : str x0,[x21, #0x10]
+00104c94 : cbz x0,0x00104dc0
+00104c98 : adrp x0,0x10e000
+00104c9c : mov x2,#0x78
+00104ca0 : mov w1,#0xa20
+00104ca4 : ldr x0,[x0, #0x258]
+00104ca8 : bl 0x0010e080
+00104cac : mov x19,x0
+00104cb0 : mov w2,#0xa20
+00104cb4 : mov x1,#0x78
+00104cb8 : bl 0x0010e058
+00104cbc : str x19,[x20, #0x9e0]
+00104cc0 : cbz x19,0x00104d88
+00104cc4 : stp xzr,xzr,[x19]
+00104cc8 : add x2,x21,#0x18
+00104ccc : mov x0,x19
+00104cd0 : stp xzr,xzr,[x19, #0x10]
+00104cd4 : adrp x1,0x10c000
+00104cd8 : add x1,x1,#0xb18
+00104cdc : stp xzr,xzr,[x19, #0x20]
+00104ce0 : stp xzr,xzr,[x19, #0x30]
+00104ce4 : stp xzr,xzr,[x19, #0x40]
+00104ce8 : stp xzr,xzr,[x19, #0x50]
+00104cec : stp xzr,xzr,[x19, #0x60]
+00104cf0 : str xzr,[x19, #0x70]
+00104cf4 : bl 0x0010e178
+00104cf8 : ldr x0,[x20, #0x9e0]
+00104cfc : add x0,x0,#0x30
+00104d00 : bl 0x0010e028
+00104d04 : ldr x0,[x20, #0x9e0]
+00104d08 : add x0,x0,#0x50
+00104d0c : bl 0x0010e028
+00104d10 : ldr x1,[x20, #0x9e0]
+00104d14 : adrp x3,0x10c000
+00104d18 : adrp x0,0x103000
+00104d1c : add x3,x3,#0xb30
+00104d20 : add x0,x0,#0x1b0
+00104d24 : mov w2,#0xffffffff
+00104d28 : str wzr,[x1, #0x70]
+00104d2c : bl 0x0010e198
+00104d30 : mov x19,x0
+00104d34 : cmn x0,#0x1, LSL #12
+00104d38 : b.hi 0x00104d54
+00104d3c : bl 0x0010e090
+00104d40 : mov w0,#0x0
+00104d44 : ldp x19,x20,[sp, #0x10]
+00104d48 : ldr x21,[sp, #0x20]
+00104d4c : ldp x29,x30,[sp], #0x30
+00104d50 : ret
+---- RET ----
+00104d54 : bl 0x00104c2c
+00104d58 : adrp x3,0x10b000
+00104d5c : add x3,x3,#0x7c8
+00104d60 : mov x4,x19
+00104d64 : add x3,x3,#0x58
+00104d68 : adrp x1,0x10c000
+00104d6c : adrp x0,0x10c000
+00104d70 : add x1,x1,#0x9b0
+00104d74 : add x0,x0,#0xb48
+00104d78 : mov w2,#0xb38
+00104d7c : bl 0x0010e098
+00104d80 : mov w0,#0x1
+00104d84 : b 0x00104d44
+00104d88 : ldr x0,[x21, #0x10]
+00104d8c : bl 0x00100108
+00104d90 : str xzr,[x21, #0x10]
+00104d94 : adrp x3,0x10b000
+00104d98 : add x3,x3,#0x7c8
+00104d9c : add x3,x3,#0x58
+00104da0 : adrp x1,0x10c000
+00104da4 : adrp x0,0x10c000
+00104da8 : add x1,x1,#0x9b0
+00104dac : add x0,x0,#0xae0
+00104db0 : mov w2,#0xb26
+00104db4 : bl 0x0010e098
+00104db8 : mov w0,#0x1
+00104dbc : b 0x00104d44
+00104dc0 : adrp x3,0x10b000
+00104dc4 : add x3,x3,#0x7c8
+00104dc8 : add x3,x3,#0x58
+00104dcc : adrp x1,0x10c000
+00104dd0 : adrp x0,0x10c000
+00104dd4 : add x1,x1,#0x9b0
+00104dd8 : add x0,x0,#0xab8
+00104ddc : mov w2,#0xb1d
+00104de0 : bl 0x0010e098
+00104de4 : mov w0,#0x1
+00104de8 : b 0x00104d44
+00104dec : adrp x0,0x10d000
+00104df0 : ldr x0,[x0, #0x9e0]
+00104df4 : ret
+---- RET ----
+00104df8 : cmp w0,#0x1
+00104dfc : b.hi 0x00104e14
+00104e00 : adrp x1,0x10d000
+00104e04 : ldr x1,[x1, #0x9e8]
+00104e08 : add x0,x1,w0, SXTW  #0x3
+00104e0c : ldr x0,[x0, #0x18]
+00104e10 : ret
+---- RET ----
+00104e14 : mov x0,#0x0
+00104e18 : ret
+---- RET ----
+00104e1c : stp x29,x30,[sp, #-0x30]!
+00104e20 : mov x29,sp
+00104e24 : stp x21,x22,[sp, #0x20]
+00104e28 : adrp x21,0x10d000
+00104e2c : add x22,x21,#0x9e0
+00104e30 : ldr x2,[x21, #0x9e0]
+00104e34 : stp x19,x20,[sp, #0x10]
+00104e38 : mov x20,x0
+00104e3c : mov w19,w1
+00104e40 : add x0,x2,#0x30
+00104e44 : bl 0x0010e188
+00104e48 : ldr x1,[x22, #0x8]
+00104e4c : ldr x0,[x21, #0x9e0]
+00104e50 : add x19,x1,w19, SXTW  #0x3
+00104e54 : add x0,x0,#0x30
+00104e58 : str x20,[x19, #0x18]
+00104e5c : bl 0x0010e180
+00104e60 : ldp x19,x20,[sp, #0x10]
+00104e64 : ldp x21,x22,[sp, #0x20]
+00104e68 : ldp x29,x30,[sp], #0x30
+00104e6c : ret
+---- RET ----
+00104e70 : stp x29,x30,[sp, #-0x20]!
+00104e74 : mov x29,sp
+00104e78 : stp x19,x20,[sp, #0x10]
+00104e7c : adrp x19,0x10d000
+00104e80 : add x20,x19,#0x9e0
+00104e84 : ldr x0,[x19, #0x9e0]
+00104e88 : add x0,x0,#0x30
+00104e8c : bl 0x0010e188
+00104e90 : ldr x1,[x20, #0x8]
+00104e94 : ldr x0,[x19, #0x9e0]
+00104e98 : stp xzr,xzr,[x1, #0x18]
+00104e9c : add x0,x0,#0x30
+00104ea0 : str xzr,[x1, #0x28]
+00104ea4 : bl 0x0010e180
+00104ea8 : ldp x19,x20,[sp, #0x10]
+00104eac : ldp x29,x30,[sp], #0x20
+00104eb0 : ret
+---- RET ----
+00104eb4 : ret
+---- RET ----
+00104eb8 : ret
+---- RET ----
+00104ec0 : adrp x1,0x10d000
+00104ec4 : mov w2,#0x1
+00104ec8 : mov w0,#0xff
+00104ecc : ldr x1,[x1, #0x9f8]
+00104ed0 : str w2,[x1, #0x70]
+00104ed4 : ret
+---- RET ----
+00104ed8 : stp x29,x30,[sp, #-0x20]!
+00104edc : mov x29,sp
+00104ee0 : stp x19,x20,[sp, #0x10]
+00104ee4 : adrp x19,0x10d000
+00104ee8 : add x19,x19,#0x9f8
+00104eec : mov x20,x0
+00104ef0 : ldr x0,[x19, #0x8]
+00104ef4 : ldr x0,[x0, #0x48]
+00104ef8 : bl 0x001071c0
+00104efc : ldr x1,[x19, #0x8]
+00104f00 : ldr x5,[x20, #0x8]
+00104f04 : ldr x4,[x1, #0x48]
+00104f08 : ldr w6,[x4, #0x20]
+00104f0c : ldrb w2,[x4, #0x30]
+00104f10 : ldr x3,[x4, #0x28]
+00104f14 : ldr w1,[x4, #0x34]
+00104f18 : sub w1,w6,w1
+00104f1c : blr x5
+00104f20 : ldr x0,[x19, #0x8]
+00104f24 : ldr x0,[x0, #0x48]
+00104f28 : ldr x1,[x0, #0x38]
+00104f2c : cbz x1,0x00104f38
+00104f30 : ldr x0,[x0, #0x40]
+00104f34 : blr x1
+00104f38 : mov w0,#0xff
+00104f3c : ldp x19,x20,[sp, #0x10]
+Instructions printed: 180
+
+References to handler address:
+FROM Entry Point | TYPE=EXTERNAL | FUNCTION=<NO FUNCTION>
+FROM 00101b2c | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_001012f8
+
+CALLERS:
+FROM Entry Point | TYPE=EXTERNAL | FUNCTION=<NO FUNCTION>
+FROM 00101b2c | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_001012f8
+
+====================================================
+reqStop
+====================================================
+Function: storage_maincnt_reqStop
+Entry: 001049bc
+Body size: 100
+
+Function instructions:
+001049bc : stp x29,x30,[sp, #-0xb0]!
+001049c0 : adrp x0,0x10d000
+001049c4 : mov w3,#0x1
+001049c8 : mov x29,sp
+001049cc : ldr x2,[x0, #0x9e8]
+001049d0 : str x19,[sp, #0x10]
+001049d4 : mrs x19,sp_el0
+001049d8 : mov w4,#0x4
+001049dc : ldr x0,[x19, #0x448]
+001049e0 : str x0,[sp, #0xa8]
+001049e4 : mov x0,#0x0
+001049e8 : mov w1,#0x18
+001049ec : strb w3,[x2, #0x3c]
+001049f0 : add x0,sp,#0x20
+001049f4 : str w4,[sp, #0x20]
+001049f8 : bl 0x00102db0
+001049fc : ldr x0,[sp, #0xa8]
+00104a00 : ldr x1,[x19, #0x448]
+00104a04 : subs x0,x0,x1
+00104a08 : mov x1,#0x0
+00104a0c : b.ne 0x00104a1c
+00104a10 : ldr x19,[sp, #0x10]
+00104a14 : ldp x29,x30,[sp], #0xb0
+00104a18 : ret
+---- RET ----
+00104a1c : bl 0x0010e0b0
+00104a20 : stp x29,x30,[sp, #-0xb0]!
+00104a24 : mov x2,x0
+00104a28 : mov w4,#0x5
+00104a2c : mov x29,sp
+00104a30 : str x19,[sp, #0x10]
+00104a34 : mrs x19,sp_el0
+00104a38 : mov w1,#0x88
+00104a3c : ldp x7,x6,[x2]
+00104a40 : ldr x0,[x19, #0x448]
+00104a44 : str x0,[sp, #0xa8]
+00104a48 : mov x0,#0x0
+00104a4c : str w4,[sp, #0x20]
+00104a50 : add x0,sp,#0x20
+00104a54 : stp x7,x6,[sp, #0x30]
+00104a58 : ldr x8,[x2, #0x10]
+00104a5c : str x8,[sp, #0x40]
+00104a60 : ldp x6,x7,[x2, #0x18]
+00104a64 : stp x6,x7,[sp, #0x48]
+00104a68 : ldp x4,x5,[x2, #0x28]
+00104a6c : stp x4,x5,[sp, #0x58]
+00104a70 : ldp x8,x9,[x2, #0x38]
+00104a74 : stp x8,x9,[sp, #0x68]
+00104a78 : ldp x6,x7,[x2, #0x48]
+00104a7c : stp x6,x7,[sp, #0x78]
+00104a80 : ldp x4,x5,[x2, #0x58]
+00104a84 : stp x4,x5,[sp, #0x88]
+00104a88 : ldp x2,x3,[x2, #0x68]
+00104a8c : stp x2,x3,[sp, #0x98]
+00104a90 : bl 0x00102db0
+00104a94 : ldr x0,[sp, #0xa8]
+00104a98 : ldr x1,[x19, #0x448]
+00104a9c : subs x0,x0,x1
+00104aa0 : mov x1,#0x0
+00104aa4 : b.ne 0x00104ab4
+00104aa8 : ldr x19,[sp, #0x10]
+00104aac : ldp x29,x30,[sp], #0xb0
+00104ab0 : ret
+---- RET ----
+00104ab4 : bl 0x0010e0b0
+00104ab8 : stp x29,x30,[sp, #-0xc0]!
+00104abc : mov w1,#0x101
+00104ac0 : mov x29,sp
+00104ac4 : stp x19,x20,[sp, #0x10]
+00104ac8 : adrp x20,0x10d000
+00104acc : add x20,x20,#0x9e0
+00104ad0 : str x21,[sp, #0x20]
+00104ad4 : mov w19,#0x0
+00104ad8 : mrs x21,sp_el0
+00104adc : ldr x0,[x20, #0x8]
+00104ae0 : ldr x3,[x21, #0x448]
+00104ae4 : str x3,[sp, #0xb8]
+00104ae8 : mov x3,#0x0
+00104aec : sturh w1,[x0, #0x69]
+00104af0 : add x0,x0,w19, SXTW  #0x3
+00104af4 : ldr x0,[x0, #0x18]
+00104af8 : cbz x0,0x00104b00
+00104afc : bl 0x00102978
+00104b00 : add w19,w19,#0x1
+00104b04 : cmp w19,#0x3
+00104b08 : b.eq 0x00104b28
+00104b0c : ldr x0,[x20, #0x8]
+00104b10 : add x0,x0,w19, SXTW  #0x3
+00104b14 : ldr x0,[x0, #0x18]
+00104b18 : cbnz x0,0x00104afc
+00104b1c : add w19,w19,#0x1
+00104b20 : cmp w19,#0x3
+00104b24 : b.ne 0x00104b0c
+00104b28 : mov w2,#0x11
+00104b2c : add x0,sp,#0x30
+00104b30 : mov w1,#0x4
+00104b34 : add x21,x21,#0x448
+00104b38 : str w2,[sp, #0x30]
+00104b3c : bl 0x00102db0
+00104b40 : ldr x0,[sp, #0xb8]
+00104b44 : ldr x1,[x21]
+00104b48 : subs x0,x0,x1
+00104b4c : mov x1,#0x0
+00104b50 : b.ne 0x00104b64
+00104b54 : ldp x19,x20,[sp, #0x10]
+00104b58 : ldr x21,[sp, #0x20]
+00104b5c : ldp x29,x30,[sp], #0xc0
+00104b60 : ret
+---- RET ----
+00104b64 : bl 0x0010e0b0
+00104b68 : stp x29,x30,[sp, #-0xb0]!
+00104b6c : mov w2,#0x12
+00104b70 : mov w1,#0x4
+00104b74 : mov x29,sp
+00104b78 : str x19,[sp, #0x10]
+00104b7c : mrs x19,sp_el0
+00104b80 : ldr x0,[x19, #0x448]
+00104b84 : str x0,[sp, #0xa8]
+00104b88 : mov x0,#0x0
+00104b8c : str w2,[sp, #0x20]
+00104b90 : add x0,sp,#0x20
+00104b94 : bl 0x00102db0
+00104b98 : ldr x0,[sp, #0xa8]
+00104b9c : ldr x1,[x19, #0x448]
+00104ba0 : subs x0,x0,x1
+00104ba4 : mov x1,#0x0
+00104ba8 : b.ne 0x00104bb8
+00104bac : ldr x19,[sp, #0x10]
+00104bb0 : ldp x29,x30,[sp], #0xb0
+00104bb4 : ret
+---- RET ----
+00104bb8 : bl 0x0010e0b0
+00104bbc : stp x29,x30,[sp, #-0xb0]!
+00104bc0 : adrp x2,0x10d000
+00104bc4 : mov x3,x0
+00104bc8 : mov x29,sp
+00104bcc : ldr x2,[x2, #0x9e8]
+00104bd0 : str x19,[sp, #0x10]
+00104bd4 : mrs x19,sp_el0
+00104bd8 : mov w1,#0x18
+00104bdc : ldr x0,[x19, #0x448]
+00104be0 : str x0,[sp, #0xa8]
+00104be4 : mov x0,#0x0
+00104be8 : ldr x2,[x2, #0x18]
+00104bec : add x0,sp,#0x20
+00104bf0 : cmp x2,x3
+00104bf4 : cset w2,ne
+00104bf8 : add w2,w2,#0x13
+00104bfc : str w2,[sp, #0x20]
+00104c00 : bl 0x00102db0
+00104c04 : ldr x0,[sp, #0xa8]
+00104c08 : ldr x1,[x19, #0x448]
+00104c0c : subs x0,x0,x1
+00104c10 : mov x1,#0x0
+00104c14 : b.ne 0x00104c24
+00104c18 : ldr x19,[sp, #0x10]
+00104c1c : ldp x29,x30,[sp], #0xb0
+00104c20 : ret
+---- RET ----
+00104c24 : bl 0x0010e0b0
+00104c28 : ret
+---- RET ----
+00104c2c : stp x29,x30,[sp, #-0x20]!
+00104c30 : mov x29,sp
+00104c34 : str x19,[sp, #0x10]
+00104c38 : adrp x19,0x10d000
+00104c3c : ldr x0,[x19, #0x9e0]
+00104c40 : cbz x0,0x00104c4c
+00104c44 : bl 0x0010e050
+00104c48 : str xzr,[x19, #0x9e0]
+00104c4c : add x19,x19,#0x9e0
+00104c50 : ldr x0,[x19, #0x10]
+00104c54 : cbz x0,0x00104c60
+00104c58 : bl 0x00100108
+00104c5c : str xzr,[x19, #0x10]
+00104c60 : ldr x19,[sp, #0x10]
+00104c64 : ldp x29,x30,[sp], #0x20
+00104c68 : ret
+---- RET ----
+00104c6c : stp x29,x30,[sp, #-0x30]!
+00104c70 : mov w1,#0xa
+00104c74 : mov w0,#0x8c
+00104c78 : mov x29,sp
+00104c7c : stp x19,x20,[sp, #0x10]
+00104c80 : adrp x20,0x10d000
+00104c84 : str x21,[sp, #0x20]
+00104c88 : add x21,x20,#0x9e0
+Instructions printed: 180
+
+References to handler address:
+FROM Entry Point | TYPE=EXTERNAL | FUNCTION=<NO FUNCTION>
+FROM 00100bec | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00100b78
+
+CALLERS:
+FROM Entry Point | TYPE=EXTERNAL | FUNCTION=<NO FUNCTION>
+FROM 00100bec | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_00100b78
+
+====================================================
+remove ioctl
+====================================================
+Function: FUN_001012f8
+Entry: 001012f8
+Body size: 5004
+
+Function instructions:
+001012f8 : stp x29,x30,[sp, #-0xe0]!
+001012fc : mov x29,sp
+00101300 : stp x19,x20,[sp, #0x10]
+00101304 : stp x21,x22,[sp, #0x20]
+00101308 : mov x22,x0
+0010130c : stp x23,x24,[sp, #0x30]
+00101310 : mrs x23,sp_el0
+00101314 : stp x25,x26,[sp, #0x40]
+00101318 : stp x27,x28,[sp, #0x50]
+0010131c : ldr x3,[x23, #0x448]
+00101320 : str x3,[sp, #0xd8]
+00101324 : mov x3,#0x0
+00101328 : ldr w0,[x1]
+0010132c : ldr x3,[x22, #0x8]
+00101330 : ubfx x2,x0,#0x8,#0x8
+00101334 : cmp w2,#0xe0
+00101338 : ldr x25,[x3]
+0010133c : ldr x19,[x1, #0x8]
+00101340 : b.eq 0x001019c8
+00101344 : cmp w2,#0xe4
+00101348 : b.ne 0x001024c8
+0010134c : tst w0,#0xfc
+00101350 : b.ne 0x0010249c
+00101354 : mov w1,#0xe401
+00101358 : movk w1,#0x4010, LSL #16
+0010135c : cmp w0,w1
+00101360 : b.eq 0x001019b4
+00101364 : add w1,w1,#0x1
+00101368 : cmp w0,w1
+0010136c : b.ne 0x001013d0
+00101370 : add x20,sp,#0xb0
+00101374 : mov x0,x20
+00101378 : bl 0x00106c88
+0010137c : mrs x0,sp_el0
+00101380 : ldr x2,[x0]
+00101384 : orr x1,xzr,#0x7fffffffff
+00101388 : cmp x19,x1
+0010138c : cset w1,hi
+00101390 : tst w1,w2, LSR #0x1b
+00101394 : b.ne 0x0010201c
+00101398 : ldr w1,[x0, #0x34]
+0010139c : tbz w1,#0x15,0x00101b50
+001013a0 : sbfx x0,x19,#0x0,#0x38
+001013a4 : and x0,x0,x19
+001013a8 : orr x2,xzr,#0x7fffffffff
+001013ac : mov x1,x2
+001013b0 : adds x0,x0,#0x1
+001013b4 : csel x1,xzr,x1,hi
+001013b8 : csinv x0,x0,xzr,cc
+001013bc : sbcs xzr,x0,x1
+001013c0 : cset x0,ls
+001013c4 : cbnz x0,0x00101b9c
+001013c8 : mov w27,#0x0
+001013cc : b 0x00101978
+001013d0 : mov w1,#0xe400
+001013d4 : movk w1,#0x4010, LSL #16
+001013d8 : cmp w0,w1
+001013dc : b.ne 0x00101948
+001013e0 : adrp x27,0x10e000
+001013e4 : add x0,x27,#0x220
+001013e8 : str x0,[sp, #0x70]
+001013ec : mov x2,#0x70
+001013f0 : mov w1,#0xa20
+001013f4 : str xzr,[sp, #0xb0]
+001013f8 : ldr x0,[x0, #0x38]
+001013fc : bl 0x0010e080
+00101400 : mov x26,x0
+00101404 : mov w2,#0xa20
+00101408 : mov x1,#0x70
+0010140c : bl 0x0010e058
+00101410 : cbz x26,0x0010261c
+00101414 : mrs x0,sp_el0
+00101418 : ldr x2,[x0]
+0010141c : orr x1,xzr,#0x7fffffffff
+00101420 : cmp x19,x1
+00101424 : cset w1,hi
+00101428 : tst w1,w2, LSR #0x1b
+0010142c : b.ne 0x00102088
+00101430 : ldr w1,[x0, #0x34]
+00101434 : tbz w1,#0x15,0x00101b88
+00101438 : sbfx x0,x19,#0x0,#0x38
+0010143c : and x0,x0,x19
+00101440 : orr x2,xzr,#0x7fffffffff
+00101444 : mov x1,x2
+00101448 : adds x0,x0,#0x70
+0010144c : csel x1,xzr,x1,hi
+00101450 : csinv x0,x0,xzr,cc
+00101454 : sbcs xzr,x0,x1
+00101458 : cset x0,ls
+0010145c : cbz x0,0x001022f4
+00101460 : sbfx x0,x19,#0x0,#0x38
+00101464 : and x0,x0,x19
+00101468 : bics xzr,x0,x2
+0010146c : csel x1,x19,xzr,eq
+00101470 : hint 0x14
+00101474 : mov x2,#0x70
+00101478 : mov x0,x26
+0010147c : bl 0x0010e1c8
+00101480 : mov x19,x0
+00101484 : cbnz x0,0x00101fa8
+00101488 : adrp x0,0x10d000
+0010148c : ldr w3,[x26]
+00101490 : str w3,[sp, #0x94]
+00101494 : mov w1,#0xa20
+00101498 : ldr x2,[x0, #0x9d8]
+0010149c : sbfiz x19,x3,#0x3,#0x20
+001014a0 : sub w3,w3,#0x1
+001014a4 : mov x0,x19
+001014a8 : str w3,[sp, #0x78]
+001014ac : str w3,[x2]
+001014b0 : bl 0x0010e218
+001014b4 : str x0,[sp, #0xa0]
+001014b8 : cbz x0,0x001022ac
+001014bc : orr x1,xzr,#0x7fffffff
+001014c0 : cmp x19,x1
+001014c4 : ldr x3,[x26, #0x8]
+001014c8 : b.hi 0x001020d4
+001014cc : mrs x1,sp_el0
+001014d0 : ldr x1,[x1]
+001014d4 : tst w1,#0x8000000
+001014d8 : b.eq 0x001014e8
+001014dc : orr x1,xzr,#0x7fffffffff
+001014e0 : cmp x3,x1
+001014e4 : b.hi 0x001020c4
+001014e8 : mrs x0,sp_el0
+001014ec : ldr w1,[x0, #0x34]
+001014f0 : tbnz w1,#0x15,0x00101504
+001014f4 : ldr x1,[x0]
+001014f8 : mov x0,x3
+001014fc : tst w1,#0x4000000
+00101500 : b.eq 0x0010150c
+00101504 : sbfx x0,x3,#0x0,#0x38
+00101508 : and x0,x3,x0
+0010150c : orr x2,xzr,#0x7fffffffff
+00101510 : mov x1,x2
+00101514 : adds x0,x0,x19
+00101518 : csel x1,xzr,x1,hi
+0010151c : csinv x0,x0,xzr,cc
+00101520 : sbcs xzr,x0,x1
+00101524 : cset x0,ls
+00101528 : cbz x0,0x001021b8
+0010152c : sbfx x0,x3,#0x0,#0x38
+00101530 : and x0,x3,x0
+00101534 : bics xzr,x0,x2
+00101538 : csel x1,x3,xzr,eq
+0010153c : hint 0x14
+00101540 : ldr x0,[sp, #0xa0]
+00101544 : mov x2,x19
+00101548 : bl 0x0010e1c8
+0010154c : mov x2,x0
+00101550 : cbnz x2,0x00102198
+00101554 : ldr w2,[sp, #0x94]
+00101558 : mov w0,#0x38
+0010155c : mov w1,#0xa20
+00101560 : smull x0,w2,w0
+00101564 : bl 0x0010e218
+00101568 : str x0,[sp, #0x98]
+0010156c : cbz x0,0x00102380
+00101570 : ldr w0,[sp, #0x94]
+00101574 : cmp w0,#0x0
+00101578 : b.le 0x00101728
+0010157c : ldr x0,[sp, #0x78]
+00101580 : orr x21,xzr,#0x7fffffffff
+00101584 : ldp x27,x1,[sp, #0x98]
+00101588 : ubfiz x0,x0,#0x3,#0x20
+0010158c : add x0,x0,#0x8
+00101590 : add x0,x1,x0
+00101594 : mov x24,x1
+00101598 : str x0,[sp, #0x80]
+0010159c : mrs x0,sp_el0
+001015a0 : mov x28,x0
+001015a4 : str x0,[sp, #0x88]
+001015a8 : ldr x0,[sp, #0x88]
+001015ac : ldr x1,[x0]
+001015b0 : ldr x0,[x24]
+001015b4 : tbz w1,#0x1b,0x001015c0
+001015b8 : cmp x0,x21
+001015bc : b.hi 0x00101bd0
+001015c0 : ldr w1,[x28, #0x34]
+001015c4 : tbnz w1,#0x15,0x001015d4
+Instructions printed: 180
+
+References to handler address:
+FROM 0010d560 | TYPE=DATA | FUNCTION=<NO FUNCTION>
+
+CALLERS:
+FROM 0010d560 | TYPE=DATA | FUNCTION=<NO FUNCTION>
+
+====================================================
+storage_exec_remove
+====================================================
+Function: storage_exec_remove
+Entry: 001026ec
+Body size: 100
+
+Function instructions:
+001026ec : stp x29,x30,[sp, #-0x20]!
+001026f0 : mov x5,#0x0
+001026f4 : mov w4,#0x0
+001026f8 : mov x29,sp
+001026fc : str x19,[sp, #0x10]
+00102700 : adrp x19,0x10d000
+00102704 : add x19,x19,#0x9d0
+00102708 : mov w3,#0x0
+0010270c : mov w0,#0x0
+00102710 : ldr x1,[x19, #0x8]
+00102714 : ldr x1,[x1, #0x38]
+00102718 : ldr x6,[x1, #0x60]
+0010271c : ldr x2,[x1]
+00102720 : ldr x1,[x6]
+00102724 : bl 0x0010e138
+00102728 : ldr x4,[x19, #0x8]
+0010272c : mov w2,#0x1
+00102730 : mov x3,#0x0
+00102734 : mov w1,w2
+00102738 : add x0,x4,#0x8
+0010273c : str w2,[x4, #0x4]
+00102740 : bl 0x0010e078
+00102744 : ldr x19,[sp, #0x10]
+00102748 : ldp x29,x30,[sp], #0x20
+0010274c : ret
+---- RET ----
+00102750 : stp x29,x30,[sp, #-0x30]!
+00102754 : adrp x2,0x10d000
+00102758 : cmp w0,#0x0
+0010275c : mov x29,sp
+00102760 : ldr x2,[x2, #0x9d8]
+00102764 : str x19,[sp, #0x10]
+00102768 : mrs x19,sp_el0
+0010276c : add x5,sp,#0x20
+00102770 : ldr x0,[x19, #0x448]
+00102774 : str x0,[sp, #0x28]
+00102778 : mov x0,#0x0
+0010277c : str w1,[sp, #0x24]
+00102780 : ldr x2,[x2, #0x38]
+00102784 : mov w0,#0xffffff97
+00102788 : csel w0,w0,wzr,ne
+0010278c : strb w0,[sp, #0x20]
+00102790 : mov w4,#0x8
+00102794 : mov w3,#0x3
+00102798 : ldr x1,[x2, #0x60]
+0010279c : mov w0,#0x0
+001027a0 : ldr x2,[x2]
+001027a4 : ldr x1,[x1, #0x18]
+001027a8 : bl 0x0010e138
+001027ac : ldr x0,[sp, #0x28]
+001027b0 : ldr x1,[x19, #0x448]
+001027b4 : subs x0,x0,x1
+001027b8 : mov x1,#0x0
+001027bc : b.ne 0x001027cc
+001027c0 : ldr x19,[sp, #0x10]
+001027c4 : ldp x29,x30,[sp], #0x30
+001027c8 : ret
+---- RET ----
+001027cc : bl 0x0010e0b0
+001027d0 : stp x29,x30,[sp, #-0x40]!
+001027d4 : adrp x2,0x10d000
+001027d8 : mov w4,#0x10
+001027dc : mov x29,sp
+001027e0 : ldr x2,[x2, #0x9d8]
+001027e4 : str x19,[sp, #0x10]
+001027e8 : mrs x19,sp_el0
+001027ec : add x5,sp,#0x28
+001027f0 : ldr x3,[x19, #0x448]
+001027f4 : str x3,[sp, #0x38]
+001027f8 : mov x3,#0x0
+001027fc : str w0,[sp, #0x28]
+00102800 : ldr x2,[x2, #0x38]
+00102804 : mov w0,#0x0
+00102808 : ldr w3,[x1, #0x8]
+0010280c : ldr x6,[x1]
+00102810 : stur x6,[sp, #0x2c]
+00102814 : ldr x1,[x2, #0x60]
+00102818 : str w3,[sp, #0x34]
+0010281c : mov w3,#0x4
+00102820 : ldr x2,[x2]
+00102824 : ldr x1,[x1, #0x20]
+00102828 : bl 0x0010e138
+0010282c : ldr x0,[sp, #0x38]
+00102830 : ldr x1,[x19, #0x448]
+00102834 : subs x0,x0,x1
+00102838 : mov x1,#0x0
+0010283c : b.ne 0x0010284c
+00102840 : ldr x19,[sp, #0x10]
+00102844 : ldp x29,x30,[sp], #0x40
+00102848 : ret
+---- RET ----
+0010284c : bl 0x0010e0b0
+00102850 : stp x29,x30,[sp, #-0x30]!
+00102854 : mov x29,sp
+00102858 : stp x19,x20,[sp, #0x10]
+0010285c : adrp x20,0x10d000
+00102860 : add x20,x20,#0x9d0
+00102864 : str x21,[sp, #0x20]
+00102868 : ldr x0,[x20, #0x8]
+0010286c : ldr x21,[x0, #0x38]
+00102870 : bl 0x00104dec
+00102874 : mov x19,x0
+00102878 : bl 0x00106a60
+0010287c : add x19,x19,#0x50
+00102880 : mov x0,x19
+00102884 : bl 0x0010e188
+00102888 : ldrb w0,[x20, #0x4]
+0010288c : cmp w0,#0x1
+00102890 : mov x0,x19
+00102894 : b.eq 0x001028d4
+00102898 : mov w19,#0x1
+0010289c : strb w19,[x20, #0x4]
+001028a0 : bl 0x0010e180
+001028a4 : ldr x0,[x21, #0x60]
+001028a8 : mov w3,w19
+001028ac : ldr x2,[x21]
+001028b0 : mov x5,#0x0
+001028b4 : ldr x1,[x0, #0x8]
+001028b8 : mov w4,#0x0
+001028bc : mov w0,#0x0
+001028c0 : bl 0x0010e138
+001028c4 : ldp x19,x20,[sp, #0x10]
+001028c8 : ldr x21,[sp, #0x20]
+001028cc : ldp x29,x30,[sp], #0x30
+001028d0 : ret
+---- RET ----
+001028d4 : bl 0x0010e180
+001028d8 : ldp x19,x20,[sp, #0x10]
+001028dc : ldr x21,[sp, #0x20]
+001028e0 : ldp x29,x30,[sp], #0x30
+001028e4 : ret
+---- RET ----
+001028e8 : stp x29,x30,[sp, #-0x30]!
+001028ec : mov x29,sp
+001028f0 : stp x19,x20,[sp, #0x10]
+001028f4 : adrp x20,0x10d000
+001028f8 : add x20,x20,#0x9d0
+001028fc : str x21,[sp, #0x20]
+00102900 : ldr x0,[x20, #0x8]
+00102904 : ldr x21,[x0, #0x38]
+00102908 : bl 0x00104dec
+0010290c : mov x19,x0
+00102910 : bl 0x00106ac4
+00102914 : add x19,x19,#0x50
+00102918 : mov x0,x19
+0010291c : bl 0x0010e188
+00102920 : mov x0,x19
+00102924 : strb wzr,[x20, #0x4]
+00102928 : bl 0x0010e180
+0010292c : ldr x0,[x21, #0x60]
+00102930 : mov x5,#0x0
+00102934 : ldr x2,[x21]
+00102938 : mov w4,#0x0
+0010293c : ldr x1,[x0, #0x10]
+00102940 : mov w3,#0x2
+00102944 : mov w0,#0x0
+00102948 : bl 0x0010e138
+0010294c : ldp x19,x20,[sp, #0x10]
+00102950 : ldr x21,[sp, #0x20]
+00102954 : ldp x29,x30,[sp], #0x30
+00102958 : ret
+---- RET ----
+0010295c : adrp x0,0x10d000
+00102960 : add x0,x0,#0x9d0
+00102964 : mov w1,#0x1
+00102968 : strb w1,[x0, #0x1]
+0010296c : strb w1,[x0, #0x2]
+00102970 : strb w1,[x0, #0x3]
+00102974 : ret
+---- RET ----
+00102978 : stp x29,x30,[sp, #-0x10]!
+0010297c : mov x29,sp
+00102980 : ldr x1,[x0]
+00102984 : ldr x1,[x1]
+00102988 : ldr x1,[x1]
+0010298c : bl 0x0010e0d0
+00102990 : ldp x29,x30,[sp], #0x10
+00102994 : ret
+---- RET ----
+00102998 : mov w0,#0x2
+0010299c : ret
+---- RET ----
+001029f0 : stp x29,x30,[sp, #-0x20]!
+001029f4 : mov x29,sp
+001029f8 : stp x19,x20,[sp, #0x10]
+001029fc : adrp x19,0x10d000
+00102a00 : add x20,x19,#0x9e0
+00102a04 : ldr x0,[x19, #0x9e0]
+00102a08 : add x0,x0,#0x30
+Instructions printed: 180
+
+References to handler address:
+FROM Entry Point | TYPE=EXTERNAL | FUNCTION=<NO FUNCTION>
+FROM 00103220 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_001031b0
+
+CALLERS:
+FROM Entry Point | TYPE=EXTERNAL | FUNCTION=<NO FUNCTION>
+FROM 00103220 | TYPE=UNCONDITIONAL_CALL | FUNCTION=FUN_001031b0
+
+====================================================
+SEARCH FOR THREAD EXIT / WAIT SYMBOLS
+====================================================
+001000d4 -> 0010e178 | __init_waitqueue_head | CALLER=cre_mbf
+001002ec -> 0010e100 | init_wait_entry | CALLER=rcv_mbf
+001002f8 -> 0010e0a8 | schedule | CALLER=rcv_mbf
+00100308 -> 0010e068 | prepare_to_wait_event | CALLER=rcv_mbf
+0010031c -> 0010e030 | finish_wait | CALLER=rcv_mbf
+0010035c -> 0010e018 | complete | CALLER=FUN_00100350
+001003d4 -> 0010e020 | __init_swait_queue_head | CALLER=FUN_00100368
+001004c8 -> 0010e160 | wait_for_completion | CALLER=FUN_00100368
+00100e78 -> 0010e178 | __init_waitqueue_head | CALLER=FUN_00100dc0
+00100f5c -> 00106d04 | storage_drvcnt_waitMediaAccess | CALLER=FUN_00100f54
+00102044 -> 0010e100 | init_wait_entry | CALLER=FUN_001012f8
+00102050 -> 0010e0a8 | schedule | CALLER=FUN_001012f8
+00102064 -> 0010e068 | prepare_to_wait_event | CALLER=FUN_001012f8
+0010207c -> 0010e030 | finish_wait | CALLER=FUN_001012f8
+001031f0 -> 00100208 | rcv_mbf | CALLER=FUN_001031b0
+00103ae0 -> 0010295c | storage_set_waitResetRecovery | CALLER=FUN_00103a84
+00103b34 -> 0010295c | storage_set_waitResetRecovery | CALLER=FUN_00103a84
+00104c58 -> 00100108 | del_mbf | CALLER=storage_maincnt_freeThread
+00104cf4 -> 0010e178 | __init_waitqueue_head | CALLER=storage_maincnt_allocThread
+00104d3c -> 0010e090 | wake_up_process | CALLER=storage_maincnt_allocThread
+00104d8c -> 00100108 | del_mbf | CALLER=storage_maincnt_allocThread
+00105bb0 -> 00100208 | rcv_mbf | CALLER=FUN_00105b70
+00106d70 -> 0010e100 | init_wait_entry | CALLER=storage_drvcnt_waitMediaAccess
+00106d7c -> 0010e0a8 | schedule | CALLER=storage_drvcnt_waitMediaAccess
+00106d8c -> 0010e068 | prepare_to_wait_event | CALLER=storage_drvcnt_waitMediaAccess
+00106da0 -> 0010e030 | finish_wait | CALLER=storage_drvcnt_waitMediaAccess
+00106f10 -> 00100108 | del_mbf | CALLER=storage_drvcnt_freeThread
+00106fb0 -> 0010e178 | __init_waitqueue_head | CALLER=storage_drvcnt_allocThread
+00106fdc -> 0010e178 | __init_waitqueue_head | CALLER=storage_drvcnt_allocThread
+00107008 -> 0010e090 | wake_up_process | CALLER=storage_drvcnt_allocThread
+00107058 -> 00100108 | del_mbf | CALLER=storage_drvcnt_allocThread
+00107098 -> 0010e178 | __init_waitqueue_head | CALLER=storage_drvcnt_allocThread
+Lifecycle call hits: 32
+
+====================================================
+AUDIT COMPLETE
+====================================================
+Report successfully written.
+File: C:\1\USBG_STATE10_HANDLER_DEEP_AUDIT.txt
