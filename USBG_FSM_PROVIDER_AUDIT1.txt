@@ -1,0 +1,3212 @@
+
+############################################################
+USB FSM PROVIDER AUDIT
+############################################################
+
+PROGRAM: libInfraMscServer.so
+EXECUTABLE: /Z:/a7v/partitions_200/rootfs/lib/libInfraMscServer.so
+LANGUAGE: AARCH64:LE:64:v8A
+COMPILER: default
+IMAGE BASE: 00100000
+DATE: Sat Dec 26 22:28:31 GMT+07:00 2026
+
+
+############################################################
+PROGRAM INFORMATION
+############################################################
+
+NAME: libInfraMscServer.so
+IMAGE BASE: 00100000
+MIN ADDRESS: 00100000
+MAX ADDRESS: _elfSectionHeaders::000006bf
+POINTER SIZE: 8
+FUNCTION COUNT: 301
+SYMBOL COUNT: 1779
+
+
+############################################################
+MEMORY BLOCKS
+############################################################
+
+----------------------------------------
+NAME: segment_0.1
+START: 00100000
+END: 001001c7
+SIZE: 0x1c8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .note.gnu.build-id
+START: 001001c8
+END: 001001eb
+SIZE: 0x24
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.hash
+START: 001001f0
+END: 001005f7
+SIZE: 0x408
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .dynsym
+START: 001005f8
+END: 001018b7
+SIZE: 0x12c0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .dynstr
+START: 001018b8
+END: 001037ac
+SIZE: 0x1ef5
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.version
+START: 001037ae
+END: 0010393d
+SIZE: 0x190
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gnu.version_r
+START: 00103940
+END: 001039df
+SIZE: 0xa0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rela.dyn
+START: 001039e0
+END: 00104777
+SIZE: 0xd98
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rela.plt
+START: 00104778
+END: 00105287
+SIZE: 0xb10
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .init
+START: 00105288
+END: 0010529b
+SIZE: 0x14
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .plt
+START: 001052a0
+END: 00105a1f
+SIZE: 0x780
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .text
+START: 00105a20
+END: 0010b9ff
+SIZE: 0x5fe0
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .fini
+START: 0010ba00
+END: 0010ba0f
+SIZE: 0x10
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .rodata
+START: 0010ba10
+END: 0010cb58
+SIZE: 0x1149
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .eh_frame_hdr
+START: 0010cb5c
+END: 0010cecf
+SIZE: 0x374
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .eh_frame
+START: 0010ced0
+END: 0010e097
+SIZE: 0x11c8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .gcc_except_table
+START: 0010e098
+END: 0010e48f
+SIZE: 0x3f8
+READ: true
+WRITE: false
+EXECUTE: true
+INITIALIZED: true
+----------------------------------------
+NAME: .init_array
+START: 0011f118
+END: 0011f11f
+SIZE: 0x8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .fini_array
+START: 0011f120
+END: 0011f127
+SIZE: 0x8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .data.rel.ro
+START: 0011f128
+END: 0011fd5f
+SIZE: 0xc38
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .dynamic
+START: 0011fd60
+END: 0011ff7f
+SIZE: 0x220
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .got
+START: 0011ff80
+END: 0011ffe7
+SIZE: 0x68
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .got.plt
+START: 0011ffe8
+END: 001203af
+SIZE: 0x3c8
+READ: true
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .data
+START: 001203b0
+END: 001203ff
+SIZE: 0x50
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .bss
+START: 00120400
+END: 0012040f
+SIZE: 0x10
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: false
+----------------------------------------
+NAME: EXTERNAL
+START: 00121000
+END: 0012123f
+SIZE: 0x240
+READ: true
+WRITE: true
+EXECUTE: false
+INITIALIZED: false
+----------------------------------------
+NAME: .comment
+START: .comment::00000000
+END: .comment::0000001d
+SIZE: 0x1e
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: .shstrtab
+START: .shstrtab::00000000
+END: .shstrtab::000000fb
+SIZE: 0xfc
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+----------------------------------------
+NAME: _elfSectionHeaders
+START: _elfSectionHeaders::00000000
+END: _elfSectionHeaders::000006bf
+SIZE: 0x6c0
+READ: false
+WRITE: false
+EXECUTE: false
+INITIALIZED: true
+
+
+############################################################
+LIBRARY NAME STRING SEARCH
+############################################################
+
+ADDRESS: 001036c7
+STRING: libUsbControl.so
+
+ADDRESS: 001036d8
+STRING: libInfraUsbCmn.so
+
+ADDRESS: 001036ea
+STRING: libstdc++.so.6
+
+ADDRESS: 001036f9
+STRING: libgcc_s.so.1
+
+ADDRESS: 00103707
+STRING: libc.so.6
+
+ADDRESS: 00103711
+STRING: ld-linux-aarch64.so.1
+
+ADDRESS: 00103761
+STRING: libInfraMscServer.so
+
+
+
+############################################################
+TARGET SYMBOLS
+############################################################
+
+----------------------------------------
+NAME: SendAsyncCmdAndWaitCmp
+ADDRESS: EXTERNAL:00000007
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: EXTERNAL:00000007
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: ~MsgSender
+ADDRESS: EXTERNAL:0000000c
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: ~MsgSender
+ENTRY: EXTERNAL:0000000c
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: MsgSender
+ADDRESS: EXTERNAL:00000010
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: MsgSender
+ENTRY: EXTERNAL:00000010
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetMessageId
+ADDRESS: EXTERNAL:0000001a
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetMessageId
+ENTRY: EXTERNAL:0000001a
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetUInt32Param
+ADDRESS: EXTERNAL:00000022
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetUInt32Param
+ENTRY: EXTERNAL:00000022
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetCategoryId
+ADDRESS: EXTERNAL:0000002e
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetCategoryId
+ENTRY: EXTERNAL:0000002e
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: DispatchEventMain
+ADDRESS: EXTERNAL:0000002f
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: DispatchEventMain
+ENTRY: EXTERNAL:0000002f
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: EXTERNAL:00000030
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: EXTERNAL:00000030
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: EXTERNAL:00000032
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: EXTERNAL:00000032
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: EXTERNAL:00000034
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: EXTERNAL:00000034
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: EXTERNAL:00000040
+TYPE: Function
+SOURCE: IMPORTED
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: EXTERNAL:00000040
+BODY: [empty]
+
+THUNK: false
+EXTERNAL ADDRESS: true
+
+----------------------------------------
+NAME: GetMessageId
+ADDRESS: 00105300
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetMessageId
+ENTRY: 00105300
+BODY: [[00105300, 0010530f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000001a
+THUNK NAME: GetMessageId
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetUInt32Param
+ADDRESS: 001053e0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetUInt32Param
+ENTRY: 001053e0
+BODY: [[001053e0, 001053ef]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000022
+THUNK NAME: GetUInt32Param
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: DispatchEvent
+ADDRESS: 00105410
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: DispatchEvent
+ENTRY: 00105410
+BODY: [[00105410, 0010541f]]
+THUNK: true
+THUNK TARGET: 00105ffc
+THUNK NAME: DispatchEvent
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: SendAsyncCmdAndWaitCmp
+ADDRESS: 001054d0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 001054d0
+BODY: [[001054d0, 001054df]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000007
+THUNK NAME: SendAsyncCmdAndWaitCmp
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetCategoryId
+ADDRESS: 001055f0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetCategoryId
+ENTRY: 001055f0
+BODY: [[001055f0, 001055ff]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000002e
+THUNK NAME: GetCategoryId
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: DispatchEventMain
+ADDRESS: 00105620
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: DispatchEventMain
+ENTRY: 00105620
+BODY: [[00105620, 0010562f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000002f
+THUNK NAME: DispatchEventMain
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: 00105640
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: 00105640
+BODY: [[00105640, 0010564f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000030
+THUNK NAME: GetParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: ~MsgSender
+ADDRESS: 001056c0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: ~MsgSender
+ENTRY: 001056c0
+BODY: [[001056c0, 001056cf]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000000c
+THUNK NAME: ~MsgSender
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: 00105750
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: 00105750
+BODY: [[00105750, 0010575f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000032
+THUNK NAME: GetParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: 00105780
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: 00105780
+BODY: [[00105780, 0010578f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000034
+THUNK NAME: AddParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: getParamPort
+ADDRESS: 001057f0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: getParamPort
+ENTRY: 001057f0
+BODY: [[001057f0, 001057ff]]
+THUNK: true
+THUNK TARGET: 00108110
+THUNK NAME: getParamPort
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: MsgSender
+ADDRESS: 00105830
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: MsgSender
+ENTRY: 00105830
+BODY: [[00105830, 0010583f]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000010
+THUNK NAME: MsgSender
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: 001059a0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: 001059a0
+BODY: [[001059a0, 001059af]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000040
+THUNK NAME: AddParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: DispatchEvent
+ADDRESS: 00105ffc
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: DispatchEvent
+ENTRY: 00105ffc
+BODY: [[00105ffc, 00106043]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN17MassStorageServer13DispatchEventEPN3MWF6ObjMsgE
+ADDRESS: 00105ffc
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: DispatchEvent
+ENTRY: 00105ffc
+BODY: [[00105ffc, 00106043]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: getParamPort
+ADDRESS: 00108110
+TYPE: Function
+SOURCE: ANALYSIS
+PRIMARY: true
+FUNCTION: getParamPort
+ENTRY: 00108110
+BODY: [[00108110, 0010819f]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: _ZN17MassStorageServer12getParamPortEPN3MWF6ObjMsgE
+ADDRESS: 00108110
+TYPE: Label
+SOURCE: IMPORTED
+PRIMARY: false
+FUNCTION: getParamPort
+ENTRY: 00108110
+BODY: [[00108110, 0010819f]]
+THUNK: false
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetMessageId_00120020
+ADDRESS: 00120020
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetUInt32Param_00120090
+ADDRESS: 00120090
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_DispatchEvent_001200a8
+ADDRESS: 001200a8
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_SendAsyncCmdAndWaitCmp_00120108
+ADDRESS: 00120108
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetCategoryId_00120198
+ADDRESS: 00120198
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_DispatchEventMain_001201b0
+ADDRESS: 001201b0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetParam_001201c0
+ADDRESS: 001201c0
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_~MsgSender_00120200
+ADDRESS: 00120200
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_GetParam_00120248
+ADDRESS: 00120248
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_AddParam_00120260
+ADDRESS: 00120260
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_getParamPort_00120298
+ADDRESS: 00120298
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_MsgSender_001202b8
+ADDRESS: 001202b8
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: PTR_AddParam_00120370
+ADDRESS: 00120370
+TYPE: Label
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: NOT DEFINED AT SYMBOL ADDRESS
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetMessageId
+ADDRESS: 00121018
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetMessageId
+ENTRY: 00121018
+BODY: [[00121018, 00121018]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000001a
+THUNK NAME: GetMessageId
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetUInt32Param
+ADDRESS: 00121060
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetUInt32Param
+ENTRY: 00121060
+BODY: [[00121060, 00121060]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000022
+THUNK NAME: GetUInt32Param
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: SendAsyncCmdAndWaitCmp
+ADDRESS: 001210b0
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 001210b0
+BODY: [[001210b0, 001210b0]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000007
+THUNK NAME: SendAsyncCmdAndWaitCmp
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetCategoryId
+ADDRESS: 00121108
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetCategoryId
+ENTRY: 00121108
+BODY: [[00121108, 00121108]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000002e
+THUNK NAME: GetCategoryId
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: DispatchEventMain
+ADDRESS: 00121110
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: DispatchEventMain
+ENTRY: 00121110
+BODY: [[00121110, 00121110]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000002f
+THUNK NAME: DispatchEventMain
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: 00121118
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: 00121118
+BODY: [[00121118, 00121118]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000030
+THUNK NAME: GetParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: ~MsgSender
+ADDRESS: 00121130
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: ~MsgSender
+ENTRY: 00121130
+BODY: [[00121130, 00121130]]
+THUNK: true
+THUNK TARGET: EXTERNAL:0000000c
+THUNK NAME: ~MsgSender
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: GetParam
+ADDRESS: 00121158
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: GetParam
+ENTRY: 00121158
+BODY: [[00121158, 00121158]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000032
+THUNK NAME: GetParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: 00121168
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: 00121168
+BODY: [[00121168, 00121168]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000034
+THUNK NAME: AddParam
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: MsgSender
+ADDRESS: 00121190
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: MsgSender
+ENTRY: 00121190
+BODY: [[00121190, 00121190]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000010
+THUNK NAME: MsgSender
+EXTERNAL ADDRESS: false
+
+----------------------------------------
+NAME: AddParam
+ADDRESS: 00121210
+TYPE: Function
+SOURCE: DEFAULT
+PRIMARY: true
+FUNCTION: AddParam
+ENTRY: 00121210
+BODY: [[00121210, 00121210]]
+THUNK: true
+THUNK TARGET: EXTERNAL:00000040
+THUNK NAME: AddParam
+EXTERNAL ADDRESS: false
+
+
+############################################################
+TARGET FUNCTIONS
+############################################################
+
+----------------------------------------
+NAME: GetMessageId
+ENTRY: 00105300
+BODY: [[00105300, 0010530f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:0000001a
+THUNK NAME: GetMessageId
+
+----------------------------------------
+NAME: GetUInt32Param
+ENTRY: 001053e0
+BODY: [[001053e0, 001053ef]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000022
+THUNK NAME: GetUInt32Param
+
+----------------------------------------
+NAME: DispatchEvent
+ENTRY: 00105410
+BODY: [[00105410, 0010541f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 00105ffc
+THUNK NAME: DispatchEvent
+
+----------------------------------------
+NAME: SendAsyncCmdAndWaitCmp
+ENTRY: 001054d0
+BODY: [[001054d0, 001054df]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000007
+THUNK NAME: SendAsyncCmdAndWaitCmp
+
+----------------------------------------
+NAME: GetCategoryId
+ENTRY: 001055f0
+BODY: [[001055f0, 001055ff]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:0000002e
+THUNK NAME: GetCategoryId
+
+----------------------------------------
+NAME: DispatchEventMain
+ENTRY: 00105620
+BODY: [[00105620, 0010562f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:0000002f
+THUNK NAME: DispatchEventMain
+
+----------------------------------------
+NAME: GetParam
+ENTRY: 00105640
+BODY: [[00105640, 0010564f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000030
+THUNK NAME: GetParam
+
+----------------------------------------
+NAME: ~MsgSender
+ENTRY: 001056c0
+BODY: [[001056c0, 001056cf]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:0000000c
+THUNK NAME: ~MsgSender
+
+----------------------------------------
+NAME: GetParam
+ENTRY: 00105750
+BODY: [[00105750, 0010575f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000032
+THUNK NAME: GetParam
+
+----------------------------------------
+NAME: AddParam
+ENTRY: 00105780
+BODY: [[00105780, 0010578f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000034
+THUNK NAME: AddParam
+
+----------------------------------------
+NAME: getParamPort
+ENTRY: 001057f0
+BODY: [[001057f0, 001057ff]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: 00108110
+THUNK NAME: getParamPort
+
+----------------------------------------
+NAME: MsgSender
+ENTRY: 00105830
+BODY: [[00105830, 0010583f]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000010
+THUNK NAME: MsgSender
+
+----------------------------------------
+NAME: AddParam
+ENTRY: 001059a0
+BODY: [[001059a0, 001059af]]
+SIZE: 16
+THUNK: true
+THUNK TARGET: EXTERNAL:00000040
+THUNK NAME: AddParam
+
+----------------------------------------
+NAME: DispatchEvent
+ENTRY: 00105ffc
+BODY: [[00105ffc, 00106043]]
+SIZE: 72
+THUNK: false
+
+----------------------------------------
+NAME: getParamPort
+ENTRY: 00108110
+BODY: [[00108110, 0010819f]]
+SIZE: 144
+THUNK: false
+
+----------------------------------------
+NAME: GetMessageId
+ENTRY: 00121018
+BODY: [[00121018, 00121018]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:0000001a
+THUNK NAME: GetMessageId
+
+----------------------------------------
+NAME: GetUInt32Param
+ENTRY: 00121060
+BODY: [[00121060, 00121060]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000022
+THUNK NAME: GetUInt32Param
+
+----------------------------------------
+NAME: SendAsyncCmdAndWaitCmp
+ENTRY: 001210b0
+BODY: [[001210b0, 001210b0]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000007
+THUNK NAME: SendAsyncCmdAndWaitCmp
+
+----------------------------------------
+NAME: GetCategoryId
+ENTRY: 00121108
+BODY: [[00121108, 00121108]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:0000002e
+THUNK NAME: GetCategoryId
+
+----------------------------------------
+NAME: DispatchEventMain
+ENTRY: 00121110
+BODY: [[00121110, 00121110]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:0000002f
+THUNK NAME: DispatchEventMain
+
+----------------------------------------
+NAME: GetParam
+ENTRY: 00121118
+BODY: [[00121118, 00121118]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000030
+THUNK NAME: GetParam
+
+----------------------------------------
+NAME: ~MsgSender
+ENTRY: 00121130
+BODY: [[00121130, 00121130]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:0000000c
+THUNK NAME: ~MsgSender
+
+----------------------------------------
+NAME: GetParam
+ENTRY: 00121158
+BODY: [[00121158, 00121158]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000032
+THUNK NAME: GetParam
+
+----------------------------------------
+NAME: AddParam
+ENTRY: 00121168
+BODY: [[00121168, 00121168]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000034
+THUNK NAME: AddParam
+
+----------------------------------------
+NAME: MsgSender
+ENTRY: 00121190
+BODY: [[00121190, 00121190]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000010
+THUNK NAME: MsgSender
+
+----------------------------------------
+NAME: AddParam
+ENTRY: 00121210
+BODY: [[00121210, 00121210]]
+SIZE: 1
+THUNK: true
+THUNK TARGET: EXTERNAL:00000040
+THUNK NAME: AddParam
+
+
+############################################################
+REFERENCES TO TARGET SYMBOLS
+############################################################
+
+========================================
+TARGET: SendAsyncCmdAndWaitCmp
+ADDRESS: EXTERNAL:00000007
+REFERENCE COUNT: 0
+
+========================================
+TARGET: ~MsgSender
+ADDRESS: EXTERNAL:0000000c
+REFERENCE COUNT: 0
+
+========================================
+TARGET: MsgSender
+ADDRESS: EXTERNAL:00000010
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetMessageId
+ADDRESS: EXTERNAL:0000001a
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetUInt32Param
+ADDRESS: EXTERNAL:00000022
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetCategoryId
+ADDRESS: EXTERNAL:0000002e
+REFERENCE COUNT: 0
+
+========================================
+TARGET: DispatchEventMain
+ADDRESS: EXTERNAL:0000002f
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetParam
+ADDRESS: EXTERNAL:00000030
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetParam
+ADDRESS: EXTERNAL:00000032
+REFERENCE COUNT: 0
+
+========================================
+TARGET: AddParam
+ADDRESS: EXTERNAL:00000034
+REFERENCE COUNT: 0
+
+========================================
+TARGET: AddParam
+ADDRESS: EXTERNAL:00000040
+REFERENCE COUNT: 0
+
+========================================
+TARGET: GetMessageId
+ADDRESS: 00105300
+FROM: 00107c48
+TO: 00105300
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbCtrl_regNotifyTarget
+CALLER ENTRY: 00107bac
+
+FROM: 00107d80
+TO: 00105300
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbCtrl_unRegNotifyTarget
+CALLER ENTRY: 00107ce4
+
+FROM: 00108220
+TO: 00105300
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00106010
+TO: 00105300
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: DispatchEvent
+CALLER ENTRY: 00105ffc
+
+FROM: 00106080
+TO: 00105300
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00106044
+
+FROM: 0010617c
+TO: 00105300
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ThreadMain
+CALLER ENTRY: 001060d4
+
+REFERENCE COUNT: 6
+
+========================================
+TARGET: GetUInt32Param
+ADDRESS: 001053e0
+FROM: 00108144
+TO: 001053e0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: getParamPort
+CALLER ENTRY: 00108110
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: DispatchEvent
+ADDRESS: 00105410
+FROM: 001060d0
+TO: 00105410
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00106044
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: SendAsyncCmdAndWaitCmp
+ADDRESS: 001054d0
+FROM: 0010630c
+TO: 001054d0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ConfigureFuncResetCmd
+CALLER ENTRY: 0010625c
+
+FROM: 00106a58
+TO: 001054d0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ConfigureFuncCmd
+CALLER ENTRY: 0010698c
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: GetCategoryId
+ADDRESS: 001055f0
+FROM: 00107c40
+TO: 001055f0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbCtrl_regNotifyTarget
+CALLER ENTRY: 00107bac
+
+FROM: 00107d78
+TO: 001055f0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbCtrl_unRegNotifyTarget
+CALLER ENTRY: 00107ce4
+
+FROM: 00108214
+TO: 001055f0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00106074
+TO: 001055f0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ProcessMsg
+CALLER ENTRY: 00106044
+
+FROM: 00106d24
+TO: 001055f0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: CheckCategoryID
+CALLER ENTRY: 00106cfc
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: DispatchEventMain
+ADDRESS: 00105620
+FROM: 00106030
+TO: 00105620
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: DispatchEvent
+CALLER ENTRY: 00105ffc
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: GetParam
+ADDRESS: 00105640
+FROM: 001072dc
+TO: 00105640
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: GetPinFromObjMsg
+CALLER ENTRY: 0010729c
+
+FROM: 0010738c
+TO: 00105640
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ParseMediaInfo
+CALLER ENTRY: 0010731c
+
+FROM: 0010a494
+TO: 00105640
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobMediaMountEvt
+CALLER ENTRY: 0010a3c8
+
+REFERENCE COUNT: 3
+
+========================================
+TARGET: ~MsgSender
+ADDRESS: 001056c0
+FROM: 00108ed8
+TO: 001056c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SndMsgToUpperSync
+CALLER ENTRY: 00108dec
+
+FROM: 00108ef8
+TO: 001056c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+
+FROM: 0010aaa0
+TO: 001056c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SndMsgToLowerSync
+CALLER ENTRY: 0010a9b4
+
+FROM: 0010aac0
+TO: 001056c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+
+FROM: 0010b038
+TO: 001056c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+
+FROM: 0010b184
+TO: 001056c0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ~MassStorageServer
+CALLER ENTRY: 0010b160
+
+REFERENCE COUNT: 6
+
+========================================
+TARGET: GetParam
+ADDRESS: 00105750
+FROM: 00106aec
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ConfigureFuncCmd
+CALLER ENTRY: 0010698c
+
+FROM: 00109430
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStartFuncCmp
+CALLER ENTRY: 0010936c
+
+FROM: 0010676c
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ParamCheck_PARAMID_FUNCTION
+CALLER ENTRY: 00106738
+
+FROM: 001068c8
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ParamCheck_PARAMID_MEDIA_ID_LIST
+CALLER ENTRY: 001068b4
+
+FROM: 00106c6c
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ParamCheck_PARAMID_SPECIAL_FILE
+CALLER ENTRY: 00106c40
+
+FROM: 001078e8
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobMediaUnmountCmp
+CALLER ENTRY: 00107890
+
+FROM: 001082b4
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 0010834c
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108368
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 0010845c
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108478
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108524
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 001084fc
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108544
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108560
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108578
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108590
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 001085ac
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 001085c8
+TO: 00105750
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+REFERENCE COUNT: 19
+
+========================================
+TARGET: AddParam
+ADDRESS: 00105780
+FROM: 001082c4
+TO: 00105780
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 0010835c
+TO: 00105780
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108378
+TO: 00105780
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108488
+TO: 00105780
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108534
+TO: 00105780
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 0010850c
+TO: 00105780
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108554
+TO: 00105780
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 001085a0
+TO: 00105780
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 001085bc
+TO: 00105780
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+REFERENCE COUNT: 9
+
+========================================
+TARGET: getParamPort
+ADDRESS: 001057f0
+FROM: 00108320
+TO: 001057f0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108494
+TO: 001057f0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 00108518
+TO: 001057f0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+REFERENCE COUNT: 3
+
+========================================
+TARGET: MsgSender
+ADDRESS: 00105830
+FROM: 00108e94
+TO: 00105830
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SndMsgToUpperSync
+CALLER ENTRY: 00108dec
+
+FROM: 0010aa5c
+TO: 00105830
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SndMsgToLowerSync
+CALLER ENTRY: 0010a9b4
+
+FROM: 0010aed4
+TO: 00105830
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: MassStorageServer
+CALLER ENTRY: 0010adec
+
+REFERENCE COUNT: 3
+
+========================================
+TARGET: AddParam
+ADDRESS: 001059a0
+FROM: 001062c8
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ConfigureFuncResetCmd
+CALLER ENTRY: 0010625c
+
+FROM: 001062ec
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ConfigureFuncResetCmd
+CALLER ENTRY: 0010625c
+
+FROM: 00106854
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: SetFuncCmd
+CALLER ENTRY: 001067e0
+
+FROM: 00106a14
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ConfigureFuncCmd
+CALLER ENTRY: 0010698c
+
+FROM: 00106a38
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ConfigureFuncCmd
+CALLER ENTRY: 0010698c
+
+FROM: 00106ba0
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: ConfigureFuncCmd
+CALLER ENTRY: 0010698c
+
+FROM: 0010722c
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: StartFuncCmdSnd
+CALLER ENTRY: 001071c0
+
+FROM: 00107c20
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbCtrl_regNotifyTarget
+CALLER ENTRY: 00107bac
+
+FROM: 00107d58
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: UsbCtrl_unRegNotifyTarget
+CALLER ENTRY: 00107ce4
+
+FROM: 001082ec
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 001083a0
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: OsalSyncRcvMsgCb
+CALLER ENTRY: 001081a0
+
+FROM: 001092b0
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStartFuncCmd
+CALLER ENTRY: 00108f2c
+
+FROM: 001092d4
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStartFuncCmd
+CALLER ENTRY: 00108f2c
+
+FROM: 0010941c
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStartFuncCmp
+CALLER ENTRY: 0010936c
+
+FROM: 00109450
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStartFuncCmp
+CALLER ENTRY: 0010936c
+
+FROM: 00109478
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStartFuncCmp
+CALLER ENTRY: 0010936c
+
+FROM: 00109560
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStartFuncCmp_Err
+CALLER ENTRY: 001094f4
+
+FROM: 00109584
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStartFuncCmp_Err
+CALLER ENTRY: 001094f4
+
+FROM: 0010967c
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStopFuncCmp_Err
+CALLER ENTRY: 00109610
+
+FROM: 001096a0
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStopFuncCmp_Err
+CALLER ENTRY: 00109610
+
+FROM: 001097f8
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: StopFuncCmpSnd
+CALLER ENTRY: 0010972c
+
+FROM: 0010981c
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: StopFuncCmpSnd
+CALLER ENTRY: 0010972c
+
+FROM: 00109a18
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobReqActivateByPeerEvt
+CALLER ENTRY: 001099a8
+
+FROM: 00109b14
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobUnavailableEvt
+CALLER ENTRY: 00109aa4
+
+FROM: 00109b38
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobUnavailableEvt
+CALLER ENTRY: 00109aa4
+
+FROM: 00109c78
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: MediaUnmountCmdSnd
+CALLER ENTRY: 00109bc8
+
+FROM: 00109fdc
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: MediaUnmountRelCmdSnd
+CALLER ENTRY: 00109f60
+
+FROM: 0010a168
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: StatActivatedEvtSnd
+CALLER ENTRY: 0010a108
+
+FROM: 0010a198
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: StatActivatedEvtSnd
+CALLER ENTRY: 0010a108
+
+FROM: 0010a730
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobConnectionTimeoutEvt
+CALLER ENTRY: 0010a6c0
+
+FROM: 0010a82c
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobUnlinkedEntry
+CALLER ENTRY: 0010a7bc
+
+FROM: 0010a928
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobDeactivateEntry
+CALLER ENTRY: 0010a8b8
+
+FROM: 0010ab6c
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStopFuncCmd
+CALLER ENTRY: 0010aaf4
+
+FROM: 0010ab90
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobStopFuncCmd
+CALLER ENTRY: 0010aaf4
+
+FROM: 0010ac8c
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobConnectingEntry
+CALLER ENTRY: 0010ac1c
+
+FROM: 0010ad00
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobConnectingEntry
+CALLER ENTRY: 0010ac1c
+
+FROM: 0010ad24
+TO: 001059a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: jobConnectingEntry
+CALLER ENTRY: 0010ac1c
+
+REFERENCE COUNT: 37
+
+========================================
+TARGET: DispatchEvent
+ADDRESS: 00105ffc
+FROM: Entry Point
+TO: 00105ffc
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001200a8
+TO: 00105ffc
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010541c
+TO: 00105ffc
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: DispatchEvent
+CALLER ENTRY: 00105410
+
+FROM: 0010cbd0
+TO: 00105ffc
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0010d0a8
+TO: 00105ffc
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN17MassStorageServer13DispatchEventEPN3MWF6ObjMsgE
+ADDRESS: 00105ffc
+FROM: Entry Point
+TO: 00105ffc
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 001200a8
+TO: 00105ffc
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010541c
+TO: 00105ffc
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: DispatchEvent
+CALLER ENTRY: 00105410
+
+FROM: 0010cbd0
+TO: 00105ffc
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0010d0a8
+TO: 00105ffc
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: getParamPort
+ADDRESS: 00108110
+FROM: Entry Point
+TO: 00108110
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00120298
+TO: 00108110
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001057fc
+TO: 00108110
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: getParamPort
+CALLER ENTRY: 001057f0
+
+FROM: 0010cd60
+TO: 00108110
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0010d81c
+TO: 00108110
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: _ZN17MassStorageServer12getParamPortEPN3MWF6ObjMsgE
+ADDRESS: 00108110
+FROM: Entry Point
+TO: 00108110
+TYPE: EXTERNAL
+OPERAND: -1
+
+FROM: 00120298
+TO: 00108110
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001057fc
+TO: 00108110
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: getParamPort
+CALLER ENTRY: 001057f0
+
+FROM: 0010cd60
+TO: 00108110
+TYPE: INDIRECTION
+OPERAND: 0
+
+FROM: 0010d81c
+TO: 00108110
+TYPE: DATA
+OPERAND: 0
+
+REFERENCE COUNT: 5
+
+========================================
+TARGET: PTR_GetMessageId_00120020
+ADDRESS: 00120020
+FROM: 00105304
+TO: 00120020
+TYPE: READ
+OPERAND: 1
+CALLER: GetMessageId
+CALLER ENTRY: 00105300
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_GetUInt32Param_00120090
+ADDRESS: 00120090
+FROM: 001053e4
+TO: 00120090
+TYPE: READ
+OPERAND: 1
+CALLER: GetUInt32Param
+CALLER ENTRY: 001053e0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_DispatchEvent_001200a8
+ADDRESS: 001200a8
+FROM: 00105414
+TO: 001200a8
+TYPE: READ
+OPERAND: 1
+CALLER: DispatchEvent
+CALLER ENTRY: 00105410
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_SendAsyncCmdAndWaitCmp_00120108
+ADDRESS: 00120108
+FROM: 001054d4
+TO: 00120108
+TYPE: READ
+OPERAND: 1
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 001054d0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_GetCategoryId_00120198
+ADDRESS: 00120198
+FROM: 001055f4
+TO: 00120198
+TYPE: READ
+OPERAND: 1
+CALLER: GetCategoryId
+CALLER ENTRY: 001055f0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_DispatchEventMain_001201b0
+ADDRESS: 001201b0
+FROM: 00105624
+TO: 001201b0
+TYPE: READ
+OPERAND: 1
+CALLER: DispatchEventMain
+CALLER ENTRY: 00105620
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_GetParam_001201c0
+ADDRESS: 001201c0
+FROM: 00105644
+TO: 001201c0
+TYPE: READ
+OPERAND: 1
+CALLER: GetParam
+CALLER ENTRY: 00105640
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_~MsgSender_00120200
+ADDRESS: 00120200
+FROM: 001056c4
+TO: 00120200
+TYPE: READ
+OPERAND: 1
+CALLER: ~MsgSender
+CALLER ENTRY: 001056c0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_GetParam_00120248
+ADDRESS: 00120248
+FROM: 00105754
+TO: 00120248
+TYPE: READ
+OPERAND: 1
+CALLER: GetParam
+CALLER ENTRY: 00105750
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_AddParam_00120260
+ADDRESS: 00120260
+FROM: 00105784
+TO: 00120260
+TYPE: READ
+OPERAND: 1
+CALLER: AddParam
+CALLER ENTRY: 00105780
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_getParamPort_00120298
+ADDRESS: 00120298
+FROM: 001057f4
+TO: 00120298
+TYPE: READ
+OPERAND: 1
+CALLER: getParamPort
+CALLER ENTRY: 001057f0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_MsgSender_001202b8
+ADDRESS: 001202b8
+FROM: 00105834
+TO: 001202b8
+TYPE: READ
+OPERAND: 1
+CALLER: MsgSender
+CALLER ENTRY: 00105830
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: PTR_AddParam_00120370
+ADDRESS: 00120370
+FROM: 001059a4
+TO: 00120370
+TYPE: READ
+OPERAND: 1
+CALLER: AddParam
+CALLER ENTRY: 001059a0
+
+REFERENCE COUNT: 1
+
+========================================
+TARGET: GetMessageId
+ADDRESS: 00121018
+FROM: 00120020
+TO: 00121018
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010530c
+TO: 00121018
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetMessageId
+CALLER ENTRY: 00105300
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: GetUInt32Param
+ADDRESS: 00121060
+FROM: 00120090
+TO: 00121060
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001053ec
+TO: 00121060
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetUInt32Param
+CALLER ENTRY: 001053e0
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: SendAsyncCmdAndWaitCmp
+ADDRESS: 001210b0
+FROM: 00120108
+TO: 001210b0
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001054dc
+TO: 001210b0
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: SendAsyncCmdAndWaitCmp
+CALLER ENTRY: 001054d0
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: GetCategoryId
+ADDRESS: 00121108
+FROM: 00120198
+TO: 00121108
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001055fc
+TO: 00121108
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetCategoryId
+CALLER ENTRY: 001055f0
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: DispatchEventMain
+ADDRESS: 00121110
+FROM: 001201b0
+TO: 00121110
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010562c
+TO: 00121110
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: DispatchEventMain
+CALLER ENTRY: 00105620
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: GetParam
+ADDRESS: 00121118
+FROM: 001201c0
+TO: 00121118
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010564c
+TO: 00121118
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetParam
+CALLER ENTRY: 00105640
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: ~MsgSender
+ADDRESS: 00121130
+FROM: 00120200
+TO: 00121130
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001056cc
+TO: 00121130
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: ~MsgSender
+CALLER ENTRY: 001056c0
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: GetParam
+ADDRESS: 00121158
+FROM: 00120248
+TO: 00121158
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010575c
+TO: 00121158
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: GetParam
+CALLER ENTRY: 00105750
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: AddParam
+ADDRESS: 00121168
+FROM: 00120260
+TO: 00121168
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010578c
+TO: 00121168
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: AddParam
+CALLER ENTRY: 00105780
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: MsgSender
+ADDRESS: 00121190
+FROM: 001202b8
+TO: 00121190
+TYPE: DATA
+OPERAND: 0
+
+FROM: 0010583c
+TO: 00121190
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: MsgSender
+CALLER ENTRY: 00105830
+
+REFERENCE COUNT: 2
+
+========================================
+TARGET: AddParam
+ADDRESS: 00121210
+FROM: 00120370
+TO: 00121210
+TYPE: DATA
+OPERAND: 0
+
+FROM: 001059ac
+TO: 00121210
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: AddParam
+CALLER ENTRY: 001059a0
+
+REFERENCE COUNT: 2
+
+
+############################################################
+TARGET FUNCTION DISASSEMBLY
+############################################################
+
+========================================
+FUNCTION: GetMessageId
+ENTRY: 00105300
+========================================
+00105300  adrp x16,0x120000
+00105304  ldr x17,[x16, #0x20]
+00105308  add x16,x16,#0x20
+0010530c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: GetUInt32Param
+ENTRY: 001053e0
+========================================
+001053e0  adrp x16,0x120000
+001053e4  ldr x17,[x16, #0x90]
+001053e8  add x16,x16,#0x90
+001053ec  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: DispatchEvent
+ENTRY: 00105410
+========================================
+00105410  adrp x16,0x120000
+00105414  ldr x17,[x16, #0xa8]
+00105418  add x16,x16,#0xa8
+0010541c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 001054d0
+========================================
+001054d0  adrp x16,0x120000
+001054d4  ldr x17,[x16, #0x108]
+001054d8  add x16,x16,#0x108
+001054dc  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: GetCategoryId
+ENTRY: 001055f0
+========================================
+001055f0  adrp x16,0x120000
+001055f4  ldr x17,[x16, #0x198]
+001055f8  add x16,x16,#0x198
+001055fc  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: DispatchEventMain
+ENTRY: 00105620
+========================================
+00105620  adrp x16,0x120000
+00105624  ldr x17,[x16, #0x1b0]
+00105628  add x16,x16,#0x1b0
+0010562c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00105640
+========================================
+00105640  adrp x16,0x120000
+00105644  ldr x17,[x16, #0x1c0]
+00105648  add x16,x16,#0x1c0
+0010564c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 001056c0
+========================================
+001056c0  adrp x16,0x120000
+001056c4  ldr x17,[x16, #0x200]
+001056c8  add x16,x16,#0x200
+001056cc  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00105750
+========================================
+00105750  adrp x16,0x120000
+00105754  ldr x17,[x16, #0x248]
+00105758  add x16,x16,#0x248
+0010575c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: AddParam
+ENTRY: 00105780
+========================================
+00105780  adrp x16,0x120000
+00105784  ldr x17,[x16, #0x260]
+00105788  add x16,x16,#0x260
+0010578c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: getParamPort
+ENTRY: 001057f0
+========================================
+001057f0  adrp x16,0x120000
+001057f4  ldr x17,[x16, #0x298]
+001057f8  add x16,x16,#0x298
+001057fc  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 00105830
+========================================
+00105830  adrp x16,0x120000
+00105834  ldr x17,[x16, #0x2b8]
+00105838  add x16,x16,#0x2b8
+0010583c  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: AddParam
+ENTRY: 001059a0
+========================================
+001059a0  adrp x16,0x120000
+001059a4  ldr x17,[x16, #0x370]
+001059a8  add x16,x16,#0x370
+001059ac  br x17
+INSTRUCTIONS PRINTED: 4
+
+========================================
+FUNCTION: DispatchEvent
+ENTRY: 00105ffc
+========================================
+00105ffc  stp x29,x30,[sp, #-0x20]!
+00106000  mov x29,sp
+00106004  stp x19,x20,[sp, #0x10]
+00106008  mov x19,x0
+0010600c  mov x0,x1
+00106010  bl 0x00105300
+00106014  mov w20,w0
+00106018  add x0,x19,#0x45c
+0010601c  bl 0x00105be0
+00106020  mov w1,w20
+00106024  add x0,x19,#0x510
+00106028  mov x3,#0x0
+0010602c  mov w2,#0x1
+00106030  bl 0x00105620
+00106034  ldr w0,[x19, #0x45c]
+00106038  ldp x19,x20,[sp, #0x10]
+0010603c  ldp x29,x30,[sp], #0x20
+00106040  b 0x001059c0
+INSTRUCTIONS PRINTED: 18
+
+========================================
+FUNCTION: getParamPort
+ENTRY: 00108110
+========================================
+00108110  stp x29,x30,[sp, #-0x30]!
+00108114  mov x0,x1
+00108118  mov x29,sp
+0010811c  stp x19,x20,[sp, #0x10]
+00108120  adrp x19,0x11f000
+00108124  mov w20,#0xff
+00108128  ldr x1,[x19, #0xf88]
+0010812c  str w20,[sp, #0x24]
+00108130  ldr x2,[x1]
+00108134  str x2,[sp, #0x28]
+00108138  mov x2,#0x0
+0010813c  add x1,sp,#0x24
+00108140  mov w2,#0x100e
+00108144  bl 0x001053e0
+00108148  tst w0,#0xff
+0010814c  b.ne 0x00108164
+00108150  mov w1,#0x2
+00108154  mov w2,#0x1394
+00108158  mov w0,w1
+0010815c  str w20,[sp, #0x24]
+00108160  bl 0x00105c10
+00108164  ldr w2,[sp, #0x24]
+00108168  mov w1,#0x1
+0010816c  mov w0,#0x6
+00108170  bl 0x00105c10
+00108174  ldr x19,[x19, #0xf88]
+00108178  ldr w0,[sp, #0x24]
+0010817c  ldr x1,[sp, #0x28]
+00108180  ldr x2,[x19]
+00108184  subs x1,x1,x2
+00108188  mov x2,#0x0
+0010818c  b.eq 0x00108194
+00108190  bl 0x001053b0
+00108194  ldp x19,x20,[sp, #0x10]
+00108198  ldp x29,x30,[sp], #0x30
+0010819c  ret
+INSTRUCTIONS PRINTED: 36
+
+========================================
+FUNCTION: GetMessageId
+ENTRY: 00121018
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: GetUInt32Param
+ENTRY: 00121060
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 001210b0
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: GetCategoryId
+ENTRY: 00121108
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: DispatchEventMain
+ENTRY: 00121110
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00121118
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 00121130
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00121158
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: AddParam
+ENTRY: 00121168
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 00121190
+========================================
+INSTRUCTIONS PRINTED: 0
+
+========================================
+FUNCTION: AddParam
+ENTRY: 00121210
+========================================
+INSTRUCTIONS PRINTED: 0
+
+
+############################################################
+TARGET FUNCTION DECOMPILATION
+############################################################
+
+========================================
+FUNCTION: GetMessageId
+ENTRY: 00105300
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetMessageId(void)
+
+{
+  (*(code *)PTR_GetMessageId_00120020)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetUInt32Param
+ENTRY: 001053e0
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetUInt32Param(ObjMsg *param_1,uint *param_2,uint param_3)
+
+{
+  (*(code *)PTR_GetUInt32Param_00120090)(param_1,param_2,param_3);
+  return;
+}
+
+
+
+========================================
+FUNCTION: DispatchEvent
+ENTRY: 00105410
+========================================
+
+void MassStorageServer::DispatchEvent(ObjMsg *param_1)
+
+{
+  (*(code *)PTR_DispatchEvent_001200a8)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 001054d0
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UFW::MsgSender::SendAsyncCmdAndWaitCmp
+               (ObjMsg *param_1,ObjMsg *param_2,_func_ErrCd_void_ptr_ObjMsg_ptr *param_3,
+               void *param_4)
+
+{
+  (*(code *)PTR_SendAsyncCmdAndWaitCmp_00120108)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetCategoryId
+ENTRY: 001055f0
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetCategoryId(void)
+
+{
+  (*(code *)PTR_GetCategoryId_00120198)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: DispatchEventMain
+ENTRY: 00105620
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UFW::Fsm::DispatchEventMain(int param_1,uint param_2,void *param_3)
+
+{
+  (*(code *)PTR_DispatchEventMain_001201b0)(param_1,param_2);
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00105640
+========================================
+
+void MWF::ObjMsg::GetParam(void)
+
+{
+  (*(code *)PTR_GetParam_001201c0)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 001056c0
+========================================
+
+void __thiscall UFW::MsgSender::~MsgSender(MsgSender *this)
+
+{
+  (*(code *)PTR__MsgSender_00120200)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00105750
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetParam(uint param_1)
+
+{
+  (*(code *)PTR_GetParam_00120248)(param_1);
+  return;
+}
+
+
+
+========================================
+FUNCTION: AddParam
+ENTRY: 00105780
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::AddParam(uint param_1,Param *param_2)
+
+{
+  (*(code *)PTR_AddParam_00120260)(param_1);
+  return;
+}
+
+
+
+========================================
+FUNCTION: getParamPort
+ENTRY: 001057f0
+========================================
+
+void __thiscall MassStorageServer::getParamPort(MassStorageServer *this,ObjMsg *param_1)
+
+{
+  (*(code *)PTR_getParamPort_00120298)();
+  return;
+}
+
+
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 00105830
+========================================
+
+void __thiscall UFW::MsgSender::MsgSender(MsgSender *this,ushort param_1,uint param_2,uint param_3)
+
+{
+  (*(code *)PTR_MsgSender_001202b8)(this,param_1,param_2,param_3);
+  return;
+}
+
+
+
+========================================
+FUNCTION: AddParam
+ENTRY: 001059a0
+========================================
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::AddParam(uint param_1,Param *param_2)
+
+{
+  (*(code *)PTR_AddParam_00120370)(param_1);
+  return;
+}
+
+
+
+========================================
+FUNCTION: DispatchEvent
+ENTRY: 00105ffc
+========================================
+
+/* MassStorageServer::DispatchEvent(MWF::ObjMsg*) */
+
+void MassStorageServer::DispatchEvent(ObjMsg *param_1)
+
+{
+  uint uVar1;
+  
+  uVar1 = MWF::ObjMsg::GetMessageId();
+  FUN_00105be0(param_1 + 0x45c);
+  UFW::Fsm::DispatchEventMain((int)param_1 + 0x510,uVar1,(void *)0x1);
+  osal_sig_sem(*(undefined4 *)(param_1 + 0x45c));
+  return;
+}
+
+
+
+========================================
+FUNCTION: getParamPort
+ENTRY: 00108110
+========================================
+
+/* MassStorageServer::getParamPort(MWF::ObjMsg*) */
+
+void __thiscall MassStorageServer::getParamPort(MassStorageServer *this,ObjMsg *param_1)
+
+{
+  char cVar1;
+  uint local_c;
+  long local_8;
+  
+  local_c = 0xff;
+  local_8 = *(long *)PTR___stack_chk_guard_0011ff88;
+  cVar1 = MWF::ObjMsg::GetUInt32Param(param_1,&local_c,0x100e);
+  if (cVar1 == '\0') {
+    local_c = 0xff;
+    FUN_00105c10(2,2,0x1394);
+  }
+  FUN_00105c10(6,1,local_c);
+  if (local_8 - *(long *)PTR___stack_chk_guard_0011ff88 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_c,local_8 - *(long *)PTR___stack_chk_guard_0011ff88,0);
+  }
+  return;
+}
+
+
+
+========================================
+FUNCTION: GetMessageId
+ENTRY: 00121018
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetMessageId(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: GetUInt32Param
+ENTRY: 00121060
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetUInt32Param(ObjMsg *param_1,uint *param_2,uint param_3)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: SendAsyncCmdAndWaitCmp
+ENTRY: 001210b0
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UFW::MsgSender::SendAsyncCmdAndWaitCmp
+               (ObjMsg *param_1,ObjMsg *param_2,_func_ErrCd_void_ptr_ObjMsg_ptr *param_3,
+               void *param_4)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: GetCategoryId
+ENTRY: 00121108
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetCategoryId(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: DispatchEventMain
+ENTRY: 00121110
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UFW::Fsm::DispatchEventMain(int param_1,uint param_2,void *param_3)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00121118
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void MWF::ObjMsg::GetParam(void)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: ~MsgSender
+ENTRY: 00121130
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void __thiscall UFW::MsgSender::~MsgSender(MsgSender *this)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: GetParam
+ENTRY: 00121158
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::GetParam(uint param_1)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: AddParam
+ENTRY: 00121168
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::AddParam(uint param_1,Param *param_2)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: MsgSender
+ENTRY: 00121190
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void __thiscall UFW::MsgSender::MsgSender(MsgSender *this,ushort param_1,uint param_2,uint param_3)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+========================================
+FUNCTION: AddParam
+ENTRY: 00121210
+========================================
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MWF::ObjMsg::AddParam(uint param_1,Param *param_2)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+
+############################################################
+SUMMARY
+############################################################
+
+PROGRAM: libInfraMscServer.so
+TARGET SYMBOLS: 52
+TARGET FUNCTIONS: 26
+REFERENCES: 151
+
+SEARCH TARGETS:
+UFW::Fsm
+DispatchEventMain
+DispatchEvent
+UFW::Fsm::Init
+UFW::Fsm::Fsm
+UFW::Fsm::~Fsm
+UFW::MsgSender
+MsgSender
+SendAsyncCmdAndWaitCmp
+GetMessageId
+GetCategoryId
+GetParam
+AddParam
+GetUInt32Param
+
+INTERPRETATION:
+Undefined symbol = imported symbol.
+Function body = candidate implementation.
+External thunk is not the implementation.
+Matching name alone does not prove runtime binding.
+
+Run separately for:
+libInfraMscServer.so
+libInfraUsbCmn.so
+libUsbControl.so
+
