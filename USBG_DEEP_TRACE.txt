@@ -1,0 +1,2213 @@
+==================================================
+SONY A7V - USBG STORAGE DEEP TRACE
+==================================================
+PROGRAM=usbg_storage.ko
+LANGUAGE=AARCH64:LE:64:v8A
+IMAGE_BASE=00100000
+DATE=Sat Dec 26 12:59:24 GMT+07:00 2026
+
+
+
+############################################################
+FUNCTION: extCmd_exec
+ENTRY: 0010b1bc
+BODY: [[0010b1bc, 0010b3ff]]
+SIZE: 580
+SIGNATURE: undefined extCmd_exec(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+int extCmd_exec(long *param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  int iVar3;
+  long lVar4;
+  uint uVar5;
+  long *plVar6;
+  uint uVar7;
+  undefined4 local_44;
+  undefined8 local_40;
+  long local_38;
+  undefined8 local_30;
+  undefined4 *local_28;
+  undefined8 local_20;
+  undefined8 uStack_18;
+  undefined8 local_10;
+  long local_8;
+  
+  local_28 = &local_44;
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  plVar6 = (long *)*param_1;
+  iVar3 = (int)param_1[4];
+  local_38 = param_1[2];
+  local_30 = 0;
+  local_44 = 0;
+  local_40 = 0x10;
+  local_20 = 0;
+  uStack_18 = 0;
+  lVar4 = *(long *)(*plVar6 + 0x60);
+  local_10 = 0;
+  if (*(int *)((long)param_1 + 0x1c) == 2) {
+    local_30 = 2;
+    if (*(long *)(*plVar6 + 0x60) != 0) {
+      iVar2 = (**(code **)(*(long *)(lVar4 + 0x28) + 0x50))(lVar4,0xc028eb05,&local_40);
+      if (iVar2 != 0) {
+        *(undefined1 *)(param_1 + 6) = 1;
+        iVar3 = 0;
+        *(undefined4 *)((long)param_1 + 0x34) = 0;
+        setSense(*param_1 + 0x68,0x40000);
+        goto LAB_0010b22c;
+      }
+      uVar5 = local_44 & 0xff;
+      uVar7 = (uint)local_44._2_2_;
+      if ((local_44 & 0xff) != 5) {
+        lVar4 = *param_1;
+        if (((local_44 & 0xff) != 0) || (local_44._2_2_ != 0)) goto LAB_0010b3dc;
+        if (iVar3 != 0) {
+          *(undefined1 *)(lVar4 + 0xe4) = 1;
+          *(int *)(*param_1 + 0xd8) = iVar3;
+          *(undefined8 *)(*param_1 + 0xd0) = 0;
+          *(undefined4 *)(*param_1 + 0xe0) = 0;
+          *(code **)(*param_1 + 200) = extCmd_write_std_continue;
+          iVar3 = extCmd_write_std_continue(param_1);
+          goto LAB_0010b22c;
+        }
+LAB_0010b3b8:
+        *(undefined1 *)(param_1 + 6) = 0;
+        *(undefined4 *)((long)param_1 + 0x34) = 0;
+        setSense(lVar4 + 0x68,0);
+        goto LAB_0010b22c;
+      }
+LAB_0010b3d0:
+      uVar5 = (uint)(byte)local_44;
+      if (uVar7 != 0x2000) {
+        lVar4 = *param_1;
+        goto LAB_0010b3dc;
+      }
+    }
+  }
+  else if ((*(int *)((long)param_1 + 0x1c) == 1) && (local_30 = 1, *(long *)(*plVar6 + 0x60) != 0))
+  {
+    iVar2 = (**(code **)(*(long *)(lVar4 + 0x28) + 0x50))(lVar4,0xc028eb05,&local_40);
+    if (iVar2 != 0) {
+      *(undefined1 *)(param_1 + 6) = 1;
+      *(undefined4 *)((long)param_1 + 0x34) = 0;
+      iVar3 = 0;
+      setSense(*param_1 + 0x68,0x40000);
+      goto LAB_0010b22c;
+    }
+    uVar5 = local_44 & 0xff;
+    uVar7 = (uint)local_44._2_2_;
+    if ((local_44 & 0xff) == 5) goto LAB_0010b3d0;
+    lVar4 = *param_1;
+    if (((local_44 & 0xff) == 0) && (local_44._2_2_ == 0)) {
+      if (iVar3 != 0) {
+        *(undefined1 *)(lVar4 + 0xe4) = 1;
+        *(undefined8 *)(*param_1 + 0xd0) = 0;
+        *(int *)(*param_1 + 0xd8) = iVar3;
+        *(undefined4 *)(*param_1 + 0xe0) = 0;
+        *(code **)(*param_1 + 200) = extCmd_read_std_continue;
+        param_1[7] = 0;
+        param_1[8] = *param_1;
+        iVar3 = extCmd_read_std_continue(param_1);
+        goto LAB_0010b22c;
+      }
+      goto LAB_0010b3b8;
+    }
+LAB_0010b3dc:
+    *(undefined1 *)(param_1 + 6) = 1;
+    *(undefined4 *)((long)param_1 + 0x34) = 0;
+    iVar3 = 0;
+    setSense(lVar4 + 0x68,uVar7 | uVar5 << 0x10);
+    goto LAB_0010b22c;
+  }
+  iVar3 = 2;
+LAB_0010b22c:
+  lVar4 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar4 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar4,(long *)(lVar1 + 0x448),0);
+  }
+  return iVar3;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=0010b410
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=extCmd_std
+CALLER_ENTRY=0010b400
+CALLER_SIGNATURE=undefined extCmd_std(void)
+--------------------------------
+FROM=0010b44c
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=extCmd_ata
+CALLER_ENTRY=0010b43c
+CALLER_SIGNATURE=undefined extCmd_ata(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+0010b1bc -> Stack[-0x80] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b1c8 -> Stack[-0x70] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b1d4 -> Stack[-0x60] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b1e0 -> Stack[-0x8] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b1fc -> Stack[-0x40] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b200 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b204 -> Stack[-0x44] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b208 -> Stack[-0x38] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b20c -> Stack[-0x28] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b210 -> Stack[-0x20] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b218 -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b21c -> 0010b2e8 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b224 -> 0010b258 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b230 -> Stack[-0x8] TYPE=READ TARGET=<NO_FUNCTION>
+0010b240 -> 0010b3fc TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b248 -> Stack[-0x70] TYPE=READ TARGET=<NO_FUNCTION>
+0010b24c -> Stack[-0x60] TYPE=READ TARGET=<NO_FUNCTION>
+0010b250 -> Stack[-0x80] TYPE=DATA TARGET=<NO_FUNCTION>
+0010b258 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b264 -> 0010b228 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b280 -> 0010b398 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b284 -> Stack[-0x44] TYPE=READ TARGET=<NO_FUNCTION>
+0010b288 -> Stack[-0x42] TYPE=READ TARGET=<NO_FUNCTION>
+0010b290 -> 0010b3d0 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b298 -> 0010b3dc TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b29c -> 0010b3dc TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b2a0 -> 0010b3b8 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b2d0 -> 0010b154 TYPE=DATA TARGET=extCmd_read_std_continue
+0010b2dc -> 0010b154 TYPE=UNCONDITIONAL_CALL TARGET=extCmd_read_std_continue
+0010b2e4 -> 0010b22c TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_exec
+0010b2e8 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b2f4 -> 0010b228 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b310 -> 0010b374 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b314 -> Stack[-0x44] TYPE=READ TARGET=<NO_FUNCTION>
+0010b318 -> Stack[-0x42] TYPE=READ TARGET=<NO_FUNCTION>
+0010b320 -> 0010b3d0 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b328 -> 0010b3dc TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b32c -> 0010b3dc TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b330 -> 0010b3b8 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b364 -> 0010af84 TYPE=DATA TARGET=extCmd_write_std_continue
+0010b368 -> 0010af84 TYPE=UNCONDITIONAL_CALL TARGET=extCmd_write_std_continue
+0010b370 -> 0010b22c TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_exec
+0010b390 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010b394 -> 0010b22c TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_exec
+0010b3b0 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010b3b4 -> 0010b22c TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_exec
+0010b3c8 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010b3cc -> 0010b22c TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_exec
+0010b3d4 -> 0010b228 TYPE=CONDITIONAL_JUMP TARGET=extCmd_exec
+0010b3f4 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010b3f8 -> 0010b22c TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_exec
+0010b3fc -> 0010e0b0 TYPE=UNCONDITIONAL_CALL TARGET=__stack_chk_fail
+
+========== INDIRECT / COMPUTED CALLS ==========
+
+INDIRECT CALL #1
+ADDRESS=0010b27c
+INSTRUCTION=blr x3
+PCODE= ---  CALLIND (register, 0x0, 8)
+INPUT[0]=(register, 0x0, 8)
+
+INDIRECT CALL #2
+ADDRESS=0010b30c
+INSTRUCTION=blr x3
+PCODE= ---  CALLIND (register, 0x0, 8)
+INPUT[0]=(register, 0x0, 8)
+INDIRECT_CALL_COUNT=2
+
+========== IMPORTANT CONSTANTS ==========
+0010b26c | mov w1,#0xeb05
+0010b2fc | mov w1,#0xeb05
+
+========== FULL INSTRUCTION LISTING ==========
+0010b1bc | FD 7B B8 A9 | stp x29,x30,[sp, #-0x80]!
+0010b1c0 | 04 02 80 52 | mov w4,#0x10
+0010b1c4 | FD 03 00 91 | mov x29,sp
+0010b1c8 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+0010b1cc | F3 03 00 AA | mov x19,x0
+0010b1d0 | E2 F3 00 91 | add x2,sp,#0x3c
+0010b1d4 | F5 5B 02 A9 | stp x21,x22,[sp, #0x20]
+0010b1d8 | 16 41 38 D5 | mrs x22,sp_el0
+0010b1dc | C1 26 42 F9 | ldr x1,[x22, #0x448]
+0010b1e0 | E1 3F 00 F9 | str x1,[sp, #0x78]
+0010b1e4 | 01 00 80 D2 | mov x1,#0x0
+0010b1e8 | 01 00 40 F9 | ldr x1,[x0]
+0010b1ec | 14 D4 43 29 | ldp w20,w21,[x0, #0x1c]
+0010b1f0 | 03 08 40 F9 | ldr x3,[x0, #0x10]
+0010b1f4 | 9F 0A 00 71 | cmp w20,#0x2
+0010b1f8 | 20 00 40 F9 | ldr x0,[x1]
+0010b1fc | FF 7F 04 A9 | stp xzr,xzr,[sp, #0x40]
+0010b200 | FF 7F 05 A9 | stp xzr,xzr,[sp, #0x50]
+0010b204 | FF 93 07 29 | stp wzr,w4,[sp, #0x3c]
+0010b208 | E3 27 00 F9 | str x3,[sp, #0x48]
+0010b20c | E2 2F 00 F9 | str x2,[sp, #0x58]
+0010b210 | FF 7F 06 A9 | stp xzr,xzr,[sp, #0x60]
+0010b214 | 00 30 40 F9 | ldr x0,[x0, #0x60]
+0010b218 | FF 3B 00 F9 | str xzr,[sp, #0x70]
+0010b21c | 60 06 00 54 | b.eq 0x0010b2e8
+0010b220 | 9F 06 00 71 | cmp w20,#0x1
+0010b224 | A0 01 00 54 | b.eq 0x0010b258
+0010b228 | 55 00 80 52 | mov w21,#0x2
+0010b22c | C1 22 11 91 | add x1,x22,#0x448
+0010b230 | E0 3F 40 F9 | ldr x0,[sp, #0x78]
+0010b234 | 22 00 40 F9 | ldr x2,[x1]
+0010b238 | 00 00 02 EB | subs x0,x0,x2
+0010b23c | 02 00 80 D2 | mov x2,#0x0
+0010b240 | E1 0D 00 54 | b.ne 0x0010b3fc
+0010b244 | E0 03 15 2A | mov w0,w21
+0010b248 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+0010b24c | F5 5B 42 A9 | ldp x21,x22,[sp, #0x20]
+0010b250 | FD 7B C8 A8 | ldp x29,x30,[sp], #0x80
+0010b254 | C0 03 5F D6 | ret
+0010b258 | F4 A3 00 79 | strh w20,[sp, #0x50]
+0010b25c | 21 00 40 F9 | ldr x1,[x1]
+0010b260 | 21 30 40 F9 | ldr x1,[x1, #0x60]
+0010b264 | 21 FE FF B4 | cbz x1,0x0010b228
+0010b268 | 03 14 40 F9 | ldr x3,[x0, #0x28]
+0010b26c | A1 60 9D 52 | mov w1,#0xeb05
+0010b270 | E2 03 01 91 | add x2,sp,#0x40
+0010b274 | 01 05 B8 72 | movk w1,#0xc028, LSL #16
+0010b278 | 63 28 40 F9 | ldr x3,[x3, #0x50]
+0010b27c | 60 00 3F D6 | blr x3
+0010b280 | C0 08 00 35 | cbnz w0,0x0010b398
+0010b284 | E1 F3 40 39 | ldrb w1,[sp, #0x3c]
+0010b288 | E2 7F 40 79 | ldrh w2,[sp, #0x3e]
+0010b28c | 3F 14 00 71 | cmp w1,#0x5
+0010b290 | 00 0A 00 54 | b.eq 0x0010b3d0
+0010b294 | 60 02 40 F9 | ldr x0,[x19]
+0010b298 | 21 0A 00 35 | cbnz w1,0x0010b3dc
+0010b29c | 02 0A 00 35 | cbnz w2,0x0010b3dc
+0010b2a0 | D5 08 00 34 | cbz w21,0x0010b3b8
+0010b2a4 | 14 90 03 39 | strb w20,[x0, #0xe4]
+0010b2a8 | 01 00 00 90 | adrp x1,0x10b000
+0010b2ac | 21 50 05 91 | add x1,x1,#0x154
+0010b2b0 | E0 03 13 AA | mov x0,x19
+0010b2b4 | 62 02 40 F9 | ldr x2,[x19]
+0010b2b8 | 5F 68 00 F9 | str xzr,[x2, #0xd0]
+0010b2bc | 62 02 40 F9 | ldr x2,[x19]
+0010b2c0 | 55 D8 00 B9 | str w21,[x2, #0xd8]
+0010b2c4 | 62 02 40 F9 | ldr x2,[x19]
+0010b2c8 | 5F E0 00 B9 | str wzr,[x2, #0xe0]
+0010b2cc | 62 02 40 F9 | ldr x2,[x19]
+0010b2d0 | 41 64 00 F9 | str x1,[x2, #0xc8]
+0010b2d4 | 61 02 40 F9 | ldr x1,[x19]
+0010b2d8 | 7F 86 03 A9 | stp xzr,x1,[x19, #0x38]
+0010b2dc | 9E FF FF 97 | bl 0x0010b154
+0010b2e0 | F5 03 00 2A | mov w21,w0
+0010b2e4 | D2 FF FF 17 | b 0x0010b22c
+0010b2e8 | F4 A3 00 79 | strh w20,[sp, #0x50]
+0010b2ec | 21 00 40 F9 | ldr x1,[x1]
+0010b2f0 | 21 30 40 F9 | ldr x1,[x1, #0x60]
+0010b2f4 | A1 F9 FF B4 | cbz x1,0x0010b228
+0010b2f8 | 03 14 40 F9 | ldr x3,[x0, #0x28]
+0010b2fc | A1 60 9D 52 | mov w1,#0xeb05
+0010b300 | E2 03 01 91 | add x2,sp,#0x40
+0010b304 | 01 05 B8 72 | movk w1,#0xc028, LSL #16
+0010b308 | 63 28 40 F9 | ldr x3,[x3, #0x50]
+0010b30c | 60 00 3F D6 | blr x3
+0010b310 | 20 03 00 35 | cbnz w0,0x0010b374
+0010b314 | E1 F3 40 39 | ldrb w1,[sp, #0x3c]
+0010b318 | E2 7F 40 79 | ldrh w2,[sp, #0x3e]
+0010b31c | 3F 14 00 71 | cmp w1,#0x5
+0010b320 | 80 05 00 54 | b.eq 0x0010b3d0
+0010b324 | 60 02 40 F9 | ldr x0,[x19]
+0010b328 | A1 05 00 35 | cbnz w1,0x0010b3dc
+0010b32c | 82 05 00 35 | cbnz w2,0x0010b3dc
+0010b330 | 55 04 00 34 | cbz w21,0x0010b3b8
+0010b334 | 21 00 80 52 | mov w1,#0x1
+0010b338 | 01 90 03 39 | strb w1,[x0, #0xe4]
+0010b33c | E1 FF FF F0 | adrp x1,0x10a000
+0010b340 | 21 10 3E 91 | add x1,x1,#0xf84
+0010b344 | 62 02 40 F9 | ldr x2,[x19]
+0010b348 | E0 03 13 AA | mov x0,x19
+0010b34c | 55 D8 00 B9 | str w21,[x2, #0xd8]
+0010b350 | 62 02 40 F9 | ldr x2,[x19]
+0010b354 | 5F 68 00 F9 | str xzr,[x2, #0xd0]
+0010b358 | 62 02 40 F9 | ldr x2,[x19]
+0010b35c | 5F E0 00 B9 | str wzr,[x2, #0xe0]
+0010b360 | 62 02 40 F9 | ldr x2,[x19]
+0010b364 | 41 64 00 F9 | str x1,[x2, #0xc8]
+0010b368 | 07 FF FF 97 | bl 0x0010af84
+0010b36c | F5 03 00 2A | mov w21,w0
+0010b370 | AF FF FF 17 | b 0x0010b22c
+0010b374 | 60 02 40 F9 | ldr x0,[x19]
+0010b378 | 21 00 80 52 | mov w1,#0x1
+0010b37c | 61 C2 00 39 | strb w1,[x19, #0x30]
+0010b380 | 15 00 80 52 | mov w21,#0x0
+0010b384 | 7F 36 00 B9 | str wzr,[x19, #0x34]
+0010b388 | 00 A0 01 91 | add x0,x0,#0x68
+0010b38c | 81 00 A0 52 | mov w1,#0x40000
+0010b390 | D6 F5 FF 97 | bl 0x00108ae8
+0010b394 | A6 FF FF 17 | b 0x0010b22c
+0010b398 | 60 02 40 F9 | ldr x0,[x19]
+0010b39c | 74 C2 00 39 | strb w20,[x19, #0x30]
+0010b3a0 | 7F 36 00 B9 | str wzr,[x19, #0x34]
+0010b3a4 | 15 00 80 52 | mov w21,#0x0
+0010b3a8 | 00 A0 01 91 | add x0,x0,#0x68
+0010b3ac | 81 00 A0 52 | mov w1,#0x40000
+0010b3b0 | CE F5 FF 97 | bl 0x00108ae8
+0010b3b4 | 9E FF FF 17 | b 0x0010b22c
+0010b3b8 | 7F C2 00 39 | strb wzr,[x19, #0x30]
+0010b3bc | 00 A0 01 91 | add x0,x0,#0x68
+0010b3c0 | 7F 36 00 B9 | str wzr,[x19, #0x34]
+0010b3c4 | 01 00 80 52 | mov w1,#0x0
+0010b3c8 | C8 F5 FF 97 | bl 0x00108ae8
+0010b3cc | 98 FF FF 17 | b 0x0010b22c
+0010b3d0 | 5F 08 40 71 | cmp w2,#0x2, LSL #12
+0010b3d4 | A0 F2 FF 54 | b.eq 0x0010b228
+0010b3d8 | 60 02 40 F9 | ldr x0,[x19]
+0010b3dc | 23 00 80 52 | mov w3,#0x1
+0010b3e0 | 63 C2 00 39 | strb w3,[x19, #0x30]
+0010b3e4 | 41 40 01 2A | orr w1,w2,w1, LSL #0x10
+0010b3e8 | 7F 36 00 B9 | str wzr,[x19, #0x34]
+0010b3ec | 00 A0 01 91 | add x0,x0,#0x68
+0010b3f0 | 15 00 80 52 | mov w21,#0x0
+0010b3f4 | BD F5 FF 97 | bl 0x00108ae8
+0010b3f8 | 8D FF FF 17 | b 0x0010b22c
+0010b3fc | 2D 0B 00 94 | bl 0x0010e0b0
+INSTRUCTION_COUNT=145
+
+
+
+############################################################
+FUNCTION: extCmd_std
+ENTRY: 0010b400
+BODY: [[0010b400, 0010b43b]]
+SIZE: 60
+SIGNATURE: undefined extCmd_std(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void extCmd_std(undefined8 param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = extCmd_exec();
+  if (iVar1 == 2) {
+    unknownCmd_std(param_1);
+    return;
+  }
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=00109d64
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=execPacketCmd_ms
+CALLER_ENTRY=00109cfc
+CALLER_SIGNATURE=undefined execPacketCmd_ms(void)
+--------------------------------
+FROM=00109e90
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=execPacketCmd_hdd
+CALLER_ENTRY=00109e28
+CALLER_SIGNATURE=undefined execPacketCmd_hdd(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+0010b400 -> Stack[-0x20] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b408 -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b410 -> 0010b1bc TYPE=UNCONDITIONAL_CALL TARGET=extCmd_exec
+0010b418 -> 0010b428 TYPE=CONDITIONAL_JUMP TARGET=extCmd_std
+0010b41c -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+0010b420 -> Stack[-0x20] TYPE=DATA TARGET=<NO_FUNCTION>
+0010b42c -> 00108570 TYPE=UNCONDITIONAL_CALL TARGET=unknownCmd_std
+0010b430 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+0010b434 -> Stack[-0x20] TYPE=DATA TARGET=<NO_FUNCTION>
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+0010b400 | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!
+0010b404 | FD 03 00 91 | mov x29,sp
+0010b408 | F3 0B 00 F9 | str x19,[sp, #0x10]
+0010b40c | F3 03 00 AA | mov x19,x0
+0010b410 | 6B FF FF 97 | bl 0x0010b1bc
+0010b414 | 1F 08 00 71 | cmp w0,#0x2
+0010b418 | 80 00 00 54 | b.eq 0x0010b428
+0010b41c | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+0010b420 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+0010b424 | C0 03 5F D6 | ret
+0010b428 | E0 03 13 AA | mov x0,x19
+0010b42c | 51 F4 FF 97 | bl 0x00108570
+0010b430 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+0010b434 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+0010b438 | C0 03 5F D6 | ret
+INSTRUCTION_COUNT=15
+
+
+
+############################################################
+FUNCTION: storage_detect_ExtCommand
+ENTRY: 001027d0
+BODY: [[001027d0, 0010284f]]
+SIZE: 128
+SIGNATURE: undefined storage_detect_ExtCommand(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void storage_detect_ExtCommand(undefined4 param_1,undefined8 *param_2)
+
+{
+  long lVar1;
+  undefined4 local_18;
+  undefined8 local_14;
+  undefined4 local_c;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_c = *(undefined4 *)(param_2 + 1);
+  local_14 = *param_2;
+  local_18 = param_1;
+  usb_event_add_queue(0,*(undefined8 *)((*(undefined8 **)(DAT_0010d9d8 + 0x38))[0xc] + 0x20),
+                      **(undefined8 **)(DAT_0010d9d8 + 0x38),4,0x10,&local_18);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=0010a0b4
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=checkExtCommand
+CALLER_ENTRY=0010a04c
+CALLER_SIGNATURE=undefined checkExtCommand(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+001027d0 -> Stack[-0x40] TYPE=WRITE TARGET=<NO_FUNCTION>
+001027e0 -> 0010d9d8 TYPE=READ TARGET=<NO_FUNCTION>
+001027e4 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+001027f4 -> Stack[-0x8] TYPE=WRITE TARGET=<NO_FUNCTION>
+001027fc -> Stack[-0x18] TYPE=WRITE TARGET=<NO_FUNCTION>
+00102810 -> Stack[-0x14] TYPE=WRITE TARGET=<NO_FUNCTION>
+00102818 -> Stack[-0xc] TYPE=WRITE TARGET=<NO_FUNCTION>
+00102828 -> 0010e138 TYPE=UNCONDITIONAL_CALL TARGET=usb_event_add_queue
+0010282c -> Stack[-0x8] TYPE=READ TARGET=<NO_FUNCTION>
+0010283c -> 0010284c TYPE=CONDITIONAL_JUMP TARGET=storage_detect_ExtCommand
+00102840 -> Stack[-0x30] TYPE=READ TARGET=<NO_FUNCTION>
+00102844 -> Stack[-0x40] TYPE=DATA TARGET=<NO_FUNCTION>
+0010284c -> 0010e0b0 TYPE=UNCONDITIONAL_CALL TARGET=__stack_chk_fail
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+001027d0 | FD 7B BC A9 | stp x29,x30,[sp, #-0x40]!
+001027d4 | 42 00 00 F0 | adrp x2,0x10d000
+001027d8 | 04 02 80 52 | mov w4,#0x10
+001027dc | FD 03 00 91 | mov x29,sp
+001027e0 | 42 EC 44 F9 | ldr x2,[x2, #0x9d8]
+001027e4 | F3 0B 00 F9 | str x19,[sp, #0x10]
+001027e8 | 13 41 38 D5 | mrs x19,sp_el0
+001027ec | E5 A3 00 91 | add x5,sp,#0x28
+001027f0 | 63 26 42 F9 | ldr x3,[x19, #0x448]
+001027f4 | E3 1F 00 F9 | str x3,[sp, #0x38]
+001027f8 | 03 00 80 D2 | mov x3,#0x0
+001027fc | E0 2B 00 B9 | str w0,[sp, #0x28]
+00102800 | 42 1C 40 F9 | ldr x2,[x2, #0x38]
+00102804 | 00 00 80 52 | mov w0,#0x0
+00102808 | 23 08 40 B9 | ldr w3,[x1, #0x8]
+0010280c | 26 00 40 F9 | ldr x6,[x1]
+00102810 | E6 C3 02 F8 | stur x6,[sp, #0x2c]
+00102814 | 41 30 40 F9 | ldr x1,[x2, #0x60]
+00102818 | E3 37 00 B9 | str w3,[sp, #0x34]
+0010281c | 83 00 80 52 | mov w3,#0x4
+00102820 | 42 00 40 F9 | ldr x2,[x2]
+00102824 | 21 10 40 F9 | ldr x1,[x1, #0x20]
+00102828 | 44 2E 00 94 | bl 0x0010e138
+0010282c | E0 1F 40 F9 | ldr x0,[sp, #0x38]
+00102830 | 61 26 42 F9 | ldr x1,[x19, #0x448]
+00102834 | 00 00 01 EB | subs x0,x0,x1
+00102838 | 01 00 80 D2 | mov x1,#0x0
+0010283c | 81 00 00 54 | b.ne 0x0010284c
+00102840 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+00102844 | FD 7B C4 A8 | ldp x29,x30,[sp], #0x40
+00102848 | C0 03 5F D6 | ret
+0010284c | 19 2E 00 94 | bl 0x0010e0b0
+INSTRUCTION_COUNT=32
+
+
+
+############################################################
+FUNCTION: checkExtCommand
+ENTRY: 0010a04c
+BODY: [[0010a04c, 0010a0db]]
+SIZE: 144
+SIGNATURE: undefined checkExtCommand(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+undefined8 checkExtCommand(long *param_1)
+
+{
+  long lVar1;
+  
+  if ((*(int *)((long)param_1 + 0x1c) != 0) || (*(int *)(*(long *)*param_1 + 0x50) == 0)) {
+    return 2;
+  }
+  if (*(char *)param_1[2] == **(char **)(*(long *)*param_1 + 0x58)) {
+    storage_detect_ExtCommand(*(undefined1 *)(param_1[1] + 0xd));
+    *(undefined1 *)(param_1 + 6) = 0;
+    lVar1 = *param_1;
+    *(undefined4 *)((long)param_1 + 0x34) = 0;
+    *(undefined2 *)(lVar1 + 0x68) = 0;
+    *(undefined1 *)(lVar1 + 0x6a) = 0;
+    return 3;
+  }
+  return 2;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+0010a04c -> Stack[-0x20] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010a054 -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010a060 -> 0010a09c TYPE=CONDITIONAL_JUMP TARGET=checkExtCommand
+0010a070 -> 0010a09c TYPE=CONDITIONAL_JUMP TARGET=checkExtCommand
+0010a08c -> 0010a0ac TYPE=CONDITIONAL_JUMP TARGET=checkExtCommand
+0010a090 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+0010a094 -> Stack[-0x20] TYPE=DATA TARGET=<NO_FUNCTION>
+0010a0a0 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+0010a0a4 -> Stack[-0x20] TYPE=DATA TARGET=<NO_FUNCTION>
+0010a0b4 -> 001027d0 TYPE=UNCONDITIONAL_CALL TARGET=storage_detect_ExtCommand
+0010a0d0 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+0010a0d4 -> Stack[-0x20] TYPE=DATA TARGET=<NO_FUNCTION>
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+0010a04c | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!
+0010a050 | FD 03 00 91 | mov x29,sp
+0010a054 | F3 0B 00 F9 | str x19,[sp, #0x10]
+0010a058 | F3 03 00 AA | mov x19,x0
+0010a05c | 00 1C 40 B9 | ldr w0,[x0, #0x1c]
+0010a060 | E0 01 00 35 | cbnz w0,0x0010a09c
+0010a064 | 60 02 40 F9 | ldr x0,[x19]
+0010a068 | 02 00 40 F9 | ldr x2,[x0]
+0010a06c | 40 50 40 B9 | ldr w0,[x2, #0x50]
+0010a070 | 60 01 00 34 | cbz w0,0x0010a09c
+0010a074 | 61 0A 40 F9 | ldr x1,[x19, #0x10]
+0010a078 | 40 00 80 52 | mov w0,#0x2
+0010a07c | 42 2C 40 F9 | ldr x2,[x2, #0x58]
+0010a080 | 23 00 40 39 | ldrb w3,[x1]
+0010a084 | 42 00 40 39 | ldrb w2,[x2]
+0010a088 | 7F 00 02 6B | cmp w3,w2
+0010a08c | 00 01 00 54 | b.eq 0x0010a0ac
+0010a090 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+0010a094 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+0010a098 | C0 03 5F D6 | ret
+0010a09c | 40 00 80 52 | mov w0,#0x2
+0010a0a0 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+0010a0a4 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+0010a0a8 | C0 03 5F D6 | ret
+0010a0ac | 60 06 40 F9 | ldr x0,[x19, #0x8]
+0010a0b0 | 00 34 40 39 | ldrb w0,[x0, #0xd]
+0010a0b4 | C7 E1 FF 97 | bl 0x001027d0
+0010a0b8 | 7F C2 00 39 | strb wzr,[x19, #0x30]
+0010a0bc | 61 02 40 F9 | ldr x1,[x19]
+0010a0c0 | 7F 36 00 B9 | str wzr,[x19, #0x34]
+0010a0c4 | 60 00 80 52 | mov w0,#0x3
+0010a0c8 | 3F D0 00 79 | strh wzr,[x1, #0x68]
+0010a0cc | 3F A8 01 39 | strb wzr,[x1, #0x6a]
+0010a0d0 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+0010a0d4 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+0010a0d8 | C0 03 5F D6 | ret
+INSTRUCTION_COUNT=36
+
+
+
+############################################################
+FUNCTION: storage_probeMassStorage
+ENTRY: 001046a4
+BODY: [[001046a4, 001046f7]]
+SIZE: 84
+SIGNATURE: undefined storage_probeMassStorage(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void storage_probeMassStorage(void)
+
+{
+  long lVar1;
+  undefined4 local_90 [34];
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_90[0] = 1;
+  FUN_00102db0(local_90,0x18);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=00101b48
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_001012f8
+CALLER_ENTRY=001012f8
+CALLER_SIGNATURE=undefined FUN_001012f8(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+001046a4 -> Stack[-0xb0] TYPE=WRITE TARGET=<NO_FUNCTION>
+001046b4 -> Stack[-0xa0] TYPE=WRITE TARGET=<NO_FUNCTION>
+001046c0 -> Stack[-0x8] TYPE=WRITE TARGET=<NO_FUNCTION>
+001046c8 -> Stack[-0x90] TYPE=WRITE TARGET=<NO_FUNCTION>
+001046d0 -> 00102db0 TYPE=UNCONDITIONAL_CALL TARGET=FUN_00102db0
+001046d4 -> Stack[-0x8] TYPE=READ TARGET=<NO_FUNCTION>
+001046e4 -> 001046f4 TYPE=CONDITIONAL_JUMP TARGET=storage_probeMassStorage
+001046e8 -> Stack[-0xa0] TYPE=READ TARGET=<NO_FUNCTION>
+001046ec -> Stack[-0xb0] TYPE=DATA TARGET=<NO_FUNCTION>
+001046f4 -> 0010e0b0 TYPE=UNCONDITIONAL_CALL TARGET=__stack_chk_fail
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+001046a4 | FD 7B B5 A9 | stp x29,x30,[sp, #-0xb0]!
+001046a8 | 22 00 80 52 | mov w2,#0x1
+001046ac | 01 03 80 52 | mov w1,#0x18
+001046b0 | FD 03 00 91 | mov x29,sp
+001046b4 | F3 0B 00 F9 | str x19,[sp, #0x10]
+001046b8 | 13 41 38 D5 | mrs x19,sp_el0
+001046bc | 60 26 42 F9 | ldr x0,[x19, #0x448]
+001046c0 | E0 57 00 F9 | str x0,[sp, #0xa8]
+001046c4 | 00 00 80 D2 | mov x0,#0x0
+001046c8 | E2 23 00 B9 | str w2,[sp, #0x20]
+001046cc | E0 83 00 91 | add x0,sp,#0x20
+001046d0 | B8 F9 FF 97 | bl 0x00102db0
+001046d4 | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+001046d8 | 61 26 42 F9 | ldr x1,[x19, #0x448]
+001046dc | 00 00 01 EB | subs x0,x0,x1
+001046e0 | 01 00 80 D2 | mov x1,#0x0
+001046e4 | 81 00 00 54 | b.ne 0x001046f4
+001046e8 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+001046ec | FD 7B CB A8 | ldp x29,x30,[sp], #0xb0
+001046f0 | C0 03 5F D6 | ret
+001046f4 | 6F 26 00 94 | bl 0x0010e0b0
+INSTRUCTION_COUNT=21
+
+
+
+############################################################
+FUNCTION: storage_storageIn
+ENTRY: 00102850
+BODY: [[00102850, 001028e7]]
+SIZE: 152
+SIGNATURE: undefined storage_storageIn(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void storage_storageIn(void)
+
+{
+  long lVar1;
+  undefined8 *puVar2;
+  
+  puVar2 = *(undefined8 **)(DAT_0010d9d8 + 0x38);
+  lVar1 = storage_maincnt_getThread();
+  storage_drvcnt_extcmdOpen();
+  lVar1 = lVar1 + 0x50;
+  rt_spin_lock(lVar1);
+  if (DAT_0010d9d4 == '\x01') {
+    rt_spin_unlock(lVar1);
+    return;
+  }
+  DAT_0010d9d4 = 1;
+  rt_spin_unlock(lVar1);
+  usb_event_add_queue(0,*(undefined8 *)(puVar2[0xc] + 8),*puVar2,1,0,0);
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=00102a6c
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00102a54
+CALLER_ENTRY=00102a54
+CALLER_SIGNATURE=undefined FUN_00102a54(void)
+--------------------------------
+FROM=00102aa4
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00102a8c
+CALLER_ENTRY=00102a8c
+CALLER_SIGNATURE=undefined FUN_00102a8c(void)
+--------------------------------
+FROM=00102adc
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00102ac4
+CALLER_ENTRY=00102ac4
+CALLER_SIGNATURE=undefined FUN_00102ac4(void)
+--------------------------------
+FROM=00103338
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00103318
+CALLER_ENTRY=00103318
+CALLER_SIGNATURE=undefined FUN_00103318(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+00102850 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+00102858 -> Stack[-0x20] TYPE=WRITE TARGET=<NO_FUNCTION>
+00102864 -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+00102868 -> 0010d9d8 TYPE=READ TARGET=<NO_FUNCTION>
+00102870 -> 00104dec TYPE=UNCONDITIONAL_CALL TARGET=storage_maincnt_getThread
+00102878 -> 00106a60 TYPE=UNCONDITIONAL_CALL TARGET=storage_drvcnt_extcmdOpen
+00102884 -> 0010e188 TYPE=UNCONDITIONAL_CALL TARGET=rt_spin_lock
+00102888 -> 0010d9d4 TYPE=READ TARGET=<NO_FUNCTION>
+00102894 -> 001028d4 TYPE=CONDITIONAL_JUMP TARGET=storage_storageIn
+0010289c -> 0010d9d4 TYPE=WRITE TARGET=<NO_FUNCTION>
+001028a0 -> 0010e180 TYPE=UNCONDITIONAL_CALL TARGET=rt_spin_unlock
+001028c0 -> 0010e138 TYPE=UNCONDITIONAL_CALL TARGET=usb_event_add_queue
+001028c4 -> Stack[-0x20] TYPE=READ TARGET=<NO_FUNCTION>
+001028c8 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+001028cc -> Stack[-0x30] TYPE=DATA TARGET=<NO_FUNCTION>
+001028d4 -> 0010e180 TYPE=UNCONDITIONAL_CALL TARGET=rt_spin_unlock
+001028d8 -> Stack[-0x20] TYPE=READ TARGET=<NO_FUNCTION>
+001028dc -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+001028e0 -> Stack[-0x30] TYPE=DATA TARGET=<NO_FUNCTION>
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+00102850 | FD 7B BD A9 | stp x29,x30,[sp, #-0x30]!
+00102854 | FD 03 00 91 | mov x29,sp
+00102858 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+0010285c | 54 00 00 F0 | adrp x20,0x10d000
+00102860 | 94 42 27 91 | add x20,x20,#0x9d0
+00102864 | F5 13 00 F9 | str x21,[sp, #0x20]
+00102868 | 80 06 40 F9 | ldr x0,[x20, #0x8]
+0010286c | 15 1C 40 F9 | ldr x21,[x0, #0x38]
+00102870 | 5F 09 00 94 | bl 0x00104dec
+00102874 | F3 03 00 AA | mov x19,x0
+00102878 | 7A 10 00 94 | bl 0x00106a60
+0010287c | 73 42 01 91 | add x19,x19,#0x50
+00102880 | E0 03 13 AA | mov x0,x19
+00102884 | 41 2E 00 94 | bl 0x0010e188
+00102888 | 80 12 40 39 | ldrb w0,[x20, #0x4]
+0010288c | 1F 04 00 71 | cmp w0,#0x1
+00102890 | E0 03 13 AA | mov x0,x19
+00102894 | 00 02 00 54 | b.eq 0x001028d4
+00102898 | 33 00 80 52 | mov w19,#0x1
+0010289c | 93 12 00 39 | strb w19,[x20, #0x4]
+001028a0 | 38 2E 00 94 | bl 0x0010e180
+001028a4 | A0 32 40 F9 | ldr x0,[x21, #0x60]
+001028a8 | E3 03 13 2A | mov w3,w19
+001028ac | A2 02 40 F9 | ldr x2,[x21]
+001028b0 | 05 00 80 D2 | mov x5,#0x0
+001028b4 | 01 04 40 F9 | ldr x1,[x0, #0x8]
+001028b8 | 04 00 80 52 | mov w4,#0x0
+001028bc | 00 00 80 52 | mov w0,#0x0
+001028c0 | 1E 2E 00 94 | bl 0x0010e138
+001028c4 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+001028c8 | F5 13 40 F9 | ldr x21,[sp, #0x20]
+001028cc | FD 7B C3 A8 | ldp x29,x30,[sp], #0x30
+001028d0 | C0 03 5F D6 | ret
+001028d4 | 2B 2E 00 94 | bl 0x0010e180
+001028d8 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+001028dc | F5 13 40 F9 | ldr x21,[sp, #0x20]
+001028e0 | FD 7B C3 A8 | ldp x29,x30,[sp], #0x30
+001028e4 | C0 03 5F D6 | ret
+INSTRUCTION_COUNT=38
+
+
+
+############################################################
+FUNCTION: storage_storageOut
+ENTRY: 001028e8
+BODY: [[001028e8, 0010295b]]
+SIZE: 116
+SIGNATURE: undefined storage_storageOut(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void storage_storageOut(void)
+
+{
+  long lVar1;
+  undefined8 *puVar2;
+  
+  puVar2 = *(undefined8 **)(DAT_0010d9d8 + 0x38);
+  lVar1 = storage_maincnt_getThread();
+  storage_drvcnt_extcmdClose();
+  rt_spin_lock(lVar1 + 0x50);
+  DAT_0010d9d4 = 0;
+  rt_spin_unlock(lVar1 + 0x50);
+  usb_event_add_queue(0,*(undefined8 *)(puVar2[0xc] + 0x10),*puVar2,2,0,0);
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=00102d14
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00102d0c
+CALLER_ENTRY=00102d0c
+CALLER_SIGNATURE=undefined FUN_00102d0c(void)
+--------------------------------
+FROM=00102d50
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00102d24
+CALLER_ENTRY=00102d24
+CALLER_SIGNATURE=undefined FUN_00102d24(void)
+--------------------------------
+FROM=00102d74
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00102d6c
+CALLER_ENTRY=00102d6c
+CALLER_SIGNATURE=undefined FUN_00102d6c(void)
+--------------------------------
+FROM=001039d8
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_001039d0
+CALLER_ENTRY=001039d0
+CALLER_SIGNATURE=undefined FUN_001039d0(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+001028e8 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+001028f0 -> Stack[-0x20] TYPE=WRITE TARGET=<NO_FUNCTION>
+001028fc -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+00102900 -> 0010d9d8 TYPE=READ TARGET=<NO_FUNCTION>
+00102908 -> 00104dec TYPE=UNCONDITIONAL_CALL TARGET=storage_maincnt_getThread
+00102910 -> 00106ac4 TYPE=UNCONDITIONAL_CALL TARGET=storage_drvcnt_extcmdClose
+0010291c -> 0010e188 TYPE=UNCONDITIONAL_CALL TARGET=rt_spin_lock
+00102924 -> 0010d9d4 TYPE=WRITE TARGET=<NO_FUNCTION>
+00102928 -> 0010e180 TYPE=UNCONDITIONAL_CALL TARGET=rt_spin_unlock
+00102948 -> 0010e138 TYPE=UNCONDITIONAL_CALL TARGET=usb_event_add_queue
+0010294c -> Stack[-0x20] TYPE=READ TARGET=<NO_FUNCTION>
+00102950 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+00102954 -> Stack[-0x30] TYPE=DATA TARGET=<NO_FUNCTION>
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+001028e8 | FD 7B BD A9 | stp x29,x30,[sp, #-0x30]!
+001028ec | FD 03 00 91 | mov x29,sp
+001028f0 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+001028f4 | 54 00 00 F0 | adrp x20,0x10d000
+001028f8 | 94 42 27 91 | add x20,x20,#0x9d0
+001028fc | F5 13 00 F9 | str x21,[sp, #0x20]
+00102900 | 80 06 40 F9 | ldr x0,[x20, #0x8]
+00102904 | 15 1C 40 F9 | ldr x21,[x0, #0x38]
+00102908 | 39 09 00 94 | bl 0x00104dec
+0010290c | F3 03 00 AA | mov x19,x0
+00102910 | 6D 10 00 94 | bl 0x00106ac4
+00102914 | 73 42 01 91 | add x19,x19,#0x50
+00102918 | E0 03 13 AA | mov x0,x19
+0010291c | 1B 2E 00 94 | bl 0x0010e188
+00102920 | E0 03 13 AA | mov x0,x19
+00102924 | 9F 12 00 39 | strb wzr,[x20, #0x4]
+00102928 | 16 2E 00 94 | bl 0x0010e180
+0010292c | A0 32 40 F9 | ldr x0,[x21, #0x60]
+00102930 | 05 00 80 D2 | mov x5,#0x0
+00102934 | A2 02 40 F9 | ldr x2,[x21]
+00102938 | 04 00 80 52 | mov w4,#0x0
+0010293c | 01 08 40 F9 | ldr x1,[x0, #0x10]
+00102940 | 43 00 80 52 | mov w3,#0x2
+00102944 | 00 00 80 52 | mov w0,#0x0
+00102948 | FC 2D 00 94 | bl 0x0010e138
+0010294c | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+00102950 | F5 13 40 F9 | ldr x21,[sp, #0x20]
+00102954 | FD 7B C3 A8 | ldp x29,x30,[sp], #0x30
+00102958 | C0 03 5F D6 | ret
+INSTRUCTION_COUNT=29
+
+
+
+############################################################
+FUNCTION: extCmd_readMedia
+ENTRY: 0010afec
+BODY: [[0010afec, 0010b153]]
+SIZE: 360
+SIGNATURE: undefined extCmd_readMedia(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void extCmd_readMedia(long *param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  long lVar3;
+  undefined4 uVar4;
+  long *plVar5;
+  uint uVar6;
+  undefined4 local_44;
+  undefined8 local_40;
+  long local_38;
+  undefined4 local_30;
+  uint uStack_2c;
+  long local_28;
+  undefined8 local_20;
+  undefined8 uStack_18;
+  undefined4 *local_10;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_10 = &local_44;
+  plVar5 = (long *)*param_1;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_38 = param_1[2];
+  uVar6 = *(uint *)(plVar5 + 0x1b);
+  if (0x80000 < uVar6) {
+    uVar6 = 0x80000;
+  }
+  local_20 = 0;
+  uStack_18 = 0;
+  local_44 = 0;
+  local_40 = 0x10;
+  local_28 = plVar5[1];
+  _local_30 = CONCAT44(uVar6,(int)param_1[4]);
+  iVar2 = (**(code **)(*(long *)(*(long *)(*plVar5 + 0x60) + 0x28) + 0x50))
+                    (*(long *)(*plVar5 + 0x60),0xc038eb06,&local_40);
+  param_1[5] = local_28;
+  if (iVar2 == 0) {
+    lVar3 = *param_1;
+    if (((char)local_44 == '\0') && (local_44._2_2_ == 0)) {
+      if ((uint)local_20 == uVar6) {
+        *(uint *)((long)param_1 + 0x34) = *(int *)((long)param_1 + 0x34) + (uint)local_20;
+        *(uint *)(lVar3 + 0xd8) = *(int *)(lVar3 + 0xd8) - (uint)local_20;
+        *(uint *)(*param_1 + 0xe0) = *(int *)(*param_1 + 0xe0) + (uint)local_20;
+        uVar4 = 0;
+        if (*(int *)(*param_1 + 0xd8) != 0) {
+          uVar4 = 3;
+        }
+      }
+      else {
+        setSense(lVar3 + 0x68,0x40000);
+        uVar4 = 1;
+      }
+    }
+    else {
+      setSense(lVar3 + 0x68,(ulong)CONCAT12((char)local_44,local_44._2_2_));
+      uVar4 = 1;
+    }
+  }
+  else {
+    setSense(*param_1 + 0x68,0x40000);
+    uVar4 = 1;
+  }
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar4,lVar1,0);
+  }
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=0010b164
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=extCmd_read_std_continue
+CALLER_ENTRY=0010b154
+CALLER_SIGNATURE=undefined extCmd_read_std_continue(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+0010afec -> Stack[-0x80] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010aff8 -> Stack[-0x70] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b004 -> Stack[-0x60] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b01c -> Stack[-0x8] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b038 -> Stack[-0x40] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b040 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b04c -> Stack[-0x38] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b050 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b054 -> Stack[-0x20] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b05c -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b060 -> Stack[-0x44] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b068 -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b06c -> Stack[-0x2c] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b074 -> Stack[-0x28] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b080 -> Stack[-0x28] TYPE=READ TARGET=<NO_FUNCTION>
+0010b088 -> 0010b124 TYPE=CONDITIONAL_JUMP TARGET=extCmd_readMedia
+0010b08c -> Stack[-0x44] TYPE=READ TARGET=<NO_FUNCTION>
+0010b090 -> Stack[-0x42] TYPE=READ TARGET=<NO_FUNCTION>
+0010b098 -> 0010b0ec TYPE=CONDITIONAL_JUMP TARGET=extCmd_readMedia
+0010b09c -> 0010b0ec TYPE=CONDITIONAL_JUMP TARGET=extCmd_readMedia
+0010b0a0 -> Stack[-0x20] TYPE=READ TARGET=<NO_FUNCTION>
+0010b0a8 -> 0010b13c TYPE=CONDITIONAL_JUMP TARGET=extCmd_readMedia
+0010b0e8 -> 0010b0fc TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_readMedia
+0010b0f4 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010b100 -> Stack[-0x8] TYPE=READ TARGET=<NO_FUNCTION>
+0010b110 -> 0010b150 TYPE=CONDITIONAL_JUMP TARGET=extCmd_readMedia
+0010b114 -> Stack[-0x70] TYPE=READ TARGET=<NO_FUNCTION>
+0010b118 -> Stack[-0x60] TYPE=READ TARGET=<NO_FUNCTION>
+0010b11c -> Stack[-0x80] TYPE=DATA TARGET=<NO_FUNCTION>
+0010b130 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010b138 -> 0010b0fc TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_readMedia
+0010b144 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010b14c -> 0010b0fc TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_readMedia
+0010b150 -> 0010e0b0 TYPE=UNCONDITIONAL_CALL TARGET=__stack_chk_fail
+
+========== INDIRECT / COMPUTED CALLS ==========
+
+INDIRECT CALL #1
+ADDRESS=0010b07c
+INSTRUCTION=blr x3
+PCODE= ---  CALLIND (register, 0x0, 8)
+INPUT[0]=(register, 0x0, 8)
+INDIRECT_CALL_COUNT=1
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+0010afec | FD 7B B8 A9 | stp x29,x30,[sp, #-0x80]!
+0010aff0 | 05 02 80 52 | mov w5,#0x10
+0010aff4 | FD 03 00 91 | mov x29,sp
+0010aff8 | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+0010affc | F3 03 00 AA | mov x19,x0
+0010b000 | 14 01 A0 52 | mov w20,#0x80000
+0010b004 | F5 13 00 F9 | str x21,[sp, #0x20]
+0010b008 | 15 41 38 D5 | mrs x21,sp_el0
+0010b00c | E6 F3 00 91 | add x6,sp,#0x3c
+0010b010 | E2 03 01 91 | add x2,sp,#0x40
+0010b014 | 03 00 40 F9 | ldr x3,[x0]
+0010b018 | A1 26 42 F9 | ldr x1,[x21, #0x448]
+0010b01c | E1 3F 00 F9 | str x1,[sp, #0x78]
+0010b020 | 01 00 80 D2 | mov x1,#0x0
+0010b024 | 07 20 40 B9 | ldr w7,[x0, #0x20]
+0010b028 | C1 60 9D 52 | mov w1,#0xeb06
+0010b02c | 08 08 40 F9 | ldr x8,[x0, #0x10]
+0010b030 | 01 07 B8 72 | movk w1,#0xc038, LSL #16
+0010b034 | 64 00 40 F9 | ldr x4,[x3]
+0010b038 | FF 7F 04 A9 | stp xzr,xzr,[sp, #0x40]
+0010b03c | 60 D8 40 B9 | ldr w0,[x3, #0xd8]
+0010b040 | FF 7F 05 A9 | stp xzr,xzr,[sp, #0x50]
+0010b044 | 1F 00 14 6B | cmp w0,w20
+0010b048 | 14 90 94 1A | csel w20,w0,w20,ls
+0010b04c | E8 27 00 F9 | str x8,[sp, #0x48]
+0010b050 | E7 53 00 B9 | str w7,[sp, #0x50]
+0010b054 | FF 7F 06 A9 | stp xzr,xzr,[sp, #0x60]
+0010b058 | 80 30 40 F9 | ldr x0,[x4, #0x60]
+0010b05c | FF 3B 00 F9 | str xzr,[sp, #0x70]
+0010b060 | FF 97 07 29 | stp wzr,w5,[sp, #0x3c]
+0010b064 | 64 04 40 F9 | ldr x4,[x3, #0x8]
+0010b068 | E6 3B 00 F9 | str x6,[sp, #0x70]
+0010b06c | F4 57 00 B9 | str w20,[sp, #0x54]
+0010b070 | 03 14 40 F9 | ldr x3,[x0, #0x28]
+0010b074 | E4 2F 00 F9 | str x4,[sp, #0x58]
+0010b078 | 63 28 40 F9 | ldr x3,[x3, #0x50]
+0010b07c | 60 00 3F D6 | blr x3
+0010b080 | E1 2F 40 F9 | ldr x1,[sp, #0x58]
+0010b084 | 61 16 00 F9 | str x1,[x19, #0x28]
+0010b088 | E0 04 00 35 | cbnz w0,0x0010b124
+0010b08c | E1 F3 40 39 | ldrb w1,[sp, #0x3c]
+0010b090 | E2 7F 40 79 | ldrh w2,[sp, #0x3e]
+0010b094 | 60 02 40 F9 | ldr x0,[x19]
+0010b098 | A1 02 00 35 | cbnz w1,0x0010b0ec
+0010b09c | 82 02 00 35 | cbnz w2,0x0010b0ec
+0010b0a0 | E1 63 40 B9 | ldr w1,[sp, #0x60]
+0010b0a4 | 3F 00 14 6B | cmp w1,w20
+0010b0a8 | A1 04 00 54 | b.ne 0x0010b13c
+0010b0ac | 62 36 40 B9 | ldr w2,[x19, #0x34]
+0010b0b0 | 63 00 80 52 | mov w3,#0x3
+0010b0b4 | 42 00 01 0B | add w2,w2,w1
+0010b0b8 | 62 36 00 B9 | str w2,[x19, #0x34]
+0010b0bc | 02 D8 40 B9 | ldr w2,[x0, #0xd8]
+0010b0c0 | 42 00 01 4B | sub w2,w2,w1
+0010b0c4 | 02 D8 00 B9 | str w2,[x0, #0xd8]
+0010b0c8 | 62 02 40 F9 | ldr x2,[x19]
+0010b0cc | 40 E0 40 B9 | ldr w0,[x2, #0xe0]
+0010b0d0 | 01 00 01 0B | add w1,w0,w1
+0010b0d4 | 41 E0 00 B9 | str w1,[x2, #0xe0]
+0010b0d8 | 60 02 40 F9 | ldr x0,[x19]
+0010b0dc | 00 D8 40 B9 | ldr w0,[x0, #0xd8]
+0010b0e0 | 1F 00 00 71 | cmp w0,#0x0
+0010b0e4 | 00 00 83 1A | csel w0,w0,w3,eq
+0010b0e8 | 05 00 00 14 | b 0x0010b0fc
+0010b0ec | 00 A0 01 91 | add x0,x0,#0x68
+0010b0f0 | 41 40 01 2A | orr w1,w2,w1, LSL #0x10
+0010b0f4 | 7D F6 FF 97 | bl 0x00108ae8
+0010b0f8 | 20 00 80 52 | mov w0,#0x1
+0010b0fc | B5 22 11 91 | add x21,x21,#0x448
+0010b100 | E1 3F 40 F9 | ldr x1,[sp, #0x78]
+0010b104 | A2 02 40 F9 | ldr x2,[x21]
+0010b108 | 21 00 02 EB | subs x1,x1,x2
+0010b10c | 02 00 80 D2 | mov x2,#0x0
+0010b110 | 01 02 00 54 | b.ne 0x0010b150
+0010b114 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+0010b118 | F5 13 40 F9 | ldr x21,[sp, #0x20]
+0010b11c | FD 7B C8 A8 | ldp x29,x30,[sp], #0x80
+0010b120 | C0 03 5F D6 | ret
+0010b124 | 60 02 40 F9 | ldr x0,[x19]
+0010b128 | 81 00 A0 52 | mov w1,#0x40000
+0010b12c | 00 A0 01 91 | add x0,x0,#0x68
+0010b130 | 6E F6 FF 97 | bl 0x00108ae8
+0010b134 | 20 00 80 52 | mov w0,#0x1
+0010b138 | F1 FF FF 17 | b 0x0010b0fc
+0010b13c | 00 A0 01 91 | add x0,x0,#0x68
+0010b140 | 81 00 A0 52 | mov w1,#0x40000
+0010b144 | 69 F6 FF 97 | bl 0x00108ae8
+0010b148 | 20 00 80 52 | mov w0,#0x1
+0010b14c | EC FF FF 17 | b 0x0010b0fc
+0010b150 | D8 0B 00 94 | bl 0x0010e0b0
+INSTRUCTION_COUNT=90
+
+
+
+############################################################
+FUNCTION: extCmd_writeMedia
+ENTRY: 0010ae20
+BODY: [[0010ae20, 0010af83]]
+SIZE: 356
+SIGNATURE: undefined extCmd_writeMedia(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void extCmd_writeMedia(long *param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  long lVar3;
+  undefined4 uVar4;
+  long *plVar5;
+  uint uVar6;
+  undefined4 local_44;
+  undefined8 local_40;
+  long local_38;
+  undefined4 local_30;
+  uint uStack_2c;
+  long local_28;
+  undefined8 local_20;
+  undefined8 uStack_18;
+  undefined4 *local_10;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_10 = &local_44;
+  plVar5 = (long *)*param_1;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_38 = param_1[2];
+  uVar6 = *(uint *)(plVar5 + 0x1b);
+  if (0x10000 < uVar6) {
+    uVar6 = 0x10000;
+  }
+  _local_30 = CONCAT44(uVar6,(int)param_1[4]);
+  local_20 = 0;
+  uStack_18 = 0;
+  lVar3 = *(long *)(*plVar5 + 0x60);
+  local_44 = 0;
+  local_40 = 0x10;
+  local_28 = plVar5[2];
+  param_1[5] = local_28;
+  iVar2 = (**(code **)(*(long *)(lVar3 + 0x28) + 0x50))(lVar3,0xc038eb07,&local_40);
+  if (iVar2 == 0) {
+    lVar3 = *param_1;
+    if (((char)local_44 == '\0') && (local_44._2_2_ == 0)) {
+      if (uVar6 == (uint)local_20) {
+        *(uint *)(lVar3 + 0xd8) = *(int *)(lVar3 + 0xd8) - uVar6;
+        *(undefined8 *)(*param_1 + 0xd0) = 0;
+        *(uint *)(*param_1 + 0xe0) = *(int *)(*param_1 + 0xe0) + uVar6;
+        *(uint *)((long)param_1 + 0x34) = *(int *)((long)param_1 + 0x34) + uVar6;
+        uVar4 = 0;
+        if (*(int *)(*param_1 + 0xd8) != 0) {
+          uVar4 = 3;
+        }
+      }
+      else {
+        setSense(lVar3 + 0x68,0x40000);
+        uVar4 = 1;
+      }
+    }
+    else {
+      setSense(lVar3 + 0x68,(ulong)CONCAT12((char)local_44,local_44._2_2_));
+      uVar4 = 1;
+    }
+  }
+  else {
+    setSense(*param_1 + 0x68,0x40000);
+    uVar4 = 1;
+  }
+  lVar3 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar3 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar4,(long *)(lVar1 + 0x448),lVar3,0);
+  }
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=0010af94
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=extCmd_write_std_continue
+CALLER_ENTRY=0010af84
+CALLER_SIGNATURE=undefined extCmd_write_std_continue(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+0010ae20 -> Stack[-0x80] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae2c -> Stack[-0x70] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae38 -> Stack[-0x60] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae50 -> Stack[-0x8] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae74 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae7c -> Stack[-0x40] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae80 -> Stack[-0x30] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae84 -> Stack[-0x20] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae88 -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae90 -> Stack[-0x44] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010ae9c -> Stack[-0x28] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010aea4 -> Stack[-0x38] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010aeb0 -> 0010af54 TYPE=CONDITIONAL_JUMP TARGET=extCmd_writeMedia
+0010aeb4 -> Stack[-0x44] TYPE=READ TARGET=<NO_FUNCTION>
+0010aeb8 -> Stack[-0x42] TYPE=READ TARGET=<NO_FUNCTION>
+0010aec0 -> 0010af1c TYPE=CONDITIONAL_JUMP TARGET=extCmd_writeMedia
+0010aec4 -> 0010af1c TYPE=CONDITIONAL_JUMP TARGET=extCmd_writeMedia
+0010aec8 -> Stack[-0x20] TYPE=READ TARGET=<NO_FUNCTION>
+0010aed0 -> 0010af6c TYPE=CONDITIONAL_JUMP TARGET=extCmd_writeMedia
+0010af18 -> 0010af2c TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_writeMedia
+0010af24 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010af30 -> Stack[-0x8] TYPE=READ TARGET=<NO_FUNCTION>
+0010af40 -> 0010af80 TYPE=CONDITIONAL_JUMP TARGET=extCmd_writeMedia
+0010af44 -> Stack[-0x70] TYPE=READ TARGET=<NO_FUNCTION>
+0010af48 -> Stack[-0x60] TYPE=READ TARGET=<NO_FUNCTION>
+0010af4c -> Stack[-0x80] TYPE=DATA TARGET=<NO_FUNCTION>
+0010af60 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010af68 -> 0010af2c TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_writeMedia
+0010af74 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010af7c -> 0010af2c TYPE=UNCONDITIONAL_JUMP TARGET=extCmd_writeMedia
+0010af80 -> 0010e0b0 TYPE=UNCONDITIONAL_CALL TARGET=__stack_chk_fail
+
+========== INDIRECT / COMPUTED CALLS ==========
+
+INDIRECT CALL #1
+ADDRESS=0010aeac
+INSTRUCTION=blr x3
+PCODE= ---  CALLIND (register, 0x0, 8)
+INPUT[0]=(register, 0x0, 8)
+INDIRECT_CALL_COUNT=1
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+0010ae20 | FD 7B B8 A9 | stp x29,x30,[sp, #-0x80]!
+0010ae24 | 04 02 80 52 | mov w4,#0x10
+0010ae28 | FD 03 00 91 | mov x29,sp
+0010ae2c | F3 53 01 A9 | stp x19,x20,[sp, #0x10]
+0010ae30 | F3 03 00 AA | mov x19,x0
+0010ae34 | 34 00 A0 52 | mov w20,#0x10000
+0010ae38 | F5 13 00 F9 | str x21,[sp, #0x20]
+0010ae3c | 15 41 38 D5 | mrs x21,sp_el0
+0010ae40 | E7 F3 00 91 | add x7,sp,#0x3c
+0010ae44 | E2 03 01 91 | add x2,sp,#0x40
+0010ae48 | 03 00 40 F9 | ldr x3,[x0]
+0010ae4c | A1 26 42 F9 | ldr x1,[x21, #0x448]
+0010ae50 | E1 3F 00 F9 | str x1,[sp, #0x78]
+0010ae54 | 01 00 80 D2 | mov x1,#0x0
+0010ae58 | 08 20 40 B9 | ldr w8,[x0, #0x20]
+0010ae5c | E1 60 9D 52 | mov w1,#0xeb07
+0010ae60 | 05 08 40 F9 | ldr x5,[x0, #0x10]
+0010ae64 | 01 07 B8 72 | movk w1,#0xc038, LSL #16
+0010ae68 | 60 D8 40 B9 | ldr w0,[x3, #0xd8]
+0010ae6c | 66 00 40 F9 | ldr x6,[x3]
+0010ae70 | 1F 00 14 6B | cmp w0,w20
+0010ae74 | FF 7F 05 A9 | stp xzr,xzr,[sp, #0x50]
+0010ae78 | 14 90 94 1A | csel w20,w0,w20,ls
+0010ae7c | FF 7F 04 A9 | stp xzr,xzr,[sp, #0x40]
+0010ae80 | E8 53 0A 29 | stp w8,w20,[sp, #0x50]
+0010ae84 | FF 7F 06 A9 | stp xzr,xzr,[sp, #0x60]
+0010ae88 | E7 3B 00 F9 | str x7,[sp, #0x70]
+0010ae8c | C0 30 40 F9 | ldr x0,[x6, #0x60]
+0010ae90 | FF 93 07 29 | stp wzr,w4,[sp, #0x3c]
+0010ae94 | 63 08 40 F9 | ldr x3,[x3, #0x10]
+0010ae98 | 63 16 00 F9 | str x3,[x19, #0x28]
+0010ae9c | E3 2F 00 F9 | str x3,[sp, #0x58]
+0010aea0 | 04 14 40 F9 | ldr x4,[x0, #0x28]
+0010aea4 | E5 27 00 F9 | str x5,[sp, #0x48]
+0010aea8 | 83 28 40 F9 | ldr x3,[x4, #0x50]
+0010aeac | 60 00 3F D6 | blr x3
+0010aeb0 | 20 05 00 35 | cbnz w0,0x0010af54
+0010aeb4 | E1 F3 40 39 | ldrb w1,[sp, #0x3c]
+0010aeb8 | E2 7F 40 79 | ldrh w2,[sp, #0x3e]
+0010aebc | 60 02 40 F9 | ldr x0,[x19]
+0010aec0 | E1 02 00 35 | cbnz w1,0x0010af1c
+0010aec4 | C2 02 00 35 | cbnz w2,0x0010af1c
+0010aec8 | E1 63 40 B9 | ldr w1,[sp, #0x60]
+0010aecc | 9F 02 01 6B | cmp w20,w1
+0010aed0 | E1 04 00 54 | b.ne 0x0010af6c
+0010aed4 | 01 D8 40 B9 | ldr w1,[x0, #0xd8]
+0010aed8 | 62 00 80 52 | mov w2,#0x3
+0010aedc | 21 00 14 4B | sub w1,w1,w20
+0010aee0 | 01 D8 00 B9 | str w1,[x0, #0xd8]
+0010aee4 | 60 02 40 F9 | ldr x0,[x19]
+0010aee8 | 1F 68 00 F9 | str xzr,[x0, #0xd0]
+0010aeec | 61 02 40 F9 | ldr x1,[x19]
+0010aef0 | 20 E0 40 B9 | ldr w0,[x1, #0xe0]
+0010aef4 | 00 00 14 0B | add w0,w0,w20
+0010aef8 | 20 E0 00 B9 | str w0,[x1, #0xe0]
+0010aefc | 60 36 40 B9 | ldr w0,[x19, #0x34]
+0010af00 | 61 02 40 F9 | ldr x1,[x19]
+0010af04 | 00 00 14 0B | add w0,w0,w20
+0010af08 | 60 36 00 B9 | str w0,[x19, #0x34]
+0010af0c | 20 D8 40 B9 | ldr w0,[x1, #0xd8]
+0010af10 | 1F 00 00 71 | cmp w0,#0x0
+0010af14 | 00 00 82 1A | csel w0,w0,w2,eq
+0010af18 | 05 00 00 14 | b 0x0010af2c
+0010af1c | 00 A0 01 91 | add x0,x0,#0x68
+0010af20 | 41 40 01 2A | orr w1,w2,w1, LSL #0x10
+0010af24 | F1 F6 FF 97 | bl 0x00108ae8
+0010af28 | 20 00 80 52 | mov w0,#0x1
+0010af2c | A1 22 11 91 | add x1,x21,#0x448
+0010af30 | E2 3F 40 F9 | ldr x2,[sp, #0x78]
+0010af34 | 23 00 40 F9 | ldr x3,[x1]
+0010af38 | 42 00 03 EB | subs x2,x2,x3
+0010af3c | 03 00 80 D2 | mov x3,#0x0
+0010af40 | 01 02 00 54 | b.ne 0x0010af80
+0010af44 | F3 53 41 A9 | ldp x19,x20,[sp, #0x10]
+0010af48 | F5 13 40 F9 | ldr x21,[sp, #0x20]
+0010af4c | FD 7B C8 A8 | ldp x29,x30,[sp], #0x80
+0010af50 | C0 03 5F D6 | ret
+0010af54 | 60 02 40 F9 | ldr x0,[x19]
+0010af58 | 81 00 A0 52 | mov w1,#0x40000
+0010af5c | 00 A0 01 91 | add x0,x0,#0x68
+0010af60 | E2 F6 FF 97 | bl 0x00108ae8
+0010af64 | 20 00 80 52 | mov w0,#0x1
+0010af68 | F1 FF FF 17 | b 0x0010af2c
+0010af6c | 00 A0 01 91 | add x0,x0,#0x68
+0010af70 | 81 00 A0 52 | mov w1,#0x40000
+0010af74 | DD F6 FF 97 | bl 0x00108ae8
+0010af78 | 20 00 80 52 | mov w0,#0x1
+0010af7c | EC FF FF 17 | b 0x0010af2c
+0010af80 | 4C 0C 00 94 | bl 0x0010e0b0
+INSTRUCTION_COUNT=89
+
+
+
+############################################################
+FUNCTION: extCmd_write_std_continue
+ENTRY: 0010af84
+BODY: [[0010af84, 0010afeb]]
+SIZE: 104
+SIGNATURE: undefined extCmd_write_std_continue(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+undefined8 extCmd_write_std_continue(long *param_1)
+
+{
+  uint uVar1;
+  
+  uVar1 = extCmd_writeMedia();
+  *(char *)(param_1 + 6) = (char)uVar1;
+  if ((uVar1 & 0xfffffffd) != 1) {
+    if (uVar1 == 0) {
+      setSense(*param_1 + 0x68,0);
+      return 0;
+    }
+    setSense(*param_1 + 0x68,0x40000);
+  }
+  return 0;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=0010b368
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=extCmd_exec
+CALLER_ENTRY=0010b1bc
+CALLER_SIGNATURE=undefined extCmd_exec(void)
+--------------------------------
+FROM=0010b364
+TYPE=DATA
+SOURCE=ANALYSIS
+CALLER=extCmd_exec
+CALLER_ENTRY=0010b1bc
+CALLER_SIGNATURE=undefined extCmd_exec(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+0010af84 -> Stack[-0x20] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010af8c -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010af94 -> 0010ae20 TYPE=UNCONDITIONAL_CALL TARGET=extCmd_writeMedia
+0010afa4 -> 0010afbc TYPE=CONDITIONAL_JUMP TARGET=extCmd_write_std_continue
+0010afa8 -> 0010afcc TYPE=CONDITIONAL_JUMP TARGET=extCmd_write_std_continue
+0010afb8 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010afc0 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+0010afc4 -> Stack[-0x20] TYPE=DATA TARGET=<NO_FUNCTION>
+0010afd8 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010afe0 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+0010afe4 -> Stack[-0x20] TYPE=DATA TARGET=<NO_FUNCTION>
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+0010af84 | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!
+0010af88 | FD 03 00 91 | mov x29,sp
+0010af8c | F3 0B 00 F9 | str x19,[sp, #0x10]
+0010af90 | F3 03 00 AA | mov x19,x0
+0010af94 | A3 FF FF 97 | bl 0x0010ae20
+0010af98 | 01 78 1E 12 | and w1,w0,#0xfffffffd
+0010af9c | 3F 04 00 71 | cmp w1,#0x1
+0010afa0 | 60 C2 00 39 | strb w0,[x19, #0x30]
+0010afa4 | C0 00 00 54 | b.eq 0x0010afbc
+0010afa8 | 20 01 00 34 | cbz w0,0x0010afcc
+0010afac | 60 02 40 F9 | ldr x0,[x19]
+0010afb0 | 81 00 A0 52 | mov w1,#0x40000
+0010afb4 | 00 A0 01 91 | add x0,x0,#0x68
+0010afb8 | CC F6 FF 97 | bl 0x00108ae8
+0010afbc | 00 00 80 52 | mov w0,#0x0
+0010afc0 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+0010afc4 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+0010afc8 | C0 03 5F D6 | ret
+0010afcc | 60 02 40 F9 | ldr x0,[x19]
+0010afd0 | 01 00 80 52 | mov w1,#0x0
+0010afd4 | 00 A0 01 91 | add x0,x0,#0x68
+0010afd8 | C4 F6 FF 97 | bl 0x00108ae8
+0010afdc | 00 00 80 52 | mov w0,#0x0
+0010afe0 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+0010afe4 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+0010afe8 | C0 03 5F D6 | ret
+INSTRUCTION_COUNT=26
+
+
+
+############################################################
+FUNCTION: extCmd_read_std_continue
+ENTRY: 0010b154
+BODY: [[0010b154, 0010b1bb]]
+SIZE: 104
+SIGNATURE: undefined extCmd_read_std_continue(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+undefined8 extCmd_read_std_continue(long *param_1)
+
+{
+  uint uVar1;
+  
+  uVar1 = extCmd_readMedia();
+  *(char *)(param_1 + 6) = (char)uVar1;
+  if ((uVar1 & 0xfffffffd) != 1) {
+    if (uVar1 == 0) {
+      setSense(*param_1 + 0x68,0);
+      return 0;
+    }
+    setSense(*param_1 + 0x68,0x40000);
+  }
+  return 0;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=0010b2dc
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=extCmd_exec
+CALLER_ENTRY=0010b1bc
+CALLER_SIGNATURE=undefined extCmd_exec(void)
+--------------------------------
+FROM=0010b2d0
+TYPE=DATA
+SOURCE=ANALYSIS
+CALLER=extCmd_exec
+CALLER_ENTRY=0010b1bc
+CALLER_SIGNATURE=undefined extCmd_exec(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+0010b154 -> Stack[-0x20] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b15c -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+0010b164 -> 0010afec TYPE=UNCONDITIONAL_CALL TARGET=extCmd_readMedia
+0010b174 -> 0010b18c TYPE=CONDITIONAL_JUMP TARGET=extCmd_read_std_continue
+0010b178 -> 0010b19c TYPE=CONDITIONAL_JUMP TARGET=extCmd_read_std_continue
+0010b188 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010b190 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+0010b194 -> Stack[-0x20] TYPE=DATA TARGET=<NO_FUNCTION>
+0010b1a8 -> 00108ae8 TYPE=UNCONDITIONAL_CALL TARGET=setSense
+0010b1b0 -> Stack[-0x10] TYPE=READ TARGET=<NO_FUNCTION>
+0010b1b4 -> Stack[-0x20] TYPE=DATA TARGET=<NO_FUNCTION>
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+0010b154 | FD 7B BE A9 | stp x29,x30,[sp, #-0x20]!
+0010b158 | FD 03 00 91 | mov x29,sp
+0010b15c | F3 0B 00 F9 | str x19,[sp, #0x10]
+0010b160 | F3 03 00 AA | mov x19,x0
+0010b164 | A2 FF FF 97 | bl 0x0010afec
+0010b168 | 01 78 1E 12 | and w1,w0,#0xfffffffd
+0010b16c | 3F 04 00 71 | cmp w1,#0x1
+0010b170 | 60 C2 00 39 | strb w0,[x19, #0x30]
+0010b174 | C0 00 00 54 | b.eq 0x0010b18c
+0010b178 | 20 01 00 34 | cbz w0,0x0010b19c
+0010b17c | 60 02 40 F9 | ldr x0,[x19]
+0010b180 | 81 00 A0 52 | mov w1,#0x40000
+0010b184 | 00 A0 01 91 | add x0,x0,#0x68
+0010b188 | 58 F6 FF 97 | bl 0x00108ae8
+0010b18c | 00 00 80 52 | mov w0,#0x0
+0010b190 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+0010b194 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+0010b198 | C0 03 5F D6 | ret
+0010b19c | 60 02 40 F9 | ldr x0,[x19]
+0010b1a0 | 01 00 80 52 | mov w1,#0x0
+0010b1a4 | 00 A0 01 91 | add x0,x0,#0x68
+0010b1a8 | 50 F6 FF 97 | bl 0x00108ae8
+0010b1ac | 00 00 80 52 | mov w0,#0x0
+0010b1b0 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+0010b1b4 | FD 7B C2 A8 | ldp x29,x30,[sp], #0x20
+0010b1b8 | C0 03 5F D6 | ret
+INSTRUCTION_COUNT=26
+
+
+
+############################################################
+FUNCTION: execPacketCmd_ms
+ENTRY: 00109cfc
+BODY: [[00109cfc, 00109e27]]
+SIZE: 300
+SIGNATURE: undefined execPacketCmd_ms(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void execPacketCmd_ms(long param_1)
+
+{
+  byte bVar1;
+  
+  bVar1 = **(byte **)(param_1 + 0x10);
+  if (bVar1 == 0x23) {
+    readFormatCapa_ms();
+    return;
+  }
+  if (bVar1 < 0x24) {
+    if (bVar1 == 0x12) {
+      inquiry_std();
+      return;
+    }
+    if (bVar1 < 0x13) {
+      if (bVar1 == 3) {
+        requestSense_std();
+        return;
+      }
+      if (bVar1 == 8) {
+LAB_00109d8c:
+        read_std(param_1);
+        return;
+      }
+      if (bVar1 == 0) {
+        testUnit_std();
+        return;
+      }
+    }
+    else {
+      if (bVar1 == 0x1b) {
+        startStop_std();
+        return;
+      }
+      if (bVar1 == 0x1e) {
+        preventAllow_std();
+        return;
+      }
+      if (bVar1 == 0x1a) {
+        modeSense6_ms();
+        return;
+      }
+    }
+  }
+  else {
+    if (bVar1 == 0x35) {
+      synchronize_cache_std();
+      return;
+    }
+    if (bVar1 < 0x36) {
+      if (bVar1 == 0x2a) {
+LAB_00109da8:
+        write_std(param_1);
+        return;
+      }
+      if (bVar1 < 0x2b) {
+        if (bVar1 == 0x25) {
+          readCapa_std();
+          return;
+        }
+        if (bVar1 == 0x28) goto LAB_00109d8c;
+      }
+      else if (bVar1 == 0x2f) {
+        verify_std();
+        return;
+      }
+    }
+    else {
+      if (bVar1 == 0x5a) {
+        modeSense10_ms();
+        return;
+      }
+      if (0x59 < bVar1) {
+        if (bVar1 == 0xa8) goto LAB_00109d8c;
+        if (bVar1 == 0xaa) goto LAB_00109da8;
+      }
+    }
+  }
+  extCmd_std(param_1);
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=00109f94
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=storage_cmd_cmdPacket
+CALLER_ENTRY=00109f54
+CALLER_SIGNATURE=undefined storage_cmd_cmdPacket(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+00109cfc -> Stack[-0x10] TYPE=WRITE TARGET=<NO_FUNCTION>
+00109d10 -> 00109df8 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d18 -> 00109d44 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d20 -> 00109e00 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d24 -> 00109d7c TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d2c -> 00109e08 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d34 -> 00109d6c TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d38 -> 001097a4 TYPE=UNCONDITIONAL_CALL TARGET=preventAllow_std
+00109d3c -> Stack[-0x10] TYPE=DATA TARGET=<NO_FUNCTION>
+00109d48 -> 00109e10 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d4c -> 00109db4 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d54 -> 00109e18 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d5c -> 00109d98 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d64 -> 0010b400 TYPE=UNCONDITIONAL_CALL TARGET=extCmd_std
+00109d68 -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d70 -> 00109d60 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d74 -> 001074a0 TYPE=UNCONDITIONAL_CALL TARGET=modeSense6_ms
+00109d78 -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d80 -> 00109e20 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d88 -> 00109dd0 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d90 -> 00108d48 TYPE=UNCONDITIONAL_CALL TARGET=read_std
+00109d94 -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109d9c -> 00109d8c TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109da4 -> 00109d60 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109dac -> 0010928c TYPE=UNCONDITIONAL_CALL TARGET=write_std
+00109db0 -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109db8 -> 00109da8 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109dbc -> 00109ddc TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109dc4 -> 00109d60 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109dc8 -> 00108900 TYPE=UNCONDITIONAL_CALL TARGET=verify_std
+00109dcc -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109dd0 -> 00109d60 TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109dd4 -> 001087ec TYPE=UNCONDITIONAL_CALL TARGET=testUnit_std
+00109dd8 -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109de0 -> 00109dec TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109de4 -> 00108628 TYPE=UNCONDITIONAL_CALL TARGET=readCapa_std
+00109de8 -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109df0 -> 00109d8c TYPE=CONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109df4 -> 00109d60 TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109df8 -> 00107d58 TYPE=UNCONDITIONAL_CALL TARGET=readFormatCapa_ms
+00109dfc -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109e00 -> 00107264 TYPE=UNCONDITIONAL_CALL TARGET=inquiry_std
+00109e04 -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109e08 -> 00109bb4 TYPE=UNCONDITIONAL_CALL TARGET=startStop_std
+00109e0c -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109e10 -> 0010847c TYPE=UNCONDITIONAL_CALL TARGET=synchronize_cache_std
+00109e14 -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109e18 -> 0010771c TYPE=UNCONDITIONAL_CALL TARGET=modeSense10_ms
+00109e1c -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+00109e20 -> 001081c0 TYPE=UNCONDITIONAL_CALL TARGET=requestSense_std
+00109e24 -> 00109d3c TYPE=UNCONDITIONAL_JUMP TARGET=execPacketCmd_ms
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+00109cfc | FD 7B BF A9 | stp x29,x30,[sp, #-0x10]!
+00109d00 | FD 03 00 91 | mov x29,sp
+00109d04 | 01 08 40 F9 | ldr x1,[x0, #0x10]
+00109d08 | 21 00 40 39 | ldrb w1,[x1]
+00109d0c | 3F 8C 00 71 | cmp w1,#0x23
+00109d10 | 40 07 00 54 | b.eq 0x00109df8
+00109d14 | E2 03 00 AA | mov x2,x0
+00109d18 | 68 01 00 54 | b.hi 0x00109d44
+00109d1c | 3F 48 00 71 | cmp w1,#0x12
+00109d20 | 00 07 00 54 | b.eq 0x00109e00
+00109d24 | C9 02 00 54 | b.ls 0x00109d7c
+00109d28 | 3F 6C 00 71 | cmp w1,#0x1b
+00109d2c | E0 06 00 54 | b.eq 0x00109e08
+00109d30 | 3F 78 00 71 | cmp w1,#0x1e
+00109d34 | C1 01 00 54 | b.ne 0x00109d6c
+00109d38 | 9B FE FF 97 | bl 0x001097a4
+00109d3c | FD 7B C1 A8 | ldp x29,x30,[sp], #0x10
+00109d40 | C0 03 5F D6 | ret
+00109d44 | 3F D4 00 71 | cmp w1,#0x35
+00109d48 | 40 06 00 54 | b.eq 0x00109e10
+00109d4c | 49 03 00 54 | b.ls 0x00109db4
+00109d50 | 3F 68 01 71 | cmp w1,#0x5a
+00109d54 | 20 06 00 54 | b.eq 0x00109e18
+00109d58 | 3F 64 01 71 | cmp w1,#0x59
+00109d5c | E8 01 00 54 | b.hi 0x00109d98
+00109d60 | E0 03 02 AA | mov x0,x2
+00109d64 | A7 05 00 94 | bl 0x0010b400
+00109d68 | F5 FF FF 17 | b 0x00109d3c
+00109d6c | 3F 68 00 71 | cmp w1,#0x1a
+00109d70 | 81 FF FF 54 | b.ne 0x00109d60
+00109d74 | CB F5 FF 97 | bl 0x001074a0
+00109d78 | F1 FF FF 17 | b 0x00109d3c
+00109d7c | 3F 0C 00 71 | cmp w1,#0x3
+00109d80 | 00 05 00 54 | b.eq 0x00109e20
+00109d84 | 3F 20 00 71 | cmp w1,#0x8
+00109d88 | 41 02 00 54 | b.ne 0x00109dd0
+00109d8c | E0 03 02 AA | mov x0,x2
+00109d90 | EE FB FF 97 | bl 0x00108d48
+00109d94 | EA FF FF 17 | b 0x00109d3c
+00109d98 | 3F A0 02 71 | cmp w1,#0xa8
+00109d9c | 80 FF FF 54 | b.eq 0x00109d8c
+00109da0 | 3F A8 02 71 | cmp w1,#0xaa
+00109da4 | E1 FD FF 54 | b.ne 0x00109d60
+00109da8 | E0 03 02 AA | mov x0,x2
+00109dac | 38 FD FF 97 | bl 0x0010928c
+00109db0 | E3 FF FF 17 | b 0x00109d3c
+00109db4 | 3F A8 00 71 | cmp w1,#0x2a
+00109db8 | 80 FF FF 54 | b.eq 0x00109da8
+00109dbc | 09 01 00 54 | b.ls 0x00109ddc
+00109dc0 | 3F BC 00 71 | cmp w1,#0x2f
+00109dc4 | E1 FC FF 54 | b.ne 0x00109d60
+00109dc8 | CE FA FF 97 | bl 0x00108900
+00109dcc | DC FF FF 17 | b 0x00109d3c
+00109dd0 | 81 FC FF 35 | cbnz w1,0x00109d60
+00109dd4 | 86 FA FF 97 | bl 0x001087ec
+00109dd8 | D9 FF FF 17 | b 0x00109d3c
+00109ddc | 3F 94 00 71 | cmp w1,#0x25
+00109de0 | 61 00 00 54 | b.ne 0x00109dec
+00109de4 | 11 FA FF 97 | bl 0x00108628
+00109de8 | D5 FF FF 17 | b 0x00109d3c
+00109dec | 3F A0 00 71 | cmp w1,#0x28
+00109df0 | E0 FC FF 54 | b.eq 0x00109d8c
+00109df4 | DB FF FF 17 | b 0x00109d60
+00109df8 | D8 F7 FF 97 | bl 0x00107d58
+00109dfc | D0 FF FF 17 | b 0x00109d3c
+00109e00 | 19 F5 FF 97 | bl 0x00107264
+00109e04 | CE FF FF 17 | b 0x00109d3c
+00109e08 | 6B FF FF 97 | bl 0x00109bb4
+00109e0c | CC FF FF 17 | b 0x00109d3c
+00109e10 | 9B F9 FF 97 | bl 0x0010847c
+00109e14 | CA FF FF 17 | b 0x00109d3c
+00109e18 | 41 F6 FF 97 | bl 0x0010771c
+00109e1c | C8 FF FF 17 | b 0x00109d3c
+00109e20 | E8 F8 FF 97 | bl 0x001081c0
+00109e24 | C6 FF FF 17 | b 0x00109d3c
+INSTRUCTION_COUNT=75
+
+
+
+############################################################
+FUNCTION: storage_drvcnt_sndCmdPacket
+ENTRY: 00106e18
+BODY: [[00106e18, 00106e87]]
+SIZE: 112
+SIGNATURE: undefined storage_drvcnt_sndCmdPacket(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void storage_drvcnt_sndCmdPacket(undefined8 param_1,undefined8 *param_2)
+
+{
+  long lVar1;
+  undefined4 local_90 [2];
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined8 uStack_78;
+  undefined8 local_70;
+  undefined8 uStack_68;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_80 = *param_2;
+  uStack_78 = param_2[1];
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_70 = param_2[2];
+  uStack_68 = param_2[3];
+  local_90[0] = 5;
+  local_88 = param_1;
+  FUN_00105b20(local_90,0x30);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=00103934
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_001038cc
+CALLER_ENTRY=001038cc
+CALLER_SIGNATURE=undefined FUN_001038cc(void)
+--------------------------------
+FROM=00103ca4
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00103b5c
+CALLER_ENTRY=00103b5c
+CALLER_SIGNATURE=undefined FUN_00103b5c(void)
+--------------------------------
+FROM=00103d94
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00103b5c
+CALLER_ENTRY=00103b5c
+CALLER_SIGNATURE=undefined FUN_00103b5c(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+00106e18 -> Stack[-0xb0] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106e28 -> Stack[-0xa0] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106e40 -> Stack[-0x8] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106e50 -> Stack[-0x90] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106e54 -> Stack[-0x88] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106e58 -> Stack[-0x80] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106e5c -> Stack[-0x70] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106e60 -> 00105b20 TYPE=UNCONDITIONAL_CALL TARGET=FUN_00105b20
+00106e64 -> Stack[-0x8] TYPE=READ TARGET=<NO_FUNCTION>
+00106e74 -> 00106e84 TYPE=CONDITIONAL_JUMP TARGET=storage_drvcnt_sndCmdPacket
+00106e78 -> Stack[-0xa0] TYPE=READ TARGET=<NO_FUNCTION>
+00106e7c -> Stack[-0xb0] TYPE=DATA TARGET=<NO_FUNCTION>
+00106e84 -> 0010e0b0 TYPE=UNCONDITIONAL_CALL TARGET=__stack_chk_fail
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+00106e18 | FD 7B B5 A9 | stp x29,x30,[sp, #-0xb0]!
+00106e1c | E2 03 01 AA | mov x2,x1
+00106e20 | E6 03 00 AA | mov x6,x0
+00106e24 | FD 03 00 91 | mov x29,sp
+00106e28 | F3 0B 00 F9 | str x19,[sp, #0x10]
+00106e2c | 13 41 38 D5 | mrs x19,sp_el0
+00106e30 | A7 00 80 52 | mov w7,#0x5
+00106e34 | 01 06 80 52 | mov w1,#0x30
+00106e38 | 44 14 40 A9 | ldp x4,x5,[x2]
+00106e3c | 60 26 42 F9 | ldr x0,[x19, #0x448]
+00106e40 | E0 57 00 F9 | str x0,[sp, #0xa8]
+00106e44 | 00 00 80 D2 | mov x0,#0x0
+00106e48 | 42 0C 41 A9 | ldp x2,x3,[x2, #0x10]
+00106e4c | E0 83 00 91 | add x0,sp,#0x20
+00106e50 | E7 23 00 B9 | str w7,[sp, #0x20]
+00106e54 | E6 17 00 F9 | str x6,[sp, #0x28]
+00106e58 | E4 17 03 A9 | stp x4,x5,[sp, #0x30]
+00106e5c | E2 0F 04 A9 | stp x2,x3,[sp, #0x40]
+00106e60 | 30 FB FF 97 | bl 0x00105b20
+00106e64 | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+00106e68 | 61 26 42 F9 | ldr x1,[x19, #0x448]
+00106e6c | 00 00 01 EB | subs x0,x0,x1
+00106e70 | 01 00 80 D2 | mov x1,#0x0
+00106e74 | 81 00 00 54 | b.ne 0x00106e84
+00106e78 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+00106e7c | FD 7B CB A8 | ldp x29,x30,[sp], #0xb0
+00106e80 | C0 03 5F D6 | ret
+00106e84 | 8B 1C 00 94 | bl 0x0010e0b0
+INSTRUCTION_COUNT=28
+
+
+
+############################################################
+FUNCTION: storage_drvcnt_sndCmdContinue
+ENTRY: 00106e88
+BODY: [[00106e88, 00106ee3]]
+SIZE: 92
+SIGNATURE: undefined storage_drvcnt_sndCmdContinue(void)
+CALLING_CONVENTION: unknown
+############################################################
+
+========== DECOMPILER ==========
+
+void storage_drvcnt_sndCmdContinue(undefined8 param_1)
+
+{
+  long lVar1;
+  undefined4 local_90 [2];
+  undefined8 local_88;
+  long local_8;
+  
+  lVar1 = sp_el0;
+  local_8 = *(long *)(lVar1 + 0x448);
+  local_90[0] = 6;
+  local_88 = param_1;
+  FUN_00105b20(local_90,0x10);
+  lVar1 = local_8 - *(long *)(lVar1 + 0x448);
+  if (lVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar1,0);
+  }
+  return;
+}
+
+
+
+========== INCOMING XREF / CALLERS ==========
+FROM=Entry Point
+TYPE=EXTERNAL
+SOURCE=DEFAULT
+CALLER=<NO_FUNCTION>
+--------------------------------
+FROM=00102cfc
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_00102cec
+CALLER_ENTRY=00102cec
+CALLER_SIGNATURE=undefined FUN_00102cec(void)
+--------------------------------
+FROM=001038c0
+TYPE=UNCONDITIONAL_CALL
+SOURCE=DEFAULT
+CALLER=FUN_001037d0
+CALLER_ENTRY=001037d0
+CALLER_SIGNATURE=undefined FUN_001037d0(void)
+--------------------------------
+
+========== OUTGOING REFERENCES ==========
+00106e88 -> Stack[-0xb0] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106e98 -> Stack[-0xa0] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106ea8 -> Stack[-0x8] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106eb0 -> Stack[-0x90] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106eb8 -> Stack[-0x88] TYPE=WRITE TARGET=<NO_FUNCTION>
+00106ebc -> 00105b20 TYPE=UNCONDITIONAL_CALL TARGET=FUN_00105b20
+00106ec0 -> Stack[-0x8] TYPE=READ TARGET=<NO_FUNCTION>
+00106ed0 -> 00106ee0 TYPE=CONDITIONAL_JUMP TARGET=storage_drvcnt_sndCmdContinue
+00106ed4 -> Stack[-0xa0] TYPE=READ TARGET=<NO_FUNCTION>
+00106ed8 -> Stack[-0xb0] TYPE=DATA TARGET=<NO_FUNCTION>
+00106ee0 -> 0010e0b0 TYPE=UNCONDITIONAL_CALL TARGET=__stack_chk_fail
+
+========== INDIRECT / COMPUTED CALLS ==========
+INDIRECT_CALL_COUNT=0
+
+========== IMPORTANT CONSTANTS ==========
+
+========== FULL INSTRUCTION LISTING ==========
+00106e88 | FD 7B B5 A9 | stp x29,x30,[sp, #-0xb0]!
+00106e8c | E2 03 00 AA | mov x2,x0
+00106e90 | C3 00 80 52 | mov w3,#0x6
+00106e94 | FD 03 00 91 | mov x29,sp
+00106e98 | F3 0B 00 F9 | str x19,[sp, #0x10]
+00106e9c | 13 41 38 D5 | mrs x19,sp_el0
+00106ea0 | 01 02 80 52 | mov w1,#0x10
+00106ea4 | 60 26 42 F9 | ldr x0,[x19, #0x448]
+00106ea8 | E0 57 00 F9 | str x0,[sp, #0xa8]
+00106eac | 00 00 80 D2 | mov x0,#0x0
+00106eb0 | E3 23 00 B9 | str w3,[sp, #0x20]
+00106eb4 | E0 83 00 91 | add x0,sp,#0x20
+00106eb8 | E2 17 00 F9 | str x2,[sp, #0x28]
+00106ebc | 19 FB FF 97 | bl 0x00105b20
+00106ec0 | E0 57 40 F9 | ldr x0,[sp, #0xa8]
+00106ec4 | 61 26 42 F9 | ldr x1,[x19, #0x448]
+00106ec8 | 00 00 01 EB | subs x0,x0,x1
+00106ecc | 01 00 80 D2 | mov x1,#0x0
+00106ed0 | 81 00 00 54 | b.ne 0x00106ee0
+00106ed4 | F3 0B 40 F9 | ldr x19,[sp, #0x10]
+00106ed8 | FD 7B CB A8 | ldp x29,x30,[sp], #0xb0
+00106edc | C0 03 5F D6 | ret
+00106ee0 | 74 1C 00 94 | bl 0x0010e0b0
+INSTRUCTION_COUNT=23
+
+
+========== RELATED FUNCTIONS ==========
+001027d0 | storage_detect_ExtCommand | SIZE=128
+00102850 | storage_storageIn | SIZE=152
+001028e8 | storage_storageOut | SIZE=116
+001046a4 | storage_probeMassStorage | SIZE=84
+001046f8 | storage_reqRemoveMassStorage | SIZE=84
+00104ab8 | storage_maincnt_compMassStorageReset | SIZE=176
+00105c24 | storage_drvcnt_reqStopThread | SIZE=92
+00105c80 | storage_drvcnt_setInitInfo | SIZE=3172
+001068e4 | storage_drvcnt_clearInitInfo | SIZE=356
+00106a48 | storage_drvcnt_getReceiveBufP | SIZE=24
+00106a60 | storage_drvcnt_extcmdOpen | SIZE=100
+00106ac4 | storage_drvcnt_extcmdClose | SIZE=72
+00106b0c | storage_drvcnt_extcmdCancel | SIZE=32
+00106b2c | storage_drvcnt_startDrvCnt | SIZE=92
+00106b88 | storage_drvcnt_stopDrvCnt | SIZE=92
+00106be4 | storage_drvcnt_reqSetMediaStatus | SIZE=164
+00106c88 | storage_drvcnt_checkMediaAccess | SIZE=124
+00106d04 | storage_drvcnt_waitMediaAccess | SIZE=176
+00106db4 | storage_drvcnt_setMediaAccess | SIZE=100
+00106e18 | storage_drvcnt_sndCmdPacket | SIZE=112
+00106e88 | storage_drvcnt_sndCmdContinue | SIZE=92
+00106ee4 | storage_drvcnt_freeThread | SIZE=64
+00106f24 | storage_drvcnt_allocThread | SIZE=420
+00109cfc | execPacketCmd_ms | SIZE=300
+00109e28 | execPacketCmd_hdd | SIZE=300
+0010ad20 | execPacketCmd_dvd | SIZE=196
+0010ae20 | extCmd_writeMedia | SIZE=356
+0010af84 | extCmd_write_std_continue | SIZE=104
+0010afec | extCmd_readMedia | SIZE=360
+0010b154 | extCmd_read_std_continue | SIZE=104
+0010b1bc | extCmd_exec | SIZE=580
+0010b400 | extCmd_std | SIZE=60
+0010b43c | extCmd_ata | SIZE=72
+0010b484 | extcmd_cancel | SIZE=128
+
+
+========== FINAL SUMMARY ==========
+TARGETS_TOTAL=14
+TARGETS_FOUND=14
+TARGETS_MISSING=0
+PROGRAM=usbg_storage.ko
+OUTPUT=C:\1\USB_ANALYSIS\USBG_DEEP_TRACE.txt
