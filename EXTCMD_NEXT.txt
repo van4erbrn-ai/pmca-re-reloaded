@@ -1,0 +1,2981 @@
+> 43:   memset(private_data, 0, sizeof(struct extcmd_info));
+> 44:   ((struct extcmd_info *)private_data)->space = EXTCMD_SPACE_KERNEL;
+  45:   return UDIF_ERR_OK;
+  46: }
+  47:
+  48: /**
+> 49:  *        @brief          EXTCMD driver release
+  50:  *        @param          inode           inode struct
+  51:  *        @param          file            file struct
+  52:  *        @retval         0                       Success
+  53:  *        @retval         -EINVAL         Invalid argument
+  54:  *        @retval         -ENOMEM         Out of memory
+  55:  */
+> 56: UDIF_ERR extcmd_release(UDIF_FILE *filp)
+  57: {
+  58:   void *private_data;
+  59:
+  60:   private_data = udif_file_data(filp);
+> 61:   EXTCMD_API("is userspace[%d]", ((struct extcmd_info *)private_data)->space );
+  62:
+> 63:   extcmd_mem_free(private_data, sizeof(struct extcmd_info));
+  64:   udif_file_data(filp) = NULL;
+  65:
+  66:   return UDIF_ERR_OK;
+  67: }
+  68:
+  69:
+  70: /**
+> 71:  *        @brief          ioctl register
+  72:  *        @param          inode           inode struct
+  73:  *        @param          file            file struct
+> 74:  *        @param          param           usb_extcmd_param_close struct
+  75:  *        @retval         0                       success
+  76:  *        @retval         -ENOMEM         short of memory
+  77:  */
+> 78: static int ioctl_u_register(struct inode *inode, struct file *file, struct _usb_extcmd_param_register *arg)
+  79: {
+  80:   wait_queue_head_t *wqh;
+> 81:   struct _extcmd_cmd_list *entry;
+> 82:   struct _usb_extcmd_param_register param;
+> 83:   struct extcmd_info *info;
+  84:   int err;
+  85:
+> 86:   EXTCMD_API();
+  87:
+  88:   // copy user area parameter to kernel area member.
+> 89:   err = copy_from_user(&param, arg, sizeof(struct _usb_extcmd_param_register));
+  90:   if(err){
+> 91:           EXTCMD_ERR();
+  92:           return -EINVAL;
+  93:   }
+  94:   else if(!file){
+> 95:           EXTCMD_ERR();
+  96:           return -EINVAL;
+  97:   }
+  98:   if(!file->private_data){
+> 99:           EXTCMD_ERR();
+  100:          return -EINVAL;
+  101:  }
+  102:
+  103:
+> 104:  wqh = extcmd_mem_alloc(sizeof(wait_queue_head_t));
+  105:  if(!wqh){
+> 106:          EXTCMD_ERR();
+  107:          return -ENOMEM;
+  108:  }
+  109:
+  110:  /// initialize wait queue
+  111:  init_waitqueue_head(wqh);
+  112:
+> 113:  entry = extcmd_mem_alloc(sizeof(struct _extcmd_cmd_list));
+  114:  if(!entry) {
+> 115:          extcmd_mem_free(wqh, sizeof(wait_queue_head_t));
+> 116:          EXTCMD_ERR();
+  117:          return -ENOMEM;
+  118:  }
+  119:
+  120:  /// set private date
+> 121:  info = (struct extcmd_info *)file->private_data;
+> 122:  info->space  = EXTCMD_SPACE_USER;
+  123:  info->opcode = param.opcode;
+  124:  info->index  = param.index;
+  125:
+  126:  entry->opcode           = param.opcode;
+  127:  entry->index            = param.index;
+> 128:     entry->send_data_len    = param.sendDataLen;
+  129:     entry->recv_data_len    = param.recvDataLen;
+  130:  entry->wqh                      = wqh;
+  131:  entry->inq_state        = 0;
+  132:  entry->sync_flag        = 0;
+> 133:  entry->k_read_param             = NULL;
+> 134:  entry->k_write_param    = NULL;
+> 135:  entry->u_read_size              = 0;
+> 136:  entry->u_write_size             = 0;
+  137:  entry->req_order_flag   = 0;
+  138:  /// kernel param lock init
+> 139:  EXTCMD_K_PRAM_LOCK_INI(entry);
+  140:  /// kernel work lock init
+> 141:  EXTCMD_K_WORK_LOCK_INI();
+  142:  /// append node
+  143:  err = list_append_node(entry);
+  144:  if( err ){
+> 145:          extcmd_mem_free(wqh, sizeof(wait_queue_head_t));
+> 146:          extcmd_mem_free(entry, sizeof(struct _extcmd_cmd_list));
+> 147:          EXTCMD_ERR();
+  148:          return err;
+  149:  }
+  150:
+  151:  return err;
+  152: }
+  153:
+  154: /**
+> 155:  *       @brief          EXTCMD unregister
+  156:  *       @param          inode           inode struct
+  157:  *       @param          file            file struct
+> 158:  *       @param          param           usb_extcmd_param_close struct
+  159:  *       @retval         0                       success
+  160:  *       @retval         -ENOMEM         short of memory
+> 161:  *       @retval         -EBUSY          this driver is opened already
+  162:  */
+> 163: static int ioctl_u_unregister(struct inode *inode, struct file *file, struct _usb_extcmd_param_unregister *arg)
+  164: {
+> 165:  struct extcmd_info *info;
+> 166:  struct _extcmd_cmd_list *entry;
+  167:
+> 168:  EXTCMD_API();
+  169:
+  170:  if(!file){
+> 171:          EXTCMD_ERR();
+  172:          return -EINVAL;
+  173:  }
+  174:  if(!file->private_data){
+> 175:          EXTCMD_ERR();
+  176:          return -EINVAL;
+  177:  }
+  178:
+> 179:  info = (struct extcmd_info *)file->private_data;
+  180:  entry = list_get_node(info->opcode, info->index);
+  181:  if(!entry){
+> 182:          EXTCMD_ERR();
+  183:          return -EBADRQC;
+  184:  }
+  185:
+> 186:  set_bit(EXTCMD_WFLAG_CANCEL_USER, &entry->sync_flag);
+> 187:  set_bit(EXTCMD_WFLAG_CANCEL_KERN, &entry->sync_flag);
+> 188:  EXTCMD_INF("wake_up_interruptible flg[%x]", (unsigned int)entry->sync_flag);
+  189:  wake_up_interruptible(entry->wqh);
+  190:
+  191:
+> 192:  EXTCMD_K_WORK_LOCK_ON();
+> 193:  extcmd_mem_free(entry->wqh, sizeof(wait_queue_head_t));
+  194:  list_delete_node(entry);
+> 195:  extcmd_mem_free(entry, sizeof(struct _extcmd_cmd_list));
+> 196:  EXTCMD_K_WORK_LOCK_OFF();
+  197:
+  198:  return 0;
+  199: }
+  200:
+  201: /**
+> 202:  *       @brief          EXTCMD cancel request
+  203:  *       @param          inode           inode struct
+  204:  *       @param          file            file struct
+> 205:  *       @param          param           usb_extcmd_param_write struct
+  206:  *       @retval         0                       success
+  207:  *       @retval         -ENOMEM         short of memory
+> 208:  *       @retval         -EBUSY          this driver is opened already
+  209:  *       @retval         -EIO            I/O error
+  210:  */
+> 211: static int ioctl_u_cancel(struct inode *inode, struct file *file, struct _usb_extcmd_param_cancel *arg)
+  212: {
+> 213:  struct extcmd_info *info;
+> 214:  struct _extcmd_cmd_list *entry;
+> 215:  struct _usb_extcmd_param_cancel param;
+  216:  int err;
+  217:
+> 218:  EXTCMD_API();
+  219:
+  220:  // copy user-area parameter to kernel area-member.
+> 221:  err = copy_from_user(&param, arg, sizeof(struct _usb_extcmd_param_cancel));
+  222:          if(err){
+> 223:          EXTCMD_ERR();
+  224:          return -EINVAL;
+  225:  }
+  226:
+> 227:  info = (struct extcmd_info *)file->private_data;
+> 228:  if(info->space != EXTCMD_SPACE_USER){
+> 229:          EXTCMD_ERR();
+  230:          return -EINVAL;
+  231:  }
+  232:  entry = list_get_node(info->opcode, info->index);
+  233:  if(!entry){
+> 234:          EXTCMD_ERR();
+  235:          return -EINVAL;
+  236:  }
+  237:
+> 238:  info->u_write_offset    = 0;
+> 239:  info->u_read_offset             = 0;
+> 240:  entry->u_write_size             = 0;
+> 241:  entry->u_read_size              = 0;
+  242:
+> 243:  synchronize_wake_up_cancel_event(entry->wqh, &entry->sync_flag, param.user_request);
+  244:
+  245:  return 0;
+  246: }
+  247:
+  248:
+  249: /**
+> 250:  *       @brief          EXTCMD data copy from user
+  251:  *       @param          inode           inode struct
+  252:  *       @param          file            file struct
+> 253:  *       @param          param           usb_extcmd_param_write struct
+  254:  *       @retval         0                       success
+  255:  *       @retval         !0                      error
+  256:  */
+  257: static int calc_and_copy_from_user(unsigned char *kernel_stay,
+> 258:                                                           struct _extcmd_cmd_list *entry,
+> 259:                                                           struct extcmd_info *info,
+> 260:                                                           struct _usb_extcmd_param_rw *u_write_param)
+  261: {
+> 262:  struct _usb_extcmd_k_param_rw *k_read_param;
+  263:  void *from, *to;
+> 264:  extcmd_size_t *u_write_offset = &info->u_write_offset;
+> 265:  extcmd_size_t *u_write_size = &entry->u_write_size;
+> 266:  extcmd_size_t copy_size;
+  267:  int err;
+  268:
+  269:
+> 270:  if(!entry->k_read_param){
+> 271:          EXTCMD_ERR();
+  272:          return -EINVAL;
+  273:  }
+  274:
+> 275:  k_read_param = entry->k_read_param;
+  276:
+> 277:  EXTCMD_INF("uwrite u buf[%p]size[%d]",
+> 278:                                          u_write_param->data,
+> 279:                                          (unsigned int)u_write_param->size);
+> 280:  EXTCMD_INF("uwrite k buf[%p]size[%d]totalsize[%d]",
+> 281:                                          k_read_param->data,
+> 282:                                          (unsigned int)k_read_param->dataLen,
+> 283:                                          (unsigned int)k_read_param->totalReqLen);
+> 284:  EXTCMD_INF("uwrite offset[%d]read[%d]",
+> 285:                                          (unsigned int)*u_write_offset, (unsigned int)*u_write_size);
+  286:
+  287:
+> 288:  if(u_write_param->size < k_read_param->dataLen - *u_write_offset){      // User Return
+> 289:          copy_size    = u_write_param->size;
+  290:          *kernel_stay = TRUE;
+  291:  }
+  292:  else{
+        // User Kernel Return
+> 293:          copy_size    = k_read_param->dataLen - *u_write_offset;
+  294:          *kernel_stay = FALSE;
+  295:  }
+> 296:  from    = (void*)u_write_param->data;
+> 297:  to              = (void *)((uintptr_t)k_read_param->data + *u_write_offset);
+  298:
+  299:
+> 300:  EXTCMD_INF("copy_from_user toaddr[%p]fromaddr[%p]size[%d]", to, from, (unsigned int)copy_size);
+  301:  err = copy_from_user(to, from, copy_size);
+  302:  if(err){
+> 303:          EXTCMD_ERR();
+  304:          return -EINVAL;
+  305:  }
+  306:
+> 307:  *u_write_offset += copy_size;
+> 308:  *u_write_size   += copy_size;
+  309:
+> 310:  u_write_param->size             = copy_size;
+> 311:  u_write_param->residue  = k_read_param->totalReqLen - *u_write_size;
+  312:
+  313:
+> 314:  EXTCMD_INF("u ret size[%d]residue[%d]",
+> 315:                                          (unsigned int)u_write_param->size,
+> 316:                                          (unsigned int)u_write_param->residue);
+  317:
+  318:  if(!(*kernel_stay)){
+  319:
+> 320:          k_read_param->ret_size = *u_write_offset;
+> 321:          *u_write_offset = 0;
+> 322:          if(k_read_param->totalReqLen == *u_write_size){
+> 323:                  *u_write_size = 0;
+  324:          }
+> 325:          EXTCMD_INF("k ret size[%d]", (unsigned int)k_read_param->ret_size);
+  326:  }
+  327:
+  328:  return 0;
+  329: }
+  330:
+  331:
+  332:
+  333: /**
+> 334:  *       @brief          EXTCMD data write
+  335:  *       @param          inode           inode struct
+  336:  *       @param          file            file struct
+> 337:  *       @param          param           usb_extcmd_param_write struct
+  338:  *       @retval         0                       success
+  339:  *       @retval         -ENOMEM         short of memory
+> 340:  *       @retval         -EBUSY          this driver is opened already
+  341:  *       @retval         -EIO            I/O error
+  342:  */
+> 343: static int ioctl_u_write(struct inode *inode, struct file *file, struct _usb_extcmd_param_rw *arg)
+  344: {
+> 345:  struct extcmd_info *info;
+> 346:  struct _extcmd_cmd_list *entry;
+> 347:  struct _usb_extcmd_param_rw param;
+  348:  int err;
+  349:  unsigned char wait_flag;
+  350:  unsigned char k_stay_flag;
+  351:
+> 352:  EXTCMD_API();
+  353:
+  354:  // copy user-area parameter to kernel area-member.
+> 355:  err = copy_from_user(&param, arg, sizeof(struct _usb_extcmd_param_rw));
+  356:  if(err){
+> 357:          EXTCMD_ERR();
+  358:          return -EINVAL;
+  359:  }
+  360:  else if( !file ){
+> 361:          EXTCMD_ERR();
+  362:          return -EINVAL;
+  363:  }
+  364:  else if( !(param.size) ){
+> 365:          EXTCMD_ERR();
+  366:          return -EINVAL;
+  367:  }
+> 368:  info = (struct extcmd_info *)file->private_data;
+> 369:  if(info->space != EXTCMD_SPACE_USER){
+> 370:          EXTCMD_ERR();
+  371:          return -EINVAL;
+  372:  }
+  373:  entry = list_get_node(info->opcode, info->index);
+  374:  if(!entry){
+> 375:          EXTCMD_ERR();
+  376:          return -EINVAL;
+  377:  }
+> 378:  EXTCMD_INF("uwrite op[%02x]index[%04x] param addr[%p] size[%d]",
+  379:                                          info->opcode, info->index, param.data, (unsigned int)param.size);
+  380:
+  381:
+> 382:  /// 1st write or continue write and kernel not read yet.
+  383:  wait_flag = test_and_set_bit_req_flag_user(
+> 384:                                          EXTCMD_REQ_BIT_KERN_READ,
+> 385:                                          EXTCMD_REQ_BIT_USER_WRITE,
+  386:                                          entry);
+> 387:  if( wait_flag == EXTCMD_WAIT_READY ){
+> 388:          EXTCMD_INF("uwrite wait..");
+> 389:          enable_inquiry_state(entry, EXTCMD_FROM_USER_DIRECTION);        // inquiry enable
+  390:          /// with kernel synchronize
+> 391:          err = synchronize_wait_event(info->space, entry->wqh, EXTCMD_WFLAG_USER_WRITE,
+  392:                                          &entry->sync_flag, param.timeout);
+> 393:          disable_inquiry_state(entry, EXTCMD_FROM_USER_DIRECTION);       // inquiry disable
+  394:          /// clear wait flag
+> 395:          clear_bit_req_flag(EXTCMD_REQ_BIT_USER_WRITE, entry);
+> 396:          EXTCMD_INF("uwrite wakeup!!");
+  397:          if(err){
+> 398:                  EXTCMD_INF("err[%d]", err);
+> 399:                  entry->u_write_size             = 0;
+> 400:                  info->u_write_offset    = 0;
+  401:                  return err;
+  402:          }
+  403:  }
+  404:
+> 405:  EXTCMD_K_PRAM_LOCK_ON(entry);
+  406:  // transfer data buffer copy.
+  407:  err = calc_and_copy_from_user(&k_stay_flag, entry, info, &param);
+  408:  if(err){
+> 409:          EXTCMD_ERR();
+> 410:          entry->u_write_size             = 0;
+> 411:          info->u_write_offset    = 0;
+> 412:          EXTCMD_K_PRAM_LOCK_OFF(entry);
+  413:          return -EINVAL;
+  414:  }
+  415:
+  416:  // copy kernel area member  to user area parameter.
+> 417:  err = copy_to_user(arg, &param, sizeof(struct _usb_extcmd_param_rw));
+  418:  if(err){
+> 419:          EXTCMD_ERR("err[%d]", err);
+> 420:          entry->u_write_size             = 0;
+> 421:          info->u_write_offset    = 0;
+> 422:          EXTCMD_K_PRAM_LOCK_OFF(entry);
+  423:          return -EINVAL;
+  424:  }
+  425:
+> 426:  EXTCMD_K_PRAM_LOCK_OFF(entry);
+  427:
+  428:  if(!k_stay_flag){
+> 429:          synchronize_wake_up_event(entry->wqh, EXTCMD_WFLAG_USER_WRITE_COPY, &entry->sync_flag);
+  430:  }
+  431:
+  432:  return 0;
+  433: }
+  434:
+  435: /**
+> 436:  *       @brief          EXTCMD data copy to user
+  437:  *       @param          inode           inode struct
+  438:  *       @param          file            file struct
+> 439:  *       @param          param           usb_extcmd_param_write struct
+  440:  *       @retval         0                       success
+  441:  *       @retval         !0                      error
+  442:  */
+  443: static int calc_and_copy_to_user(unsigned char *kernel_stay,
+> 444:                                                           struct _extcmd_cmd_list *entry,
+> 445:                                                           struct extcmd_info *info,
+> 446:                                                           struct _usb_extcmd_param_rw *u_read_param)
+  447: {
+> 448:  struct _usb_extcmd_k_param_rw *k_write_param;
+  449:  void *from, *to;
+> 450:  extcmd_size_t *u_read_offset = &info->u_read_offset;
+> 451:  extcmd_size_t *u_read_size = &entry->u_read_size;
+> 452:  extcmd_size_t copy_size;
+  453:  int err;
+  454:
+  455:
+  456:
+> 457:  if(!entry->k_write_param){
+> 458:          EXTCMD_ERR();
+  459:          return -EINVAL;
+  460:  }
+  461:
+> 462:  k_write_param = entry->k_write_param;
+  463:
+> 464:  EXTCMD_INF("uread u buf[%p]size[%d]",
+> 465:                                          u_read_param->data,
+> 466:                                          (unsigned int)u_read_param->size);
+> 467:  EXTCMD_INF("uread k buf[%p]size[%d]totalsize[%d]",
+> 468:                                          k_write_param->data,
+> 469:                                          (unsigned int)k_write_param->dataLen,
+> 470:                                          (unsigned int)k_write_param->totalReqLen);
+> 471:  EXTCMD_INF("uread offset[%d]read[%d]",
+> 472:                                          (unsigned int)*u_read_offset,
+> 473:                                          (unsigned int)*u_read_size);
+  474:
+  475:
+> 476:  if(u_read_param->size < k_write_param->dataLen - *u_read_offset){       // User return
+> 477:          copy_size        = u_read_param->size;
+  478:          *kernel_stay = TRUE;
+  479:  }
+  480:  else{
+        // User Kernel Return
+> 481:          copy_size        = k_write_param->dataLen - *u_read_offset;
+  482:          *kernel_stay = FALSE;
+  483:  }
+> 484:  from    = (void *)((uintptr_t)k_write_param->data + *u_read_offset);
+> 485:  to              = (void *)u_read_param->data;
+  486:
+  487:
+> 488:  EXTCMD_INF("copy_to_user toaddr[%p]fromaddr[%p]size[%d]", to, from, (unsigned int)copy_size);
+  489:  err = copy_to_user(to, from, copy_size);
+  490:  if(err){
+> 491:          EXTCMD_ERR();
+  492:          return -EINVAL;
+  493:  }
+  494:
+> 495:  *u_read_offset  += copy_size;
+> 496:  *u_read_size    += copy_size;
+  497:
+> 498:  u_read_param->size              = copy_size;
+> 499:  u_read_param->residue   = k_write_param->totalReqLen - *u_read_size;
+  500:
+  501:
+> 502:  EXTCMD_INF("u ret size[%d]residue[%d]",
+> 503:                                          (unsigned int)u_read_param->size,
+> 504:                                          (unsigned int)u_read_param->residue);
+  505:
+  506:  if(!(*kernel_stay)){
+> 507:          k_write_param->ret_size = *u_read_offset;
+> 508:          *u_read_offset = 0;
+> 509:          if(k_write_param->totalReqLen == *u_read_size){
+> 510:                  *u_read_size   = 0;
+  511:          }
+> 512:          EXTCMD_INF("k ret size[%d]", (unsigned int)k_write_param->ret_size);
+  513:  }
+  514:
+  515:  return 0;
+  516: }
+  517:
+  518: /**
+> 519:  *       @brief          EXTCMD data read
+  520:  *       @param          inode           inode struct
+  521:  *       @param          file            file struct
+> 522:  *       @param          param           usb_extcmd_param_write struct
+  523:  *       @retval         0                       success
+  524:  *       @retval         -ENOMEM         short of memory
+> 525:  *       @retval         -EBUSY          this driver is opened already
+  526:  *       @retval         -EIO            I/O error
+  527:  */
+> 528: static int ioctl_u_read(struct inode *inode, struct file *file, struct _usb_extcmd_param_rw *arg)
+  529: {
+> 530:  struct extcmd_info *info;
+> 531:  struct _extcmd_cmd_list *entry;
+> 532:  struct _usb_extcmd_param_rw param;
+  533:  int err;
+  534:  unsigned char wait_flag;
+  535:  unsigned char k_stay_flag;
+  536:
+> 537:  EXTCMD_API();
+  538:
+  539:  // copy user area parameter to kernel area member.
+> 540:  err = copy_from_user(&param, arg, sizeof(struct _usb_extcmd_param_rw));
+  541:  if(err){
+> 542:          EXTCMD_ERR();
+  543:          return -EINVAL;
+  544:  }
+  545:  else if( !file ){
+> 546:          EXTCMD_ERR();
+  547:          return -EINVAL;
+  548:  }
+  549:  else if( !(param.size) ){
+> 550:          EXTCMD_ERR();
+  551:          return -EINVAL;
+  552:  }
+> 553:  info = (struct extcmd_info *)file->private_data;
+> 554:  if(info->space != EXTCMD_SPACE_USER){
+> 555:          EXTCMD_ERR();
+  556:          return -EINVAL;
+  557:  }
+  558:  entry = list_get_node(info->opcode, info->index);
+  559:  if(!entry){
+> 560:          EXTCMD_ERR();
+  561:          return -EINVAL;
+  562:  }
+> 563:  EXTCMD_INF("uread op[%02x]index[%04x] param addr[%p] size[%d]",
+  564:                                          info->opcode, info->index, param.data, (unsigned int)param.size);
+  565:
+  566:
+> 567:  /// 1st read or continue read and kernel not write yet.
+  568:  wait_flag = test_and_set_bit_req_flag_user(
+> 569:                                          EXTCMD_REQ_BIT_KERN_WRITE,
+> 570:                                          EXTCMD_REQ_BIT_USER_READ,
+  571:                                          entry);
+> 572:  if( wait_flag == EXTCMD_WAIT_READY ){
+> 573:          EXTCMD_INF("uread wait..");
+> 574:          enable_inquiry_state(entry, EXTCMD_FROM_KERNEL_DIRECTION);      // inquiry enable
+  575:          /// with kernel synchronize
+> 576:          err = synchronize_wait_event(info->space, entry->wqh, EXTCMD_WFLAG_USER_READ,
+  577:                                          &entry->sync_flag, param.timeout);
+> 578:          disable_inquiry_state(entry, EXTCMD_FROM_KERNEL_DIRECTION);     // inquiry disable
+> 579:          clear_bit_req_flag(EXTCMD_REQ_BIT_USER_READ, entry);
+> 580:          EXTCMD_INF("uread wakeup!!");
+  581:          if(err){
+> 582:                  EXTCMD_INF("err[%d]", err);
+> 583:                  entry->u_read_size      = 0;
+> 584:                  info->u_read_offset     = 0;
+  585:                  return err;
+  586:          }
+  587:  }
+  588:
+> 589:  EXTCMD_K_PRAM_LOCK_ON(entry);
+  590:  // transfer data buffer copy.
+  591:  err = calc_and_copy_to_user(&k_stay_flag, entry, info, &param);
+  592:  if(err){
+> 593:          EXTCMD_ERR();
+> 594:          entry->u_read_size      = 0;
+> 595:          info->u_read_offset     = 0;
+> 596:          EXTCMD_K_PRAM_LOCK_OFF(entry);
+  597:          return -EINVAL;
+  598:  }
+  599:
+  600:  // copy kernel area member to user area parameter.
+> 601:  err = copy_to_user(arg, &param, sizeof(struct _usb_extcmd_param_rw));
+  602:  if(err){
+> 603:          EXTCMD_ERR("err[%d]", err);
+> 604:          entry->u_read_size      = 0;
+> 605:          info->u_read_offset     = 0;
+> 606:          EXTCMD_K_PRAM_LOCK_OFF(entry);
+  607:          return -EINVAL;
+  608:  }
+  609:
+> 610:  EXTCMD_K_PRAM_LOCK_OFF(entry);
+  611:
+  612:
+  613:  if(!k_stay_flag){
+> 614:          synchronize_wake_up_event(entry->wqh, EXTCMD_WFLAG_USER_READ_COPY, &entry->sync_flag);
+  615:  }
+  616:
+  617:  return 0;
+  618: }
+  619:
+  620:
+  621: /**
+> 622:  *       @brief          EXTCMD inquiry
+  623:  *       @param          inode           inode struct
+  624:  *       @param          file            file struct
+> 625:  *       @param          param           usb_extcmd_param_close struct
+  626:  *       @retval         0                       success
+  627:  *       @retval         -ENOMEM         short of memory
+> 628:  *       @retval         -EBUSY          this driver is opened already
+  629:  */
+> 630: static int ioctl_k_inquiry(struct inode *inode, struct file *file, struct _usb_extcmd_k_param_inquiry *param)
+  631: {
+> 632:  struct extcmd_info *info;
+  633:  int result;
+  634:
+> 635:  EXTCMD_API();
+  636:
+  637:  if(!param){
+> 638:          EXTCMD_ERR();
+  639:          return -EINVAL;
+  640:  }
+  641:  else if(!file){
+> 642:          EXTCMD_ERR();
+> 643:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  644:          return 0;
+  645:  }
+  646:  else if(!file->private_data){
+> 647:          EXTCMD_ERR();
+> 648:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  649:          return 0;
+  650:  }
+  651:
+> 652:  info = (struct extcmd_info *)file->private_data;
+> 653:  if(info->space != EXTCMD_SPACE_KERNEL){
+> 654:          EXTCMD_ERR();
+> 655:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  656:          return 0;
+  657:  }
+  658:
+> 659:  EXTCMD_INF("op[%x]idx[%x]", param->cbp.cbwcb->opCode, param->cbp.cbwcb->wIndex);
+  660:  result = get_inquiry_state(param->cbp.cbwcb->opCode, param->cbp.cbwcb->wIndex, param->dir);
+> 661:  if(result == EXTCMD_READY){
+  662:          cancel_disable(param->cbp.cbwcb->opCode, param->cbp.cbwcb->wIndex);
+> 663:          EXTCMD_SET_SENSE_NO_SENSE(param->sense);
+> 664:         param->sendDataLen = get_send_data_len(param->cbp.cbwcb->opCode, param->cbp.cbwcb->wIndex);
+  665:         param->recvDataLen = get_recv_data_len(param->cbp.cbwcb->opCode, param->cbp.cbwcb->wIndex);
+  666:  }
+> 667:  else if(result == EXTCMD_NOT_YET_READY){
+> 668:          EXTCMD_SET_SENSE_VND_BECOMING_READY(param->sense);
+  669:  }
+  670:  else{
+> 671:          EXTCMD_SET_SENSE_INVALID_CMD_OP_CODE(param->sense);
+  672:  }
+  673:
+  674:  return 0;
+  675: }
+  676:
+  677:
+  678: /**
+> 679:  *       @brief          EXTCMD kernel data write
+  680:  *       @param          inode           inode struct
+  681:  *       @param          file            file struct
+> 682:  *       @param          param           usb_extcmd_param_write struct
+  683:  *       @retval         0                       success
+  684:  *       @retval         -ENOMEM         short of memory
+> 685:  *       @retval         -EBUSY          this driver is opened already
+  686:  *       @retval         -EIO            I/O error
+  687:  */
+> 688: static int ioctl_k_write(struct inode *inode, struct file *file, struct _usb_extcmd_k_param_rw *param)
+  689: {
+  690:  int err;
+> 691:  struct extcmd_info *info;
+> 692:  struct _extcmd_cmd_list *entry;
+  693:  unsigned char wait_flag;
+  694:
+> 695:  EXTCMD_API();
+> 696:  EXTCMD_K_WORK_LOCK_ON();
+  697:
+  698:  if(!param){
+> 699:          EXTCMD_ERR();
+> 700:          EXTCMD_K_WORK_LOCK_OFF();
+  701:          return -EINVAL;
+  702:  }
+  703:  else if(!file){
+> 704:          EXTCMD_ERR();
+> 705:          EXTCMD_K_WORK_LOCK_OFF();
+> 706:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  707:          return 0;
+  708:  }
+  709:  else if( (!param->totalReqLen) || (!param->dataLen) ){
+> 710:          EXTCMD_ERR();
+> 711:          EXTCMD_K_WORK_LOCK_OFF();
+> 712:          EXTCMD_SET_SENSE_INVALID_CMD_OP_CODE(param->sense);
+  713:          return 0;
+  714:  }
+> 715:  info = (struct extcmd_info *)file->private_data;
+> 716:  if(info->space != EXTCMD_SPACE_KERNEL){
+> 717:          EXTCMD_ERR();
+> 718:          EXTCMD_K_WORK_LOCK_OFF();
+> 719:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  720:          return 0;
+  721:  }
+> 722:  EXTCMD_INF("kwrite op[%x]index[%x]", param->cbp.cbwcb->opCode, param->cbp.cbwcb->wIndex);
+  723:  entry = list_get_node(param->cbp.cbwcb->opCode, param->cbp.cbwcb->wIndex);
+  724:  if(!entry){
+> 725:          EXTCMD_ERR();
+> 726:          EXTCMD_K_WORK_LOCK_OFF();
+> 727:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  728:          return 0;
+  729:  }
+  730:
+> 731:  EXTCMD_K_PRAM_LOCK_ON(entry);
+> 732:  entry->k_write_param = param;
+> 733:  EXTCMD_K_PRAM_LOCK_OFF(entry);
+  734:
+  735:  wait_flag = test_and_set_bit_req_flag_kernel(
+> 736:                                                  EXTCMD_REQ_BIT_USER_READ,
+> 737:                                                  EXTCMD_REQ_BIT_KERN_WRITE,
+  738:                                                  entry);
+> 739:  if( wait_flag == EXTCMD_ALREADY_WAITING ){
+  740:          /// when user waiting.
+> 741:          synchronize_wake_up_event(entry->wqh, EXTCMD_WFLAG_USER_READ, &entry->sync_flag);
+  742:  }
+  743:
+> 744:  EXTCMD_INF("kwrite wait..");
+> 745:  err = synchronize_wait_event(info->space, entry->wqh, EXTCMD_WFLAG_USER_READ_COPY, &entry->sync_flag, param->timeout);
+> 746:  clear_bit_req_flag(EXTCMD_REQ_BIT_KERN_WRITE, entry);
+> 747:  EXTCMD_INF("kwrite wakeup!!");
+  748:  if(!err){
+> 749:          EXTCMD_SET_SENSE_NO_SENSE(param->sense);
+  750:  }
+  751:  else if((err == -EPIPE) || (err == -ECANCELED)){
+> 752:          EXTCMD_ERR("err=[%d]", err);
+> 753:          EXTCMD_SET_SENSE_VND_ABORT_CMD_RETRY(param->sense);
+  754:  }
+  755:  else if(err == -ETIME){
+> 756:          EXTCMD_ERR();
+> 757:          EXTCMD_SET_SENSE_VND_ABORT_CMD_RETRY(param->sense);
+  758:  }
+  759:  else{
+> 760:          EXTCMD_ERR("err=[%d]", err);
+> 761:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  762:  }
+  763:
+> 764:  EXTCMD_K_PRAM_LOCK_ON(entry);
+> 765:  entry->k_write_param = NULL;
+> 766:  EXTCMD_K_PRAM_LOCK_OFF(entry);
+  767:
+> 768:  EXTCMD_K_WORK_LOCK_OFF();
+  769:
+  770:  return 0;
+  771: }
+  772:
+  773:
+  774: /**
+> 775:  *       @brief          EXTCMD data read
+  776:  *       @param          inode           inode struct
+  777:  *       @param          file            file struct
+> 778:  *       @param          param           usb_extcmd_param_write struct
+  779:  *       @retval         0                       success
+  780:  *       @retval         -ENOMEM         short of memory
+> 781:  *       @retval         -EBUSY          this driver is opened already
+  782:  *       @retval         -EIO            I/O error
+  783:  */
+> 784: static int ioctl_k_read(struct inode *inode, struct file *file, struct _usb_extcmd_k_param_rw *param)
+  785: {
+  786:  int err;
+> 787:  struct extcmd_info *info;
+> 788:  struct _extcmd_cmd_list *entry;
+  789:  unsigned char wait_flag;
+  790:
+> 791:  EXTCMD_API();
+> 792:  EXTCMD_K_WORK_LOCK_ON();
+  793:
+  794:  if(!param){
+> 795:          EXTCMD_ERR();
+> 796:          EXTCMD_K_WORK_LOCK_OFF();
+  797:          return -EINVAL;
+  798:  }
+  799:  else if(!file){
+> 800:          EXTCMD_ERR();
+> 801:          EXTCMD_K_WORK_LOCK_OFF();
+> 802:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  803:          return 0;
+  804:  }
+  805:  else if( (!param->totalReqLen) || (!param->dataLen) ){
+> 806:          EXTCMD_ERR();
+> 807:          EXTCMD_K_WORK_LOCK_OFF();
+> 808:          EXTCMD_SET_SENSE_INVALID_CMD_OP_CODE(param->sense);
+  809:          return 0;
+  810:  }
+> 811:  info = (struct extcmd_info *)file->private_data;
+> 812:  if(info->space != EXTCMD_SPACE_KERNEL){                 // user space
+> 813:          EXTCMD_ERR();
+> 814:          EXTCMD_K_WORK_LOCK_OFF();
+> 815:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  816:          return 0;
+  817:  }
+> 818:  EXTCMD_INF("kread op[%x]index[%x]", param->cbp.cbwcb->opCode, param->cbp.cbwcb->wIndex);
+  819:  entry = list_get_node(param->cbp.cbwcb->opCode, param->cbp.cbwcb->wIndex);
+  820:  if(!entry){
+> 821:          EXTCMD_ERR();
+> 822:          EXTCMD_K_WORK_LOCK_OFF();
+> 823:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  824:          return 0;
+  825:  }
+  826:
+> 827:  EXTCMD_K_PRAM_LOCK_ON(entry);
+> 828:  entry->k_read_param = param;
+> 829:  EXTCMD_K_PRAM_LOCK_OFF(entry);
+  830:
+  831:  wait_flag = test_and_set_bit_req_flag_kernel(
+> 832:                                                  EXTCMD_REQ_BIT_USER_WRITE,
+> 833:                                                  EXTCMD_REQ_BIT_KERN_READ,
+  834:                                                  entry);
+> 835:  if( wait_flag == EXTCMD_ALREADY_WAITING ){
+  836:          /// when user waiting.
+> 837:          synchronize_wake_up_event(entry->wqh, EXTCMD_WFLAG_USER_WRITE, &entry->sync_flag);
+  838:  }
+  839:
+> 840:  EXTCMD_INF("kread wait..");
+> 841:  err = synchronize_wait_event(info->space, entry->wqh, EXTCMD_WFLAG_USER_WRITE_COPY, &entry->sync_flag, param->timeout);
+> 842:  clear_bit_req_flag(EXTCMD_REQ_BIT_KERN_READ, entry);
+> 843:  EXTCMD_INF("kread wakeup!!");
+  844:  if(!err){
+> 845:          EXTCMD_SET_SENSE_NO_SENSE(param->sense);
+  846:  }
+  847:  else if((err == -EPIPE) || (err == -ECANCELED)){
+> 848:          EXTCMD_ERR("err=[%d]", err);
+> 849:          EXTCMD_SET_SENSE_VND_ABORT_CMD_RETRY(param->sense);
+  850:  }
+  851:  else if(err == -ETIME){
+> 852:          EXTCMD_ERR();
+> 853:          EXTCMD_SET_SENSE_VND_ABORT_CMD_RETRY(param->sense);
+  854:  }
+  855:  else{
+> 856:          EXTCMD_ERR("err=[%d]", err);
+> 857:          EXTCMD_SET_SENSE_VND_SYSTEM_ERR(param->sense);
+  858:  }
+  859:
+> 860:  EXTCMD_K_PRAM_LOCK_ON(entry);
+> 861:  entry->k_read_param = NULL;
+> 862:  EXTCMD_K_PRAM_LOCK_OFF(entry);
+  863:
+> 864:  EXTCMD_K_WORK_LOCK_OFF();
+  865:  return 0;
+  866: }
+  867:
+  868: /**
+> 869:  *       @brief          EXTCMD request reset
+  870:  *       @param          inode           inode struct
+  871:  *       @param          file            file struct
+> 872:  *       @param          param           usb_extcmd_param_write struct
+  873:  *       @retval         0                       success
+  874:  *       @retval         -ENOMEM         short of memory
+> 875:  *       @retval         -EBUSY          this driver is opened already
+  876:  *       @retval         -EIO            I/O error
+  877:  */
+> 878: static int ioctl_k_reset(struct inode *inode, struct file *file, struct _usb_extcmd_k_param_reset *param)
+  879: {
+> 880:  struct extcmd_info *info;
+  881:
+> 882:  EXTCMD_API();
+  883:
+> 884:  info = (struct extcmd_info *)file->private_data;
+> 885:  if(info->space != EXTCMD_SPACE_KERNEL){                 // user space
+> 886:          EXTCMD_ERR();
+  887:          return -EINVAL;
+  888:  }
+  889:
+> 890:  synchronize_wake_up_event_all_node(EXTCMD_WFLAG_RESET);
+> 891:  EXTCMD_INF("kernel wake_up_event all node");
+  892:
+  893:  return 0;
+  894: }
+  895:
+  896:
+  897: /**
+> 898:  *       @brief          extcmd_user_access_ok
+> 899:  *       @param          cmd             command
+> 900:  *       @param          arg             ioctl arguments
+  901:  *       @retval         0                       success
+  902:  *       @retval         -EFAULT         segmentation fault
+  903:  */
+> 904: int extcmd_user_access_ok(unsigned int cmd, unsigned long arg)
+  905: {
+  906:  if( !access_ok((void __user *)arg, _IOC_SIZE(cmd)) )    return -EFAULT;
+  907:  return 0;
+  908: }
+  909:
+  910:
+  911: /**
+> 912:  *       @brief          ExtCmd ioctl
+  913:  *       @param          file            file struct
+> 914:  *       @param          arg                     ioctl arguments
+  915:  *       @retval         0                       success
+  916:  *       @retval         -ENOBUFS        no buffer
+  917:  *       @retval         -EFAULT         segmentation fault
+> 918:  *       @retval         -ENOTTY         invalid ioctl no.
+  919:  */
+> 920: UDIF_ERR extcmd_ioctl(UDIF_FILE *filp, UDIF_IOCTL *param)
+  921: {
+  922:  struct file fd;
+  923:  struct file *file = &fd;
+  924:  int err = 0;
+  925:  unsigned int cmd = param->cmd;
+  926:  unsigned long arg = param->arg;
+  927:
+  928:     file->private_data = udif_file_data(filp);
+> 929: //       EXTCMD_INF("extcmd_ioctl cmd=[%d]", cmd);
+  930:
+> 931:  // valid ioctl no?
+> 932:  if( _IOC_NR(cmd) > USB_IOC_EXTCMD_NBROF ){
+> 933:          EXTCMD_ERR("invalid ioctl seq. number");
+  934:          return UDIF_ERR_NOTTY;
+  935:  }
+> 936:  // check extcmd ioctl command
+  937:  if( _IOC_TYPE(cmd) != USB_IOC_EXT_CMD ){
+  938:          return UDIF_ERR_NOTTY;
+  939:  }
+  940:
+> 941:  // ioctl for what?
+  942:  switch (cmd) {
+> 943:          case USB_IOC_EXTCMD_REGISTER:
+  944:                  // Check User Area Access
+> 945:                  err = extcmd_user_access_ok(cmd, arg);
+  946:                  if(err)         return err;
+> 947:                  err = ioctl_u_register(NULL, file, (struct _usb_extcmd_param_register *)arg);
+  948:                  break;
+> 949:          case USB_IOC_EXTCMD_UNREGISTER:
+  950:                  // Check User Area Access
+> 951:                  err = extcmd_user_access_ok(cmd, arg);
+  952:                  if(err)         return err;
+> 953:                  err = ioctl_u_unregister(NULL, file, (struct _usb_extcmd_param_unregister *)arg);
+  954:                  break;
+> 955:          case USB_IOC_EXTCMD_READ:
+  956:                  // Check User Area Access
+> 957:                  err = extcmd_user_access_ok(cmd, arg);
+  958:                  if(err)         return err;
+> 959:                  err = ioctl_u_read(NULL, file, (struct _usb_extcmd_param_rw *)arg);
+  960:                  break;
+> 961:          case USB_IOC_EXTCMD_WRITE:
+  962:                  // Check User Area Access
+> 963:                  err = extcmd_user_access_ok(cmd, arg);
+  964:                  if(err)         return err;
+> 965:                  err = ioctl_u_write(NULL, file, (struct _usb_extcmd_param_rw *)arg);
+  966:                  break;
+> 967:          case USB_IOC_EXTCMD_CANCEL:
+  968:                  // Check User Area Access
+> 969:                  err = extcmd_user_access_ok(cmd, arg);
+  970:                  if(err)         return err;
+> 971:                  err = ioctl_u_cancel(NULL, file, (struct _usb_extcmd_param_cancel *)arg);
+  972:                  break;
+  973:
+> 974:          case USB_IOC_EXTCMD_K_INQUIRY:
+> 975:                  err = ioctl_k_inquiry(NULL, file, (struct _usb_extcmd_k_param_inquiry *)arg);
+  976:                  break;
+> 977:          case USB_IOC_EXTCMD_K_READ:
+> 978:                  err = ioctl_k_read(NULL, file, (struct _usb_extcmd_k_param_rw *)arg);
+  979:                  break;
+> 980:          case USB_IOC_EXTCMD_K_WRITE:
+> 981:                  err = ioctl_k_write(NULL, file, (struct _usb_extcmd_k_param_rw *)arg);
+  982:                  break;
+> 983:          case USB_IOC_EXTCMD_K_RESET:
+> 984:                  err = ioctl_k_reset(NULL, file, (struct _usb_extcmd_k_param_reset *)arg);
+  985:                  break;
+  986:          default:
+> 987:                  EXTCMD_ERR("invalid ioctl seq. number");
+  988:                  err = UDIF_ERR_NOTTY;
+  989:                  break;
+  990:  }
+  991:
+  992:     udif_file_data(filp) = file->private_data;
+
+==================================================
+FILE: Z:\a7v\partitions_200\still_extcmd_audit.txt
+==================================================
+  44: #include <linux/usb/specific_gadget/usbg_type.h>
+  45: #include <linux/usb/specific_gadget/usbg_still.h>
+  46: #include <linux/usb/specific_gadget/usb_kdbg.h>
+> 47: #include <linux/usb/specific_gadget/usb_ioctl.h>
+> 48: #include <linux/usb/specific_gadget/usb_ioctl_still.h>
+  49:
+  50: #include <linux/udif/malloc.h>
+  51:
+  52: #define FNAME "usbg_still_core.c" ///< this file name
+  53: #include "usbg_still_conf.h"
+  54: #include "usbg_still_pvt.h"
+  55:
+  56: /**
+> 57:  *        @brief          EP0 transfer callback
+  58:  *        @param          ep              EP0 ep struct
+> 59:  *        @param          req             request struct
+  60:  */
+> 61: static void sicd_ep0_comp(struct usb_ep *ep, struct usb_request *req)
+  62: {
+  63:   SICD_API();
+  64:
+  65:   if(!req) {
+  66:           SICD_ERR("req==NULL\n");
+  67:           return;
+  68:   }
+  69:
+> 70:   usb_ep_free_request(ep, req);
+  71: }
+  72:
+  73: /**
+> 74:  *        @brief          SICD Cancel request handler
+  75:  *        @param          p_ctrl          USB setup packet
+  76:  *        @param          ep0                     EP0 ep struct
+  77:  *        @retval         0                                               success
+  78:  *        @retval         USB_GADGETCORE_STALL    STALL
+> 79:  *        @retval         USB_GADGETCORE_THRU             hand over this request to another driver
+  80:  */
+> 81: static int sicd_class_cancel(const struct usb_ctrlrequest* p_ctrl, struct usb_ep* ep0)
+  82: {
+  83:   int err;
+> 84:   struct usb_request *req;
+  85:   int set_busy_flg = 0;
+  86:
+  87:   SICD_API();
+  88:
+  89:   // check data direction
+> 90:   // CancelRequest's data direction should be OUT(Host->Device)
+> 91:   if(p_ctrl->bRequestType & USB_DIR_IN) {
+  92:           return USB_GADGETCORE_STALL;
+  93:   }
+  94:
+  95:   // DS181H-4145вЂРћвЂ°С›:CancelР‹С›вЂљРќРЊР•РЏвЂ°вЂљР™StatusвЂљСЂBUSYвЂљР™SET.
+  96:   SICD_STATUS_LOCK_ON();
+  103:
+  104:  sicd_ep_dequeue_bulk();
+  105:
+> 106:  // alloc request
+> 107:  req = usb_ep_alloc_request(ep0, GFP_ATOMIC);
+  108:  if(!req) {
+> 109:          SICD_ERR("usb_ep_alloc_request\n");
+  110:          return USB_GADGETCORE_STALL;
+  111:  }
+  112:
+> 113:  // fill request
+  114:  req->buf                        = sicd_get_ep0_buffer();
+  115:  req->length                     = SICD_EP0_BUFSIZE;
+> 116:  SICD_INF("%s: size=%d, aligned=%d\n", __FUNCTION__, SICD_EP0_BUFSIZE, req->length);
+  117:  req->dma                        = (dma_addr_t)NULL;
+  118:  req->zero                       = 0;
+  119:  req->complete           = sicd_ep0_comp;
+  120:  req->no_interrupt       = 0;
+  121:  req->short_not_ok       = 0;
+  122:  req->context            = NULL;
+  123:
+> 124:  // queue request
+  125:  err = usb_ep_queue(ep0, req, GFP_ATOMIC);
+  126:
+  127:  /*
+> 128:   * we don't use CancelRequest data (transID etc.)
+  129:   */
+  130:
+  131:  if(err) {
+  132:          SICD_ERR("usb_ep_queue err_code=%d\n", err);
+> 133:          usb_ep_free_request(ep0, req);
+  134:          err = USB_GADGETCORE_STALL;
+  135:  }
+  136:
+  137:  SICD_STATUS_LOCK_ON();
+  138:
+  156: }
+  157:
+  158: /**
+> 159:  *       @brief          SICD DeviceReset request handler
+  160:  *       @param          p_ctrl          USB setup packet
+  161:  *       @param          ep0                     EP0 ep struct
+  162:  *       @retval         0                                               success
+  163:  *       @retval         USB_GADGETCORE_STALL    STALL
+> 164:  *       @retval         USB_GADGETCORE_THRU             hand over this request to another driver
+  165:  */
+> 166: static int sicd_class_device_reset(const struct usb_ctrlrequest* p_ctrl, struct usb_ep* ep0)
+  167: {
+  168:  int err;
+> 169:  struct usb_request *req;
+  170:  struct func_data_ex *p_this_still = sicd_get_this_ex();
+  171:
+  172:  SICD_API();
+  173:
+  174:  sicd_ep_dequeue_bulk();
+  175:
+> 176:  // alloc request
+> 177:  req = usb_ep_alloc_request(ep0, GFP_ATOMIC);
+  178:  if(!req) {
+> 179:          SICD_ERR("usb_ep_alloc_request\n");
+  180:          return USB_GADGETCORE_STALL;
+  181:  }
+  182:
+> 183:  // fill request  (send NULL packet)
+  184:  req->buf                        = sicd_get_ep0_buffer();
+  185:  req->length                     = 0;
+> 186:  SICD_INF("%s: size=%d, aligned=%d\n", __FUNCTION__, 0, req->length);
+  187:  req->dma                        = (dma_addr_t)NULL;
+  188:  req->zero                       = 1;
+  189:  req->complete           = sicd_ep0_comp;        // without buffer free
+  190:  req->no_interrupt       = 0;
+  191:  req->short_not_ok       = 0;
+  195:  err = sicd_bulk_out_halt_clear();
+  196:  if(err) {
+  197:          SICD_ERR("sicd_bulk_out_halt_clear err=%d\n", err);
+> 198:          usb_ep_free_request(ep0, req);
+  199:          return USB_GADGETCORE_STALL;
+  200:  }
+  201:
+  202:  err = sicd_bulk_in_halt_clear();
+  203:  if(err) {
+  204:          SICD_ERR("sicd_bulk_in_halt_clear err=%d\n", err);
+> 205:          usb_ep_free_request(ep0, req);
+  206:          return USB_GADGETCORE_STALL;
+  207:  }
+  208:
+  209:  sicd_call_user_cb(SICD_CBID_EP_CLR_HALT, 0, NULL, 0);
+  210: #endif
+  211:
+> 212:  // queue request
+  213:  err = usb_ep_queue(ep0, req, GFP_ATOMIC);
+  214:
+  215:  if(err) {
+  216:          SICD_ERR("usb_ep_queue err_code=%d\n", err);
+> 217:          usb_ep_free_request(ep0, req);
+  218:          return USB_GADGETCORE_STALL;
+  219:  }
+  220:
+  221:  SICD_STATUS_LOCK_ON();
+  222:
+  229:  else {
+  230:         SICD_STATUS_LOCK_OFF();
+  231:         SICD_RST_REQ_LOCK_ON();
+> 232:          p_this_still->reset_request_flag = TRUE;
+  233:          SICD_RST_REQ_LOCK_OFF();
+  234:          SICD_INF("USBG_STILL_EVENT_DEVICE_RESET concealed!!!");
+  235:  }
+  236:
+  237:
+  239: }
+  240:
+  241: /**
+> 242:  *       @brief          SICD GetDeviceStatus request handler
+  243:  *       @param          p_ctrl          USB setup packet
+  244:  *       @param          ep0                     EP0 ep struct
+  245:  *       @retval         0                                               success
+  246:  *       @retval         USB_GADGETCORE_STALL    STALL
+> 247:  *       @retval         USB_GADGETCORE_THRU             hand over this request to another driver
+  248:  */
+> 249: static int sicd_class_get_device_status(const struct usb_ctrlrequest* p_ctrl, struct usb_ep* ep0)
+  250: {
+  251:  int i, len, err, max_len;
+> 252:  struct usb_request *req;
+  253:  u8 *tmp_p, *buf_p;
+  254:
+  255:  struct func_data_ex *p_this_still = sicd_get_this_ex();
+  256:
+  257:  SICD_API();
+  258:
+  259:  max_len = le16_to_cpu(p_ctrl->wLength);
+  260:
+> 261:  // alloc request
+> 262:  req = usb_ep_alloc_request(ep0, GFP_ATOMIC);
+  263:  if(!req) {
+> 264:          SICD_ERR("usb_ep_alloc_request\n");
+  265:          return USB_GADGETCORE_STALL;
+  266:  }
+  267:
+  268:  // calc data len
+  269:  len = SICD_GET_DEVICE_STATUS_MIN_LEN;
+  289:          }
+  290:  }
+  291:
+> 292:  // fill request  (send NULL packet)
+  293:  req->buf                        = buf_p;
+  294:  req->length                     = len > max_len ? max_len : len;
+  295:  req->dma                        = (dma_addr_t)NULL;
+  296:  req->zero                       = 1;
+  297:  req->complete           = sicd_ep0_comp;
+  299:  req->short_not_ok       = 0;
+  300:  req->context            = NULL;
+  301:
+> 302:  // queue request
+  303:  err = usb_ep_queue(ep0, req, GFP_ATOMIC);
+  304:
+  305:  if(err) {
+  306:          SICD_ERR("usb_ep_queue err_code=%d\n", err);
+> 307:          usb_ep_free_request(ep0, req);
+  308:          err = USB_GADGETCORE_STALL;
+  309:  }
+  310:
+  311:  return err;
+  312: }
+  313:
+  314:
+  315: /**
+> 316:  *       @brief          GadgetCore callback - nop
+> 317:  *       @param          p_drv           function driver struct
+  318:  */
+  319: static void core_cb_nop(struct usb_gadget_func_driver* p_drv)
+  320: {
+  321:  SICD_FNC();
+  322: }
+  323:
+  324: /**
+> 325:  *       @brief          GadgetCore callback - start
+> 326:  *       @param          p_drv           function driver struct
+  327:  *       @param          alt                     alternative interface no.
+  328:  *       @param          list            Endpoint list
+  329:  */
+  330: static void core_cb_start( struct usb_gadget_func_driver* p_drv,
+  331:                                          unsigned char alt,
+  343:
+  344:  if (p_this_ex->activated) {
+  345:          SICD_EP_LOCK_OFF();
+> 346:          SICD_INF("already started, do nothing\n");
+  347:          return;
+  348:  }
+  349:  switch (list.num_ep) {
+  350:  case SICD_EP_IDX_MAX:
+  351:          p_this_ex->bulk_evt_mode = false;
+  371:  // event buffer initialize
+  372:  for (i=0; i<SICD_MAX_EVT_REQ_NUM; i++) {
+  373:          p_this_ex->sicd_evt_req_list[i].index      = i;
+> 374:          p_this_ex->sicd_evt_req_list[i].requesting = FALSE;
+  375:          p_this_ex->sicd_evt_req_list[i].req        = NULL;
+  376:          p_this_ex->sicd_evt_req_list[i].evt_buffer = NULL;
+  377:  }
+  378:
+  379:  // ep table initialize
+  382:          epinf                    = &(p_this_ex->ep_info[SICD_EP_IDX_BULK_IN]);
+  383:          epinf->ep_no             = 0x81;
+  384:          epinf->stalled           = FALSE;
+> 385:          epinf->u.data.requesting = FALSE;
+> 386:          epinf->u.data.req        = usb_ep_alloc_request(ep, GFP_ATOMIC);
+  387:          epinf->u.evt             = NULL;
+  388:          ep->name                 = SICD_EP_NAME_BULK_IN;
+  389:          ep->driver_data          = epinf;
+  390:
+  391:          ep                       = p_this->ptbl_ep[SICD_EP_IDX_BULK_OUT];
+  392:          epinf                    = &(p_this_ex->ep_info[SICD_EP_IDX_BULK_OUT]);
+  393:          epinf->ep_no             = 0x02;
+  394:          epinf->stalled           = FALSE;
+> 395:          epinf->u.data.requesting = FALSE;
+> 396:          epinf->u.data.req        = usb_ep_alloc_request(ep, GFP_ATOMIC);
+  397:          epinf->u.evt             = NULL;
+  398:          ep->name                 = SICD_EP_NAME_BULK_OUT;
+  399:          ep->driver_data          = epinf;
+  400:
+  401:          ep                       = p_this->ptbl_ep[SICD_EP_IDX_INT_IN];
+  402:          epinf                    = &(p_this_ex->ep_info[SICD_EP_IDX_INT_IN]);
+  403:          epinf->ep_no             = 0x83;
+  404:          epinf->stalled           = FALSE;
+> 405:          epinf->u.data.requesting = FALSE;
+  406:          epinf->u.data.req        = NULL;
+  407:          epinf->u.evt             = p_this_ex->sicd_evt_req_list;
+  408:          ep->name                 = SICD_EP_NAME_INT_IN;
+  409:          ep->driver_data          = epinf;
+  410:  } else {
+  412:          epinf                    = &(p_this_ex->ep_info[SICD_EP_IDX_BULK_IN]);
+  413:          epinf->ep_no             = 0x81;
+  414:          epinf->stalled           = FALSE;
+> 415:          epinf->u.data.requesting = FALSE;
+> 416:          epinf->u.data.req        = usb_ep_alloc_request(ep, GFP_ATOMIC);
+  417:          // bulkIn event mode
+  418:          epinf->u.evt             = p_this_ex->sicd_evt_req_list;
+  419:          ep->name                 = SICD_EP_NAME_BULK_IN;
+  420:          ep->driver_data          = epinf;
+  421:
+  423:          epinf                    = &(p_this_ex->ep_info[SICD_EP_IDX_BULK_OUT]);
+  424:          epinf->ep_no             = 0x02;
+  425:          epinf->stalled           = FALSE;
+> 426:          epinf->u.data.requesting = FALSE;
+> 427:          epinf->u.data.req        = usb_ep_alloc_request(ep, GFP_ATOMIC);
+  428:          epinf->u.evt             = NULL;
+  429:          ep->name                 = SICD_EP_NAME_BULK_OUT;
+  430:          ep->driver_data          = epinf;
+  431:
+  432:          // not use when bulkIn event mode
+  433:          epinf                    = &(p_this_ex->ep_info[SICD_EP_IDX_INT_IN]);
+  434:          epinf->ep_no             = 0xFF;
+  435:          epinf->stalled           = FALSE;
+> 436:          epinf->u.data.requesting = FALSE;
+  437:          epinf->u.data.req        = NULL;
+  438:          epinf->u.evt             = NULL;
+  439:  }
+  440:
+  441:  // print EP info
+  460: }
+  461:
+  462: /**
+> 463:  *       @brief          GadgetCore callback - stop
+> 464:  *       @param          p_drv           function driver struct
+  465:  */
+  466: static void core_cb_stop( struct usb_gadget_func_driver* p_drv )
+  467: {
+  468:  int ep_no, i;
+  469:  struct func_data    *p_this    = sicd_get_this();
+  475:
+  476:  if (!p_this_ex->activated) {
+  477:          SICD_EP_LOCK_OFF();
+> 478:          SICD_INF("already stopped, do nothing\n");
+  479:          return;
+  480:  }
+  481:  p_this_ex->activated = false;
+  482:
+  483:  sicd_ep_dequeue_all();
+  484:
+  485:  if (sicd_check_req_comp_waiting()) {
+  486:          // stop usb_ep_queue()
+> 487:          p_this_ex->stop_usb_request = true;
+> 488:          // temporarily cancel irqsave if there are pending requests
+  489:          SICD_EP_LOCK_OFF();
+  490:          if (wait_for_completion_interruptible(&(p_this_ex->req_wait_completion))) {
+  491:                  SICD_INF("interrupted completion\n");
+  492:          }
+  493:          SICD_EP_LOCK_ON();
+  494:          // usb_ep_queue() is started but exclusive by spinlock
+> 495:          p_this_ex->stop_usb_request = false;
+  496:  }
+  497:
+  498:  // ep info initalize
+  499:  for (ep_no = 0; ep_no < p_this_ex->ep_max_num; ep_no++) {
+  500:          if (p_this_ex->ep_info[ep_no].u.data.req != NULL) {
+> 501:                  usb_ep_free_request(p_this->ptbl_ep[ep_no], p_this_ex->ep_info[ep_no].u.data.req);
+  502:          }
+  503:          if (p_this_ex->ep_info[ep_no].u.evt != NULL) {
+  504:                  for (i=0; i<SICD_MAX_EVT_REQ_NUM; i++) {
+  505:                          sicd_free_evt_req_info(p_this->ptbl_ep[ep_no], &p_this_ex->ep_info[ep_no].u.evt[i]);
+  506:                  }
+  521: }
+  522:
+  523: /**
+> 524:  *       @brief          GadgetCore callback - set halt
+> 525:  *       @param          p_drv           function driver struct
+  526:  *       @param          p_ep            stalled ep
+  527:  *       @retval         0                                               success
+  528:  *       @retval         USB_GADGETCORE_STALL    STALL
+  529:  */
+  530: static int core_cb_set_halt( struct usb_gadget_func_driver* p_drv,
+  543:  ep_info = (struct sicd_ep_info *)p_ep->driver_data;
+  544:  ep_info->stalled = TRUE;
+  545:
+> 546:  // dequeue requests
+  547:  sicd_ep_dequeue(p_ep);
+  548:
+  549:  if(usb_ep_set_halt(p_ep) != 0){
+  550:          err = USB_GADGETCORE_STALL;
+  551:  }
+  558: }
+  559:
+  560: /**
+> 561:  *       @brief          GadgetCore callback - clear halt
+> 562:  *       @param          p_drv           function driver struct
+  563:  *       @param          p_ep            stalled ep
+  564:  *       @retval         0                                               success
+  565:  *       @retval         USB_GADGETCORE_STALL    STALL
+  566:  */
+  567: static int core_cb_clear_halt( struct usb_gadget_func_driver* p_drv,
+  599: }
+  600:
+  601: /**
+> 602:  *       @brief          GadgetCore callback - class request
+> 603:  *       @param          p_drv           function driver struct
+  604:  *       @param          p_ctrl          USB setup packet
+  605:  *       @param          ep0                     EP0 ep struct
+  606:  *       @retval         0                                               success
+  607:  *       @retval         USB_GADGETCORE_STALL    STALL
+> 608:  *       @retval         USB_GADGETCORE_THRU             hand over this request to another driver
+  609:  */
+  610: static int core_cb_class( struct usb_gadget_func_driver* p_drv,
+> 611:                                     const struct usb_ctrlrequest* p_ctrl,
+  612:                                     struct usb_ep* ep0 )
+  613: {
+  614:  int err = 0;
+  615:
+  616:  SICD_API();
+  617:
+> 618:  // Is this Still Image Capture Device class request?
+> 619:  if(!(p_ctrl->bRequestType & USB_TYPE_CLASS) ||
+> 620:     !(p_ctrl->bRequestType & USB_RECIP_INTERFACE)) {
+> 621:          SICD_INF("bmRequestType is not for SICD\n");
+> 622:          // this request if NOT for us(SICD)
+  623:          return USB_GADGETCORE_THRU;
+  624:  }
+  625:
+> 626:  SICD_INF("bRequest is 0x%x\n", p_ctrl->bRequest);
+  627:
+> 628:  switch(p_ctrl->bRequest) {
+> 629:          case SICD_B_REQUEST_CANCEL:
+> 630:                  // Cancel_Request
+  631:                  err = sicd_class_cancel(p_ctrl, ep0);
+  632:                  break;
+> 633:          case SICD_B_REQUEST_DEVICE_RESET:
+> 634:                  // Device_Reset_Request
+  635:                  err = sicd_class_device_reset(p_ctrl, ep0);
+  636:                  break;
+> 637:          case SICD_B_REQUEST_GET_DEVICE_STATUS:
+  638:                  // Get_Device_Status
+  639:                  err = sicd_class_get_device_status(p_ctrl, ep0);
+  640:                  break;
+> 641:          case SICD_B_REQUEST_GET_EX_EVENT_DATA:
+> 642:                  // we NOT support this request, do not "break"
+  643:          default:
+> 644:                  // unknown request
+  645:                  err = USB_GADGETCORE_STALL;
+  646:                  break;
+  647:  }
+  648:
+  649:  return err;
+  650: }
+  651:
+> 652: #ifdef SICD_CFG_HANDLE_VENDOR_REQUEST
+  653:
+  654: /**
+> 655:  *       @brief          GadgetCore callback - vendor request
+> 656:  *       @param          p_drv           function driver struct
+  657:  *       @param          p_ctrl          USB setup packet
+  658:  *       @param          ep0                     EP0 ep struct
+  659:  *       @retval         0                                               success
+  660:  *       @retval         USB_GADGETCORE_STALL    STALL
+> 661:  *       @retval         USB_GADGETCORE_THRU             hand over this request to another driver
+  662:  */
+  663: static int core_cb_vendor( struct usb_gadget_func_driver* p_drv,
+> 664:                                          const struct usb_ctrlrequest* p_ctrl,
+  665:                                          struct usb_ep* ep0 )
+  666: {
+  667:  SICD_API();
+  668:
+  669:  // nop for now
+  671:
+  672: }
+  673:
+> 674: #endif // SICD_CFG_HANDLE_VENDOR_REQUEST
+  675:
+  676: /**
+> 677:  *       @brief          SICD core ioctl - probe
+  678:  *       @param          file            file struct
+> 679:  *       @param          arg                     ioctl arguments
+  680:  *       @retval         0                       success
+  681:  *       @retval         -ENOBUFS        no buffer
+  682:  */
+> 683: static int ioctl_probe(struct file *file, unsigned long arg)
+  684: {
+  685:  int err;
+  686:  struct usb_gadget_func_driver* reginfo;
+> 687:  struct probe_info       *p_info    = (struct probe_info *)arg;
+  688:  struct func_data        *p_this    = sicd_get_this();
+  689:
+  690:  SICD_FNC();
+  691:
+> 692:  if(usbg_cmn_copy_probe_info(p_this, p_info)){
+> 693:          SICD_ERR("copy probe info\n");
+  694:          return -ENOBUFS;
+  695:  }
+  696:
+  697:  reginfo     = &(p_this->core_reg_info);
+> 698:  reginfo->function               = SICD_FUNC_NAME;
+  699:  reginfo->context                = p_this;
+  700:  reginfo->start                  = core_cb_start;
+  701:  reginfo->stop                   = core_cb_stop;
+  702:  reginfo->class                  = core_cb_class;
+> 703: #ifdef SICD_CFG_HANDLE_VENDOR_REQUEST
+  704:  reginfo->vendor                 = core_cb_vendor;
+  705: #endif
+  706:  reginfo->ep_set_halt    = core_cb_set_halt;
+  707:  reginfo->ep_clear_halt  = core_cb_clear_halt;
+  708:  reginfo->suspend                = core_cb_nop;
+  712:  reginfo->interface =
+  713:          p_this->info.tbl_interface[0].uc_interface;
+  714:
+> 715:  SICD_INF("register %s, cfg=%d, if=%d\n",
+> 716:                          reginfo->function,
+  717:                          reginfo->config,
+  718:                          reginfo->interface);
+  719:
+> 720:  err = usb_gadgetcore_register_driver(reginfo);
+  721:  if(err) {
+> 722:          SICD_INF("usb_gadgetcore_register_driver error=%d\n",err);
+  723:  }
+  724:
+  725:  p_this->info.HasExtendedTblIf = false;
+  726:
+  727:     if( p_this->info.extended_tbl_interface ){
+  728:
+> 729:         SICD_INF("Register extended_tbl_interface.\n");
+  730:
+  731:         p_this->info.HasExtendedTblIf = true;
+  732:
+  733:         memcpy( &p_this->extended_core_reg_info, &p_this->core_reg_info, sizeof( struct usb_gadget_func_driver ) );
+  734:
+  740:         reginfo->interface =
+  741:             p_this->info.extended_tbl_interface[0].uc_interface;
+  742:
+> 743:         SICD_INF("register %s, cfg=%d, if=%d\n",
+> 744:             reginfo->function,
+  745:             reginfo->config,
+  746:             reginfo->interface);
+  747:
+> 748:         err = usb_gadgetcore_register_driver( reginfo );
+  749:
+  750:         if( err ) {
+  751:
+> 752:             SICD_INF("usb_gadgetcore_register_driver error=%d\n",err);
+  753:
+  754:         }
+  755:
+  756:     }
+  757:
+  759: }
+  760:
+  761: /**
+> 762:  *       @brief          SICD core ioctl - set status
+  763:  *       @param          file            file struct
+> 764:  *       @param          arg                     ioctl arguments
+  765:  *       @retval         0                       success
+  766:  */
+> 767: static int ioctl_set_status(struct file *file, unsigned long arg)
+  768: {
+  769:  int err;
+  770:  struct usbg_still_status st;
+  771:
+  772:  err = copy_from_user(&st, (struct usbg_still_status *)arg, sizeof(struct usbg_still_status));
+  780: }
+  781:
+  782: /**
+> 783:  *       @brief          SICD core ioctl - remove
+  784:  *       @param          file            file struct
+> 785:  *       @param          arg                     ioctl arguments
+  786:  *       @retval         0                       success
+  787:  *       @retval         -ENOBUFS        no buffer
+  788:  */
+> 789: static int ioctl_remove(struct file *file, unsigned long arg)
+  790: {
+  791:  int ret;
+  792:  struct func_data* p_this = sicd_get_this();
+  793:
+  794:  SICD_FNC();
+  795:
+  796:     if( p_this->info.HasExtendedTblIf == true ){
+> 797:         usb_gadgetcore_unregister_driver( &p_this->extended_core_reg_info );
+  798:     }
+  799:
+> 800:  ret = usb_gadgetcore_unregister_driver(&(p_this->core_reg_info));
+> 801:  usbg_cmn_clear_probe_info(p_this);
+  802:
+  803:  return ret;
+  804: }
+  805:
+  806: /**
+> 807:  *       @brief          SICD core ioctl - set error
+  808:  *       @param          file            file struct
+> 809:  *       @param          arg                     ioctl arguments
+  810:  *       @retval         0                       success
+  811:  *       @retval         -ENOBUFS        no buffer
+  812:  */
+> 813: static int ioctl_set_error(struct file *file, unsigned long arg)
+  814: {
+  815:  int err;
+  816:  struct usbg_still_status st;
+  817:
+  818:  SICD_FNC();
+  824:          SICD_STATUS_LOCK_OFF();
+  825:  }
+  826:
+> 827: //       printk("ioctl_set_error status=%d, error=%d\n", st.status, st.error);
+  828:
+  829:  // Bulk-In/Bulk-OutвЂљРњвЂ”СEpвЂљР™вЂРћвЂљВµвЂљР”STALLвЂљС–вЂљв„–вЂљР№вЂўKвЂ”vвЂљР„вЂљВ вЂљР№
+  830:  // PIMA15740 7.2.1.2 Device BehaviorР‹QРЏР–
+> 831:  st.error = USBG_IOC_ERR_RECV | USBG_IOC_ERR_SEND;
+  832:
+  833:  if(st.error & USBG_IOC_ERR_RECV) {
+  834:          err = sicd_bulk_out_halt();
+  835:          if(err) {
+  836:                  SICD_ERR("BULK-OUT ep halt fail\n");
+  837:          }
+  838:  }
+  839:
+> 840:  if(st.error & USBG_IOC_ERR_SEND) {
+  841:          err = sicd_bulk_in_halt();
+  842:          if(err) {
+  843:                  SICD_ERR("BULK-IN ep halt fail\n");
+  844:          }
+  845:  }
+  850: }
+  851:
+  852: /**
+> 853:  *       @brief          SICD core ioctl - Gadget functin driver common
+  854:  *       @param          file            file struct
+> 855:  *       @param          arg                     ioctl arguments
+  856:  *       @retval         0                       success
+  857:  *       @retval         -ENOBUFS        no buffer
+  858:  *       @retval         -EFAULT         segmentation fault
+> 859:  *       @retval         -ENOTTY         invalid ioctl no.
+  860:  */
+> 861: static int ioctl_cmn(struct file *file, unsigned int cmd, unsigned long arg)
+  862: {
+  863:  int err = 0;
+  864:
+  865: //       SICD_FNC();
+  866:
+> 867:  // valid ioctl no?
+  868:  if( _IOC_NR(cmd) > USB_IOC_CMN_NBROF ){
+> 869:          SICD_ERR("invalid ioctl seq. number\n");
+  870:          return -ENOTTY;
+  871:  }
+  872:
+> 873:  // read/write access?
+  874:  err = !access_ok((void *)arg, _IOC_SIZE(cmd) );
+  875:
+  876:  // access ok?
+  877:  if(err){
+> 878:          SICD_ERR("invalid ioctl dir\n");
+  879:          return -EFAULT;
+  880:  }
+  881:
+> 882:  // ioctl for what?
+  883:  switch (cmd) {
+> 884:          case USB_IOC_CMN_PROBE:
+> 885:                  err = ioctl_probe(file, arg);
+  886:                  break;
+  887:          case USB_IOC_CMN_REMOVE:
+> 888:                  err = ioctl_remove(file, arg);
+  889:                  break;
+  890:          default:
+> 891:                  SICD_ERR("invalid ioctl seq. number\n");
+  892:                  err = -ENOTTY;
+  893:                  break;
+  894:  }
+  895:
+  896:  return err;
+  897: }
+  898:
+  899: /**
+> 900:  *       @brief          SICD core ioctl - SICD protocol
+  901:  *       @param          file            file struct
+> 902:  *       @param          arg                     ioctl arguments
+  903:  *       @retval         0                       success
+  904:  *       @retval         -ENOBUFS        no buffer
+  905:  *       @retval         -EFAULT         segmentation fault
+> 906:  *       @retval         -ENOTTY         invalid ioctl no.
+  907:  */
+> 908: static int ioctl_still(struct file *file, unsigned int cmd, unsigned long arg)
+  909: {
+  910:  int err = 0;
+  911:
+  912: //       SICD_FNC();
+  913:
+> 914:  // valid ioctl no?
+  915:  if( _IOC_NR(cmd) > USBG_IOC_STILL_NBROF ){
+> 916:          SICD_ERR("invalid ioctl seq. number\n");
+  917:          return -ENOTTY;
+  918:  }
+  919:
+> 920:  // read/write access?
+  921:  err = !access_ok((void *)arg, _IOC_SIZE(cmd) );
+  922:
+  923:  // access ok?
+  924:  if(err){
+> 925:          SICD_ERR("invalid ioctl dir\n");
+  926:          return -EFAULT;
+  927:  }
+  928:
+> 929:  // ioctl for what?
+  930:  switch (cmd) {
+  931:          case USBG_IOC_STILL_SET_STATUS:
+> 932:                  err = ioctl_set_status(file, arg);
+  933:                  break;
+  934:          case USBG_IOC_STILL_SET_ERROR:
+> 935:                  err = ioctl_set_error(file, arg);
+  936:                  break;
+  937:          default:
+> 938:                  SICD_ERR("invalid ioctl seq. number\n");
+  939:                  err = -ENOTTY;
+  940:                  break;
+  941:  }
+  942:
+  943:  return err;
+  945:
+  946:
+  947: /**
+> 948:  *       @brief          SICD core driver open
+  949:  *       @param          inode           inode struct
+  950:  *       @param          file            file struct
+  951:  *       @retval         0                       success
+  952:  */
+> 953: UDIF_ERR sicd_core_open(UDIF_FILE *filp)
+  954: {
+  955:  struct file fd;
+  956:  struct file *file = &fd;
+  957:  struct func_data_ex *p_this_still = sicd_get_this_ex();
+  958:
+  959:  SICD_API();
+  960:
+  961:     SICD_RST_REQ_LOCK_ON();
+> 962:  p_this_still->reset_request_flag = FALSE;
+  963:     SICD_RST_REQ_LOCK_OFF();
+  964:
+  965:  sicd_link_this_to_file(file);
+  966:     udif_file_data(filp) = file->private_data;
+  967:
+  982: }
+  983:
+  984: /**
+> 985:  *       @brief          SICD core ioctl
+  986:  *       @param          inode           inode struct
+  987:  *       @param          file            file struct
+> 988:  *       @param          cmd                     ioctl no.
+> 989:  *       @param          arg                     ioctl arguments
+  990:  *       @retval         0                       success
+> 991:  *       @retval         -ENOTTY         wrong ioctl no.
+  992:  */
+> 993: UDIF_ERR sicd_core_ioctl(UDIF_FILE *filp, UDIF_IOCTL *param)
+  994: {
+  995:  struct file fd;
+  996:  struct file *file = &fd;
+  997:  unsigned int cmd = param->cmd;
+  998:  unsigned long arg = param->arg;
+  1002:
+  1003:     file->private_data = udif_file_data(filp);
+  1004:         if( _IOC_TYPE(cmd) == USB_IOC_CMN ){
+> 1005:                 // common ioctl
+> 1006:                 err = ioctl_cmn(file, cmd, arg );
+  1007:         } else if( _IOC_TYPE(cmd) == USB_IOC_SICD_CORE ) {
+> 1008:                 // still image ioctl
+> 1009:                 err = ioctl_still(file, cmd, arg );
+  1010:         }
+  1011:         else {
+> 1012:                 // invalid ioctl
+> 1013:                 SICD_ERR("invalid ioctl magic number\n");
+  1014:                 err = UDIF_ERR_NOTTY;
+  1015:         }
+  1016:     udif_file_data(filp) = file->private_data;
+  1017:
+  1018:         return (UDIF_ERR)err;
+  1019: }
+> === usb_extcmd_main.c ===
+  1: /**
+> 2:  * @file   usb_extcmd_main.c
+> 3:  * @brief  USB EXTCMD(USB Extension Command) - main
+  4:  *
+  5:  *         Copyright 2008,2011 Sony Corporation
+  6:  * Copyright 2018, 2019 Sony Imaging Products and Solutions Incorporated.
+  7:  *
+  8:  * This program is free software: you can redistribute it and/or modify
+  28: #include <mach/udif/devno.h>
+  29: #endif
+  30:
+> 31: #define FNAME "usb_extcmd_main.c"
+> 32: #include "usb_extcmd_pvt.h"
+  33:
+  34:
+  35: /*
+  36:  *        @brief  Licence
+  37:  */
+  42:
+  43:
+  44: /**
+> 45:  *        @brief  File operations (/dev/usb/extcmd)
+  46:  */
+> 47: static struct UDIF_CDEV_OPS extcmd_fops = {
+> 48:     .open  = extcmd_open,
+> 49:     .close = extcmd_release,
+> 50:     .ioctl = extcmd_ioctl,
+  51: };
+  52:
+  53:
+  54: #ifdef CONFIG_OSAL_UDIF
+  55: /**
+  56:  *        @brief  driver information for cdev
+  57:  */
+> 58: struct UDIF_CDEV extcmd_dev;
+  59: #else
+  60: /**
+  61:  *        @brief  driver information for sonymisc
+  62:  */
+> 63: static struct sonymisc_device extcmd_dev = {
+  64:     .class        = DEV_CLASS_CHR,
+  65:     .minor        = MY_MINOR,
+  66:     .name = MY_NAME,
+> 67:     .fops = &extcmd_fops,
+  68:     .gd           = NULL,
+  69: };
+  70: #endif
+  71:
+  72:
+  82: #endif
+  83:   int err;
+  84:
+> 85:   // driver register
+  86: #ifdef CONFIG_OSAL_UDIF
+> 87:   node = udif_device_node(UDIF_NODE_USB_EXTCMD);
+> 88:   udif_cdev_init(&extcmd_dev, node, &extcmd_fops, NULL);
+> 89:   res = udif_cdev_register(&extcmd_dev);
+  90:   err = (int)res;
+  91:   if (UDIF_ERR_OK != res) {
+> 92:           printk(KERN_ERR "%s extcmd udif_cdev_register err=%d\n", __FUNCTION__, res);
+  93:           return err;
+  94:   }
+  95: #else
+> 96:   err = sonymisc_register(&extcmd_dev);
+  97:   if(err){
+  98:           return err;
+  99:   }
+  100: #endif
+> 101:  EXTCMD_API();
+  102:
+> 103:  // create extcmd instance
+> 104:  err = extcmd_create_this();
+  105:  if(err){
+  106: #ifdef CONFIG_OSAL_UDIF
+> 107:          udif_cdev_unregister(&extcmd_dev);
+  108: #else
+> 109:      sonymisc_deregister(&extcmd_dev);
+  110: #endif
+  111:          return err;
+  112:  }
+> 113:  // create command list
+  114:  err = list_init();
+  115:  if(err){
+  116: #ifdef CONFIG_OSAL_UDIF
+> 117:          udif_cdev_unregister(&extcmd_dev);
+  118: #else
+> 119:      sonymisc_deregister(&extcmd_dev);
+  120: #endif
+> 121:          extcmd_delete_this();
+  122:          return err;
+  123:  }
+> 124:  EXTCMD_LOCK_INI();
+  125:
+  126:  return 0;
+  127: }
+  128:
+  129: /*
+  131:  */
+  132: static void __exit stop_module(void)
+  133: {
+> 134:  EXTCMD_API();
+  135:
+> 136:  // delete command list
+  137:  list_finalize();
+> 138:  // delete extcmd instance
+> 139:  extcmd_delete_this();
+  140:  // check memory leak
+> 141:  extcmd_mem_check();
+  142:
+> 143:  // driver deregister
+  144: #ifdef CONFIG_OSAL_UDIF
+  145:     // CharacterDeviceвЂљРњвЂњoпїЅ^РЊРЅРЏСљ
+> 146:  udif_cdev_unregister(&extcmd_dev);
+  147: #else
+> 148:     sonymisc_deregister(&extcmd_dev);
+  149: #endif
+  150: }
+  151:
+  152:
+  153: // module_init/module_exit
+
+==================================================
+FILE: Z:\a7v\partitions_200\specific_usb_audit.txt
+==================================================
+  77: //    SICD_FNC();
+  78:
+  79:     if(sicd_this != NULL) {
+> 80:           // instance is already created
+  81:           // nothint to do
+  82:           return 0;
+  83:   }
+  84:
+  85:     // alloc driver instance area
+  108:  p_this_ex->req_comp_waiting = false;
+  109:  init_completion(&(p_this_ex->req_wait_completion));
+  110:
+> 111:  // new usb request stop flag
+> 112:  p_this_ex->stop_usb_request = false;
+  113:
+  114:  // link informations this->this_ex
+  115:  p_this->vp_user = p_this_ex;
+  116:  sicd_this = p_this;
+  117:
+  241: }
+  242:
+  243: /**
+> 244:  *       @brief          Call user area callback function
+> 245:  *       @param          cb_id   callback ID
+  246:  *       @param          evt_id  event ID
+  247:  *       @param          arg             arguments
+  248:  *       @param          size    argument size
+  249:  */
+  250: void sicd_call_user_cb(int cb_id, int evt_id, void *arg, int size)
+  284:                  user_cb = p_this->info.event.vendor_req;
+  285:                  break;
+  286:          default:
+> 287:                  SICD_ERR("Unknown Callback ID\n");
+  288:                  return;
+  289:  }
+  290:
+  291:  usb_event_add_queue(USB_EVENT_PRI_NORMAL,
+  292:                  user_cb, handle, evt_id, size, arg);
+  374: }
+  375:
+  376: /**
+> 377:  *       @brief          Start request
+  378:  *       @param          ep_id   Endpoint ID
+  379:  */
+> 380: void sicd_request_start(int ep_id)
+  381: {
+  382:
+> 383:     sicd_set_requesting_flag( ep_id, TRUE );
+  384:
+  385: }
+  386:
+  387: /**
+> 388:  *       @brief          Stop request
+  389:  *       @param          ep_id   Endpoint ID
+  390:  */
+> 391: void sicd_request_stop(int ep_id)
+  392: {
+  393:
+> 394:     sicd_set_requesting_flag( ep_id, FALSE );
+  395:
+  396: }
+  397:
+  398: /**
+> 399:  *       @brief          Requesting?
+  400:  *       @param          ep_id   Endpoint ID
+  401:  */
+> 402: int  sicd_is_requesting(int ep_id)
+  403: {
+  404:
+  405:     struct func_data_ex *p_this_still = sicd_get_this_ex();
+  406:
+  407:     if( !p_this_still || !(p_this_still->ep_info)) {
+  410:
+  411:     }else{
+  412:
+> 413:         SICD_REQUESTING_LOCK_ON();
+  414:
+> 415:         if( p_this_still->ep_info[ep_id].u.data.requesting ){
+  416:
+> 417:             SICD_REQUESTING_LOCK_OFF();
+  418:
+  419:             return TRUE;
+  420:
+  421:         }
+  422:
+> 423:         SICD_REQUESTING_LOCK_OFF();
+  424:
+  425:     }
+  426:
+  427:     return FALSE;
+  428:
+  429: }
+  430:
+  431: /**
+> 432:  *       @brief          Set requesting flag
+  433:  *       @param          ep_id   Endpoint ID
+> 434:   *      @param          flag    requesting flag to be set. TRUE or FALSE.
+  435:  */
+> 436: void sicd_set_requesting_flag( int ep_id, int flag )
+  437: {
+  438:
+  439:     struct func_data_ex *p_this_still = sicd_get_this_ex();
+  440:
+  441:     if( !p_this_still || !(p_this_still->ep_info)) {
+  444:
+  445:     }else{
+  446:
+> 447:         if( ( flag == TRUE ) && sicd_is_requesting( ep_id ) ){
+  448:
+> 449:             SICD_INF("request already queued\n");
+  450:
+  451:         }
+  452:
+> 453:         SICD_REQUESTING_LOCK_ON();
+  454:
+> 455:         p_this_still->ep_info[ep_id].u.data.requesting = flag;
+  456:
+> 457:         SICD_REQUESTING_LOCK_OFF();
+  458:
+  459:     }
+  460:
+  461: }
+  462:
+  463:
+  464: /**
+> 465:  *       @brief          Dequeue request
+  466:  *       @param          ep              struct ep
+  467:  */
+  468: void sicd_ep_dequeue(struct usb_ep *ep)
+  469: {
+  470:     int i;
+  479:
+  480:     switch (ep_inf->ep_no) {
+  481:     case 0x81: /* data - BULK_IN */
+> 482:         SICD_REQUESTING_LOCK_ON();
+> 483:         if (ep_inf->u.data.req && ep_inf->u.data.requesting) {
+> 484:             SICD_REQUESTING_LOCK_OFF();
+  485:             usb_ep_dequeue(ep, ep_inf->u.data.req);
+  486:         }
+  487:         else {
+> 488:             SICD_REQUESTING_LOCK_OFF();
+> 489:             SICD_INF("request==NULL\n");
+  490:         }
+  491:         if (ep_inf->u.evt != NULL) { /* bulk event mode */
+  492:             for (i=0; i<SICD_MAX_EVT_REQ_NUM; i++) {
+> 493:                 if(ep_inf->u.evt[i].req && ep_inf->u.evt[i].requesting) {
+  494:                     usb_ep_dequeue(ep, ep_inf->u.evt[i].req);
+  495:                 }
+  496:             }
+  497:         }
+  498:         break;
+  499:     case 0x02: /* data - BULK_OUT */
+> 500:         SICD_REQUESTING_LOCK_ON();
+> 501:         if (ep_inf->u.data.req && ep_inf->u.data.requesting) {
+> 502:             SICD_REQUESTING_LOCK_OFF();
+  503:             usb_ep_dequeue(ep, ep_inf->u.data.req);
+  504:         }
+  505:         else {
+> 506:             SICD_REQUESTING_LOCK_OFF();
+> 507:             SICD_INF("request==NULL\n");
+  508:         }
+  509:         break;
+  510:     case 0x83: /* event - INT_IN */
+  511:         /* РµвЂСРіРѓС–РµвЂЎС”РіРѓвЂ”РµвЂ¦С“РіРѓВ®SICD_EP_LOCKРіРѓВ§РівЂљСћРівЂљР‡РівЂљВ»РівЂљв„–Р¶Р‹вЂ™РґВ»вЂ“Р¶С‘в‚¬ */
+  512:         for (i=0; i<SICD_MAX_EVT_REQ_NUM; i++) {
+> 513:             if(ep_inf->u.evt[i].req && ep_inf->u.evt[i].requesting) {
+  514:                 usb_ep_dequeue(ep, ep_inf->u.evt[i].req);
+  515:             }
+  516:         }
+  517:         break;
+  518:     default:
+  522: }
+  523:
+  524: /**
+> 525:  *       @brief          Dequeue request from bulk ep
+  526:  */
+  527: void sicd_ep_dequeue_bulk(void)
+  528: {
+  529:  struct usb_ep *ep;
+  530:
+  545: }
+  546:
+  547: /**
+> 548:  *       @brief          Dequeue request from all ep
+  549:  */
+  550: void sicd_ep_dequeue_all(void)
+  551: {
+  552:  int i;
+  553:  struct func_data_ex *p_this_still = sicd_get_this_ex();
+  572: }
+  573:
+  574: /**
+> 575:  *       @brief  first, check request complete status for completion
+  576:  */
+  577: bool sicd_check_req_comp_waiting(void)
+  578: {
+  579:     int ep_no, i;
+  580:     struct func_data_ex *p_this_still = sicd_get_this_ex();
+  581:
+> 582:     SICD_REQUESTING_LOCK_ON();
+  583:     SICD_EVT_QUE_LOCK_ON();
+  584:
+  585:     for (ep_no = 0; ep_no < p_this_still->ep_max_num; ep_no++) {
+> 586:         if (p_this_still->ep_info[ep_no].u.data.requesting == TRUE) {
+  587:             goto found_waiting;
+  588:         }
+  589:         if (p_this_still->ep_info[ep_no].u.evt != NULL) {
+  590:             for (i=0; i < SICD_MAX_EVT_REQ_NUM; i++) {
+> 591:                 if (p_this_still->ep_info[ep_no].u.evt[i].requesting == TRUE)
+  592:                     goto found_waiting;
+  593:             }
+  594:         }
+  595:     }
+  596:
+  597:     SICD_EVT_QUE_LOCK_OFF();
+> 598:     SICD_REQUESTING_LOCK_OFF();
+  599:
+  600:     return false;
+  601:
+  602: found_waiting:
+  603:     p_this_still->req_comp_waiting = true;
+  604:
+  605:     SICD_EVT_QUE_LOCK_OFF();
+> 606:     SICD_REQUESTING_LOCK_OFF();
+  607:
+  608:     return true;
+  609: }
+  610:
+  611: /**
+> 612:  *       @brief  recheck request complete status
+  613:  */
+  614: void sicd_recheck_req_comp_waiting(void)
+  615: {
+  616:     int ep_no, i;
+  617:     struct func_data_ex *p_this_still = sicd_get_this_ex();
+  618:
+> 619:     SICD_REQUESTING_LOCK_ON();
+  620:     SICD_EVT_QUE_LOCK_ON();
+  621:     if (p_this_still->req_comp_waiting) { // only when core_cb_stop() is running.
+  622:
+  623:         for (ep_no = 0; ep_no < p_this_still->ep_max_num; ep_no++) {
+> 624:             if (p_this_still->ep_info[ep_no].u.data.requesting == TRUE) {
+  625:                 goto found_waiting;
+  626:             }
+  627:             if (p_this_still->ep_info[ep_no].u.evt != NULL) {
+  628:                 for (i=0; i < SICD_MAX_EVT_REQ_NUM; i++) {
+> 629:                     if (p_this_still->ep_info[ep_no].u.evt[i].requesting == TRUE)
+  630:                         goto found_waiting;
+  631:                 }
+  632:             }
+  633:         }
+  634:
+  638:
+  639: found_waiting:
+  640:     SICD_EVT_QUE_LOCK_OFF();
+> 641:     SICD_REQUESTING_LOCK_OFF();
+  642:
+  643:     return;
+  644: }
+  645:
+  646: /**
+  789: }
+  790:
+  791: /**
+> 792:  *       @brief          Get usb_request area
+> 793:  *       @retval         usb_request address
+  794:  */
+> 795: struct usb_request *sicd_get_request(struct usb_ep *ep)
+  796: {
+  797:  struct sicd_ep_info *ep_inf = sicd_get_ep_info(ep);
+  798:
+  799:  SICD_FNC();
+  800:
+  802:          return ep_inf->u.data.req;
+  803:  }
+  804:  else {
+> 805:          SICD_INF("request==NULL\n");
+  806:          return NULL;
+  807:  }
+  808: }
+  809:
+  810:
+  811: /**
+> 812:  *       @brief          alloc event request and buffer
+> 813:  *       @retval         event request info
+  814:  */
+  815: struct sicd_evt_req *sicd_alloc_evt_req_info(struct usb_ep *ep)
+  816: {
+  817:     int i;
+  818:     struct sicd_ep_info *ep_inf = sicd_get_ep_info(ep);
+  823:     if(ep_inf) {
+  824:         // return not used buffer pointer from buffer list
+  825:         for (i=0; i<SICD_MAX_EVT_REQ_NUM; i++) {
+> 826:             if (ep_inf->u.evt[i].requesting == FALSE) {
+  827:                 ep_inf->u.evt[i].evt_buffer = udif_kmalloc("evt_buf", SICD_EVT_BUFSIZE, 0);
+> 828:                 ep_inf->u.evt[i].req        = usb_ep_alloc_request(ep, GFP_ATOMIC);
+> 829:                 ep_inf->u.evt[i].requesting = TRUE;
+  830:                 SICD_EVT_QUE_LOCK_OFF();
+  831:                 return &(ep_inf->u.evt[i]);
+  832:             }
+  833:         }
+  834:
+  841:     }
+  842:     else {
+  843:         SICD_EVT_QUE_LOCK_OFF();
+> 844:         SICD_INF("request==NULL\n");
+  845:         return NULL;
+  846:     }
+  847:
+  848:     SICD_EVT_QUE_LOCK_OFF();
+  849:     return NULL;
+  850: }
+  851:
+  852: /**
+> 853:  *       @brief          free event request and buffer
+  854:  */
+  855: void sicd_free_evt_req_info(struct usb_ep *ep, struct sicd_evt_req *evt_req)
+  856: {
+  857:     SICD_FNC();
+  858:     SICD_EVT_QUE_LOCK_ON();
+  859:
+  860:     if(ep && evt_req) {
+> 861:         evt_req->requesting = FALSE;
+  862:
+  863:         if (evt_req->evt_buffer) {
+  864:             udif_kfree(evt_req->evt_buffer);
+  865:             evt_req->evt_buffer = NULL;
+  866:         }
+  867:         if (evt_req->req) {
+> 868:             usb_ep_free_request(ep, evt_req->req);
+  869:             evt_req->req = NULL;
+  870:         }
+  871:     }
+  872:
+  873:     SICD_EVT_QUE_LOCK_OFF();
+  933:
+  934:  SICD_FNC();
+  935:
+> 936:  return p_still->stop_usb_request;
+  937: }
+> === usb_extcmd_main.c ===
+  1: /**
+> 2:  * @file   usb_extcmd_main.c
+> 3:  * @brief  USB EXTCMD(USB Extension Command) - main
+  4:  *
+  5:  *         Copyright 2008,2011 Sony Corporation
+  6:  * Copyright 2018, 2019 Sony Imaging Products and Solutions Incorporated.
+  7:  *
+  8:  * This program is free software: you can redistribute it and/or modify
+  28: #include <mach/udif/devno.h>
+  29: #endif
+  30:
+> 31: #define FNAME "usb_extcmd_main.c"
+> 32: #include "usb_extcmd_pvt.h"
+  33:
+  34:
+  35: /*
+  36:  *        @brief  Licence
+  37:  */
+  42:
+  43:
+  44: /**
+> 45:  *        @brief  File operations (/dev/usb/extcmd)
+  46:  */
+> 47: static struct UDIF_CDEV_OPS extcmd_fops = {
+> 48:     .open  = extcmd_open,
+> 49:     .close = extcmd_release,
+> 50:     .ioctl = extcmd_ioctl,
+  51: };
+  52:
+  53:
+  54: #ifdef CONFIG_OSAL_UDIF
+  55: /**
+  56:  *        @brief  driver information for cdev
+  57:  */
+> 58: struct UDIF_CDEV extcmd_dev;
+  59: #else
+  60: /**
+  61:  *        @brief  driver information for sonymisc
+  62:  */
+> 63: static struct sonymisc_device extcmd_dev = {
+  64:     .class        = DEV_CLASS_CHR,
+  65:     .minor        = MY_MINOR,
+  66:     .name = MY_NAME,
+> 67:     .fops = &extcmd_fops,
+  68:     .gd           = NULL,
+  69: };
+  70: #endif
+  71:
+  72:
+  82: #endif
+  83:   int err;
+  84:
+> 85:   // driver register
+  86: #ifdef CONFIG_OSAL_UDIF
+> 87:   node = udif_device_node(UDIF_NODE_USB_EXTCMD);
+> 88:   udif_cdev_init(&extcmd_dev, node, &extcmd_fops, NULL);
+> 89:   res = udif_cdev_register(&extcmd_dev);
+  90:   err = (int)res;
+  91:   if (UDIF_ERR_OK != res) {
+> 92:           printk(KERN_ERR "%s extcmd udif_cdev_register err=%d\n", __FUNCTION__, res);
+  93:           return err;
+  94:   }
+  95: #else
+> 96:   err = sonymisc_register(&extcmd_dev);
+  97:   if(err){
+  98:           return err;
+  99:   }
+  100: #endif
+> 101:  EXTCMD_API();
+  102:
+> 103:  // create extcmd instance
+> 104:  err = extcmd_create_this();
+  105:  if(err){
+  106: #ifdef CONFIG_OSAL_UDIF
+> 107:          udif_cdev_unregister(&extcmd_dev);
+  108: #else
+> 109:      sonymisc_deregister(&extcmd_dev);
+  110: #endif
+  111:          return err;
+  112:  }
+> 113:  // create command list
+  114:  err = list_init();
+  115:  if(err){
+  116: #ifdef CONFIG_OSAL_UDIF
+> 117:          udif_cdev_unregister(&extcmd_dev);
+  118: #else
+> 119:      sonymisc_deregister(&extcmd_dev);
+  120: #endif
+> 121:          extcmd_delete_this();
+  122:          return err;
+  123:  }
+> 124:  EXTCMD_LOCK_INI();
+  125:
+  126:  return 0;
+  127: }
+  128:
+  129: /*
+  131:  */
+  132: static void __exit stop_module(void)
+  133: {
+> 134:  EXTCMD_API();
+  135:
+> 136:  // delete command list
+  137:  list_finalize();
+> 138:  // delete extcmd instance
+> 139:  extcmd_delete_this();
+  140:  // check memory leak
+> 141:  extcmd_mem_check();
+  142:
+> 143:  // driver deregister
+  144: #ifdef CONFIG_OSAL_UDIF
+  145:     // CharacterDeviceвЂљРњвЂњoпїЅ^РЊРЅРЏСљ
+> 146:  udif_cdev_unregister(&extcmd_dev);
+  147: #else
+> 148:     sonymisc_deregister(&extcmd_dev);
+  149: #endif
+  150: }
+  151:
+  152:
+  153: // module_init/module_exit
+
+==================================================
+FILE: Z:\a7v\partitions_200\usbg_sen_audit.txt
+==================================================
+> 450:  /* copy probe param.    */
+> 451:  if( usbg_cmn_copy_probe_info(p_this, p_info) ){
+  452:          err = -ENOBUFS;
+> 453:          KERR("%s() copy probe info\n", __FUNCTION__);
+  454:          goto SUB_RET;
+  455:  }
+> 456:  if(p_this->info.uc_func_info_interface_num > USBG_SEN_IF_NR){
+  457:          err = -ENOSYS;
+> 458:          KERR("%s() if num too big\n", __FUNCTION__);
+  459:          KERR("                 %d\n",
+  460:               p_this->info.uc_func_info_interface_num);
+> 461:          KERR("                 %d\n",USBG_SEN_IF_NR);
+  462:          goto SUB_RET;
+  463:  }
+  464:  KINFO("%s() if num=%d\n",
+> 465:        __FUNCTION__, p_this->info.uc_func_info_interface_num);
+  466:
+> 467:  p_this->core_reg_info.function = NULL;
+  468:  p_this->core_reg_info.context = p_this;
+  469:
+  470:  p_this->core_reg_info.config
+  471:          = p_this->info.tbl_interface[0].uc_configuration;
+  472:
+  477:  p_this->core_reg_info.stop = core_stop;
+  478:  p_this->core_reg_info.vendor = core_vendor;
+  479:
+> 480:  err = usb_gadgetcore_register_driver(&p_this->core_reg_info);
+  481:
+  482:  /* </framework> */
+  483:
+  484:  if(err){
+> 485:          KERR("%s() err=%x\n", __FUNCTION__, err);
+  486:  } else {
+> 487:          KINFO("%s() err=%x\n\n", __FUNCTION__, err);
+  488:  }
+  489:
+  490:  /* <user>       */
+> 491:  p_sen_probe = (struct usbg_sen_probe_info*)p_this->info.vp_user;
+  492:
+> 493:  if(p_sen_probe){
+  494:          err = alloc_usbg_se_user(p_user);
+  495:          if(err==0){
+  496:                  memcpy(p_user->p_cmd,
+> 497:                                 p_sen_probe->cmd,
+> 498:                                 sizeof(struct usbg_sen_cmd)
+> 499:                                 * USBG_SEN_CMD_NR);
+  500:          }
+  501:  }
+  502:  /* </user>      */
+  503: SUB_RET:
+  504:  return err;
+  505: }
+  506:
+  507: /**
+> 508:   *      fops_cmn_ioctl_remove   -
+  509:   */
+> 510: static int fops_cmn_ioctl_remove(struct inode *inode, struct file *fd,
+  511:                          void *p_arg)
+  512: {
+  513:  struct func_data* p_this = (struct func_data*)(fd->private_data);
+  514:  struct usbg_se_user* p_user = (struct usbg_se_user*)(p_this->vp_user);
+  515:  cleanup_usbg_se_user(p_user);
+  516:
+  517:  /* <framework>  */
+> 518:  /* usb_gadget_core_unregister           */
+> 519:  usb_gadgetcore_unregister_driver(&p_this->core_reg_info);
+  520:
+  521:  /* </frameowrk> */
+  522:  /* <framework>  */
+> 523:  /* probe infoТђР‡ТђРєТђСћ       */
+> 524:  usbg_cmn_clear_probe_info( p_this );
+  525:  /* </frameowrk> */
+  526:  return 0;
+  527: }
+  528:
+  529: /**
+> 530:   *      fops_se_ioctl_send      -       send senser data
+  531:   */
+  532:
+> 533: static int fops_se_ioctl_send(struct inode *inode, struct file *fd, void *p_arg)
+  534: {
+  535:     int err = 0;
+  536:     ssize_t res = 0;
+  537:
+  538:     struct usbg_se_data user_req;
+  539:     struct func_data* p_this = (struct func_data*)(fd->private_data);
+  540:     struct usbg_se_data* p_param = (struct usbg_se_data*)p_arg;
+  541:     struct usb_ep* ep =NULL;
+> 542:     struct usbg_sen_ep_data* ep_data=NULL;
+  543:     struct usbg_se_ep_data* ep_data_se=NULL;
+  544:
+  545:     ssize_t done = 0;
+  546:     int req_remain; /* В»Р”В¤РєР‘С‡С—В®ТђВµТђВ¤ТђС” */
+  547:     uint32_t mode; /* userВ¤В¬РќР§ВµР±В¤В·В¤С—Р•С•Р‘С‡ТђРІРЋСТђР™ */
+  548:     unsigned char* p_user_buf; /* Р•С•Р‘С‡С‘ВµТђР ТђР“ТђРҐТђРЋ */
+  549:     int current_transfer_size = s_TX_BUF_SIZE; /* Р•С•Р‘С‡ТђР ТђР“ТђРҐТђРЋТђВµТђВ¤ТђС”В¤Р›Р…Р№Т‘СЊР†Р… */
+  550:
+> 551:     USBG_SEN_API_DETAIL(" Entry >>>\n");
+  552:
+  553:     /* parameter copy    */
+  554:     if(copy_from_user(&user_req, p_param,
+  555:                       sizeof(struct usbg_se_data))){
+  556:         err = -EBUSY;
+  562:     req_remain = user_req.count;
+  563:     mode = user_req.mode;
+  564:
+> 565:     if( mode & USBG_SEN_XFERMODE_PHYS ){
+  566:         p_user_buf = (unsigned char*)PHYS_TO_VA((unsigned long)user_req.cp);
+  567:     }else{
+  568:         p_user_buf = user_req.cp;
+  569:     }
+  570:
+> 571: #ifdef USBG_SEN_DEBUG_API_DETAIL
+> 572:     if( mode & USBG_SEN_XFERMODE_PHYS ){
+> 573:         USBG_SEN_API_DETAIL("Phys Buffer Mode req_size = %d phys_addr = %p\n", req_remain, user_req.cp);
+  574:     }else{
+> 575:         USBG_SEN_API_DETAIL("Norm Buffer Mode req_size = %d user_addr = %p\n", req_remain, user_req.cp);
+  576:     }
+  577: #endif
+  578:
+  579:     /* Р‘Т‘Р™С„Р‘С‡С—В®В¤В·В¤В­В¤Р»В¤Р®В¤Р— */
+  580:     while( req_remain > 0 ){
+  585:         }
+  586:
+  587:         /* Р•С•Р‘С‡ТђР ТђР“ТђРҐТђРЋВ¤Р›Р‘С‡С—В®ТђР—РЋСТђС—В¤С‚ТђС–ТђР¤РЋС */
+> 588:         if( mode & USBG_SEN_XFERMODE_PHYS){
+> 589:             memcpy(P_SEN_TX_BUF, p_user_buf, current_transfer_size);
+  590:         }else{
+> 591:             if(copy_from_user(P_SEN_TX_BUF, p_user_buf, current_transfer_size)){
+  592:                 err = -EBUSY;
+  593:                 PERR("\n");
+  594:                 goto SUB_RET;
+  595:             }
+  596:         }
+  597:
+> 598:         USBG_SEN_EP_SE_LOCK_ON();
+  599:         do {     /* while(0)     */
+  600:             /* get ep info       */
+> 601:             ep = USBG_SEN_GET_EP(p_this, USBG_EPID_SE_TX);
+  602:             if(ep==NULL){
+  603:                 err = 0;
+  604:                 res = -EAGAIN;
+  605:                 PERR("\n");
+  606:                 break;
+  626:             }
+  627:
+  628:             set_bit(USBG_SE_FLAG_XFER_REQ, &ep_data->wait_flag);
+> 629:             /* create request */
+> 630:             ep_data->usb_req->buf = P_SEN_TX_BUF;
+> 631:             if( mode &  USBG_SEN_XFERMODE_DMA){
+  632: #ifdef CONFIG_ARCH_CXD90XXX /* tentative */
+  633:                 ep_data->usb_req->dma
+  634:                     = (dma_addr_t)VA_TO_PHYS((unsigned long)ep_data->usb_req->buf);
+  635: #else
+  636:                 ep_data->usb_req->dma
+  652:             ep_data->usb_req->context
+  653:                 = (void*)p_this;
+  654:             ep_data->usb_req->complete
+> 655:                 = comp_se_ioctl_send;
+  656:
+  657:             clear_bit( USBG_SE_FLAG_XFER_INTR, &ep_data->wait_flag );
+  658:
+> 659:             if(mode & USBG_SEN_XFERMODE_DMA){
+  660: #ifdef CONFIG_OSAL_UDIF
+  661:                 udif_cache_ctrl(ep_data->usb_req->buf,
+  662:                                 ep_data->usb_req->length, UDIF_CACHE_FLUSH);
+  663: #else
+  664: #error OSAL_UDIF required
+  666:             }
+  667:
+  668:             if(test_bit(USBG_SE_FLAG_XFER_REQ,&ep_data->wait_flag)){
+> 669:                 USBG_SEN_API_DETAIL("usb_ep_queue( %p, %p ) size = %d\n", ep, ep_data->usb_req, ep_data->usb_req->length);
+  670:                 err = usb_ep_queue( ep, ep_data->usb_req, GFP_ATOMIC );
+  671:             } else {
+  672:                 err = 0;
+  673:                 res = -EAGAIN;
+  674:                 PERR("\n");
+  675:             }
+  676:         } while(0);
+> 677:         USBG_SEN_EP_SE_LOCK_OFF();
+  678:
+  679:         switch(err){
+  680:           case 0:
+  681:             break;
+  682:           case -ESHUTDOWN:
+  698:             ep_data->wait_que,
+  699:             test_and_clear_bit(USBG_SE_FLAG_XFER_COMP,
+  700:                                &ep_data->wait_flag))){
+> 701:             KERR("%s() interrupted\n", __FUNCTION__);
+  702:             res = -EINTR;
+  703:             PERR("\n");
+  704:             goto SUB_RET;
+  705:         }
+  706:
+  710:             goto SUB_RET;
+  711:         }
+  712:
+> 713:         USBG_SEN_COMP_USB_REQ_LOCK_ON();
+  714:         switch(ep_data->comp_usb_req.status){
+  715:           case 0:
+  716:             done += ep_data->comp_usb_req.actual;
+  717:             /* РђВ®С‘С‰В¤В·В¤С—В¤РћВ¤Р—ТђВ«ТђВ¦ТђСѓТђС—В¤С‚ТђР±ТђСѓТђР– */
+  718:             req_remain -= ep_data->comp_usb_req.actual;
+  726:             err = -ENOSYS;
+  727:             PERR("\n");
+  728:         }
+> 729:         USBG_SEN_COMP_USB_REQ_LOCK_OFF();
+  730:
+  731:         clear_bit(USBG_SE_FLAG_USING, &ep_data->wait_flag);
+  732:         if( err != 0 || res < 0 ){
+  733:             PERR("error\n");
+  734:             goto SUB_RET; // ErrorВ¤РљВ¤Р№Р…Р„РћВ»
+  742:     if(copy_to_user(&((struct usbg_se_data*)p_arg)->count, &res, sizeof(res))){
+  743:         PERR("\n");
+  744:     }
+> 745:     USBG_SEN_API_DETAIL("<<<< EXIT err = %d, res = %d\n", err, res);
+  746:     return err;
+  747: }
+  748:
+> 749: static void comp_se_ioctl_send(struct usb_ep *ep, struct usb_request *req)
+  750: {
+> 751:  struct usbg_sen_ep_data* ep_data;
+  752:
+> 753:  USBG_SEN_COMP_USB_REQ_LOCK_ON();
+  754:  ep_data = ptbl_ep_data[USBG_EPID_SE_TX];
+> 755:  memcpy(&ep_data->comp_usb_req,req, sizeof(struct usb_request));
+> 756:  USBG_SEN_COMP_USB_REQ_LOCK_OFF();
+  757:
+  758:  set_bit(USBG_SE_FLAG_XFER_COMP, &ep_data->wait_flag);
+  759:  wake_up_interruptible(&ep_data->wait_que);
+  760: }
+  761:
+  762: /**
+> 763:   *      fops_se_ioctl_receive -
+  764:   */
+> 765: static int fops_se_ioctl_receive(struct inode *inode,
+  766:                           struct file *fd, void *p_arg)
+  767: {
+  768:  int err = 0;
+  769:  ssize_t res = 0;
+  770:
+  772:  struct func_data* p_this = (struct func_data*)(fd->private_data);
+  773:  struct usbg_se_data* p_param = (struct usbg_se_data*)p_arg;
+  774:  struct usb_ep *ep=NULL;
+> 775:  struct usbg_sen_ep_data *ep_data=NULL;
+  776:  struct usbg_se_ep_data* ep_data_se=NULL;
+  777:
+  778:     /* MaxPВ¤С‚в„–РќРћС‘В¤В·РЋСћEOVERFLOWВ¤В¬ВµР‡В¤В­В¤РљВ¤В¤В¤РёВ¤В¦В¤Р›РљРЎв„–в„– */
+  779:     unsigned  maxp; /* Max Packet Size */
+  780:     int req_remain; /* С•РµВ°РњВ¤Р›Р•РџВ¤в„–Р™В¬РќР§В¤В¬В¤СћВ¤Р»ТђР—РЋСТђС—ТђВµТђВ¤ТђС” */
+  782:     unsigned char* p_user_buf; /* Р•С•Р‘С‡РђРёТђР ТђР“ТђРҐТђРЋ */
+  783:     ssize_t done = 0;
+  784:
+> 785:     USBG_SEN_INF("ENTRY\n");
+  786:
+  787:     /* parameter copy    */
+  788:     if(copy_from_user(&user_req, p_param, sizeof(struct usbg_se_data))){
+  789:         err = -EBUSY;
+  790:         PERR("\n");
+  792:     }
+  793:     mode = user_req.mode;
+  794:     req_remain = user_req.count;
+> 795:     if( mode & USBG_SEN_XFERMODE_PHYS ){
+  796:         p_user_buf = (unsigned char*)PHYS_TO_VA((unsigned long)user_req.cp);
+  797:         /* В¤С–В¤С–В¤Р—В¤РџCache AccessВ¤Р›В¤В·В¤Р–В¤Р„В¤В­РЋСћР•С•Р‘С‡ТђР ТђР“ТђРҐТђРЋВ¤В«В¤Р№memcpyВ¤В·В¤С—В¤СћВ¤РВ¤Р—FLUSHВ¤в„–В¤Р» */
+  798:     }else{
+  799:         p_user_buf = user_req.cp;
+  800:     }
+  801:
+> 802: #ifdef USBG_SEN_DEBUG_API_DETAIL
+> 803:     if( mode & USBG_SEN_XFERMODE_PHYS ){
+> 804:         USBG_SEN_API_DETAIL("Phys Buffer Mode req_size = %d addr = %p\n", user_req.count, user_req.cp);
+  805:     }else{
+> 806:         USBG_SEN_API_DETAIL("Norm Buffer Mode req_size = %d addr = %p\n", user_req.count, user_req.cp);
+  807:     }
+  808: #endif
+  809:
+  810:     /* С•РµВ°РњВ¤РћРќР§ВµР±РљВ¬В¤РћТђР—РЋСТђС—В¤С‚Р•РџВ¤В·В¤В­В¤Р»В¤Р®В¤Р— */
+  811:     while( req_remain > 0 ){
+> 812:         USBG_SEN_INF("while ( req_remain(%d) )\n", req_remain);
+  813:
+  814:
+  815:         /* 1. rx_fifoВ¤Р›ТђР—РЋСТђС—В¤В¬В¤СћВ¤Р»С•Рјв„–Р·РЋСћВ¤Р…В¤С–В¤В«В¤Р№ТђР¶РЋСТђВ¶РЋСВ¤Р›Р•РџВ¤в„– */
+> 816:         if( 0 != sen_fifo_data_size(&s_rx_fifo)){
+  817:             int copy_size;
+  818:             int count = 0;
+  819:
+> 820:             copy_size = sen_fifo_data_size(&s_rx_fifo);
+> 821:             USBG_SEN_INF("%d bytes data in rx_fifo\n", copy_size );
+  822:             if( copy_size > req_remain ){
+  823:                 /* fifoВ¤Р›В¤СћВ¤Р»ТђР—РЋСТђС—ТђВµТђВ¤ТђС”В¤В¬Р…Р…РљВ¬В¤в„–В¤В®В¤Р»С•Рјв„–Р·Р™В¬РќР§В¤РљРљВ¬В¤РђВ¤В± */
+  824:                 copy_size = req_remain;
+  825:             }
+  826:             /* Copy FIFO to User Buffer */
+> 827:             if( mode & USBG_SEN_XFERMODE_PHYS ){
+  828:                 /* РљР„РќСЌТђСћТђР™ТђРјТђв„–В»РЁР”РєВ¤РћС•Рјв„–Р· */
+> 829:                 count = sen_fifo_read(&s_rx_fifo, p_user_buf, copy_size );
+> 830: #ifdef USBG_SEN_DEBUG_API_DETAIL
+> 831:                 USBG_SEN_API_DETAIL("Dump physAddr(%p) 16Byte "
+  832:                                     "%02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X\n",
+  833:                                     p_user_buf, p_user_buf[0],p_user_buf[1],p_user_buf[2],p_user_buf[3],p_user_buf[4],p_user_buf[5],p_user_buf[6],p_user_buf[7],
+  834:                                     p_user_buf[8],p_user_buf[9],p_user_buf[10],p_user_buf[11],p_user_buf[12],p_user_buf[13],p_user_buf[14],p_user_buf[15]);
+  835: #endif
+  836:             }else{
+  837:                 /* UserВ¶С…Т‘Р¦ТђР ТђР“ТђРҐТђРЋВ¤РћС•Рјв„–Р· */
+> 838:                 count = sen_fifo_read_to_user(&s_rx_fifo, p_user_buf, copy_size );
+  839:             }
+  840:             req_remain -= count;
+  841:             p_user_buf += count;
+> 842:             USBG_SEN_API_DETAIL("Next dest addr = %p\n", p_user_buf);
+  843:             done += count;
+  844:             /* while loopРђРёР–В¬В¤Р›РњР±В¤Р» */
+  845:             continue;
+  846:         }
+  847:
+  848:         /* 2. FIFOВ¤Р›ТђР—РЋСТђС—В¤В¬В¤РљВ¤В¤ */
+  849:         /* FIFOВ¤Р›ТђР—РЋСТђС—В¤В¬РњВµВ¤В¤В¤РВ¤В­В¤В·В¤В«В¤С–В¤С–В¤Р›В¤РџВ¤С–В¤РљВ¤В¤*/
+  850:         /* DMAРђРёВ¤РћТђСћТђР™ТђРјТђв„–В¤С‚FIFOРђРёР–В¬В¤Р›С‘Р’Р”РєВ¤в„–В¤Р»В¤С—В¤Р±РЋСћВ¤С–В¤С–В¤Р—FIFO_RESETВ¤в„–В¤Р»РЋР€ */
+> 851:         sen_fifo_reset(&s_rx_fifo);
+> 852:         USBG_SEN_INF(" no data in rx_fifo done = %d, req_remain = %d\n"
+  853:                      , done, req_remain);
+> 854:         USBG_SEN_EP_SE_LOCK_ON();
+  855:
+  856:         do {     /* while(0)     */
+  857:
+  858:             int current_transfer_size = req_remain; /* DMAР•С•Р‘С‡В¤в„–В¤Р»ТђВµТђВ¤ТђС” */
+  859:
+  860:             /* get ep info       */
+> 861:             ep = USBG_SEN_GET_EP(p_this, USBG_EPID_SE_RX);
+  862:             if(ep==NULL){
+  863:                 err = 0;
+  864:                 res = -EAGAIN;
+  865:                 PERR("\n");
+  866:                 break;
+  868:
+  869:             /* maxpС•СЂРљСѓВ¤С‚СРёР–Рђ */
+  870:             maxp = ep->maxpacket;
+> 871:             USBG_SEN_INF(" maxp = %d\n", maxp);
+  872:
+  873:             ep_data = ptbl_ep_data[USBG_EPID_SE_RX];
+  874:             if(ep_data==NULL){
+  875:                 err = 0;
+  876:                 res = -EAGAIN;
+  889:             }
+  890:
+  891:             set_bit(USBG_SE_FLAG_XFER_REQ, &ep_data->wait_flag);
+> 892:             /* create usb_request        */
+> 893:             ep_data->usb_req->buf = sen_fifo_buf_top(&s_rx_fifo);
+> 894:             if( mode & USBG_SEN_XFERMODE_DMA ){
+  895: #ifdef CONFIG_ARCH_CXD90XXX /* tentative */
+  896:                 ep_data->usb_req->dma
+  897:                     = (dma_addr_t)VA_TO_PHYS((unsigned long)ep_data->usb_req->buf);
+  898: #else
+  899:                 ep_data->usb_req->dma
+  905:             }
+  906:
+  907:             /* Р•С•Р‘С‡ТђР ТђР“ТђРҐТђРЋТђВµТђВ¤ТђС”В°РљР–РІВ¤РћР•С•Р‘С‡В¤Р›В¤в„–В¤Р» */
+> 908:             if( current_transfer_size > sen_fifo_free_size(&s_rx_fifo) ){
+> 909:                 current_transfer_size = sen_fifo_free_size(&s_rx_fifo);
+  910:             }
+  911:
+  912:             /* maxp Р“В±В°РњВ¤Р›РђРЄВ¤РєС•РµВ¤Р†В¤Р–reqeustВ¤в„–В¤Р» */
+  913:             /* С•РµВ°РњВ¤Рџ12Byte, 4ByteВ¤РРЋСћС”Р©РђРЄВ¤РјРќР§ВµР±В¤С‚В¤РђВ¤В·В¤Р–РќРёВ¤Р»
+  914:                HostВ¤В«В¤Р№В¤РџС‘РµР’С–В¤РћТђРЄТђВ¤ТђРЅРЋСТђР™В¤РІР–В±В°РјPacketВ¤Р—Р–РџВ¤Р‡В¤С—В¤Р±РЋСћС•РµВ°РњВ¤РћРќР§ВµР±Р”в„–В¤Р›Р…С•В¤В¦В¤РРЋСћ
+  917:                В¤Р—ТђР ТђР“ТђРҐТђРЋТђР„РЋСТђР РЋСТђРҐТђРЅРЋСВ¤в„–В¤Р»В¤С–В¤РВ¤РџВ¤РљВ¤В¤ */
+  918:             current_transfer_size = ((current_transfer_size + (maxp-1))/maxp )* maxp;
+  919:             ep_data->usb_req->length = usb_gadgetcore_ep_align_maybe(ep, current_transfer_size);
+> 920:             KINFO("%s() size=%d, aligned=%d\n", __FUNCTION__, current_transfer_size, ep_data->usb_req->length);
+  921:             //           ep_data->usb_req->zero = 1;
+  922:             ep_data->usb_req->zero = 0; //1В¤Р›В¤В·В¤Р–В¤В·В¤Р®В¤В¦В¤РРЋСћEOVERFLOWВ¤Р›В¤РљВ¤Р»РЋР€РЋРљ0В¤С‚Т‘СЊР’Р¤В¤В·В¤Р–В¤Р»В¤РћВ¤Р›РЋСћВ¤Р…В¤В¦В¤С‘В¤РіВ¤РљВ¤В¤ТђРЎТђВ±ТђР“ТђРВ¤В¬Р–РџВ¤Р‡В¤РћВ¤Р—РЋР›//
+  923:             ep_data->usb_req->short_not_ok = 0;
+  924:             ep_data->usb_req->context
+  925:                 = (void*)p_this;
+  926:             ep_data->usb_req->complete
+> 927:                 = comp_se_ioctl_receive;
+  928:
+  929:             clear_bit( USBG_SE_FLAG_XFER_INTR, &ep_data->wait_flag );
+  930:
+> 931:             if(mode & USBG_SEN_XFERMODE_DMA){
+  932:                 udif_cache_ctrl(ep_data->usb_req->buf,
+  933:                                 ep_data->usb_req->length,
+  934:                                 UDIF_CACHE_INVALIDATE);
+  935:             }
+  936:
+  937:             if(test_bit(USBG_SE_FLAG_XFER_REQ,&ep_data->wait_flag)){
+> 938:                 USBG_SEN_API_DETAIL("usb_ep_queue( %p, %p ) size = %d\n", ep, ep_data->usb_req, ep_data->usb_req->length);
+  939:                 err = usb_ep_queue( ep, ep_data->usb_req, GFP_ATOMIC );
+  940:             } else {
+  941:                 err = 0;
+  942:                 res = -EAGAIN;
+  943:                 PERR("\n");
+  944:             }
+  945:         } while(0);
+> 946:         USBG_SEN_EP_SE_LOCK_OFF();
+  947:
+  948:         switch(err){
+  949:           case 0:
+  950:             break;
+  951:           case -ESHUTDOWN:
+  967:             ep_data->wait_que,
+  968:             test_and_clear_bit(USBG_SE_FLAG_XFER_COMP,
+  969:                                &ep_data->wait_flag))){
+> 970:             KERR("%s() interrupted\n", __FUNCTION__);
+  971:             res = -EINTR;
+  972:             PERR("\n");
+  973:             goto SUB_RET;
+  974:         }
+  975:
+  976:         if(test_bit( USBG_SE_FLAG_XFER_INTR, &ep_data->wait_flag )){
+  977:             res = -EINTR;
+  978:             PERR("\n");
+> 979:             USBG_SEN_API_DETAIL("-EINTR\n");
+  980:             goto SUB_RET;
+  981:         }
+  982:
+> 983:         USBG_SEN_COMP_USB_REQ_LOCK_ON();
+  984:         switch(ep_data->comp_usb_req.status){
+  985:           case 0:
+> 986:             /* usb_requestВ¤В¬OKВ¤Р—complete */
+  987:             /* FIFOВ¤С‚FillВ¤В·В¤С—В¤РћВ¤Р—РЋСћwpВ¤С‚ТђР±ТђСѓТђР– */
+> 988:             USBG_SEN_INF("skip_wp actual = %d\n",ep_data->comp_usb_req.actual);
+> 989:             sen_fifo_skip_wp( &s_rx_fifo, ep_data->comp_usb_req.actual );
+  990:
+  991:             break;
+  992:           case -EOVERFLOW:
+  993:             res = -EOVERFLOW;
+  994:             PERR("EOVERFLOW ......\n");
+  995:             break;
+  996:           case -ESHUTDOWN:
+> 997:             USBG_SEN_API_DETAIL("-ESHUTDOWN\n");
+  998:             res = -EINTR;
+  999:             PERR("\n");
+  1000:             break;
+  1001:           default :
+> 1002:             USBG_SEN_API_DETAIL("-ENOSYS\n");
+  1003:             err = -ENOSYS;
+  1004:             PERR("\n");
+  1005:             break;
+  1006:         }
+> 1007:         USBG_SEN_COMP_USB_REQ_LOCK_OFF();
+  1008:
+  1009:         clear_bit(USBG_SE_FLAG_USING, &ep_data->wait_flag);
+  1010:         if( err != 0 || res < 0 ){
+  1011:             PERR("error\n");
+  1012:             goto SUB_RET; // ErrorВ¤РљВ¤Р№Р…Р„РћВ»
+  1013:         }
+  1014:
+  1015:     } /* while( req_remain > 0 ); */
+> 1016:     USBG_SEN_INF("Escape from while( req_remain(%d) > 0 )\n", req_remain);
+  1017:
+  1018:     /* OKВ¤РћС•Рјв„–Р· */
+  1019:     res = done;
+  1020:
+  1021:     /* Р…РёРќСЌВ¤В·В¤С—РљВ¬В¤РћТђР—РЋСТђС—В¤С‚Cache Flush */
+> 1022:     if( mode & USBG_SEN_XFERMODE_PHYS ){
+  1023:         udif_cache_ctrl((unsigned char*)PHYS_TO_VA((unsigned long)user_req.cp),
+  1024:                         done, UDIF_CACHE_FLUSH);
+  1025:     }
+  1026:
+  1027: SUB_RET:
+  1030:         }
+  1031:
+  1032:     if( err != 0 || res < 0 ){
+> 1033:         /* ErrorВ¤РљВ¤Р№fifoВ¤Рћread pointerВ¤С‚reset */
+> 1034:         sen_fifo_reset(&s_rx_fifo);
+  1035:     }
+> 1036:     USBG_SEN_API_DETAIL("<<<< EXIT err = %d, res = %d\n", err, res);
+  1037:         return err;
+  1038: }
+  1039:
+> 1040: static void comp_se_ioctl_receive(struct usb_ep *ep, struct usb_request *req)
+  1041: {
+> 1042:         struct usbg_sen_ep_data *ep_data;
+  1043:
+> 1044:   USBG_SEN_COMP_USB_REQ_LOCK_ON();
+  1045:         ep_data = ptbl_ep_data[USBG_EPID_SE_RX];
+> 1046:         memcpy(&ep_data->comp_usb_req,req, sizeof(struct usb_request));
+> 1047:   USBG_SEN_COMP_USB_REQ_LOCK_OFF();
+  1048:
+> 1049:    USBG_SEN_API_DETAIL(" ep_queue complete! req=%p, status = %d req->actual = %d\n", req, req->status, req->actual);
+  1050:
+  1051:         set_bit(USBG_SE_FLAG_XFER_COMP, &ep_data->wait_flag);
+  1052:         wake_up_interruptible(&ep_data->wait_que);
+  1053: }
+  1054:
+  1064:         int err = -ENOSYS;
+  1065:         struct func_data* p_this = (struct func_data*)(p_drv->context);
+  1066:         struct usb_ep* p_ep = NULL;
+> 1067:         struct usbg_sen_ep_data* ep_data = NULL;
+  1068:         struct usbg_te_ep_data* ep_data_te = NULL;
+  1069:         int i = 0;
+  1070:
+> 1071:         USBG_SEN_EP_SE_LOCK_ON();
+  1072:
+  1073:         /* <framework>  */
+  1074:         if( usbg_cmn_make_ep_list( p_this, alt, list ) ){
+  1075:                 err = -ENOBUFS;
+> 1076:                 KERR("%s() make ep list\n", __FUNCTION__);
+  1077:                 goto SUB_RET;
+  1078:         }
+  1079:         /* </framework> */
+  1080:
+  1081:         /* <user>       */
+  1084:                 ep_data = ptbl_ep_data[i];
+  1085:                 if(ep_data){
+  1086:                         memset(ep_data, 0,
+> 1087:                                sizeof(struct usbg_sen_ep_data));
+  1088:                 } else {
+> 1089:                         KERR("%s() !ep_data\n", __FUNCTION__);
+  1090:                         err = -ENOBUFS;
+  1091:                         goto SUB_RET;
+  1092:                 }
+  1093:
+  1094:                 if(i==USBG_EPID_SE_TX
+  1095:                    || i==USBG_EPID_TE_TX){
+> 1096:                         ep_data->dir = USBG_SEN_DIR_TX;
+  1097:                 } else {
+> 1098:                         ep_data->dir = USBG_SEN_DIR_RX;
+  1099:                 }
+  1100:
+  1101:                 if(i==USBG_EPID_SE_TX
+  1102:                    || i==USBG_EPID_SE_RX){
+> 1103:                         /* senser       */
+  1104:                         ep_data->pvt
+  1105:                                 = kmalloc(sizeof(struct usbg_se_ep_data),
+  1106:                                           GFP_ATOMIC);
+  1107:                         if(ep_data->pvt){
+  1108:                                 memset(ep_data->pvt, 0,
+  1126:
+  1127:                 if(!ep_data || !ep_data->pvt){
+  1128:                         err = -ENOBUFS;
+> 1129:                         KERR("%s() NULL pointer ep_data=%p, e@_data->pvt=%p\n", __FUNCTION__, ep_data, ep_data->pvt);
+  1130:                         goto SUB_RET;
+  1131:                 }
+  1132:
+  1133:                 p_ep->driver_data = ep_data;
+  1134:
+  1135:                 init_waitqueue_head(&ep_data->wait_que);
+  1136:                 ep_data->wait_flag = 0;
+> 1137:                 /* requestТђР„ТђР¦ТђС‘ТђВ§ТђР‡ТђРВ¤С‚РђС‘РђВ® */
+> 1138:                 ep_data->usb_req = usb_ep_alloc_request(p_ep, GFP_ATOMIC);
+  1139:                 if(ep_data->usb_req == NULL){
+> 1140:             KERR("%s() ep_data->usb_req == NULL\n", __FUNCTION__);
+  1141:                         err = -ENOBUFS;
+  1142:                         goto SUB_RET;
+  1143:                 }
+  1144:         }
+  1145:         if(list.num_ep==USBG_EPID_NBROF){
+  1146:                 if(usbg_ldisc_start(p_this)){
+  1147:                 err = -EBUSY;
+> 1148:                         KERR("%s() usbg_ldisc_start() failed.\n", __FUNCTION__);
+  1149:                 goto SUB_RET;
+  1150:                 }
+  1151:         }
+  1152:         /* <framework>  */
+  1153:         usb_event_add_queue(
+  1168:                 usbg_ldisc_cleanup_ep_data(list.ep[USBG_EPID_TE_RX]);
+  1169:         }
+  1170:
+> 1171:         USBG_SEN_EP_SE_LOCK_OFF();
+  1172:
+  1173:         return;
+  1174: }
+  1175:
+  1176: /* РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬ */
+  1180: {
+  1181:         struct func_data* p_this = (struct func_data*)(p_drv->context);
+  1182:         struct usb_ep* ep;
+> 1183:         struct usbg_sen_ep_data* ep_data;
+  1184:         int i;
+  1185:
+> 1186:         USBG_SEN_EP_SE_LOCK_ON();
+  1187:
+  1188:         /* <user>       */
+  1189:
+  1190:         if(p_this->uc_ep_num==USBG_EPID_NBROF){
+  1191:                 usbg_ldisc_stop(p_this);
+  1202:
+  1203:                 if(i==USBG_EPID_SE_TX
+  1204:                    || i==USBG_EPID_SE_RX){
+> 1205:                         /* senser       */
+  1206:                         cleanup_ep_data(ep);
+  1207:                 } else {
+  1208:                         /* terminal     */
+  1209:                         usbg_ldisc_cleanup_ep_data(ep);
+  1210:                 }
+  1219:         usbg_cmn_clear_ep_list( p_this );
+  1220:         /* </framework> */
+  1221:
+> 1222:         USBG_SEN_EP_SE_LOCK_OFF();
+  1223:
+  1224:         /* <framework>  */
+  1225:         usb_event_add_queue(
+  1226:                 USB_EVENT_PRI_NORMAL,
+  1227:                 p_this->info.event.stop,
+  1236: /* vendor                                                               */
+  1237: /* РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬РЃВ¬ */
+  1238: static int core_vendor(struct usb_gadget_func_driver* p_drv,
+> 1239:                        const struct usb_ctrlrequest* request, struct usb_ep* ep)
+  1240: {
+  1241:         struct func_data* p_this = (struct func_data*)(p_drv->context);
+  1242:         struct usbg_se_user* p_user = (struct usbg_se_user*)(p_this->vp_user);
+> 1243:         usbg_sen_cmd_id cmd_id = USBG_SEN_CMD_NONE;
+  1244:         int i;
+  1245:         int ret=0;
+  1246:
+  1247:         if(p_user->p_cmd==NULL){
+> 1248:                 KERR("%s() p_user->p_cmd==NULL\n", __FUNCTION__);
+  1249:                 goto SUB_RET;
+  1250:         }
+  1251:
+> 1252:         for(i=0;i<USBG_SEN_CMD_NR;i++){
+  1253:                 if(0==memcmp(&p_user->p_cmd[i].setup,
+> 1254:                              request, sizeof(struct usb_ctrlrequest))){
+> 1255:             USBG_SEN_API_DETAIL(" i = %d\n", i);
+  1256:                         ret = usb_gadgetcore_stop_other_driver(
+  1257:                                 &p_this->core_reg_info);
+  1258:                         if(ret){
+> 1259:                                 KERR("%s() error ret=%d\n", __FUNCTION__, ret);
+  1260:                                 goto SUB_RET;
+  1261:                         }
+  1262:
+  1263:                         cmd_id = i;
+  1264:                         usb_event_add_queue(
+  1280: {
+  1281:         int ret = -ENOSYS;
+  1282:         if(p_user==NULL){
+> 1283:         KERR("%s() p_user==NULL\n", __FUNCTION__);
+  1284:                 goto SUB_RET;
+  1285:         }
+> 1286:         p_user->p_cmd = kmalloc(sizeof(struct usbg_sen_cmd)*USBG_SEN_CMD_NR,
+  1287:                                 GFP_ATOMIC);
+  1288:         if(p_user->p_cmd)
+  1289:                 ret = 0;
+  1290: SUB_RET:
+  1291:         if(ret)
+  1304:
+  1305: static void cleanup_ep_data( struct usb_ep *ep )
+  1306: {
+> 1307:         struct usbg_sen_ep_data *ep_data;
+  1308:
+  1309:         if(!ep) return;
+  1310:         ep_data = ep->driver_data;
+  1311:
+  1312:         if(!ep_data) return;
+> 1313:     USBG_SEN_INF(" Entry\n");
+  1314:         /* dequeue */
+  1315:
+  1316:         if(test_and_clear_bit(USBG_SE_FLAG_USING, &ep_data->wait_flag)){
+> 1317:         USBG_SEN_API_DETAIL(" usb_ep_dequeue( %p, %p) size = %d\n",ep, ep_data->usb_req, ep_data->usb_req->length);
+  1318:                 usb_ep_dequeue(ep, ep_data->usb_req);
+  1319:         }
+  1320:
+> 1321:         /* usb_requestТђР„ТђР¦ТђС‘ТђВ§ТђР‡ТђРС”РїР…СЊ                  */
+  1322:         if(ep_data->usb_req){
+> 1323:                 usb_ep_free_request(ep, ep_data->usb_req);
+  1324:         }
+  1325:
+  1326:         if(ep_data->pvt){
+  1327:                 kfree(ep_data->pvt);
+  1328:                 ep_data->pvt=NULL;
+  1333: }
+  1334:
+  1335:
+> 1336: struct usb_ep* usbg_sen_get_ep( struct func_data* p_this, int num ){
+  1337:         if(p_this && p_this->ptbl_ep){
+  1338:                 return p_this->ptbl_ep[num];
+  1339:         } else {
+  1340:                 return NULL;
+  1341:         }
+  1346:         int err, fifo_size, total_buf_size;
+  1347:
+  1348:         err = 0;
+> 1349: #ifdef SENSER_KMALLOC_XFERBUF
+> 1350:     P_SEN_TX_BUF = kmalloc(DEF_SEN_XFER_REQBUF_SZ, GFP_KERNEL);
+PS C:\Windows\system32>
