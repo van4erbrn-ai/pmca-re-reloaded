@@ -1,0 +1,2845 @@
+
+============================================================
+USB FSM CORE ENGINE DEEP AUDIT
+============================================================
+PROGRAM: libUsbControl.so
+EXECUTABLE: /Z:/a7v/partitions_200/rootfs/lib/libUsbControl.so
+LANGUAGE: AARCH64:LE:64:v8A
+IMAGE BASE: 00100000
+DATE: Sat Dec 26 22:34:13 GMT+07:00 2026
+OUTPUT: C:\1\USBG_FSM_CORE_ENGINE_DEEP.txt
+
+============================================================
+PRIMARY TARGETS
+============================================================
+
+============================================================
+TARGET ADDRESS: 0010c4a4
+============================================================
+NAME: Fsm
+ENTRY: 0010c4a4
+BODY: [[0010c4a4, 0010c547]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: Fsm @ 0010c4a4
+============================================================
+0010c4a4  stp x29,x30,[sp, #-0x40]!
+0010c4a8  mov x5,x0
+0010c4ac  mov x29,sp
+0010c4b0  stp x19,x20,[sp, #0x10]
+0010c4b4  mov x19,x0
+0010c4b8  adrp x0,0x132000
+0010c4bc  stp x21,x22,[sp, #0x20]
+0010c4c0  and w21,w4,#0xffff
+0010c4c4  mov x20,x1
+0010c4c8  ldr x0,[x0, #0xfb8]
+0010c4cc  str x23,[sp, #0x30]
+0010c4d0  mov x22,x3
+0010c4d4  mov w1,w21
+0010c4d8  add x0,x0,#0x10
+0010c4dc  str x0,[x5], #0x8
+0010c4e0  strh w21,[x19, #0x8]
+0010c4e4  mov x23,x2
+0010c4e8  str wzr,[x5, #0x4]
+0010c4ec  add x2,x19,#0xc
+0010c4f0  str x20,[x5, #0x8]
+0010c4f4  mov w0,#0x31
+0010c4f8  bl 0x0010b1c0
+0010c4fc  stp x23,x20,[x19, #0x28]
+0010c500  add x0,x19,#0x48
+0010c504  str x22,[x19, #0x38]
+0010c508  strh w21,[x19, #0x40]
+0010c50c  strb wzr,[x19, #0x42]
+0010c510  ldp x21,x22,[sp, #0x20]
+0010c514  ldr x23,[sp, #0x30]
+0010c518  str x0,[x0, #0x8]
+0010c51c  str x0,[x19, #0x48]
+0010c520  str xzr,[x0, #0x10]
+0010c524  add x0,x19,#0x60
+0010c528  str x0,[x0, #0x8]
+0010c52c  str x0,[x19, #0x60]
+0010c530  str xzr,[x0, #0x10]
+0010c534  mov x0,#-0x1
+0010c538  stp x0,xzr,[x19, #0x18]
+0010c53c  ldp x19,x20,[sp, #0x10]
+0010c540  ldp x29,x30,[sp], #0x40
+0010c544  ret
+INSTRUCTIONS PRINTED: 41
+
+============================================================
+DECOMPILE: Fsm @ 0010c4a4
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::Fsm(char const*, UFW::FsmEventDispatcher const**, void*, unsigned short) */
+
+void __thiscall
+UFW::Fsm::Fsm(Fsm *this,char *param_1,FsmEventDispatcher **param_2,void *param_3,ushort param_4)
+
+{
+  *(undefined **)this = PTR_vtable_00132fb8 + 0x10;
+  *(ushort *)(this + 8) = param_4;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(char **)(this + 0x10) = param_1;
+  osal_dynamic_id(0x31,param_4,this + 0xc);
+  *(FsmEventDispatcher ***)(this + 0x28) = param_2;
+  *(char **)(this + 0x30) = param_1;
+  *(void **)(this + 0x38) = param_3;
+  *(ushort *)(this + 0x40) = param_4;
+  this[0x42] = (Fsm)0x0;
+  *(Fsm **)(this + 0x50) = this + 0x48;
+  *(Fsm **)(this + 0x48) = this + 0x48;
+  *(undefined8 *)(this + 0x58) = 0;
+  *(Fsm **)(this + 0x68) = this + 0x60;
+  *(Fsm **)(this + 0x60) = this + 0x60;
+  *(undefined8 *)(this + 0x70) = 0;
+  *(undefined8 *)(this + 0x18) = 0xffffffffffffffff;
+  *(undefined8 *)(this + 0x20) = 0;
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010c4a4
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010c4a4
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 00133798
+TO: 0010c4a4
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0010b79c
+TO: 0010c4a4
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: Fsm
+CALLER ENTRY: 0010b790
+----------------------------------------
+FROM: 0011ce48
+TO: 0010c4a4
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011db28
+TO: 0010c4a4
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 5
+
+============================================================
+TARGET ADDRESS: 0010c548
+============================================================
+NAME: Init
+ENTRY: 0010c548
+BODY: [[0010c548, 0010c54f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: Init @ 0010c548
+============================================================
+0010c548  stp w1,w1,[x0, #0x18]
+0010c54c  ret
+INSTRUCTIONS PRINTED: 2
+
+============================================================
+DECOMPILE: Init @ 0010c548
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::Init(int) */
+
+void __thiscall UFW::Fsm::Init(Fsm *this,int param_1)
+
+{
+  *(int *)(this + 0x18) = param_1;
+  *(int *)(this + 0x1c) = param_1;
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010c548
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010c548
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 00133298
+TO: 0010c548
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0010ad9c
+TO: 0010c548
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: Init
+CALLER ENTRY: 0010ad90
+----------------------------------------
+FROM: 0011ce50
+TO: 0010c548
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011db58
+TO: 0010c548
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 5
+
+============================================================
+TARGET ADDRESS: 0010c550
+============================================================
+NAME: getStateDispatchTable
+ENTRY: 0010c550
+BODY: [[0010c550, 0010c55b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: getStateDispatchTable @ 0010c550
+============================================================
+0010c550  ldr x0,[x0, #0x28]
+0010c554  ldr x0,[x0, w1, SXTW #0x3]
+0010c558  ret
+INSTRUCTIONS PRINTED: 3
+
+============================================================
+DECOMPILE: getStateDispatchTable @ 0010c550
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::getStateDispatchTable(int) const */
+
+undefined8 __thiscall UFW::Fsm::getStateDispatchTable(Fsm *this,int param_1)
+
+{
+  return *(undefined8 *)(*(long *)(this + 0x28) + (long)param_1 * 8);
+}
+
+
+
+============================================================
+XREFS TO: 0010c550
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010c550
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 001338a0
+TO: 0010c550
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0010b9ac
+TO: 0010c550
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: getStateDispatchTable
+CALLER ENTRY: 0010b9a0
+----------------------------------------
+FROM: 0011ce58
+TO: 0010c550
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011db6c
+TO: 0010c550
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 5
+
+============================================================
+TARGET ADDRESS: 0010c578
+============================================================
+NAME: pushEvent
+ENTRY: 0010c578
+BODY: [[0010c578, 0010c5e3]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: pushEvent @ 0010c578
+============================================================
+0010c578  stp x29,x30,[sp, #-0x40]!
+0010c57c  mov x0,#0x10
+0010c580  mov x29,sp
+0010c584  stp x19,x20,[sp, #0x10]
+0010c588  mov x20,x1
+0010c58c  stp x21,x22,[sp, #0x20]
+0010c590  mov w22,w3
+0010c594  mov x21,x4
+0010c598  str x23,[sp, #0x30]
+0010c59c  mov w23,w2
+0010c5a0  bl 0x0010b120
+0010c5a4  mov x19,x0
+0010c5a8  mov x0,#0x18
+0010c5ac  stp w23,w22,[x19]
+0010c5b0  str x21,[x19, #0x8]
+0010c5b4  bl 0x0010b120
+0010c5b8  str x19,[x0, #0x10]
+0010c5bc  mov x1,x20
+0010c5c0  bl 0x0010a8e0
+0010c5c4  ldr x0,[x20, #0x10]
+0010c5c8  ldp x21,x22,[sp, #0x20]
+0010c5cc  add x0,x0,#0x1
+0010c5d0  ldr x23,[sp, #0x30]
+0010c5d4  str x0,[x20, #0x10]
+0010c5d8  ldp x19,x20,[sp, #0x10]
+0010c5dc  ldp x29,x30,[sp], #0x40
+0010c5e0  ret
+INSTRUCTIONS PRINTED: 27
+
+============================================================
+DECOMPILE: pushEvent @ 0010c578
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::pushEvent(std::__cxx11::list<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >&,
+   int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::pushEvent(Fsm *this,list *param_1,int param_2,uint param_3,void *param_4)
+
+{
+  int *piVar1;
+  _List_node_base *p_Var2;
+  
+  piVar1 = operator_new(0x10);
+  *piVar1 = param_2;
+  piVar1[1] = param_3;
+  *(void **)(piVar1 + 2) = param_4;
+  p_Var2 = operator_new(0x18);
+  *(int **)(p_Var2 + 0x10) = piVar1;
+  std::__detail::_List_node_base::_M_hook(p_Var2);
+  *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + 1;
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010c578
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010c578
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 00133700
+TO: 0010c578
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0010b66c
+TO: 0010c578
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: pushEvent
+CALLER ENTRY: 0010b660
+----------------------------------------
+FROM: 0011ce68
+TO: 0010c578
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011db94
+TO: 0010c578
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 5
+
+============================================================
+TARGET ADDRESS: 0010c5e4
+============================================================
+NAME: InternalEvent
+ENTRY: 0010c5e4
+BODY: [[0010c5e4, 0010c5f7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: InternalEvent @ 0010c5e4
+============================================================
+0010c5e4  mov x4,x2
+0010c5e8  mov w3,#0x0
+0010c5ec  mov w2,w1
+0010c5f0  add x1,x0,#0x48
+0010c5f4  b 0x0010b660
+INSTRUCTIONS PRINTED: 5
+
+============================================================
+DECOMPILE: InternalEvent @ 0010c5e4
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::InternalEvent(int, void*) */
+
+void __thiscall UFW::Fsm::InternalEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  pushEvent(this,(list *)(this + 0x48),param_1,0,param_2);
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010c5e4
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010c5e4
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 0011ce70
+TO: 0010c5e4
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011dbc4
+TO: 0010c5e4
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 3
+
+============================================================
+TARGET ADDRESS: 0010c5f8
+============================================================
+NAME: InternalImEvent
+ENTRY: 0010c5f8
+BODY: [[0010c5f8, 0010c613]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: InternalImEvent @ 0010c5f8
+============================================================
+0010c5f8  mov w3,#0x1
+0010c5fc  strb w3,[x0, #0x42]
+0010c600  mov x4,x2
+0010c604  mov w3,#0x0
+0010c608  mov w2,w1
+0010c60c  add x1,x0,#0x48
+0010c610  b 0x0010b660
+INSTRUCTIONS PRINTED: 7
+
+============================================================
+DECOMPILE: InternalImEvent @ 0010c5f8
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::InternalImEvent(int, void*) */
+
+void __thiscall UFW::Fsm::InternalImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  this[0x42] = (Fsm)0x1;
+  pushEvent(this,(list *)(this + 0x48),param_1,0,param_2);
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010c5f8
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010c5f8
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 001335f0
+TO: 0010c5f8
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0010b44c
+TO: 0010c5f8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: InternalImEvent
+CALLER ENTRY: 0010b440
+----------------------------------------
+FROM: 0011ce78
+TO: 0010c5f8
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011dbd8
+TO: 0010c5f8
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 5
+
+============================================================
+TARGET ADDRESS: 0010c614
+============================================================
+NAME: popEvent
+ENTRY: 0010c614
+BODY: [[0010c614, 0010c663]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: popEvent @ 0010c614
+============================================================
+0010c614  stp x29,x30,[sp, #-0x20]!
+0010c618  mov x29,sp
+0010c61c  stp x19,x20,[sp, #0x10]
+0010c620  ldr x19,[x1]
+0010c624  cmp x1,x19
+0010c628  b.eq 0x0010c65c
+0010c62c  ldr x0,[x1, #0x10]
+0010c630  ldr x20,[x19, #0x10]
+0010c634  sub x0,x0,#0x1
+0010c638  str x0,[x1, #0x10]
+0010c63c  mov x0,x19
+0010c640  bl 0x0010b650
+0010c644  mov x0,x19
+0010c648  bl 0x0010b090
+0010c64c  mov x0,x20
+0010c650  ldp x19,x20,[sp, #0x10]
+0010c654  ldp x29,x30,[sp], #0x20
+0010c658  ret
+0010c65c  mov x20,#0x0
+0010c660  b 0x0010c64c
+INSTRUCTIONS PRINTED: 20
+
+============================================================
+DECOMPILE: popEvent @ 0010c614
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::popEvent(std::__cxx11::list<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >&) */
+
+undefined8 __thiscall UFW::Fsm::popEvent(Fsm *this,list *param_1)
+
+{
+  list *plVar1;
+  undefined8 uVar2;
+  
+  plVar1 = *(list **)param_1;
+  if (param_1 == plVar1) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = *(undefined8 *)(plVar1 + 0x10);
+    *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + -1;
+    std::__detail::_List_node_base::_M_unhook();
+    operator_delete(plVar1);
+  }
+  return uVar2;
+}
+
+
+
+============================================================
+XREFS TO: 0010c614
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010c614
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 001334f0
+TO: 0010c614
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0010b24c
+TO: 0010c614
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: popEvent
+CALLER ENTRY: 0010b240
+----------------------------------------
+FROM: 0011ce80
+TO: 0010c614
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011dbec
+TO: 0010c614
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 5
+
+============================================================
+TARGET ADDRESS: 0010c664
+============================================================
+NAME: handleEvent
+ENTRY: 0010c664
+BODY: [[0010c664, 0010c6f3]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: handleEvent @ 0010c664
+============================================================
+0010c664  stp x29,x30,[sp, #-0x40]!
+0010c668  mov x29,sp
+0010c66c  stp x19,x20,[sp, #0x10]
+0010c670  mov x20,x0
+0010c674  mov x19,x1
+0010c678  stp x21,x22,[sp, #0x20]
+0010c67c  mov w21,w2
+0010c680  mov x22,x3
+0010c684  str x23,[sp, #0x30]
+0010c688  mov x23,x4
+0010c68c  ldr w0,[x19]
+0010c690  cmp w0,w21
+0010c694  b.ne 0x0010c6e0
+0010c698  ldr x3,[x19, #0x8]
+0010c69c  cbnz x3,0x0010c6c8
+0010c6a0  ldr w0,[x19, #0x4]
+0010c6a4  str w0,[x22]
+0010c6a8  ldr x0,[x19, #0x10]
+0010c6ac  str x0,[x23]
+0010c6b0  mov w0,#0x0
+0010c6b4  ldp x19,x20,[sp, #0x10]
+0010c6b8  ldp x21,x22,[sp, #0x20]
+0010c6bc  ldr x23,[sp, #0x30]
+0010c6c0  ldp x29,x30,[sp], #0x40
+0010c6c4  ret
+0010c6c8  ldr x2,[x20, #0x38]
+0010c6cc  mov w1,w21
+0010c6d0  mov x0,x20
+0010c6d4  blr x3
+0010c6d8  tst w0,#0xff
+0010c6dc  b.ne 0x0010c6a0
+0010c6e0  ldr w0,[x19, #0x18]!
+0010c6e4  cmn w0,#0x3
+0010c6e8  b.ne 0x0010c68c
+0010c6ec  mov w0,#0xffffffff
+0010c6f0  b 0x0010c6b4
+INSTRUCTIONS PRINTED: 36
+
+============================================================
+DECOMPILE: handleEvent @ 0010c664
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::handleEvent(UFW::FsmEventDispatcher const*, int, int*, void (**)(UFW::Fsm*, int,
+   void*)) */
+
+undefined8 __thiscall
+UFW::Fsm::handleEvent
+          (Fsm *this,FsmEventDispatcher *param_1,int param_2,int *param_3,
+          _func_void_Fsm_ptr_int_void_ptr *param_4)
+
+{
+  char cVar1;
+  
+  while ((*(int *)param_1 != param_2 ||
+         ((*(code **)(param_1 + 8) != (code *)0x0 &&
+          (cVar1 = (**(code **)(param_1 + 8))(this,param_2,*(undefined8 *)(this + 0x38)),
+          cVar1 == '\0'))))) {
+    param_1 = param_1 + 0x18;
+    if (*(int *)param_1 == -3) {
+      return 0xffffffff;
+    }
+  }
+  *param_3 = *(int *)(param_1 + 4);
+  *(undefined8 *)param_4 = *(undefined8 *)(param_1 + 0x10);
+  return 0;
+}
+
+
+
+============================================================
+XREFS TO: 0010c664
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010c664
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 00133800
+TO: 0010c664
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0010b86c
+TO: 0010c664
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: handleEvent
+CALLER ENTRY: 0010b860
+----------------------------------------
+FROM: 0011ce88
+TO: 0010c664
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011dc14
+TO: 0010c664
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 5
+
+============================================================
+TARGET ADDRESS: 0010c9c8
+============================================================
+NAME: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: DispatchEventMain @ 0010c9c8
+============================================================
+0010c9c8  stp x29,x30,[sp, #-0x20]!
+0010c9cc  mov x4,x3
+0010c9d0  cmp w2,#0x1
+0010c9d4  mov x29,sp
+0010c9d8  str x19,[sp, #0x10]
+0010c9dc  mov x19,x0
+0010c9e0  b.eq 0x0010ca10
+0010c9e4  cmp w2,#0x2
+0010c9e8  b.ne 0x0010ca18
+0010c9ec  mov w3,#0x1
+0010c9f0  mov w2,w1
+0010c9f4  mov x0,x19
+0010c9f8  add x1,x19,#0x60
+0010c9fc  bl 0x0010b660
+0010ca00  mov x0,x19
+0010ca04  ldr x19,[sp, #0x10]
+0010ca08  ldp x29,x30,[sp], #0x20
+0010ca0c  b 0x0010b5d0
+0010ca10  mov w3,#0x0
+0010ca14  b 0x0010c9f0
+0010ca18  ldr x19,[sp, #0x10]
+0010ca1c  ldp x29,x30,[sp], #0x20
+0010ca20  ret
+INSTRUCTIONS PRINTED: 23
+
+============================================================
+DECOMPILE: DispatchEventMain @ 0010c9c8
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::DispatchEventMain(int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  uint uVar1;
+  
+  if (param_2 == 1) {
+    uVar1 = 0;
+  }
+  else {
+    if (param_2 != 2) {
+      return;
+    }
+    uVar1 = 1;
+  }
+  pushEvent(this,(list *)(this + 0x60),param_1,uVar1,param_3);
+  execute(this);
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010c9c8
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010c9c8
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 00133410
+TO: 0010c9c8
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0010b08c
+TO: 0010c9c8
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: DispatchEventMain
+CALLER ENTRY: 0010b080
+----------------------------------------
+FROM: 0011ceb0
+TO: 0010c9c8
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011dce8
+TO: 0010c9c8
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 5
+
+============================================================
+TARGET ADDRESS: 0010ca24
+============================================================
+NAME: DispatchImEvent
+ENTRY: 0010ca24
+BODY: [[0010ca24, 0010ca5f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: DispatchImEvent @ 0010ca24
+============================================================
+0010ca24  stp x29,x30,[sp, #-0x20]!
+0010ca28  mov w3,#0x1
+0010ca2c  mov x4,x2
+0010ca30  mov x29,sp
+0010ca34  str x19,[sp, #0x10]
+0010ca38  mov w2,w1
+0010ca3c  strb w3,[x0, #0x42]
+0010ca40  mov x19,x0
+0010ca44  add x1,x0,#0x60
+0010ca48  mov w3,#0x0
+0010ca4c  bl 0x0010b660
+0010ca50  mov x0,x19
+0010ca54  ldr x19,[sp, #0x10]
+0010ca58  ldp x29,x30,[sp], #0x20
+0010ca5c  b 0x0010b5d0
+INSTRUCTIONS PRINTED: 15
+
+============================================================
+DECOMPILE: DispatchImEvent @ 0010ca24
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::DispatchImEvent(int, void*) */
+
+void __thiscall UFW::Fsm::DispatchImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  this[0x42] = (Fsm)0x1;
+  pushEvent(this,(list *)(this + 0x60),param_1,0,param_2);
+  execute(this);
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010ca24
+============================================================
+----------------------------------------
+FROM: Entry Point
+TO: 0010ca24
+TYPE: EXTERNAL
+OPERAND: -1
+CALLER: <none>
+----------------------------------------
+FROM: 001334c0
+TO: 0010ca24
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0010b1ec
+TO: 0010ca24
+TYPE: COMPUTED_CALL
+OPERAND: 0
+CALLER: DispatchImEvent
+CALLER ENTRY: 0010b1e0
+----------------------------------------
+FROM: 0011ceb8
+TO: 0010ca24
+TYPE: INDIRECTION
+OPERAND: 0
+CALLER: <none>
+----------------------------------------
+FROM: 0011dd14
+TO: 0010ca24
+TYPE: DATA
+OPERAND: 0
+CALLER: <none>
+XREF COUNT PRINTED: 5
+
+============================================================
+TARGET ADDRESS: 0010b5d0
+============================================================
+NAME: execute
+ENTRY: 0010b5d0
+BODY: [[0010b5d0, 0010b5df]]
+THUNK: true
+EXTERNAL: false
+THUNK TARGET: 0010c944
+THUNK TARGET NAME: execute
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: execute @ 0010b5d0
+============================================================
+0010b5d0  adrp x16,0x133000
+0010b5d4  ldr x17,[x16, #0x6b8]
+0010b5d8  add x16,x16,#0x6b8
+0010b5dc  br x17
+INSTRUCTIONS PRINTED: 4
+
+============================================================
+DECOMPILE: execute @ 0010b5d0
+============================================================
+COMPLETED: true
+
+void __thiscall UFW::Fsm::execute(Fsm *this)
+
+{
+  (*(code *)PTR_execute_001336b8)();
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010b5d0
+============================================================
+----------------------------------------
+FROM: 0010ca0c
+TO: 0010b5d0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: DispatchEventMain
+CALLER ENTRY: 0010c9c8
+----------------------------------------
+FROM: 0010ca5c
+TO: 0010b5d0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: DispatchImEvent
+CALLER ENTRY: 0010ca24
+XREF COUNT PRINTED: 2
+
+============================================================
+TARGET ADDRESS: 0010b660
+============================================================
+NAME: pushEvent
+ENTRY: 0010b660
+BODY: [[0010b660, 0010b66f]]
+THUNK: true
+EXTERNAL: false
+THUNK TARGET: 0010c578
+THUNK TARGET NAME: pushEvent
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: pushEvent @ 0010b660
+============================================================
+0010b660  adrp x16,0x133000
+0010b664  ldr x17,[x16, #0x700]
+0010b668  add x16,x16,#0x700
+0010b66c  br x17
+INSTRUCTIONS PRINTED: 4
+
+============================================================
+DECOMPILE: pushEvent @ 0010b660
+============================================================
+COMPLETED: true
+
+void __thiscall UFW::Fsm::pushEvent(Fsm *this,list *param_1,int param_2,uint param_3,void *param_4)
+
+{
+  (*(code *)PTR_pushEvent_00133700)(this,param_1,param_2,param_3);
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010b660
+============================================================
+----------------------------------------
+FROM: 0010c9fc
+TO: 0010b660
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: DispatchEventMain
+CALLER ENTRY: 0010c9c8
+----------------------------------------
+FROM: 0010ca4c
+TO: 0010b660
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: DispatchImEvent
+CALLER ENTRY: 0010ca24
+----------------------------------------
+FROM: 0010c5f4
+TO: 0010b660
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: InternalEvent
+CALLER ENTRY: 0010c5e4
+----------------------------------------
+FROM: 0010c610
+TO: 0010b660
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: InternalImEvent
+CALLER ENTRY: 0010c5f8
+XREF COUNT PRINTED: 4
+
+============================================================
+TARGET ADDRESS: 0010b860
+============================================================
+NAME: handleEvent
+ENTRY: 0010b860
+BODY: [[0010b860, 0010b86f]]
+THUNK: true
+EXTERNAL: false
+THUNK TARGET: 0010c664
+THUNK TARGET NAME: handleEvent
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: handleEvent @ 0010b860
+============================================================
+0010b860  adrp x16,0x133000
+0010b864  ldr x17,[x16, #0x800]
+0010b868  add x16,x16,#0x800
+0010b86c  br x17
+INSTRUCTIONS PRINTED: 4
+
+============================================================
+DECOMPILE: handleEvent @ 0010b860
+============================================================
+COMPLETED: true
+
+void __thiscall
+UFW::Fsm::handleEvent
+          (Fsm *this,FsmEventDispatcher *param_1,int param_2,int *param_3,
+          _func_void_Fsm_ptr_int_void_ptr *param_4)
+
+{
+  (*(code *)PTR_handleEvent_00133800)(this,param_1,param_2);
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010b860
+============================================================
+----------------------------------------
+FROM: 0010c728
+TO: 0010b860
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: doExit
+CALLER ENTRY: 0010c6f4
+----------------------------------------
+FROM: 0010c7a8
+TO: 0010b860
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: doEntry
+CALLER ENTRY: 0010c774
+----------------------------------------
+FROM: 0010c858
+TO: 0010b860
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: executeMain
+CALLER ENTRY: 0010c7f4
+XREF COUNT PRINTED: 3
+
+============================================================
+TARGET ADDRESS: 0010b9a0
+============================================================
+NAME: getStateDispatchTable
+ENTRY: 0010b9a0
+BODY: [[0010b9a0, 0010b9af]]
+THUNK: true
+EXTERNAL: false
+THUNK TARGET: 0010c550
+THUNK TARGET NAME: getStateDispatchTable
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: getStateDispatchTable @ 0010b9a0
+============================================================
+0010b9a0  adrp x16,0x133000
+0010b9a4  ldr x17,[x16, #0x8a0]
+0010b9a8  add x16,x16,#0x8a0
+0010b9ac  br x17
+INSTRUCTIONS PRINTED: 4
+
+============================================================
+DECOMPILE: getStateDispatchTable @ 0010b9a0
+============================================================
+COMPLETED: true
+
+void __thiscall UFW::Fsm::getStateDispatchTable(Fsm *this,int param_1)
+
+{
+  (*(code *)PTR_getStateDispatchTable_001338a0)(this,param_1);
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010b9a0
+============================================================
+----------------------------------------
+FROM: 0010c83c
+TO: 0010b9a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: executeMain
+CALLER ENTRY: 0010c7f4
+----------------------------------------
+FROM: 0010c918
+TO: 0010b9a0
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: executeMain
+CALLER ENTRY: 0010c7f4
+XREF COUNT PRINTED: 2
+
+============================================================
+TARGET ADDRESS: 0010ad90
+============================================================
+NAME: Init
+ENTRY: 0010ad90
+BODY: [[0010ad90, 0010ad9f]]
+THUNK: true
+EXTERNAL: false
+THUNK TARGET: 0010c548
+THUNK TARGET NAME: Init
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: Init @ 0010ad90
+============================================================
+0010ad90  adrp x16,0x133000
+0010ad94  ldr x17,[x16, #0x298]
+0010ad98  add x16,x16,#0x298
+0010ad9c  br x17
+INSTRUCTIONS PRINTED: 4
+
+============================================================
+DECOMPILE: Init @ 0010ad90
+============================================================
+COMPLETED: true
+
+void __thiscall UFW::Fsm::Init(Fsm *this,int param_1)
+
+{
+  (*(code *)PTR_Init_00133298)(this,param_1);
+  return;
+}
+
+
+
+============================================================
+XREFS TO: 0010ad90
+============================================================
+----------------------------------------
+FROM: 0011780c
+TO: 0010ad90
+TYPE: UNCONDITIONAL_CALL
+OPERAND: 0
+CALLER: Init
+CALLER ENTRY: 001177f4
+XREF COUNT PRINTED: 1
+
+============================================================
+ALL FUNCTIONS IN FSM CORE REGION
+============================================================
+FUNCTION COUNT: 19
+----------------------------------------
+NAME: Fsm
+ENTRY: 0010c4a4
+BODY: [[0010c4a4, 0010c547]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: Init
+ENTRY: 0010c548
+BODY: [[0010c548, 0010c54f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: getStateDispatchTable
+ENTRY: 0010c550
+BODY: [[0010c550, 0010c55b]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: doAction
+ENTRY: 0010c55c
+BODY: [[0010c55c, 0010c577]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: pushEvent
+ENTRY: 0010c578
+BODY: [[0010c578, 0010c5e3]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: InternalEvent
+ENTRY: 0010c5e4
+BODY: [[0010c5e4, 0010c5f7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: InternalImEvent
+ENTRY: 0010c5f8
+BODY: [[0010c5f8, 0010c613]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: popEvent
+ENTRY: 0010c614
+BODY: [[0010c614, 0010c663]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: handleEvent
+ENTRY: 0010c664
+BODY: [[0010c664, 0010c6f3]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: doExit
+ENTRY: 0010c6f4
+BODY: [[0010c6f4, 0010c773]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: doEntry
+ENTRY: 0010c774
+BODY: [[0010c774, 0010c7f3]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: executeMain
+ENTRY: 0010c7f4
+BODY: [[0010c7f4, 0010c943]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: execute
+ENTRY: 0010c944
+BODY: [[0010c944, 0010c9c7]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: DispatchImEvent
+ENTRY: 0010ca24
+BODY: [[0010ca24, 0010ca5f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: _M_clear
+ENTRY: 0010ca60
+BODY: [[0010ca60, 0010ca97]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: _List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>>
+----------------------------------------
+NAME: ~Fsm
+ENTRY: 0010ca98
+BODY: [[0010ca98, 0010cadf]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: ~Fsm
+ENTRY: 0010cae0
+BODY: [[0010cae0, 0010cb07]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+----------------------------------------
+NAME: ko_rmmod
+ENTRY: 0010cb08
+BODY: [[0010cb08, 0010cb27]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Global
+
+============================================================
+DECOMPILE ALL CORE FUNCTIONS
+============================================================
+
+============================================================
+DISASSEMBLY: Fsm @ 0010c4a4
+============================================================
+0010c4a4  stp x29,x30,[sp, #-0x40]!
+0010c4a8  mov x5,x0
+0010c4ac  mov x29,sp
+0010c4b0  stp x19,x20,[sp, #0x10]
+0010c4b4  mov x19,x0
+0010c4b8  adrp x0,0x132000
+0010c4bc  stp x21,x22,[sp, #0x20]
+0010c4c0  and w21,w4,#0xffff
+0010c4c4  mov x20,x1
+0010c4c8  ldr x0,[x0, #0xfb8]
+0010c4cc  str x23,[sp, #0x30]
+0010c4d0  mov x22,x3
+0010c4d4  mov w1,w21
+0010c4d8  add x0,x0,#0x10
+0010c4dc  str x0,[x5], #0x8
+0010c4e0  strh w21,[x19, #0x8]
+0010c4e4  mov x23,x2
+0010c4e8  str wzr,[x5, #0x4]
+0010c4ec  add x2,x19,#0xc
+0010c4f0  str x20,[x5, #0x8]
+0010c4f4  mov w0,#0x31
+0010c4f8  bl 0x0010b1c0
+0010c4fc  stp x23,x20,[x19, #0x28]
+0010c500  add x0,x19,#0x48
+0010c504  str x22,[x19, #0x38]
+0010c508  strh w21,[x19, #0x40]
+0010c50c  strb wzr,[x19, #0x42]
+0010c510  ldp x21,x22,[sp, #0x20]
+0010c514  ldr x23,[sp, #0x30]
+0010c518  str x0,[x0, #0x8]
+0010c51c  str x0,[x19, #0x48]
+0010c520  str xzr,[x0, #0x10]
+0010c524  add x0,x19,#0x60
+0010c528  str x0,[x0, #0x8]
+0010c52c  str x0,[x19, #0x60]
+0010c530  str xzr,[x0, #0x10]
+0010c534  mov x0,#-0x1
+0010c538  stp x0,xzr,[x19, #0x18]
+0010c53c  ldp x19,x20,[sp, #0x10]
+0010c540  ldp x29,x30,[sp], #0x40
+0010c544  ret
+INSTRUCTIONS PRINTED: 41
+
+============================================================
+DECOMPILE: Fsm @ 0010c4a4
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::Fsm(char const*, UFW::FsmEventDispatcher const**, void*, unsigned short) */
+
+void __thiscall
+UFW::Fsm::Fsm(Fsm *this,char *param_1,FsmEventDispatcher **param_2,void *param_3,ushort param_4)
+
+{
+  *(undefined **)this = PTR_vtable_00132fb8 + 0x10;
+  *(ushort *)(this + 8) = param_4;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(char **)(this + 0x10) = param_1;
+  osal_dynamic_id(0x31,param_4,this + 0xc);
+  *(FsmEventDispatcher ***)(this + 0x28) = param_2;
+  *(char **)(this + 0x30) = param_1;
+  *(void **)(this + 0x38) = param_3;
+  *(ushort *)(this + 0x40) = param_4;
+  this[0x42] = (Fsm)0x0;
+  *(Fsm **)(this + 0x50) = this + 0x48;
+  *(Fsm **)(this + 0x48) = this + 0x48;
+  *(undefined8 *)(this + 0x58) = 0;
+  *(Fsm **)(this + 0x68) = this + 0x60;
+  *(Fsm **)(this + 0x60) = this + 0x60;
+  *(undefined8 *)(this + 0x70) = 0;
+  *(undefined8 *)(this + 0x18) = 0xffffffffffffffff;
+  *(undefined8 *)(this + 0x20) = 0;
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: Init @ 0010c548
+============================================================
+0010c548  stp w1,w1,[x0, #0x18]
+0010c54c  ret
+INSTRUCTIONS PRINTED: 2
+
+============================================================
+DECOMPILE: Init @ 0010c548
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::Init(int) */
+
+void __thiscall UFW::Fsm::Init(Fsm *this,int param_1)
+
+{
+  *(int *)(this + 0x18) = param_1;
+  *(int *)(this + 0x1c) = param_1;
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: getStateDispatchTable @ 0010c550
+============================================================
+0010c550  ldr x0,[x0, #0x28]
+0010c554  ldr x0,[x0, w1, SXTW #0x3]
+0010c558  ret
+INSTRUCTIONS PRINTED: 3
+
+============================================================
+DECOMPILE: getStateDispatchTable @ 0010c550
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::getStateDispatchTable(int) const */
+
+undefined8 __thiscall UFW::Fsm::getStateDispatchTable(Fsm *this,int param_1)
+
+{
+  return *(undefined8 *)(*(long *)(this + 0x28) + (long)param_1 * 8);
+}
+
+
+
+============================================================
+DISASSEMBLY: doAction @ 0010c55c
+============================================================
+0010c55c  mov x3,x1
+0010c560  mov w1,w2
+0010c564  cbz x3,0x0010c574
+0010c568  ldr x2,[x0, #0x38]
+0010c56c  mov x16,x3
+0010c570  br x16
+0010c574  ret
+INSTRUCTIONS PRINTED: 7
+
+============================================================
+DECOMPILE: doAction @ 0010c55c
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::doAction(void (*)(UFW::Fsm*, int, void*), int, unsigned int) */
+
+void UFW::Fsm::doAction(_func_void_Fsm_ptr_int_void_ptr *param_1,int param_2,uint param_3)
+
+{
+  if ((code *)(ulong)(uint)param_2 == (code *)0x0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0010c570. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)(ulong)(uint)param_2)(param_1,param_3,*(undefined8 *)(param_1 + 0x38));
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: pushEvent @ 0010c578
+============================================================
+0010c578  stp x29,x30,[sp, #-0x40]!
+0010c57c  mov x0,#0x10
+0010c580  mov x29,sp
+0010c584  stp x19,x20,[sp, #0x10]
+0010c588  mov x20,x1
+0010c58c  stp x21,x22,[sp, #0x20]
+0010c590  mov w22,w3
+0010c594  mov x21,x4
+0010c598  str x23,[sp, #0x30]
+0010c59c  mov w23,w2
+0010c5a0  bl 0x0010b120
+0010c5a4  mov x19,x0
+0010c5a8  mov x0,#0x18
+0010c5ac  stp w23,w22,[x19]
+0010c5b0  str x21,[x19, #0x8]
+0010c5b4  bl 0x0010b120
+0010c5b8  str x19,[x0, #0x10]
+0010c5bc  mov x1,x20
+0010c5c0  bl 0x0010a8e0
+0010c5c4  ldr x0,[x20, #0x10]
+0010c5c8  ldp x21,x22,[sp, #0x20]
+0010c5cc  add x0,x0,#0x1
+0010c5d0  ldr x23,[sp, #0x30]
+0010c5d4  str x0,[x20, #0x10]
+0010c5d8  ldp x19,x20,[sp, #0x10]
+0010c5dc  ldp x29,x30,[sp], #0x40
+0010c5e0  ret
+INSTRUCTIONS PRINTED: 27
+
+============================================================
+DECOMPILE: pushEvent @ 0010c578
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::pushEvent(std::__cxx11::list<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >&,
+   int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::pushEvent(Fsm *this,list *param_1,int param_2,uint param_3,void *param_4)
+
+{
+  int *piVar1;
+  _List_node_base *p_Var2;
+  
+  piVar1 = operator_new(0x10);
+  *piVar1 = param_2;
+  piVar1[1] = param_3;
+  *(void **)(piVar1 + 2) = param_4;
+  p_Var2 = operator_new(0x18);
+  *(int **)(p_Var2 + 0x10) = piVar1;
+  std::__detail::_List_node_base::_M_hook(p_Var2);
+  *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + 1;
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: InternalEvent @ 0010c5e4
+============================================================
+0010c5e4  mov x4,x2
+0010c5e8  mov w3,#0x0
+0010c5ec  mov w2,w1
+0010c5f0  add x1,x0,#0x48
+0010c5f4  b 0x0010b660
+INSTRUCTIONS PRINTED: 5
+
+============================================================
+DECOMPILE: InternalEvent @ 0010c5e4
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::InternalEvent(int, void*) */
+
+void __thiscall UFW::Fsm::InternalEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  pushEvent(this,(list *)(this + 0x48),param_1,0,param_2);
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: InternalImEvent @ 0010c5f8
+============================================================
+0010c5f8  mov w3,#0x1
+0010c5fc  strb w3,[x0, #0x42]
+0010c600  mov x4,x2
+0010c604  mov w3,#0x0
+0010c608  mov w2,w1
+0010c60c  add x1,x0,#0x48
+0010c610  b 0x0010b660
+INSTRUCTIONS PRINTED: 7
+
+============================================================
+DECOMPILE: InternalImEvent @ 0010c5f8
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::InternalImEvent(int, void*) */
+
+void __thiscall UFW::Fsm::InternalImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  this[0x42] = (Fsm)0x1;
+  pushEvent(this,(list *)(this + 0x48),param_1,0,param_2);
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: popEvent @ 0010c614
+============================================================
+0010c614  stp x29,x30,[sp, #-0x20]!
+0010c618  mov x29,sp
+0010c61c  stp x19,x20,[sp, #0x10]
+0010c620  ldr x19,[x1]
+0010c624  cmp x1,x19
+0010c628  b.eq 0x0010c65c
+0010c62c  ldr x0,[x1, #0x10]
+0010c630  ldr x20,[x19, #0x10]
+0010c634  sub x0,x0,#0x1
+0010c638  str x0,[x1, #0x10]
+0010c63c  mov x0,x19
+0010c640  bl 0x0010b650
+0010c644  mov x0,x19
+0010c648  bl 0x0010b090
+0010c64c  mov x0,x20
+0010c650  ldp x19,x20,[sp, #0x10]
+0010c654  ldp x29,x30,[sp], #0x20
+0010c658  ret
+0010c65c  mov x20,#0x0
+0010c660  b 0x0010c64c
+INSTRUCTIONS PRINTED: 20
+
+============================================================
+DECOMPILE: popEvent @ 0010c614
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::popEvent(std::__cxx11::list<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >&) */
+
+undefined8 __thiscall UFW::Fsm::popEvent(Fsm *this,list *param_1)
+
+{
+  list *plVar1;
+  undefined8 uVar2;
+  
+  plVar1 = *(list **)param_1;
+  if (param_1 == plVar1) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = *(undefined8 *)(plVar1 + 0x10);
+    *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + -1;
+    std::__detail::_List_node_base::_M_unhook();
+    operator_delete(plVar1);
+  }
+  return uVar2;
+}
+
+
+
+============================================================
+DISASSEMBLY: handleEvent @ 0010c664
+============================================================
+0010c664  stp x29,x30,[sp, #-0x40]!
+0010c668  mov x29,sp
+0010c66c  stp x19,x20,[sp, #0x10]
+0010c670  mov x20,x0
+0010c674  mov x19,x1
+0010c678  stp x21,x22,[sp, #0x20]
+0010c67c  mov w21,w2
+0010c680  mov x22,x3
+0010c684  str x23,[sp, #0x30]
+0010c688  mov x23,x4
+0010c68c  ldr w0,[x19]
+0010c690  cmp w0,w21
+0010c694  b.ne 0x0010c6e0
+0010c698  ldr x3,[x19, #0x8]
+0010c69c  cbnz x3,0x0010c6c8
+0010c6a0  ldr w0,[x19, #0x4]
+0010c6a4  str w0,[x22]
+0010c6a8  ldr x0,[x19, #0x10]
+0010c6ac  str x0,[x23]
+0010c6b0  mov w0,#0x0
+0010c6b4  ldp x19,x20,[sp, #0x10]
+0010c6b8  ldp x21,x22,[sp, #0x20]
+0010c6bc  ldr x23,[sp, #0x30]
+0010c6c0  ldp x29,x30,[sp], #0x40
+0010c6c4  ret
+0010c6c8  ldr x2,[x20, #0x38]
+0010c6cc  mov w1,w21
+0010c6d0  mov x0,x20
+0010c6d4  blr x3
+0010c6d8  tst w0,#0xff
+0010c6dc  b.ne 0x0010c6a0
+0010c6e0  ldr w0,[x19, #0x18]!
+0010c6e4  cmn w0,#0x3
+0010c6e8  b.ne 0x0010c68c
+0010c6ec  mov w0,#0xffffffff
+0010c6f0  b 0x0010c6b4
+INSTRUCTIONS PRINTED: 36
+
+============================================================
+DECOMPILE: handleEvent @ 0010c664
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::handleEvent(UFW::FsmEventDispatcher const*, int, int*, void (**)(UFW::Fsm*, int,
+   void*)) */
+
+undefined8 __thiscall
+UFW::Fsm::handleEvent
+          (Fsm *this,FsmEventDispatcher *param_1,int param_2,int *param_3,
+          _func_void_Fsm_ptr_int_void_ptr *param_4)
+
+{
+  char cVar1;
+  
+  while ((*(int *)param_1 != param_2 ||
+         ((*(code **)(param_1 + 8) != (code *)0x0 &&
+          (cVar1 = (**(code **)(param_1 + 8))(this,param_2,*(undefined8 *)(this + 0x38)),
+          cVar1 == '\0'))))) {
+    param_1 = param_1 + 0x18;
+    if (*(int *)param_1 == -3) {
+      return 0xffffffff;
+    }
+  }
+  *param_3 = *(int *)(param_1 + 4);
+  *(undefined8 *)param_4 = *(undefined8 *)(param_1 + 0x10);
+  return 0;
+}
+
+
+
+============================================================
+DISASSEMBLY: doExit @ 0010c6f4
+============================================================
+0010c6f4  stp x29,x30,[sp, #-0x40]!
+0010c6f8  mov x29,sp
+0010c6fc  stp x19,x20,[sp, #0x10]
+0010c700  adrp x19,0x132000
+0010c704  mov x20,x0
+0010c708  ldr x2,[x19, #0xf38]
+0010c70c  add x4,sp,#0x30
+0010c710  str xzr,[sp, #0x30]
+0010c714  ldr x3,[x2]
+0010c718  str x3,[sp, #0x38]
+0010c71c  mov x3,#0x0
+0010c720  mov w2,#0xfffffffe
+0010c724  add x3,sp,#0x2c
+0010c728  bl 0x0010b860
+0010c72c  cmn w0,#0x1
+0010c730  b.eq 0x0010c74c
+0010c734  ldr x3,[sp, #0x30]
+0010c738  cbz x3,0x0010c74c
+0010c73c  ldr x2,[x20, #0x38]
+0010c740  mov x0,x20
+0010c744  mov w1,#0xfffffffe
+0010c748  blr x3
+0010c74c  ldr x19,[x19, #0xf38]
+0010c750  ldr x0,[sp, #0x38]
+0010c754  ldr x1,[x19]
+0010c758  subs x0,x0,x1
+0010c75c  mov x1,#0x0
+0010c760  b.eq 0x0010c768
+0010c764  bl 0x0010ab20
+0010c768  ldp x19,x20,[sp, #0x10]
+0010c76c  ldp x29,x30,[sp], #0x40
+0010c770  ret
+INSTRUCTIONS PRINTED: 32
+
+============================================================
+DECOMPILE: doExit @ 0010c6f4
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::doExit(UFW::FsmEventDispatcher const*, unsigned int) */
+
+void UFW::Fsm::doExit(FsmEventDispatcher *param_1,uint param_2)
+
+{
+  int iVar1;
+  int iStack_14;
+  code *local_10;
+  long local_8;
+  
+  local_10 = (code *)0x0;
+  local_8 = *(long *)PTR___stack_chk_guard_00132f38;
+  iVar1 = handleEvent((Fsm *)param_1,(FsmEventDispatcher *)(ulong)param_2,-2,&iStack_14,
+                      (_func_void_Fsm_ptr_int_void_ptr *)&local_10);
+  if ((iVar1 != -1) && (local_10 != (code *)0x0)) {
+    (*local_10)(param_1,0xfffffffe,*(undefined8 *)(param_1 + 0x38));
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_00132f38 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_00132f38,0);
+  }
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: doEntry @ 0010c774
+============================================================
+0010c774  stp x29,x30,[sp, #-0x40]!
+0010c778  mov x29,sp
+0010c77c  stp x19,x20,[sp, #0x10]
+0010c780  adrp x19,0x132000
+0010c784  mov x20,x0
+0010c788  ldr x2,[x19, #0xf38]
+0010c78c  add x4,sp,#0x30
+0010c790  str xzr,[sp, #0x30]
+0010c794  ldr x3,[x2]
+0010c798  str x3,[sp, #0x38]
+0010c79c  mov x3,#0x0
+0010c7a0  mov w2,#0xffffffff
+0010c7a4  add x3,sp,#0x2c
+0010c7a8  bl 0x0010b860
+0010c7ac  cmn w0,#0x1
+0010c7b0  b.eq 0x0010c7cc
+0010c7b4  ldr x3,[sp, #0x30]
+0010c7b8  cbz x3,0x0010c7cc
+0010c7bc  ldr x2,[x20, #0x38]
+0010c7c0  mov x0,x20
+0010c7c4  mov w1,#0xfffffffe
+0010c7c8  blr x3
+0010c7cc  ldr x19,[x19, #0xf38]
+0010c7d0  ldr x0,[sp, #0x38]
+0010c7d4  ldr x1,[x19]
+0010c7d8  subs x0,x0,x1
+0010c7dc  mov x1,#0x0
+0010c7e0  b.eq 0x0010c7e8
+0010c7e4  bl 0x0010ab20
+0010c7e8  ldp x19,x20,[sp, #0x10]
+0010c7ec  ldp x29,x30,[sp], #0x40
+0010c7f0  ret
+INSTRUCTIONS PRINTED: 32
+
+============================================================
+DECOMPILE: doEntry @ 0010c774
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::doEntry(UFW::FsmEventDispatcher const*, unsigned int) */
+
+void UFW::Fsm::doEntry(FsmEventDispatcher *param_1,uint param_2)
+
+{
+  int iVar1;
+  int iStack_14;
+  code *local_10;
+  long local_8;
+  
+  local_10 = (code *)0x0;
+  local_8 = *(long *)PTR___stack_chk_guard_00132f38;
+  iVar1 = handleEvent((Fsm *)param_1,(FsmEventDispatcher *)(ulong)param_2,-1,&iStack_14,
+                      (_func_void_Fsm_ptr_int_void_ptr *)&local_10);
+  if ((iVar1 != -1) && (local_10 != (code *)0x0)) {
+    (*local_10)(param_1,0xfffffffe,*(undefined8 *)(param_1 + 0x38));
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_00132f38 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_00132f38,0);
+  }
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: executeMain @ 0010c7f4
+============================================================
+0010c7f4  stp x29,x30,[sp, #-0x60]!
+0010c7f8  mov x29,sp
+0010c7fc  stp x23,x24,[sp, #0x30]
+0010c800  adrp x24,0x132000
+0010c804  stp x19,x20,[sp, #0x10]
+0010c808  mov w20,w2
+0010c80c  mov x19,x0
+0010c810  stp x21,x22,[sp, #0x20]
+0010c814  mov w21,w1
+0010c818  add x23,x0,w20, UXTW  #0x2
+0010c81c  ldr x1,[x24, #0xf38]
+0010c820  str xzr,[sp, #0x50]
+0010c824  ldr x2,[x1]
+0010c828  str x2,[sp, #0x58]
+0010c82c  mov x2,#0x0
+0010c830  mov w1,#0xffffffff
+0010c834  str w1,[sp, #0x4c]
+0010c838  ldr w1,[x23, #0x18]
+0010c83c  bl 0x0010b9a0
+0010c840  mov x1,x0
+0010c844  mov x22,x0
+0010c848  add x4,sp,#0x50
+0010c84c  add x3,sp,#0x4c
+0010c850  mov w2,w21
+0010c854  mov x0,x19
+0010c858  bl 0x0010b860
+0010c85c  cmn w0,#0x1
+0010c860  b.eq 0x0010c884
+0010c864  ldr w1,[sp, #0x4c]
+0010c868  cmn w1,#0x1
+0010c86c  b.ne 0x0010c8a0
+0010c870  ldr x1,[sp, #0x50]
+0010c874  mov w3,w20
+0010c878  mov w2,w21
+0010c87c  mov x0,x19
+0010c880  bl 0x0010ae50
+0010c884  ldr x0,[x24, #0xf38]
+0010c888  ldr x1,[sp, #0x58]
+0010c88c  ldr x2,[x0]
+0010c890  subs x1,x1,x2
+0010c894  mov x2,#0x0
+0010c898  b.eq 0x0010c930
+0010c89c  bl 0x0010ab20
+0010c8a0  ldr w0,[x23, #0x18]
+0010c8a4  mov w2,w20
+0010c8a8  cmp w1,w0
+0010c8ac  mov x1,x22
+0010c8b0  mov x0,x19
+0010c8b4  b.ne 0x0010c8e4
+0010c8b8  bl 0x0010ab30
+0010c8bc  ldr x1,[sp, #0x50]
+0010c8c0  mov w2,w21
+0010c8c4  mov w3,w20
+0010c8c8  mov x0,x19
+0010c8cc  bl 0x0010ae50
+0010c8d0  mov w2,w20
+0010c8d4  mov x1,x22
+0010c8d8  mov x0,x19
+0010c8dc  bl 0x0010b380
+0010c8e0  b 0x0010c884
+0010c8e4  bl 0x0010ab30
+0010c8e8  ldr x1,[sp, #0x50]
+0010c8ec  mov x0,x19
+0010c8f0  mov w3,w20
+0010c8f4  mov w2,w21
+0010c8f8  bl 0x0010ae50
+0010c8fc  ldrb w0,[x19, #0x42]
+0010c900  ldr w1,[sp, #0x4c]
+0010c904  cbz w0,0x0010c928
+0010c908  stp w1,w1,[x19, #0x18]
+0010c90c  strb wzr,[x19, #0x42]
+0010c910  ldr w1,[x23, #0x18]
+0010c914  mov x0,x19
+0010c918  bl 0x0010b9a0
+0010c91c  mov x1,x0
+0010c920  mov w2,w20
+0010c924  b 0x0010c8d8
+0010c928  str w1,[x23, #0x18]
+0010c92c  b 0x0010c910
+0010c930  ldp x19,x20,[sp, #0x10]
+0010c934  ldp x21,x22,[sp, #0x20]
+0010c938  ldp x23,x24,[sp, #0x30]
+0010c93c  ldp x29,x30,[sp], #0x60
+0010c940  ret
+INSTRUCTIONS PRINTED: 84
+
+============================================================
+DECOMPILE: executeMain @ 0010c7f4
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::executeMain(int, unsigned int) */
+
+void __thiscall UFW::Fsm::executeMain(Fsm *this,int param_1,uint param_2)
+
+{
+  int iVar1;
+  FsmEventDispatcher *pFVar2;
+  int local_14;
+  undefined8 local_10;
+  long local_8;
+  
+  local_10 = 0;
+  local_8 = *(long *)PTR___stack_chk_guard_00132f38;
+  local_14 = -1;
+  pFVar2 = (FsmEventDispatcher *)
+           getStateDispatchTable(this,*(int *)(this + (ulong)param_2 * 4 + 0x18));
+  iVar1 = handleEvent(this,pFVar2,param_1,&local_14,(_func_void_Fsm_ptr_int_void_ptr *)&local_10);
+  if (iVar1 != -1) {
+    if (local_14 == -1) {
+      doAction((_func_void_Fsm_ptr_int_void_ptr *)this,(int)local_10,param_1);
+    }
+    else {
+      if (local_14 == *(int *)(this + (ulong)param_2 * 4 + 0x18)) {
+        doExit((FsmEventDispatcher *)this,(uint)pFVar2);
+        doAction((_func_void_Fsm_ptr_int_void_ptr *)this,(int)local_10,param_1);
+      }
+      else {
+        doExit((FsmEventDispatcher *)this,(uint)pFVar2);
+        doAction((_func_void_Fsm_ptr_int_void_ptr *)this,(int)local_10,param_1);
+        if (this[0x42] == (Fsm)0x0) {
+          *(int *)(this + (ulong)param_2 * 4 + 0x18) = local_14;
+        }
+        else {
+          *(int *)(this + 0x18) = local_14;
+          *(int *)(this + 0x1c) = local_14;
+          this[0x42] = (Fsm)0x0;
+        }
+        pFVar2 = (FsmEventDispatcher *)
+                 getStateDispatchTable(this,*(int *)(this + (ulong)param_2 * 4 + 0x18));
+      }
+      doEntry((FsmEventDispatcher *)this,(uint)pFVar2);
+    }
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_00132f38 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_00132f38,
+                     local_8 - *(long *)PTR___stack_chk_guard_00132f38,0);
+  }
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: execute @ 0010c944
+============================================================
+0010c944  stp x29,x30,[sp, #-0x20]!
+0010c948  add x1,x0,#0x60
+0010c94c  mov x29,sp
+0010c950  stp x19,x20,[sp, #0x10]
+0010c954  mov x19,x0
+0010c958  bl 0x0010b240
+0010c95c  str x0,[x19, #0x20]
+0010c960  cbz x0,0x0010c970
+0010c964  ldp w1,w2,[x0]
+0010c968  mov x0,x19
+0010c96c  bl 0x0010b470
+0010c970  ldr x0,[x19, #0x20]
+0010c974  cbz x0,0x0010c980
+0010c978  mov x1,#0x10
+0010c97c  bl 0x0010b130
+0010c980  add x20,x19,#0x48
+0010c984  mov x1,x20
+0010c988  mov x0,x19
+0010c98c  bl 0x0010b240
+0010c990  str x0,[x19, #0x20]
+0010c994  ldr x0,[x19, #0x20]
+0010c998  cbz x0,0x0010c9bc
+0010c99c  ldp w1,w2,[x0]
+0010c9a0  mov x0,x19
+0010c9a4  bl 0x0010b470
+0010c9a8  ldr x0,[x19, #0x20]
+0010c9ac  cbz x0,0x0010c984
+0010c9b0  mov x1,#0x10
+0010c9b4  bl 0x0010b130
+0010c9b8  b 0x0010c984
+0010c9bc  ldp x19,x20,[sp, #0x10]
+0010c9c0  ldp x29,x30,[sp], #0x20
+0010c9c4  ret
+INSTRUCTIONS PRINTED: 33
+
+============================================================
+DECOMPILE: execute @ 0010c944
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::execute() */
+
+void __thiscall UFW::Fsm::execute(Fsm *this)
+
+{
+  int *piVar1;
+  undefined8 uVar2;
+  
+  piVar1 = (int *)popEvent(this,(list *)(this + 0x60));
+  *(int **)(this + 0x20) = piVar1;
+  if (piVar1 != (int *)0x0) {
+    executeMain(this,*piVar1,piVar1[1]);
+  }
+  if (*(void **)(this + 0x20) != (void *)0x0) {
+    operator_delete(*(void **)(this + 0x20),0x10);
+  }
+  while( true ) {
+    uVar2 = popEvent(this,(list *)(this + 0x48));
+    *(undefined8 *)(this + 0x20) = uVar2;
+    piVar1 = *(int **)(this + 0x20);
+    if (piVar1 == (int *)0x0) break;
+    executeMain(this,*piVar1,piVar1[1]);
+    if (*(void **)(this + 0x20) != (void *)0x0) {
+      operator_delete(*(void **)(this + 0x20),0x10);
+    }
+  }
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: DispatchEventMain @ 0010c9c8
+============================================================
+0010c9c8  stp x29,x30,[sp, #-0x20]!
+0010c9cc  mov x4,x3
+0010c9d0  cmp w2,#0x1
+0010c9d4  mov x29,sp
+0010c9d8  str x19,[sp, #0x10]
+0010c9dc  mov x19,x0
+0010c9e0  b.eq 0x0010ca10
+0010c9e4  cmp w2,#0x2
+0010c9e8  b.ne 0x0010ca18
+0010c9ec  mov w3,#0x1
+0010c9f0  mov w2,w1
+0010c9f4  mov x0,x19
+0010c9f8  add x1,x19,#0x60
+0010c9fc  bl 0x0010b660
+0010ca00  mov x0,x19
+0010ca04  ldr x19,[sp, #0x10]
+0010ca08  ldp x29,x30,[sp], #0x20
+0010ca0c  b 0x0010b5d0
+0010ca10  mov w3,#0x0
+0010ca14  b 0x0010c9f0
+0010ca18  ldr x19,[sp, #0x10]
+0010ca1c  ldp x29,x30,[sp], #0x20
+0010ca20  ret
+INSTRUCTIONS PRINTED: 23
+
+============================================================
+DECOMPILE: DispatchEventMain @ 0010c9c8
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::DispatchEventMain(int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  uint uVar1;
+  
+  if (param_2 == 1) {
+    uVar1 = 0;
+  }
+  else {
+    if (param_2 != 2) {
+      return;
+    }
+    uVar1 = 1;
+  }
+  pushEvent(this,(list *)(this + 0x60),param_1,uVar1,param_3);
+  execute(this);
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: DispatchImEvent @ 0010ca24
+============================================================
+0010ca24  stp x29,x30,[sp, #-0x20]!
+0010ca28  mov w3,#0x1
+0010ca2c  mov x4,x2
+0010ca30  mov x29,sp
+0010ca34  str x19,[sp, #0x10]
+0010ca38  mov w2,w1
+0010ca3c  strb w3,[x0, #0x42]
+0010ca40  mov x19,x0
+0010ca44  add x1,x0,#0x60
+0010ca48  mov w3,#0x0
+0010ca4c  bl 0x0010b660
+0010ca50  mov x0,x19
+0010ca54  ldr x19,[sp, #0x10]
+0010ca58  ldp x29,x30,[sp], #0x20
+0010ca5c  b 0x0010b5d0
+INSTRUCTIONS PRINTED: 15
+
+============================================================
+DECOMPILE: DispatchImEvent @ 0010ca24
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::DispatchImEvent(int, void*) */
+
+void __thiscall UFW::Fsm::DispatchImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  this[0x42] = (Fsm)0x1;
+  pushEvent(this,(list *)(this + 0x60),param_1,0,param_2);
+  execute(this);
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: _M_clear @ 0010ca60
+============================================================
+0010ca60  stp x29,x30,[sp, #-0x20]!
+0010ca64  mov x29,sp
+0010ca68  stp x19,x20,[sp, #0x10]
+0010ca6c  mov x19,x0
+0010ca70  ldr x0,[x0]
+0010ca74  cmp x19,x0
+0010ca78  b.eq 0x0010ca8c
+0010ca7c  ldr x20,[x0]
+0010ca80  bl 0x0010b090
+0010ca84  mov x0,x20
+0010ca88  b 0x0010ca74
+0010ca8c  ldp x19,x20,[sp, #0x10]
+0010ca90  ldp x29,x30,[sp], #0x20
+0010ca94  ret
+INSTRUCTIONS PRINTED: 14
+
+============================================================
+DECOMPILE: _M_clear @ 0010ca60
+============================================================
+COMPLETED: true
+
+/* std::__cxx11::_List_base<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >::_M_clear() */
+
+void __thiscall
+std::__cxx11::_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>>::_M_clear
+          (_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>> *this)
+
+{
+  _List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>> *p_Var1;
+  _List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>> *p_Var2;
+  
+  p_Var1 = *(_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>> **)this;
+  while (this != p_Var1) {
+    p_Var2 = *(_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>> **)p_Var1;
+    operator_delete(p_Var1);
+    p_Var1 = p_Var2;
+  }
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: ~Fsm @ 0010ca98
+============================================================
+0010ca98  stp x29,x30,[sp, #-0x20]!
+0010ca9c  adrp x1,0x132000
+0010caa0  mov x29,sp
+0010caa4  ldr x1,[x1, #0xfb8]
+0010caa8  str x19,[sp, #0x10]
+0010caac  mov x19,x0
+0010cab0  add x1,x1,#0x10
+0010cab4  str x1,[x0], #0x60
+0010cab8  bl 0x0010b0c0
+0010cabc  add x0,x19,#0x48
+0010cac0  bl 0x0010b0c0
+0010cac4  ldr w2,[x19, #0xc]
+0010cac8  mov w1,#0x0
+0010cacc  mov w0,#0x51
+0010cad0  bl 0x0010b1c0
+0010cad4  ldr x19,[sp, #0x10]
+0010cad8  ldp x29,x30,[sp], #0x20
+0010cadc  ret
+INSTRUCTIONS PRINTED: 18
+
+============================================================
+DECOMPILE: ~Fsm @ 0010ca98
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::~Fsm() */
+
+void __thiscall UFW::Fsm::~Fsm(Fsm *this)
+
+{
+  *(undefined **)this = PTR_vtable_00132fb8 + 0x10;
+  std::__cxx11::_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>>::_M_clear
+            ((_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>> *)(this + 0x60));
+  std::__cxx11::_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>>::_M_clear
+            ((_List_base<UFW::Fsm::Event*,std::allocator<UFW::Fsm::Event*>> *)(this + 0x48));
+  osal_dynamic_id(0x51,0,*(undefined4 *)(this + 0xc));
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: ~Fsm @ 0010cae0
+============================================================
+0010cae0  stp x29,x30,[sp, #-0x20]!
+0010cae4  mov x29,sp
+0010cae8  str x19,[sp, #0x10]
+0010caec  mov x19,x0
+0010caf0  bl 0x0010b680
+0010caf4  mov x0,x19
+0010caf8  mov x1,#0x78
+0010cafc  ldr x19,[sp, #0x10]
+0010cb00  ldp x29,x30,[sp], #0x20
+0010cb04  b 0x0010b130
+INSTRUCTIONS PRINTED: 10
+
+============================================================
+DECOMPILE: ~Fsm @ 0010cae0
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::~Fsm() */
+
+void __thiscall UFW::Fsm::~Fsm(Fsm *this)
+
+{
+  ~Fsm(this);
+  operator_delete(this,0x78);
+  return;
+}
+
+
+
+============================================================
+DISASSEMBLY: ko_rmmod @ 0010cb08
+============================================================
+0010cb08  stp x29,x30,[sp, #-0x10]!
+0010cb0c  mov x1,x0
+0010cb10  mov w2,#0x800
+0010cb14  mov x29,sp
+0010cb18  mov x0,#0x6a
+0010cb1c  bl 0x0010afb0
+0010cb20  ldp x29,x30,[sp], #0x10
+0010cb24  ret
+INSTRUCTIONS PRINTED: 8
+
+============================================================
+DECOMPILE: ko_rmmod @ 0010cb08
+============================================================
+COMPLETED: true
+
+void ko_rmmod(undefined8 param_1)
+
+{
+  syscall(0x6a,param_1,0x800);
+  return;
+}
+
+
+
+============================================================
+IMPORTANT POINTER SLOTS
+============================================================
+
+============================================================
+POINTER SLOT: 00133298
+============================================================
+RAW QWORD: 0x10c548
+TARGET ADDRESS: 0010c548
+TARGET FUNCTION: Init
+NAME: Init
+ENTRY: 0010c548
+BODY: [[0010c548, 0010c54f]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: Init @ 0010c548
+============================================================
+0010c548  stp w1,w1,[x0, #0x18]
+0010c54c  ret
+INSTRUCTIONS PRINTED: 2
+
+============================================================
+DECOMPILE: Init @ 0010c548
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::Init(int) */
+
+void __thiscall UFW::Fsm::Init(Fsm *this,int param_1)
+
+{
+  *(int *)(this + 0x18) = param_1;
+  *(int *)(this + 0x1c) = param_1;
+  return;
+}
+
+
+TARGET SYMBOL: Init
+
+============================================================
+XREFS TO: 00133298
+============================================================
+----------------------------------------
+FROM: 0010ad94
+TO: 00133298
+TYPE: READ
+OPERAND: 1
+CALLER: Init
+CALLER ENTRY: 0010ad90
+XREF COUNT PRINTED: 1
+
+============================================================
+POINTER SLOT: 00133410
+============================================================
+RAW QWORD: 0x10c9c8
+TARGET ADDRESS: 0010c9c8
+TARGET FUNCTION: DispatchEventMain
+NAME: DispatchEventMain
+ENTRY: 0010c9c8
+BODY: [[0010c9c8, 0010ca23]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: DispatchEventMain @ 0010c9c8
+============================================================
+0010c9c8  stp x29,x30,[sp, #-0x20]!
+0010c9cc  mov x4,x3
+0010c9d0  cmp w2,#0x1
+0010c9d4  mov x29,sp
+0010c9d8  str x19,[sp, #0x10]
+0010c9dc  mov x19,x0
+0010c9e0  b.eq 0x0010ca10
+0010c9e4  cmp w2,#0x2
+0010c9e8  b.ne 0x0010ca18
+0010c9ec  mov w3,#0x1
+0010c9f0  mov w2,w1
+0010c9f4  mov x0,x19
+0010c9f8  add x1,x19,#0x60
+0010c9fc  bl 0x0010b660
+0010ca00  mov x0,x19
+0010ca04  ldr x19,[sp, #0x10]
+0010ca08  ldp x29,x30,[sp], #0x20
+0010ca0c  b 0x0010b5d0
+0010ca10  mov w3,#0x0
+0010ca14  b 0x0010c9f0
+0010ca18  ldr x19,[sp, #0x10]
+0010ca1c  ldp x29,x30,[sp], #0x20
+0010ca20  ret
+INSTRUCTIONS PRINTED: 23
+
+============================================================
+DECOMPILE: DispatchEventMain @ 0010c9c8
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::DispatchEventMain(int, unsigned int, void*) */
+
+void __thiscall UFW::Fsm::DispatchEventMain(Fsm *this,int param_1,uint param_2,void *param_3)
+
+{
+  uint uVar1;
+  
+  if (param_2 == 1) {
+    uVar1 = 0;
+  }
+  else {
+    if (param_2 != 2) {
+      return;
+    }
+    uVar1 = 1;
+  }
+  pushEvent(this,(list *)(this + 0x60),param_1,uVar1,param_3);
+  execute(this);
+  return;
+}
+
+
+TARGET SYMBOL: DispatchEventMain
+
+============================================================
+XREFS TO: 00133410
+============================================================
+----------------------------------------
+FROM: 0010b084
+TO: 00133410
+TYPE: READ
+OPERAND: 1
+CALLER: DispatchEventMain
+CALLER ENTRY: 0010b080
+XREF COUNT PRINTED: 1
+
+============================================================
+POINTER SLOT: 001334f0
+============================================================
+RAW QWORD: 0x10c614
+TARGET ADDRESS: 0010c614
+TARGET FUNCTION: popEvent
+NAME: popEvent
+ENTRY: 0010c614
+BODY: [[0010c614, 0010c663]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: popEvent @ 0010c614
+============================================================
+0010c614  stp x29,x30,[sp, #-0x20]!
+0010c618  mov x29,sp
+0010c61c  stp x19,x20,[sp, #0x10]
+0010c620  ldr x19,[x1]
+0010c624  cmp x1,x19
+0010c628  b.eq 0x0010c65c
+0010c62c  ldr x0,[x1, #0x10]
+0010c630  ldr x20,[x19, #0x10]
+0010c634  sub x0,x0,#0x1
+0010c638  str x0,[x1, #0x10]
+0010c63c  mov x0,x19
+0010c640  bl 0x0010b650
+0010c644  mov x0,x19
+0010c648  bl 0x0010b090
+0010c64c  mov x0,x20
+0010c650  ldp x19,x20,[sp, #0x10]
+0010c654  ldp x29,x30,[sp], #0x20
+0010c658  ret
+0010c65c  mov x20,#0x0
+0010c660  b 0x0010c64c
+INSTRUCTIONS PRINTED: 20
+
+============================================================
+DECOMPILE: popEvent @ 0010c614
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::popEvent(std::__cxx11::list<UFW::Fsm::Event*, std::allocator<UFW::Fsm::Event*> >&) */
+
+undefined8 __thiscall UFW::Fsm::popEvent(Fsm *this,list *param_1)
+
+{
+  list *plVar1;
+  undefined8 uVar2;
+  
+  plVar1 = *(list **)param_1;
+  if (param_1 == plVar1) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = *(undefined8 *)(plVar1 + 0x10);
+    *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + -1;
+    std::__detail::_List_node_base::_M_unhook();
+    operator_delete(plVar1);
+  }
+  return uVar2;
+}
+
+
+TARGET SYMBOL: popEvent
+
+============================================================
+XREFS TO: 001334f0
+============================================================
+----------------------------------------
+FROM: 0010b244
+TO: 001334f0
+TYPE: READ
+OPERAND: 1
+CALLER: popEvent
+CALLER ENTRY: 0010b240
+XREF COUNT PRINTED: 1
+
+============================================================
+POINTER SLOT: 001335f0
+============================================================
+RAW QWORD: 0x10c5f8
+TARGET ADDRESS: 0010c5f8
+TARGET FUNCTION: InternalImEvent
+NAME: InternalImEvent
+ENTRY: 0010c5f8
+BODY: [[0010c5f8, 0010c613]]
+THUNK: false
+EXTERNAL: false
+NAMESPACE: Fsm
+
+============================================================
+DISASSEMBLY: InternalImEvent @ 0010c5f8
+============================================================
+0010c5f8  mov w3,#0x1
+0010c5fc  strb w3,[x0, #0x42]
+0010c600  mov x4,x2
+0010c604  mov w3,#0x0
+0010c608  mov w2,w1
+0010c60c  add x1,x0,#0x48
+0010c610  b 0x0010b660
+INSTRUCTIONS PRINTED: 7
+
+============================================================
+DECOMPILE: InternalImEvent @ 0010c5f8
+============================================================
+COMPLETED: true
+
+/* UFW::Fsm::InternalImEvent(int, void*) */
+
+void __thiscall UFW::Fsm::InternalImEvent(Fsm *this,int param_1,void *param_2)
+
+{
+  this[0x42] = (Fsm)0x1;
+  pushEvent(this,(list *)(this + 0x48),param_1,0,param_2);
+  return;
+}
+
+
+TARGET SYMBOL: InternalImEvent
+
+============================================================
+XREFS TO: 001335f0
+============================================================
+----------------------------------------
+FROM: 0010b444
+TO: 001335f0
+TYPE: READ
+OPERAND: 1
+CALLER: InternalImEvent
+CALLER ENTRY: 0010b440
+XREF COUNT PRINTED: 1
+
+============================================================
+RAW QWORD NEIGHBORHOOD: 00133298
+============================================================
+00133278 = 0x10ba90
+00133280 = 0x1157ac
+00133288 = 0x134160
+00133290 = 0x115d18
+00133298 = 0x10c548
+001332a0 = 0x134168
+001332a8 = 0x134170
+001332b0 = 0x11aaa8
+001332b8 = 0x10bcf8
+001332c0 = 0x113df8
+001332c8 = 0x134178
+001332d0 = 0x113ec8
+001332d8 = 0x1127b4
+
+============================================================
+RAW QWORD NEIGHBORHOOD: 00133410
+============================================================
+001333f0 = 0x134220
+001333f8 = 0x11b324
+00133400 = 0x115124
+00133408 = 0x113f98
+00133410 = 0x10c9c8
+00133418 = 0x134228
+00133420 = 0x134230
+00133428 = 0x134238
+00133430 = 0x10ca60
+00133438 = 0x10d5ec
+00133440 = 0x115ee8
+00133448 = 0x10cb08
+00133450 = 0x134240
+
+============================================================
+SYMBOLS IN FSM CORE
+============================================================
+0010c420  LAB_0010c420  Label
+0010c430  LAB_0010c430  Label
+0010c46c  LAB_0010c46c  Label
+0010c488  LAB_0010c488  Label
+0010c4a4  Fsm  Function
+0010c4a4  _ZN3UFW3FsmC1EPKcPPKNS_18FsmEventDispatcherEPvt  Label
+0010c4a4  _ZN3UFW3FsmC2EPKcPPKNS_18FsmEventDispatcherEPvt  Label
+0010c548  Init  Function
+0010c548  _ZN3UFW3Fsm4InitEi  Label
+0010c550  getStateDispatchTable  Function
+0010c550  _ZNK3UFW3Fsm21getStateDispatchTableEi  Label
+0010c55c  doAction  Function
+0010c55c  _ZN3UFW3Fsm8doActionEPFvPS0_iPvEij  Label
+0010c574  LAB_0010c574  Label
+0010c578  pushEvent  Function
+0010c578  _ZN3UFW3Fsm9pushEventERNSt7__cxx114listIPNS0_5EventESaIS4_EEEijPv  Label
+0010c5e4  InternalEvent  Function
+0010c5e4  _ZN3UFW3Fsm13InternalEventEiPv  Label
+0010c5f8  InternalImEvent  Function
+0010c5f8  _ZN3UFW3Fsm15InternalImEventEiPv  Label
+0010c614  popEvent  Function
+0010c614  _ZN3UFW3Fsm8popEventERNSt7__cxx114listIPNS0_5EventESaIS4_EEE  Label
+0010c64c  LAB_0010c64c  Label
+0010c65c  LAB_0010c65c  Label
+0010c664  handleEvent  Function
+0010c664  _ZN3UFW3Fsm11handleEventEPKNS_18FsmEventDispatcherEiPiPPFvPS0_iPvE  Label
+0010c68c  LAB_0010c68c  Label
+0010c6a0  LAB_0010c6a0  Label
+0010c6b4  LAB_0010c6b4  Label
+0010c6c8  LAB_0010c6c8  Label
+0010c6e0  LAB_0010c6e0  Label
+0010c6f4  doExit  Function
+0010c6f4  _ZN3UFW3Fsm6doExitEPKNS_18FsmEventDispatcherEj  Label
+0010c74c  LAB_0010c74c  Label
+0010c768  LAB_0010c768  Label
+0010c774  doEntry  Function
+0010c774  _ZN3UFW3Fsm7doEntryEPKNS_18FsmEventDispatcherEj  Label
+0010c7cc  LAB_0010c7cc  Label
+0010c7e8  LAB_0010c7e8  Label
+0010c7f4  executeMain  Function
+0010c7f4  _ZN3UFW3Fsm11executeMainEij  Label
+0010c884  LAB_0010c884  Label
+0010c8a0  LAB_0010c8a0  Label
+0010c8d8  LAB_0010c8d8  Label
+0010c8e4  LAB_0010c8e4  Label
+0010c910  LAB_0010c910  Label
+0010c928  LAB_0010c928  Label
+0010c930  LAB_0010c930  Label
+0010c944  execute  Function
+0010c944  _ZN3UFW3Fsm7executeEv  Label
+0010c970  LAB_0010c970  Label
+0010c980  LAB_0010c980  Label
+0010c984  LAB_0010c984  Label
+0010c9bc  LAB_0010c9bc  Label
+0010c9c8  DispatchEventMain  Function
+0010c9c8  _ZN3UFW3Fsm17DispatchEventMainEijPv  Label
+0010c9f0  LAB_0010c9f0  Label
+0010ca10  LAB_0010ca10  Label
+0010ca18  LAB_0010ca18  Label
+0010ca24  DispatchImEvent  Function
+0010ca24  _ZN3UFW3Fsm15DispatchImEventEiPv  Label
+0010ca60  _M_clear  Function
+0010ca60  _ZNSt7__cxx1110_List_baseIPN3UFW3Fsm5EventESaIS4_EE8_M_clearEv  Label
+0010ca74  LAB_0010ca74  Label
+0010ca8c  LAB_0010ca8c  Label
+0010ca98  ~Fsm  Function
+0010ca98  _ZN3UFW3FsmD2Ev  Label
+0010ca98  _ZN3UFW3FsmD1Ev  Label
+0010cae0  ~Fsm  Function
+0010cae0  _ZN3UFW3FsmD0Ev  Label
+0010cb08  ko_rmmod  Function
+SYMBOL COUNT: 71
+
+============================================================
+CALLERS OF CORE TARGETS
+============================================================
+
+TARGET: 0010c4a4
+FROM: Entry Point
+FROM: 00133798
+CALLER: Fsm ENTRY: 0010b790 FROM: 0010b79c
+FROM: 0011ce48
+FROM: 0011db28
+CALLER REFERENCES: 5
+
+TARGET: 0010c548
+FROM: Entry Point
+FROM: 00133298
+CALLER: Init ENTRY: 0010ad90 FROM: 0010ad9c
+FROM: 0011ce50
+FROM: 0011db58
+CALLER REFERENCES: 5
+
+TARGET: 0010c550
+FROM: Entry Point
+FROM: 001338a0
+CALLER: getStateDispatchTable ENTRY: 0010b9a0 FROM: 0010b9ac
+FROM: 0011ce58
+FROM: 0011db6c
+CALLER REFERENCES: 5
+
+TARGET: 0010c578
+FROM: Entry Point
+FROM: 00133700
+CALLER: pushEvent ENTRY: 0010b660 FROM: 0010b66c
+FROM: 0011ce68
+FROM: 0011db94
+CALLER REFERENCES: 5
+
+TARGET: 0010c5e4
+FROM: Entry Point
+FROM: 0011ce70
+FROM: 0011dbc4
+CALLER REFERENCES: 3
+
+TARGET: 0010c5f8
+FROM: Entry Point
+FROM: 001335f0
+CALLER: InternalImEvent ENTRY: 0010b440 FROM: 0010b44c
+FROM: 0011ce78
+FROM: 0011dbd8
+CALLER REFERENCES: 5
+
+TARGET: 0010c614
+FROM: Entry Point
+FROM: 001334f0
+CALLER: popEvent ENTRY: 0010b240 FROM: 0010b24c
+FROM: 0011ce80
+FROM: 0011dbec
+CALLER REFERENCES: 5
+
+TARGET: 0010c664
+FROM: Entry Point
+FROM: 00133800
+CALLER: handleEvent ENTRY: 0010b860 FROM: 0010b86c
+FROM: 0011ce88
+FROM: 0011dc14
+CALLER REFERENCES: 5
+
+TARGET: 0010c9c8
+FROM: Entry Point
+FROM: 00133410
+CALLER: DispatchEventMain ENTRY: 0010b080 FROM: 0010b08c
+FROM: 0011ceb0
+FROM: 0011dce8
+CALLER REFERENCES: 5
+
+TARGET: 0010ca24
+FROM: Entry Point
+FROM: 001334c0
+CALLER: DispatchImEvent ENTRY: 0010b1e0 FROM: 0010b1ec
+FROM: 0011ceb8
+FROM: 0011dd14
+CALLER REFERENCES: 5
+
+TARGET: 0010b5d0
+CALLER: DispatchEventMain ENTRY: 0010c9c8 FROM: 0010ca0c
+CALLER: DispatchImEvent ENTRY: 0010ca24 FROM: 0010ca5c
+CALLER REFERENCES: 2
+
+TARGET: 0010b660
+CALLER: DispatchEventMain ENTRY: 0010c9c8 FROM: 0010c9fc
+CALLER: DispatchImEvent ENTRY: 0010ca24 FROM: 0010ca4c
+CALLER: InternalEvent ENTRY: 0010c5e4 FROM: 0010c5f4
+CALLER: InternalImEvent ENTRY: 0010c5f8 FROM: 0010c610
+CALLER REFERENCES: 4
+
+TARGET: 0010b860
+CALLER: doExit ENTRY: 0010c6f4 FROM: 0010c728
+CALLER: doEntry ENTRY: 0010c774 FROM: 0010c7a8
+CALLER: executeMain ENTRY: 0010c7f4 FROM: 0010c858
+CALLER REFERENCES: 3
+
+TARGET: 0010b9a0
+CALLER: executeMain ENTRY: 0010c7f4 FROM: 0010c83c
+CALLER: executeMain ENTRY: 0010c7f4 FROM: 0010c918
+CALLER REFERENCES: 2
+
+TARGET: 0010ad90
+CALLER: Init ENTRY: 001177f4 FROM: 0011780c
+CALLER REFERENCES: 1
+
+============================================================
+AUDIT COMPLETE
+============================================================
+PROGRAM: libUsbControl.so
+OUTPUT: C:\1\USBG_FSM_CORE_ENGINE_DEEP.txt
