@@ -1,0 +1,5179 @@
+
+================================================================
+SONY A7V USB STORAGE FINAL COMPLETE MASTER
+================================================================
+PROGRAM: usbg_storage.ko
+LANGUAGE: AARCH64:LE:64:v8A
+IMAGE BASE: 00100000
+OUTPUT: C:\1\USBG_FINAL_COMPLETE_MASTER.txt
+MODE: STATIC READ-ONLY ANALYSIS
+DATE: Sat Dec 26 13:40:36 GMT+07:00 2026
+
+================================================================
+1. FUNCTION INVENTORY AND COUNT RECONCILIATION
+================================================================
+FunctionManager.getFunctionCount(): 339
+Enumerated functions: 274
+External functions: 0
+Non-external functions: 274
+Thunk functions: 65
+Functions with bodies: 274
+Count difference: 65
+
+PREVIOUS REPORT VALUES:
+FunctionManager count: 339
+Enumerated functions: 274
+Difference: 65
+
+The difference is not automatically attributed
+to thunk functions or external functions.
+
+================================================================
+2. CORE FUNCTION INVENTORY
+================================================================
+
+REQUESTED ADDRESS: 00105B70
+NAME: FUN_00105b70
+ENTRY: 00105b70
+EXTERNAL: false
+THUNK: false
+BODY START: 00105b70
+BODY END: 00105c23
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00105B20
+NAME: FUN_00105b20
+ENTRY: 00105b20
+EXTERNAL: false
+THUNK: false
+BODY START: 00105b20
+BODY END: 00105b6f
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 001031B0
+NAME: FUN_001031b0
+ENTRY: 001031b0
+EXTERNAL: false
+THUNK: false
+BODY START: 001031b0
+BODY END: 0010325b
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00102DB0
+NAME: FUN_00102db0
+ENTRY: 00102db0
+EXTERNAL: false
+THUNK: false
+BODY START: 00102db0
+BODY END: 00102dfb
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00104ED8
+NAME: FUN_00104ed8
+ENTRY: 00104ed8
+EXTERNAL: false
+THUNK: false
+BODY START: 00104ed8
+BODY END: 00104f47
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00102688
+NAME: storage_execFunc
+ENTRY: 00102688
+EXTERNAL: false
+THUNK: false
+BODY START: 00102688
+BODY END: 001026eb
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 001026EC
+NAME: storage_exec_remove
+ENTRY: 001026ec
+EXTERNAL: false
+THUNK: false
+BODY START: 001026ec
+BODY END: 0010274f
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00104C6C
+NAME: storage_maincnt_allocThread
+ENTRY: 00104c6c
+EXTERNAL: false
+THUNK: false
+BODY START: 00104c6c
+BODY END: 00104deb
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00104C2C
+NAME: storage_maincnt_freeThread
+ENTRY: 00104c2c
+EXTERNAL: false
+THUNK: false
+BODY START: 00104c2c
+BODY END: 00104c6b
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00106F24
+NAME: storage_drvcnt_allocThread
+ENTRY: 00106f24
+EXTERNAL: false
+THUNK: false
+BODY START: 00106f24
+BODY END: 001070c7
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00106EE4
+NAME: storage_drvcnt_freeThread
+ENTRY: 00106ee4
+EXTERNAL: false
+THUNK: false
+BODY START: 00106ee4
+BODY END: 00106f23
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00100058
+NAME: cre_mbf
+ENTRY: 00100058
+EXTERNAL: false
+THUNK: false
+BODY START: 00100058
+BODY END: 00100107
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00100108
+NAME: del_mbf
+ENTRY: 00100108
+EXTERNAL: false
+THUNK: false
+BODY START: 00100108
+BODY END: 0010013b
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 0010013C
+NAME: snd_mbf
+ENTRY: 0010013c
+EXTERNAL: false
+THUNK: false
+BODY START: 0010013c
+BODY END: 00100207
+REQUESTED ADDRESS IS ENTRY: true
+
+REQUESTED ADDRESS: 00100208
+NAME: rcv_mbf
+ENTRY: 00100208
+EXTERNAL: false
+THUNK: false
+BODY START: 00100208
+BODY END: 0010034b
+REQUESTED ADDRESS IS ENTRY: true
+
+================================================================
+3. MAIN WORKER 001031B0
+================================================================
+FUNCTION: FUN_001031b0
+ENTRY: 001031b0
+001031b0 | stp x29,x30,[sp, #-0xc0]!
+001031b4 | adrp x1,0x10d000
+001031b8 | mov x29,sp
+001031bc | stp x19,x20,[sp, #0x10]
+001031c0 | add x19,x1,#0x9e0
+001031c4 | mov w20,#0x0
+001031c8 | stp x21,x22,[sp, #0x20]
+001031cc | mrs x22,sp_el0
+001031d0 | adrp x21,0x10d000
+001031d4 | add x21,x21,#0x590
+001031d8 | ldr x3,[x22, #0x448]
+001031dc | str x3,[sp, #0xb8]
+001031e0 | mov x3,#0x0
+001031e4 | str x0,[x1, #0x9e0]
+001031e8 | ldr x0,[x19, #0x10]
+001031ec | add x1,sp,#0x30
+001031f0 | bl 0x00100208
+001031f4 | cmp w0,#0x0
+001031f8 | cbz w0,0x001031e8
+001031fc | b.lt 0x00103254
+00103200 | mov w1,w20
+00103204 | mov x2,x21
+00103208 | add x0,sp,#0x30
+0010320c | bl 0x00102688
+00103210 | ldr x1,[x19]
+00103214 | mov w20,w0
+00103218 | ldr w0,[x1, #0x70]
+0010321c | cbz w0,0x001031e8
+00103220 | bl 0x001026ec
+00103224 | add x22,x22,#0x448
+00103228 | ldr x0,[sp, #0xb8]
+0010322c | ldr x1,[x22]
+00103230 | subs x0,x0,x1
+00103234 | mov x1,#0x0
+00103238 | b.ne 0x00103250
+0010323c | mov w0,#0x0
+00103240 | ldp x19,x20,[sp, #0x10]
+00103244 | ldp x21,x22,[sp, #0x20]
+00103248 | ldp x29,x30,[sp], #0xc0
+0010324c | ret
+00103250 | bl 0x0010e0b0
+00103254 | bl 0x0010b634
+00103258 | b 0x00103224
+INSTRUCTIONS PRINTED: 43
+
+IMPORTANT WINDOWS:
+001031c8 | stp x21,x22,[sp, #0x20]
+001031cc | mrs x22,sp_el0
+001031d0 | adrp x21,0x10d000
+001031d4 | add x21,x21,#0x590
+001031d8 | ldr x3,[x22, #0x448]
+001031dc | str x3,[sp, #0xb8]
+001031e0 | mov x3,#0x0
+001031e4 | str x0,[x1, #0x9e0]
+001031e8 | ldr x0,[x19, #0x10]
+---- TARGET 001031e8 ----
+001031ec | add x1,sp,#0x30
+001031f0 | bl 0x00100208
+001031f4 | cmp w0,#0x0
+001031f8 | cbz w0,0x001031e8
+001031fc | b.lt 0x00103254
+00103200 | mov w1,w20
+00103204 | mov x2,x21
+00103208 | add x0,sp,#0x30
+001031e8 | ldr x0,[x19, #0x10]
+001031ec | add x1,sp,#0x30
+001031f0 | bl 0x00100208
+001031f4 | cmp w0,#0x0
+001031f8 | cbz w0,0x001031e8
+001031fc | b.lt 0x00103254
+00103200 | mov w1,w20
+00103204 | mov x2,x21
+00103208 | add x0,sp,#0x30
+---- TARGET 00103208 ----
+0010320c | bl 0x00102688
+00103210 | ldr x1,[x19]
+00103214 | mov w20,w0
+00103218 | ldr w0,[x1, #0x70]
+0010321c | cbz w0,0x001031e8
+00103220 | bl 0x001026ec
+00103224 | add x22,x22,#0x448
+00103228 | ldr x0,[sp, #0xb8]
+00103200 | mov w1,w20
+00103204 | mov x2,x21
+00103208 | add x0,sp,#0x30
+0010320c | bl 0x00102688
+00103210 | ldr x1,[x19]
+00103214 | mov w20,w0
+00103218 | ldr w0,[x1, #0x70]
+---- TARGET 00103218 ----
+0010321c | cbz w0,0x001031e8
+00103220 | bl 0x001026ec
+00103224 | add x22,x22,#0x448
+00103228 | ldr x0,[sp, #0xb8]
+0010322c | ldr x1,[x22]
+00103230 | subs x0,x0,x1
+00103234 | mov x1,#0x0
+00103238 | b.ne 0x00103250
+0010320c | bl 0x00102688
+00103210 | ldr x1,[x19]
+00103214 | mov w20,w0
+00103218 | ldr w0,[x1, #0x70]
+0010321c | cbz w0,0x001031e8
+00103220 | bl 0x001026ec
+---- TARGET 00103220 ----
+00103224 | add x22,x22,#0x448
+00103228 | ldr x0,[sp, #0xb8]
+0010322c | ldr x1,[x22]
+00103230 | subs x0,x0,x1
+00103234 | mov x1,#0x0
+00103238 | b.ne 0x00103250
+0010323c | mov w0,#0x0
+00103240 | ldp x19,x20,[sp, #0x10]
+
+================================================================
+4. DRIVER WORKER 00105B70
+================================================================
+FUNCTION: FUN_00105b70
+ENTRY: 00105b70
+00105b70 | stp x29,x30,[sp, #-0xc0]!
+00105b74 | adrp x1,0x10d000
+00105b78 | mov x29,sp
+00105b7c | stp x19,x20,[sp, #0x10]
+00105b80 | add x19,x1,#0x9f8
+00105b84 | mov w20,#0x0
+00105b88 | stp x21,x22,[sp, #0x20]
+00105b8c | mrs x22,sp_el0
+00105b90 | adrp x21,0x10d000
+00105b94 | add x21,x21,#0x648
+00105b98 | ldr x3,[x22, #0x448]
+00105b9c | str x3,[sp, #0xb8]
+00105ba0 | mov x3,#0x0
+00105ba4 | str x0,[x1, #0x9f8]
+00105ba8 | ldr x0,[x19, #0x10]
+00105bac | add x1,sp,#0x30
+00105bb0 | bl 0x00100208
+00105bb4 | cmp w0,#0x0
+00105bb8 | cbz w0,0x00105ba8
+00105bbc | b.lt 0x00105c1c
+00105bc0 | mov w1,w20
+00105bc4 | mov x2,x21
+00105bc8 | add x0,sp,#0x30
+00105bcc | bl 0x00102688
+00105bd0 | ldr x1,[x19]
+00105bd4 | mov w20,w0
+00105bd8 | ldr w0,[x1, #0x70]
+00105bdc | cbz w0,0x00105ba8
+00105be0 | ldr x1,[sp, #0x38]
+00105be4 | mov w0,#0x0
+00105be8 | blr x1
+00105bec | add x22,x22,#0x448
+00105bf0 | ldr x0,[sp, #0xb8]
+00105bf4 | ldr x1,[x22]
+00105bf8 | subs x0,x0,x1
+00105bfc | mov x1,#0x0
+00105c00 | b.ne 0x00105c18
+00105c04 | mov w0,#0x0
+00105c08 | ldp x19,x20,[sp, #0x10]
+00105c0c | ldp x21,x22,[sp, #0x20]
+00105c10 | ldp x29,x30,[sp], #0xc0
+00105c14 | ret
+00105c18 | bl 0x0010e0b0
+00105c1c | bl 0x0010b668
+00105c20 | b 0x00105bec
+INSTRUCTIONS PRINTED: 45
+
+MESSAGE BUFFER WINDOWS:
+00105b88 | stp x21,x22,[sp, #0x20]
+00105b8c | mrs x22,sp_el0
+00105b90 | adrp x21,0x10d000
+00105b94 | add x21,x21,#0x648
+00105b98 | ldr x3,[x22, #0x448]
+00105b9c | str x3,[sp, #0xb8]
+00105ba0 | mov x3,#0x0
+00105ba4 | str x0,[x1, #0x9f8]
+00105ba8 | ldr x0,[x19, #0x10]
+---- TARGET 00105ba8 ----
+00105bac | add x1,sp,#0x30
+00105bb0 | bl 0x00100208
+00105bb4 | cmp w0,#0x0
+00105bb8 | cbz w0,0x00105ba8
+00105bbc | b.lt 0x00105c1c
+00105bc0 | mov w1,w20
+00105bc4 | mov x2,x21
+00105bc8 | add x0,sp,#0x30
+00105b90 | adrp x21,0x10d000
+00105b94 | add x21,x21,#0x648
+00105b98 | ldr x3,[x22, #0x448]
+00105b9c | str x3,[sp, #0xb8]
+00105ba0 | mov x3,#0x0
+00105ba4 | str x0,[x1, #0x9f8]
+00105ba8 | ldr x0,[x19, #0x10]
+00105bac | add x1,sp,#0x30
+00105bb0 | bl 0x00100208
+---- TARGET 00105bb0 ----
+00105bb4 | cmp w0,#0x0
+00105bb8 | cbz w0,0x00105ba8
+00105bbc | b.lt 0x00105c1c
+00105bc0 | mov w1,w20
+00105bc4 | mov x2,x21
+00105bc8 | add x0,sp,#0x30
+00105bcc | bl 0x00102688
+00105bd0 | ldr x1,[x19]
+00105ba8 | ldr x0,[x19, #0x10]
+00105bac | add x1,sp,#0x30
+00105bb0 | bl 0x00100208
+00105bb4 | cmp w0,#0x0
+00105bb8 | cbz w0,0x00105ba8
+00105bbc | b.lt 0x00105c1c
+00105bc0 | mov w1,w20
+00105bc4 | mov x2,x21
+00105bc8 | add x0,sp,#0x30
+---- TARGET 00105bc8 ----
+00105bcc | bl 0x00102688
+00105bd0 | ldr x1,[x19]
+00105bd4 | mov w20,w0
+00105bd8 | ldr w0,[x1, #0x70]
+00105bdc | cbz w0,0x00105ba8
+00105be0 | ldr x1,[sp, #0x38]
+00105be4 | mov w0,#0x0
+00105be8 | blr x1
+00105bc0 | mov w1,w20
+00105bc4 | mov x2,x21
+00105bc8 | add x0,sp,#0x30
+00105bcc | bl 0x00102688
+00105bd0 | ldr x1,[x19]
+00105bd4 | mov w20,w0
+00105bd8 | ldr w0,[x1, #0x70]
+---- TARGET 00105bd8 ----
+00105bdc | cbz w0,0x00105ba8
+00105be0 | ldr x1,[sp, #0x38]
+00105be4 | mov w0,#0x0
+00105be8 | blr x1
+00105bec | add x22,x22,#0x448
+00105bf0 | ldr x0,[sp, #0xb8]
+00105bf4 | ldr x1,[x22]
+00105bf8 | subs x0,x0,x1
+00105bc0 | mov w1,w20
+00105bc4 | mov x2,x21
+00105bc8 | add x0,sp,#0x30
+00105bcc | bl 0x00102688
+00105bd0 | ldr x1,[x19]
+00105bd4 | mov w20,w0
+00105bd8 | ldr w0,[x1, #0x70]
+00105bdc | cbz w0,0x00105ba8
+00105be0 | ldr x1,[sp, #0x38]
+---- TARGET 00105be0 ----
+00105be4 | mov w0,#0x0
+00105be8 | blr x1
+00105bec | add x22,x22,#0x448
+00105bf0 | ldr x0,[sp, #0xb8]
+00105bf4 | ldr x1,[x22]
+00105bf8 | subs x0,x0,x1
+00105bfc | mov x1,#0x0
+00105c00 | b.ne 0x00105c18
+00105bc8 | add x0,sp,#0x30
+00105bcc | bl 0x00102688
+00105bd0 | ldr x1,[x19]
+00105bd4 | mov w20,w0
+00105bd8 | ldr w0,[x1, #0x70]
+00105bdc | cbz w0,0x00105ba8
+00105be0 | ldr x1,[sp, #0x38]
+00105be4 | mov w0,#0x0
+00105be8 | blr x1
+---- TARGET 00105be8 ----
+00105bec | add x22,x22,#0x448
+00105bf0 | ldr x0,[sp, #0xb8]
+00105bf4 | ldr x1,[x22]
+00105bf8 | subs x0,x0,x1
+00105bfc | mov x1,#0x0
+00105c00 | b.ne 0x00105c18
+00105c04 | mov w0,#0x0
+00105c08 | ldp x19,x20,[sp, #0x10]
+
+OBSERVED MESSAGE BUFFER:
+rcv_mbf destination: SP + 0x30
+Candidate field: SP + 0x38
+Indirect call: BLR X1 at 0x00105BE8
+Argument before BLR: W0 = 0
+
+The producer of this message field must be traced.
+
+================================================================
+5. MAIN COMPLETION FUNCTION 001026EC
+================================================================
+FUNCTION: storage_exec_remove
+ENTRY: 001026ec
+001026ec | stp x29,x30,[sp, #-0x20]!
+001026f0 | mov x5,#0x0
+001026f4 | mov w4,#0x0
+001026f8 | mov x29,sp
+001026fc | str x19,[sp, #0x10]
+00102700 | adrp x19,0x10d000
+00102704 | add x19,x19,#0x9d0
+00102708 | mov w3,#0x0
+0010270c | mov w0,#0x0
+00102710 | ldr x1,[x19, #0x8]
+00102714 | ldr x1,[x1, #0x38]
+00102718 | ldr x6,[x1, #0x60]
+0010271c | ldr x2,[x1]
+00102720 | ldr x1,[x6]
+00102724 | bl 0x0010e138
+00102728 | ldr x4,[x19, #0x8]
+0010272c | mov w2,#0x1
+00102730 | mov x3,#0x0
+00102734 | mov w1,w2
+00102738 | add x0,x4,#0x8
+0010273c | str w2,[x4, #0x4]
+00102740 | bl 0x0010e078
+00102744 | ldr x19,[sp, #0x10]
+00102748 | ldp x29,x30,[sp], #0x20
+0010274c | ret
+INSTRUCTIONS PRINTED: 25
+
+REFERENCES TO 001026EC:
+REF FROM: Entry Point
+TYPE: EXTERNAL
+OWNER: <no containing function>
+
+REF FROM: 00103220
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_001031b0 @ 001031b0
+INSTRUCTION: bl 0x001026ec
+CALLER CONTEXT:
+001031f8 | cbz w0,0x001031e8
+001031fc | b.lt 0x00103254
+00103200 | mov w1,w20
+00103204 | mov x2,x21
+00103208 | add x0,sp,#0x30
+0010320c | bl 0x00102688
+00103210 | ldr x1,[x19]
+00103214 | mov w20,w0
+00103218 | ldr w0,[x1, #0x70]
+0010321c | cbz w0,0x001031e8
+00103220 | bl 0x001026ec
+---- TARGET 00103220 ----
+00103224 | add x22,x22,#0x448
+00103228 | ldr x0,[sp, #0xb8]
+0010322c | ldr x1,[x22]
+00103230 | subs x0,x0,x1
+00103234 | mov x1,#0x0
+
+REFERENCE COUNT: 2
+REFERENCE CONTEXTS PRINTED: 2
+
+================================================================
+6. MAIN / DRIVER SENDERS AND ALL CALLERS
+================================================================
+MAIN SENDER: 0x00102DB0
+
+FUNCTION REQUEST: 00102DB0
+NAME: FUN_00102db0
+ENTRY: 00102db0
+00102db0 | stp x29,x30,[sp, #-0x10]!
+00102db4 | adrp x3,0x10d000
+00102db8 | mov w2,w1
+00102dbc | mov x29,sp
+00102dc0 | mov x1,x0
+00102dc4 | ldr x0,[x3, #0x9f0]
+00102dc8 | bl 0x0010013c
+00102dcc | cbnz w0,0x00102dd8
+00102dd0 | ldp x29,x30,[sp], #0x10
+00102dd4 | ret
+00102dd8 | adrp x3,0x10b000
+00102ddc | adrp x1,0x10c000
+00102de0 | add x3,x3,#0x7c8
+00102de4 | add x1,x1,#0x9b0
+00102de8 | adrp x0,0x10c000
+00102dec | mov w2,#0xbab
+00102df0 | add x0,x0,#0x9c0
+00102df4 | bl 0x0010e098
+00102df8 | b 0x00102dd0
+INSTRUCTIONS PRINTED: 19
+
+DRIVER SENDER: 0x00105B20
+
+FUNCTION REQUEST: 00105B20
+NAME: FUN_00105b20
+ENTRY: 00105b20
+00105b20 | stp x29,x30,[sp, #-0x10]!
+00105b24 | adrp x3,0x10d000
+00105b28 | mov w2,w1
+00105b2c | mov x29,sp
+00105b30 | mov x1,x0
+00105b34 | ldr x0,[x3, #0xa08]
+00105b38 | bl 0x0010013c
+00105b3c | cbnz w0,0x00105b48
+00105b40 | ldp x29,x30,[sp], #0x10
+00105b44 | ret
+00105b48 | adrp x3,0x10b000
+00105b4c | add x3,x3,#0xf80
+00105b50 | add x3,x3,#0x10
+00105b54 | adrp x1,0x10c000
+00105b58 | adrp x0,0x10c000
+00105b5c | add x1,x1,#0xb78
+00105b60 | mov w2,#0x60c
+00105b64 | add x0,x0,#0xc40
+00105b68 | bl 0x0010e098
+00105b6c | b 0x00105b40
+INSTRUCTIONS PRINTED: 20
+
+ALL REFERENCES TO MAIN SENDER:
+REF FROM: 001046d0
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_probeMassStorage @ 001046a4
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+001046a4 | stp x29,x30,[sp, #-0xb0]!
+001046a8 | mov w2,#0x1
+001046ac | mov w1,#0x18
+001046b0 | mov x29,sp
+001046b4 | str x19,[sp, #0x10]
+001046b8 | mrs x19,sp_el0
+001046bc | ldr x0,[x19, #0x448]
+001046c0 | str x0,[sp, #0xa8]
+001046c4 | mov x0,#0x0
+001046c8 | str w2,[sp, #0x20]
+001046cc | add x0,sp,#0x20
+001046d0 | bl 0x00102db0
+---- TARGET 001046d0 ----
+001046d4 | ldr x0,[sp, #0xa8]
+001046d8 | ldr x1,[x19, #0x448]
+001046dc | subs x0,x0,x1
+001046e0 | mov x1,#0x0
+001046e4 | b.ne 0x001046f4
+001046e8 | ldr x19,[sp, #0x10]
+001046ec | ldp x29,x30,[sp], #0xb0
+001046f0 | ret
+001046f4 | bl 0x0010e0b0
+
+REF FROM: 00104724
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_reqRemoveMassStorage @ 001046f8
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+001046f8 | stp x29,x30,[sp, #-0xb0]!
+001046fc | mov w2,#0x2
+00104700 | mov w1,#0x18
+00104704 | mov x29,sp
+00104708 | str x19,[sp, #0x10]
+0010470c | mrs x19,sp_el0
+00104710 | ldr x0,[x19, #0x448]
+00104714 | str x0,[sp, #0xa8]
+00104718 | mov x0,#0x0
+0010471c | str w2,[sp, #0x20]
+00104720 | add x0,sp,#0x20
+00104724 | bl 0x00102db0
+---- TARGET 00104724 ----
+00104728 | ldr x0,[sp, #0xa8]
+0010472c | ldr x1,[x19, #0x448]
+00104730 | subs x0,x0,x1
+00104734 | mov x1,#0x0
+00104738 | b.ne 0x00104748
+0010473c | ldr x19,[sp, #0x10]
+00104740 | ldp x29,x30,[sp], #0xb0
+00104744 | ret
+00104748 | bl 0x0010e0b0
+
+REF FROM: 00104994
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_maincnt_reqStart @ 00104958
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+0010495c | adrp x0,0x10d000
+00104960 | mov w3,#0x3
+00104964 | mov x29,sp
+00104968 | ldr x2,[x0, #0x9e8]
+0010496c | str x19,[sp, #0x10]
+00104970 | mrs x19,sp_el0
+00104974 | mov w1,#0x18
+00104978 | ldr x0,[x19, #0x448]
+0010497c | str x0,[sp, #0xa8]
+00104980 | mov x0,#0x0
+00104984 | str w3,[sp, #0x20]
+00104988 | strb wzr,[x2, #0x3c]
+0010498c | add x0,sp,#0x20
+00104990 | sturh wzr,[x2, #0x69]
+00104994 | bl 0x00102db0
+---- TARGET 00104994 ----
+00104998 | ldr x0,[sp, #0xa8]
+0010499c | ldr x1,[x19, #0x448]
+001049a0 | subs x0,x0,x1
+001049a4 | mov x1,#0x0
+001049a8 | b.ne 0x001049b8
+001049ac | ldr x19,[sp, #0x10]
+
+REF FROM: 001049f8
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_maincnt_reqStop @ 001049bc
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+001049c0 | adrp x0,0x10d000
+001049c4 | mov w3,#0x1
+001049c8 | mov x29,sp
+001049cc | ldr x2,[x0, #0x9e8]
+001049d0 | str x19,[sp, #0x10]
+001049d4 | mrs x19,sp_el0
+001049d8 | mov w4,#0x4
+001049dc | ldr x0,[x19, #0x448]
+001049e0 | str x0,[sp, #0xa8]
+001049e4 | mov x0,#0x0
+001049e8 | mov w1,#0x18
+001049ec | strb w3,[x2, #0x3c]
+001049f0 | add x0,sp,#0x20
+001049f4 | str w4,[sp, #0x20]
+001049f8 | bl 0x00102db0
+---- TARGET 001049f8 ----
+001049fc | ldr x0,[sp, #0xa8]
+00104a00 | ldr x1,[x19, #0x448]
+00104a04 | subs x0,x0,x1
+00104a08 | mov x1,#0x0
+00104a0c | b.ne 0x00104a1c
+00104a10 | ldr x19,[sp, #0x10]
+
+REF FROM: 00104a90
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_maincnt_reqSetMediaStatus @ 00104a20
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00104a58 | ldr x8,[x2, #0x10]
+00104a5c | str x8,[sp, #0x40]
+00104a60 | ldp x6,x7,[x2, #0x18]
+00104a64 | stp x6,x7,[sp, #0x48]
+00104a68 | ldp x4,x5,[x2, #0x28]
+00104a6c | stp x4,x5,[sp, #0x58]
+00104a70 | ldp x8,x9,[x2, #0x38]
+00104a74 | stp x8,x9,[sp, #0x68]
+00104a78 | ldp x6,x7,[x2, #0x48]
+00104a7c | stp x6,x7,[sp, #0x78]
+00104a80 | ldp x4,x5,[x2, #0x58]
+00104a84 | stp x4,x5,[sp, #0x88]
+00104a88 | ldp x2,x3,[x2, #0x68]
+00104a8c | stp x2,x3,[sp, #0x98]
+00104a90 | bl 0x00102db0
+---- TARGET 00104a90 ----
+00104a94 | ldr x0,[sp, #0xa8]
+00104a98 | ldr x1,[x19, #0x448]
+00104a9c | subs x0,x0,x1
+00104aa0 | mov x1,#0x0
+00104aa4 | b.ne 0x00104ab4
+00104aa8 | ldr x19,[sp, #0x10]
+
+REF FROM: 00104b3c
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_maincnt_compMassStorageReset @ 00104ab8
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00104b04 | cmp w19,#0x3
+00104b08 | b.eq 0x00104b28
+00104b0c | ldr x0,[x20, #0x8]
+00104b10 | add x0,x0,w19, SXTW  #0x3
+00104b14 | ldr x0,[x0, #0x18]
+00104b18 | cbnz x0,0x00104afc
+00104b1c | add w19,w19,#0x1
+00104b20 | cmp w19,#0x3
+00104b24 | b.ne 0x00104b0c
+00104b28 | mov w2,#0x11
+00104b2c | add x0,sp,#0x30
+00104b30 | mov w1,#0x4
+00104b34 | add x21,x21,#0x448
+00104b38 | str w2,[sp, #0x30]
+00104b3c | bl 0x00102db0
+---- TARGET 00104b3c ----
+00104b40 | ldr x0,[sp, #0xb8]
+00104b44 | ldr x1,[x21]
+00104b48 | subs x0,x0,x1
+00104b4c | mov x1,#0x0
+00104b50 | b.ne 0x00104b64
+00104b54 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 00104b94
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_maincnt_compResetRecovery @ 00104b68
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00104b68 | stp x29,x30,[sp, #-0xb0]!
+00104b6c | mov w2,#0x12
+00104b70 | mov w1,#0x4
+00104b74 | mov x29,sp
+00104b78 | str x19,[sp, #0x10]
+00104b7c | mrs x19,sp_el0
+00104b80 | ldr x0,[x19, #0x448]
+00104b84 | str x0,[sp, #0xa8]
+00104b88 | mov x0,#0x0
+00104b8c | str w2,[sp, #0x20]
+00104b90 | add x0,sp,#0x20
+00104b94 | bl 0x00102db0
+---- TARGET 00104b94 ----
+00104b98 | ldr x0,[sp, #0xa8]
+00104b9c | ldr x1,[x19, #0x448]
+00104ba0 | subs x0,x0,x1
+00104ba4 | mov x1,#0x0
+00104ba8 | b.ne 0x00104bb8
+00104bac | ldr x19,[sp, #0x10]
+00104bb0 | ldp x29,x30,[sp], #0xb0
+00104bb4 | ret
+00104bb8 | bl 0x0010e0b0
+
+REF FROM: 00104c00
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_maincnt_epClearHalt @ 00104bbc
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00104bc8 | mov x29,sp
+00104bcc | ldr x2,[x2, #0x9e8]
+00104bd0 | str x19,[sp, #0x10]
+00104bd4 | mrs x19,sp_el0
+00104bd8 | mov w1,#0x18
+00104bdc | ldr x0,[x19, #0x448]
+00104be0 | str x0,[sp, #0xa8]
+00104be4 | mov x0,#0x0
+00104be8 | ldr x2,[x2, #0x18]
+00104bec | add x0,sp,#0x20
+00104bf0 | cmp x2,x3
+00104bf4 | cset w2,ne
+00104bf8 | add w2,w2,#0x13
+00104bfc | str w2,[sp, #0x20]
+00104c00 | bl 0x00102db0
+---- TARGET 00104c00 ----
+00104c04 | ldr x0,[sp, #0xa8]
+00104c08 | ldr x1,[x19, #0x448]
+00104c0c | subs x0,x0,x1
+00104c10 | mov x1,#0x0
+00104c14 | b.ne 0x00104c24
+00104c18 | ldr x19,[sp, #0x10]
+
+REF FROM: 00102e88
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00102dfc @ 00102dfc
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00102e50 | ldr x0,[sp, #0xb8]
+00102e54 | ldr x1,[x19]
+00102e58 | subs x0,x0,x1
+00102e5c | mov x1,#0x0
+00102e60 | b.ne 0x00102e90
+00102e64 | ldp x19,x20,[sp, #0x10]
+00102e68 | ldr x21,[sp, #0x20]
+00102e6c | ldp x29,x30,[sp], #0xc0
+00102e70 | ret
+00102e74 | mov x2,#0x15
+00102e78 | strb wzr,[x0, #0x3d]
+00102e7c | mov w1,#0x18
+00102e80 | add x0,sp,#0x30
+00102e84 | str x2,[sp, #0x30]
+00102e88 | bl 0x00102db0
+---- TARGET 00102e88 ----
+00102e8c | b 0x00102e40
+00102e90 | bl 0x0010e0b0
+
+REF FROM: 0010335c
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00103318 @ 00103318
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00103324 | mrs x20,sp_el0
+00103328 | mov x19,x0
+0010332c | ldr x0,[x20, #0x448]
+00103330 | str x0,[sp, #0xa8]
+00103334 | mov x0,#0x0
+00103338 | bl 0x00102850
+0010333c | add x0,sp,#0x20
+00103340 | ldp w4,w2,[x19, #0x54]
+00103344 | mov w5,#0xa
+00103348 | ldr x3,[x19]
+0010334c | mov w1,#0x18
+00103350 | stp w5,w4,[sp, #0x20]
+00103354 | str x3,[sp, #0x28]
+00103358 | str w2,[sp, #0x30]
+0010335c | bl 0x00102db0
+---- TARGET 0010335c ----
+00103360 | ldr x0,[sp, #0xa8]
+00103364 | ldr x1,[x20, #0x448]
+00103368 | subs x0,x0,x1
+0010336c | mov x1,#0x0
+00103370 | b.ne 0x00103380
+00103374 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 001036b4
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00103678 @ 00103678
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+0010367c | mov x2,x0
+00103680 | mov x4,#0xb
+00103684 | mov x29,sp
+00103688 | str x19,[sp, #0x10]
+0010368c | mrs x19,sp_el0
+00103690 | mov w1,#0x18
+00103694 | ldr x3,[x2]
+00103698 | ldr x0,[x19, #0x448]
+0010369c | str x0,[sp, #0xa8]
+001036a0 | mov x0,#0x0
+001036a4 | ldr w2,[x2, #0x58]
+001036a8 | add x0,sp,#0x20
+001036ac | stp x4,x3,[sp, #0x20]
+001036b0 | str w2,[sp, #0x30]
+001036b4 | bl 0x00102db0
+---- TARGET 001036b4 ----
+001036b8 | ldr x0,[sp, #0xa8]
+001036bc | ldr x1,[x19, #0x448]
+001036c0 | subs x0,x0,x1
+001036c4 | mov x1,#0x0
+001036c8 | b.ne 0x001036d8
+001036cc | ldr x19,[sp, #0x10]
+
+REF FROM: 00103ea8
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00103e54 @ 00103e54
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00103e70 | str x1,[sp, #0xa8]
+00103e74 | mov x1,#0x0
+00103e78 | bl 0x0010e038
+00103e7c | cmp w0,#0x11
+00103e80 | ldr x3,[x19]
+00103e84 | b.eq 0x00103ecc
+00103e88 | ldp w4,w2,[x19, #0x54]
+00103e8c | mov w5,#0xd
+00103e90 | add x0,sp,#0x20
+00103e94 | mov w1,#0x18
+00103e98 | add x20,x20,#0x448
+00103e9c | stp w5,w4,[sp, #0x20]
+00103ea0 | str x3,[sp, #0x28]
+00103ea4 | str w2,[sp, #0x30]
+00103ea8 | bl 0x00102db0
+---- TARGET 00103ea8 ----
+00103eac | ldr x0,[sp, #0xa8]
+00103eb0 | ldr x1,[x20]
+00103eb4 | subs x0,x0,x1
+00103eb8 | mov x1,#0x0
+00103ebc | b.ne 0x00103f24
+00103ec0 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 00103fa0
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00103f4c @ 00103f4c
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00103f68 | str x1,[sp, #0xa8]
+00103f6c | mov x1,#0x0
+00103f70 | bl 0x0010e038
+00103f74 | cmp w0,#0x11
+00103f78 | ldr x3,[x19]
+00103f7c | b.eq 0x00103fc4
+00103f80 | ldp w4,w2,[x19, #0x54]
+00103f84 | mov w5,#0xe
+00103f88 | add x0,sp,#0x20
+00103f8c | mov w1,#0x18
+00103f90 | add x20,x20,#0x448
+00103f94 | stp w5,w4,[sp, #0x20]
+00103f98 | str x3,[sp, #0x28]
+00103f9c | str w2,[sp, #0x30]
+00103fa0 | bl 0x00102db0
+---- TARGET 00103fa0 ----
+00103fa4 | ldr x0,[sp, #0xa8]
+00103fa8 | ldr x1,[x20]
+00103fac | subs x0,x0,x1
+00103fb0 | mov x1,#0x0
+00103fb4 | b.ne 0x0010401c
+00103fb8 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 00102ecc
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00102e94 @ 00102e94
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00102e94 | stp x29,x30,[sp, #-0xb0]!
+00102e98 | mov w3,w0
+00102e9c | mov w4,#0x9
+00102ea0 | mov x29,sp
+00102ea4 | str x19,[sp, #0x10]
+00102ea8 | mrs x19,sp_el0
+00102eac | ldr x0,[x19, #0x448]
+00102eb0 | str x0,[sp, #0xa8]
+00102eb4 | mov x0,#0x0
+00102eb8 | strb w1,[sp, #0x28]
+00102ebc | add x0,sp,#0x20
+00102ec0 | mov w1,#0x10
+00102ec4 | stp w4,w3,[sp, #0x20]
+00102ec8 | str w2,[sp, #0x2c]
+00102ecc | bl 0x00102db0
+---- TARGET 00102ecc ----
+00102ed0 | ldr x0,[sp, #0xa8]
+00102ed4 | ldr x1,[x19, #0x448]
+00102ed8 | subs x0,x0,x1
+00102edc | mov x1,#0x0
+00102ee0 | b.ne 0x00102ef0
+00102ee4 | ldr x19,[sp, #0x10]
+
+REF FROM: 00102f34
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00102ef4 @ 00102ef4
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00102efc | mov w4,w1
+00102f00 | mov x29,sp
+00102f04 | str x19,[sp, #0x10]
+00102f08 | mrs x19,sp_el0
+00102f0c | mov w6,#0xc
+00102f10 | mov w1,#0x18
+00102f14 | ldr x0,[x19, #0x448]
+00102f18 | str x0,[sp, #0xa8]
+00102f1c | mov x0,#0x0
+00102f20 | stp w6,w5,[sp, #0x20]
+00102f24 | add x0,sp,#0x20
+00102f28 | str w4,[sp, #0x28]
+00102f2c | strb w2,[sp, #0x2c]
+00102f30 | str x3,[sp, #0x30]
+00102f34 | bl 0x00102db0
+---- TARGET 00102f34 ----
+00102f38 | ldr x0,[sp, #0xa8]
+00102f3c | ldr x1,[x19, #0x448]
+00102f40 | subs x0,x0,x1
+00102f44 | mov x1,#0x0
+00102f48 | b.ne 0x00102f58
+00102f4c | ldr x19,[sp, #0x10]
+
+REF FROM: 00102f88
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00102f5c @ 00102f5c
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00102f5c | stp x29,x30,[sp, #-0xb0]!
+00102f60 | mov w2,#0x6
+00102f64 | mov w1,#0x18
+00102f68 | mov x29,sp
+00102f6c | str x19,[sp, #0x10]
+00102f70 | mrs x19,sp_el0
+00102f74 | ldr x0,[x19, #0x448]
+00102f78 | str x0,[sp, #0xa8]
+00102f7c | mov x0,#0x0
+00102f80 | str w2,[sp, #0x20]
+00102f84 | add x0,sp,#0x20
+00102f88 | bl 0x00102db0
+---- TARGET 00102f88 ----
+00102f8c | ldr x0,[sp, #0xa8]
+00102f90 | ldr x1,[x19, #0x448]
+00102f94 | subs x0,x0,x1
+00102f98 | mov x1,#0x0
+00102f9c | b.ne 0x00102fac
+00102fa0 | ldr x19,[sp, #0x10]
+00102fa4 | ldp x29,x30,[sp], #0xb0
+00102fa8 | ret
+00102fac | bl 0x0010e0b0
+
+REF FROM: 00102fe4
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00102fb0 @ 00102fb0
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00102fb0 | stp x29,x30,[sp, #-0xb0]!
+00102fb4 | mov w2,w0
+00102fb8 | mov w3,#0x7
+00102fbc | mov x29,sp
+00102fc0 | str x19,[sp, #0x10]
+00102fc4 | mrs x19,sp_el0
+00102fc8 | ldr x0,[x19, #0x448]
+00102fcc | str x0,[sp, #0xa8]
+00102fd0 | mov x0,#0x0
+00102fd4 | strb w1,[sp, #0x28]
+00102fd8 | add x0,sp,#0x20
+00102fdc | mov w1,#0xc
+00102fe0 | stp w3,w2,[sp, #0x20]
+00102fe4 | bl 0x00102db0
+---- TARGET 00102fe4 ----
+00102fe8 | ldr x0,[sp, #0xa8]
+00102fec | ldr x1,[x19, #0x448]
+00102ff0 | subs x0,x0,x1
+00102ff4 | mov x1,#0x0
+00102ff8 | b.ne 0x00103008
+00102ffc | ldr x19,[sp, #0x10]
+00103000 | ldp x29,x30,[sp], #0xb0
+
+REF FROM: 00103070
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_0010300c @ 0010300c
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+00103038 | add x0,x0,#0x30
+0010303c | bl 0x0010e188
+00103040 | ldr x0,[x21, #0x8]
+00103044 | ldrb w1,[x0, #0x3d]
+00103048 | cmp w1,#0x1
+0010304c | b.eq 0x00103098
+00103050 | ldr x0,[x20, #0x9e0]
+00103054 | add x19,x19,#0x448
+00103058 | add x0,x0,#0x30
+0010305c | bl 0x0010e180
+00103060 | mov w2,#0x8
+00103064 | add x0,sp,#0x30
+00103068 | mov w1,#0x18
+0010306c | str w2,[sp, #0x30]
+00103070 | bl 0x00102db0
+---- TARGET 00103070 ----
+00103074 | ldr x0,[sp, #0xb8]
+00103078 | ldr x1,[x19]
+0010307c | subs x0,x0,x1
+00103080 | mov x1,#0x0
+00103084 | b.ne 0x001030ac
+00103088 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 001031a4
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00103130 @ 00103130
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+0010316c | subs x0,x0,x1
+00103170 | mov x1,#0x0
+00103174 | b.ne 0x001031ac
+00103178 | ldr x19,[sp, #0x10]
+0010317c | ldp x29,x30,[sp], #0xb0
+00103180 | ret
+00103184 | ldr w3,[x1, #0x58]
+00103188 | mov w5,#0xf
+0010318c | ldr x4,[x1]
+00103190 | add x0,sp,#0x20
+00103194 | mov w1,#0x18
+00103198 | stp w5,w2,[sp, #0x20]
+0010319c | str x4,[sp, #0x28]
+001031a0 | str w3,[sp, #0x30]
+001031a4 | bl 0x00102db0
+---- TARGET 001031a4 ----
+001031a8 | b 0x00103160
+001031ac | bl 0x0010e0b0
+
+REF FROM: 00103124
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_001030b0 @ 001030b0
+INSTRUCTION: bl 0x00102db0
+CALLER CONTEXT:
+001030ec | subs x0,x0,x1
+001030f0 | mov x1,#0x0
+001030f4 | b.ne 0x0010312c
+001030f8 | ldr x19,[sp, #0x10]
+001030fc | ldp x29,x30,[sp], #0xb0
+00103100 | ret
+00103104 | ldr w3,[x1, #0x58]
+00103108 | mov w5,#0x10
+0010310c | ldr x4,[x1]
+00103110 | add x0,sp,#0x20
+00103114 | mov w1,#0x18
+00103118 | stp w5,w2,[sp, #0x20]
+0010311c | str x4,[sp, #0x28]
+00103120 | str w3,[sp, #0x30]
+00103124 | bl 0x00102db0
+---- TARGET 00103124 ----
+00103128 | b 0x001030e0
+0010312c | bl 0x0010e0b0
+
+REFERENCE COUNT: 20
+REFERENCE CONTEXTS PRINTED: 20
+
+ALL REFERENCES TO DRIVER SENDER:
+REF FROM: 00105c58
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_drvcnt_reqStopThread @ 00105c24
+INSTRUCTION: bl 0x00105b20
+CALLER CONTEXT:
+00105c24 | stp x29,x30,[sp, #-0xb0]!
+00105c28 | mov x2,x0
+00105c2c | mov w3,#0x1
+00105c30 | mov x29,sp
+00105c34 | str x19,[sp, #0x10]
+00105c38 | mrs x19,sp_el0
+00105c3c | mov w1,#0x18
+00105c40 | ldr x0,[x19, #0x448]
+00105c44 | str x0,[sp, #0xa8]
+00105c48 | mov x0,#0x0
+00105c4c | str w3,[sp, #0x20]
+00105c50 | add x0,sp,#0x20
+00105c54 | str x2,[sp, #0x28]
+00105c58 | bl 0x00105b20
+---- TARGET 00105c58 ----
+00105c5c | ldr x0,[sp, #0xa8]
+00105c60 | ldr x1,[x19, #0x448]
+00105c64 | subs x0,x0,x1
+00105c68 | mov x1,#0x0
+00105c6c | b.ne 0x00105c7c
+00105c70 | ldr x19,[sp, #0x10]
+00105c74 | ldp x29,x30,[sp], #0xb0
+
+REF FROM: 00106b60
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_drvcnt_startDrvCnt @ 00106b2c
+INSTRUCTION: bl 0x00105b20
+CALLER CONTEXT:
+00106b2c | stp x29,x30,[sp, #-0xb0]!
+00106b30 | mov x2,x0
+00106b34 | mov w3,#0x2
+00106b38 | mov x29,sp
+00106b3c | str x19,[sp, #0x10]
+00106b40 | mrs x19,sp_el0
+00106b44 | mov w1,#0x10
+00106b48 | ldr x0,[x19, #0x448]
+00106b4c | str x0,[sp, #0xa8]
+00106b50 | mov x0,#0x0
+00106b54 | str w3,[sp, #0x20]
+00106b58 | add x0,sp,#0x20
+00106b5c | str x2,[sp, #0x28]
+00106b60 | bl 0x00105b20
+---- TARGET 00106b60 ----
+00106b64 | ldr x0,[sp, #0xa8]
+00106b68 | ldr x1,[x19, #0x448]
+00106b6c | subs x0,x0,x1
+00106b70 | mov x1,#0x0
+00106b74 | b.ne 0x00106b84
+00106b78 | ldr x19,[sp, #0x10]
+00106b7c | ldp x29,x30,[sp], #0xb0
+
+REF FROM: 00106bbc
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_drvcnt_stopDrvCnt @ 00106b88
+INSTRUCTION: bl 0x00105b20
+CALLER CONTEXT:
+00106b88 | stp x29,x30,[sp, #-0xb0]!
+00106b8c | mov x2,x0
+00106b90 | mov w3,#0x3
+00106b94 | mov x29,sp
+00106b98 | str x19,[sp, #0x10]
+00106b9c | mrs x19,sp_el0
+00106ba0 | mov w1,#0x18
+00106ba4 | ldr x0,[x19, #0x448]
+00106ba8 | str x0,[sp, #0xa8]
+00106bac | mov x0,#0x0
+00106bb0 | str w3,[sp, #0x20]
+00106bb4 | add x0,sp,#0x20
+00106bb8 | str x2,[sp, #0x28]
+00106bbc | bl 0x00105b20
+---- TARGET 00106bbc ----
+00106bc0 | ldr x0,[sp, #0xa8]
+00106bc4 | ldr x1,[x19, #0x448]
+00106bc8 | subs x0,x0,x1
+00106bcc | mov x1,#0x0
+00106bd0 | b.ne 0x00106be0
+00106bd4 | ldr x19,[sp, #0x10]
+00106bd8 | ldp x29,x30,[sp], #0xb0
+
+REF FROM: 00106c60
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_drvcnt_reqSetMediaStatus @ 00106be4
+INSTRUCTION: bl 0x00105b20
+CALLER CONTEXT:
+00106c28 | str x4,[sp, #0x40]
+00106c2c | ldp x12,x13,[x1, #0x18]
+00106c30 | stp x12,x13,[sp, #0x48]
+00106c34 | ldp x10,x11,[x1, #0x28]
+00106c38 | stp x10,x11,[sp, #0x58]
+00106c3c | ldp x8,x9,[x1, #0x38]
+00106c40 | mov w1,#0x88
+00106c44 | ldp x6,x7,[x2, #0x48]
+00106c48 | stp x8,x9,[sp, #0x68]
+00106c4c | ldp x4,x5,[x2, #0x58]
+00106c50 | stp x6,x7,[sp, #0x78]
+00106c54 | ldp x2,x3,[x2, #0x68]
+00106c58 | stp x4,x5,[sp, #0x88]
+00106c5c | stp x2,x3,[sp, #0x98]
+00106c60 | bl 0x00105b20
+---- TARGET 00106c60 ----
+00106c64 | ldr x0,[sp, #0xa8]
+00106c68 | ldr x1,[x19, #0x448]
+00106c6c | subs x0,x0,x1
+00106c70 | mov x1,#0x0
+00106c74 | b.ne 0x00106c84
+00106c78 | ldr x19,[sp, #0x10]
+
+REF FROM: 00106e60
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_drvcnt_sndCmdPacket @ 00106e18
+INSTRUCTION: bl 0x00105b20
+CALLER CONTEXT:
+00106e28 | str x19,[sp, #0x10]
+00106e2c | mrs x19,sp_el0
+00106e30 | mov w7,#0x5
+00106e34 | mov w1,#0x30
+00106e38 | ldp x4,x5,[x2]
+00106e3c | ldr x0,[x19, #0x448]
+00106e40 | str x0,[sp, #0xa8]
+00106e44 | mov x0,#0x0
+00106e48 | ldp x2,x3,[x2, #0x10]
+00106e4c | add x0,sp,#0x20
+00106e50 | str w7,[sp, #0x20]
+00106e54 | str x6,[sp, #0x28]
+00106e58 | stp x4,x5,[sp, #0x30]
+00106e5c | stp x2,x3,[sp, #0x40]
+00106e60 | bl 0x00105b20
+---- TARGET 00106e60 ----
+00106e64 | ldr x0,[sp, #0xa8]
+00106e68 | ldr x1,[x19, #0x448]
+00106e6c | subs x0,x0,x1
+00106e70 | mov x1,#0x0
+00106e74 | b.ne 0x00106e84
+00106e78 | ldr x19,[sp, #0x10]
+
+REF FROM: 00106ebc
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_drvcnt_sndCmdContinue @ 00106e88
+INSTRUCTION: bl 0x00105b20
+CALLER CONTEXT:
+00106e88 | stp x29,x30,[sp, #-0xb0]!
+00106e8c | mov x2,x0
+00106e90 | mov w3,#0x6
+00106e94 | mov x29,sp
+00106e98 | str x19,[sp, #0x10]
+00106e9c | mrs x19,sp_el0
+00106ea0 | mov w1,#0x10
+00106ea4 | ldr x0,[x19, #0x448]
+00106ea8 | str x0,[sp, #0xa8]
+00106eac | mov x0,#0x0
+00106eb0 | str w3,[sp, #0x20]
+00106eb4 | add x0,sp,#0x20
+00106eb8 | str x2,[sp, #0x28]
+00106ebc | bl 0x00105b20
+---- TARGET 00106ebc ----
+00106ec0 | ldr x0,[sp, #0xa8]
+00106ec4 | ldr x1,[x19, #0x448]
+00106ec8 | subs x0,x0,x1
+00106ecc | mov x1,#0x0
+00106ed0 | b.ne 0x00106ee0
+00106ed4 | ldr x19,[sp, #0x10]
+00106ed8 | ldp x29,x30,[sp], #0xb0
+
+REFERENCE COUNT: 6
+REFERENCE CONTEXTS PRINTED: 6
+
+ALL REFERENCES TO snd_mbf:
+REF FROM: Entry Point
+TYPE: EXTERNAL
+OWNER: <no containing function>
+
+REF FROM: 00102dc8
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00102db0 @ 00102db0
+INSTRUCTION: bl 0x0010013c
+CALLER CONTEXT:
+00102db0 | stp x29,x30,[sp, #-0x10]!
+00102db4 | adrp x3,0x10d000
+00102db8 | mov w2,w1
+00102dbc | mov x29,sp
+00102dc0 | mov x1,x0
+00102dc4 | ldr x0,[x3, #0x9f0]
+00102dc8 | bl 0x0010013c
+---- TARGET 00102dc8 ----
+00102dcc | cbnz w0,0x00102dd8
+00102dd0 | ldp x29,x30,[sp], #0x10
+00102dd4 | ret
+00102dd8 | adrp x3,0x10b000
+00102ddc | adrp x1,0x10c000
+00102de0 | add x3,x3,#0x7c8
+00102de4 | add x1,x1,#0x9b0
+00102de8 | adrp x0,0x10c000
+00102dec | mov w2,#0xbab
+
+REF FROM: 00105b38
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00105b20 @ 00105b20
+INSTRUCTION: bl 0x0010013c
+CALLER CONTEXT:
+00105b20 | stp x29,x30,[sp, #-0x10]!
+00105b24 | adrp x3,0x10d000
+00105b28 | mov w2,w1
+00105b2c | mov x29,sp
+00105b30 | mov x1,x0
+00105b34 | ldr x0,[x3, #0xa08]
+00105b38 | bl 0x0010013c
+---- TARGET 00105b38 ----
+00105b3c | cbnz w0,0x00105b48
+00105b40 | ldp x29,x30,[sp], #0x10
+00105b44 | ret
+00105b48 | adrp x3,0x10b000
+00105b4c | add x3,x3,#0xf80
+00105b50 | add x3,x3,#0x10
+00105b54 | adrp x1,0x10c000
+00105b58 | adrp x0,0x10c000
+00105b5c | add x1,x1,#0xb78
+
+REFERENCE COUNT: 3
+REFERENCE CONTEXTS PRINTED: 3
+
+SENDER ARGUMENTS - PREVIOUS AUDIT HYPOTHESIS:
+Wrapper input x0: message buffer pointer.
+Wrapper input w1: message size.
+Wrapper forwards buffer and size to snd_mbf.
+Verify register assignments in the function listing.
+
+Sender references are producer candidates.
+Inspect their call-site context to recover message layout.
+
+================================================================
+7. MESSAGE BUFFER IMPLEMENTATION
+================================================================
+
+FUNCTION REQUEST: 00100058
+NAME: cre_mbf
+ENTRY: 00100058
+00100058 | stp x29,x30,[sp, #-0x30]!
+0010005c | adrp x2,0x10e000
+00100060 | mov x29,sp
+00100064 | str x21,[sp, #0x20]
+00100068 | mov w21,w0
+0010006c | ldr x0,[x2, #0x258]
+00100070 | stp x19,x20,[sp, #0x10]
+00100074 | mov w20,w1
+00100078 | mov x2,#0x80
+0010007c | mov w1,#0xa20
+00100080 | bl 0x0010e080
+00100084 | mov x19,x0
+00100088 | mov w2,#0xa20
+0010008c | mov x1,#0x80
+00100090 | bl 0x0010e058
+00100094 | mul w0,w21,w20
+00100098 | mov w1,#0xa20
+0010009c | stp w21,w0,[x19]
+001000a0 | str w0,[x19, #0x8]
+001000a4 | sxtw x0,w0
+001000a8 | bl 0x0010e218
+001000ac | str x0,[x19, #0x10]
+001000b0 | mov x20,x0
+001000b4 | cbz x0,0x001000f4
+001000b8 | adrp x2,0x10d000
+001000bc | adrp x1,0x10c000
+001000c0 | add x2,x2,#0x9c8
+001000c4 | add x1,x1,#0xc8
+001000c8 | stp x20,x20,[x19, #0x18]
+001000cc | add x0,x19,#0x30
+001000d0 | str wzr,[x19, #0x28]
+001000d4 | bl 0x0010e178
+001000d8 | add x0,x19,#0x60
+001000dc | bl 0x0010e028
+001000e0 | mov x0,x19
+001000e4 | ldp x19,x20,[sp, #0x10]
+001000e8 | ldr x21,[sp, #0x20]
+001000ec | ldp x29,x30,[sp], #0x30
+001000f0 | ret
+001000f4 | mov x0,x19
+001000f8 | mov x19,#0x0
+001000fc | bl 0x0010e050
+00100100 | ldr x20,[x20, #0x10]
+00100104 | b 0x001000b8
+INSTRUCTIONS PRINTED: 44
+
+FUNCTION REQUEST: 00100108
+NAME: del_mbf
+ENTRY: 00100108
+00100108 | cbz x0,0x00100138
+0010010c | stp x29,x30,[sp, #-0x20]!
+00100110 | mov x29,sp
+00100114 | str x19,[sp, #0x10]
+00100118 | mov x19,x0
+0010011c | ldr x0,[x0, #0x10]
+00100120 | bl 0x0010e050
+00100124 | mov x0,x19
+00100128 | bl 0x0010e050
+0010012c | ldr x19,[sp, #0x10]
+00100130 | ldp x29,x30,[sp], #0x20
+00100134 | ret
+00100138 | ret
+INSTRUCTIONS PRINTED: 13
+
+FUNCTION REQUEST: 0010013C
+NAME: snd_mbf
+ENTRY: 0010013c
+0010013c | stp x29,x30,[sp, #-0x30]!
+00100140 | mov x29,sp
+00100144 | stp x21,x22,[sp, #0x20]
+00100148 | add x22,x0,#0x60
+0010014c | mov x21,x1
+00100150 | stp x19,x20,[sp, #0x10]
+00100154 | mov x19,x0
+00100158 | mov w20,w2
+0010015c | mov x0,x22
+00100160 | bl 0x0010e188
+00100164 | cbz x19,0x00100200
+00100168 | ldr w1,[x19]
+0010016c | ldr w0,[x19, #0x8]
+00100170 | cmp w0,w1
+00100174 | b.lt 0x001001f8
+00100178 | ldr x3,[x19, #0x20]
+0010017c | sub w0,w0,w1
+00100180 | str w0,[x19, #0x8]
+00100184 | mov x1,x21
+00100188 | sxtw x2,w20
+0010018c | mov w21,#0x0
+00100190 | str w20,[x3]
+00100194 | ldr x0,[x19, #0x20]
+00100198 | add x0,x0,#0x4
+0010019c | bl 0x0010e048
+001001a0 | ldpsw x3,x1,[x19]
+001001a4 | ldr x2,[x19, #0x10]
+001001a8 | ldr x0,[x19, #0x20]
+001001ac | add x1,x2,x1
+001001b0 | add x0,x0,x3
+001001b4 | cmp x0,x1
+001001b8 | csel x0,x0,x2,cc
+001001bc | str x0,[x19, #0x20]
+001001c0 | mov w0,#0x1
+001001c4 | str w0,[x19, #0x28]
+001001c8 | mov x0,x22
+001001cc | bl 0x0010e180
+001001d0 | add x0,x19,#0x30
+001001d4 | mov w2,#0x1
+001001d8 | mov x3,#0x0
+001001dc | mov w1,w2
+001001e0 | bl 0x0010e078
+001001e4 | mov w0,w21
+001001e8 | ldp x19,x20,[sp, #0x10]
+001001ec | ldp x21,x22,[sp, #0x20]
+001001f0 | ldp x29,x30,[sp], #0x30
+001001f4 | ret
+001001f8 | mov w21,#0xffffffff
+001001fc | b 0x001001c0
+00100200 | mov w21,#0xffffffff
+00100204 | b 0x001001c8
+INSTRUCTIONS PRINTED: 51
+
+FUNCTION REQUEST: 00100208
+NAME: rcv_mbf
+ENTRY: 00100208
+00100208 | stp x29,x30,[sp, #-0x60]!
+0010020c | mov x29,sp
+00100210 | stp x19,x20,[sp, #0x10]
+00100214 | mrs x20,sp_el0
+00100218 | mov x19,x0
+0010021c | stp x21,x22,[sp, #0x20]
+00100220 | mov x21,x1
+00100224 | ldr w0,[x0, #0x28]
+00100228 | ldr x2,[x20, #0x448]
+0010022c | str x2,[sp, #0x58]
+00100230 | mov x2,#0x0
+00100234 | cbz w0,0x001002e0
+00100238 | add x22,x19,#0x60
+0010023c | mov x0,x22
+00100240 | bl 0x0010e188
+00100244 | cbz x19,0x00100340
+00100248 | ldp w2,w0,[x19, #0x4]
+0010024c | ldr x1,[x19, #0x18]
+00100250 | cmp w0,w2
+00100254 | b.ge 0x00100338
+00100258 | mov x0,x21
+0010025c | ldr w21,[x1], #0x4
+00100260 | sxtw x2,w21
+00100264 | bl 0x0010e048
+00100268 | ldp x3,x1,[x19, #0x10]
+0010026c | ldr w2,[x19]
+00100270 | ldrsw x0,[x19, #0x4]
+00100274 | add x1,x1,w2, SXTW 
+00100278 | str x1,[x19, #0x18]
+0010027c | add x0,x3,x0
+00100280 | cmp x1,x0
+00100284 | b.cs 0x001002d4
+00100288 | ldr w0,[x19, #0x8]
+0010028c | add w0,w0,w2
+00100290 | str w0,[x19, #0x8]
+00100294 | ldr x2,[x19, #0x20]
+00100298 | cmp x2,x1
+0010029c | b.eq 0x00100324
+001002a0 | mov x0,x22
+001002a4 | add x20,x20,#0x448
+001002a8 | bl 0x0010e180
+001002ac | ldr x0,[sp, #0x58]
+001002b0 | ldr x1,[x20]
+001002b4 | subs x0,x0,x1
+001002b8 | mov x1,#0x0
+001002bc | b.ne 0x00100348
+001002c0 | mov w0,w21
+001002c4 | ldp x19,x20,[sp, #0x10]
+001002c8 | ldp x21,x22,[sp, #0x20]
+001002cc | ldp x29,x30,[sp], #0x60
+001002d0 | ret
+001002d4 | mov x1,x3
+001002d8 | str x3,[x19, #0x18]
+001002dc | b 0x00100288
+001002e0 | add x22,x19,#0x30
+001002e4 | add x0,sp,#0x30
+001002e8 | mov w1,#0x0
+001002ec | bl 0x0010e100
+001002f0 | b 0x001002fc
+001002f4 | cbnz x0,0x00100238
+001002f8 | bl 0x0010e0a8
+001002fc | mov w2,#0x1
+00100300 | add x1,sp,#0x30
+00100304 | mov x0,x22
+00100308 | bl 0x0010e068
+0010030c | ldr w2,[x19, #0x28]
+00100310 | cbz w2,0x001002f4
+00100314 | add x1,sp,#0x30
+00100318 | mov x0,x22
+0010031c | bl 0x0010e030
+00100320 | b 0x00100238
+00100324 | ldr w1,[x19, #0x4]
+00100328 | cmp w0,w1
+0010032c | b.ne 0x001002a0
+00100330 | str wzr,[x19, #0x28]
+00100334 | b 0x001002a0
+00100338 | mov w21,#0xffffffff
+0010033c | b 0x00100294
+00100340 | mov w21,#0xffffffff
+00100344 | b 0x001002a0
+00100348 | bl 0x0010e0b0
+INSTRUCTIONS PRINTED: 81
+
+REFERENCE SUMMARY:
+
+cre_mbf:
+REF FROM: _elfSectionHeaders::000000d0
+TYPE: DATA
+OWNER: <no containing function>
+
+REF FROM: Entry Point
+TYPE: EXTERNAL
+OWNER: <no containing function>
+
+REF FROM: 00104c8c
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: bl 0x00100058
+CALLER CONTEXT:
+00104c6c | stp x29,x30,[sp, #-0x30]!
+00104c70 | mov w1,#0xa
+00104c74 | mov w0,#0x8c
+00104c78 | mov x29,sp
+00104c7c | stp x19,x20,[sp, #0x10]
+00104c80 | adrp x20,0x10d000
+00104c84 | str x21,[sp, #0x20]
+00104c88 | add x21,x20,#0x9e0
+00104c8c | bl 0x00100058
+---- TARGET 00104c8c ----
+00104c90 | str x0,[x21, #0x10]
+00104c94 | cbz x0,0x00104dc0
+00104c98 | adrp x0,0x10e000
+00104c9c | mov x2,#0x78
+
+REF FROM: 00106f44
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_drvcnt_allocThread @ 00106f24
+INSTRUCTION: bl 0x00100058
+CALLER CONTEXT:
+00106f24 | stp x29,x30,[sp, #-0x30]!
+00106f28 | mov w1,#0xa
+00106f2c | mov w0,#0x8c
+00106f30 | mov x29,sp
+00106f34 | stp x19,x20,[sp, #0x10]
+00106f38 | adrp x20,0x10d000
+00106f3c | stp x21,x22,[sp, #0x20]
+00106f40 | add x21,x20,#0x9f8
+00106f44 | bl 0x00100058
+---- TARGET 00106f44 ----
+00106f48 | str x0,[x21, #0x10]
+00106f4c | cbz x0,0x001070a4
+00106f50 | adrp x0,0x10e000
+00106f54 | mov x2,#0x78
+
+REFERENCE COUNT: 4
+REFERENCE CONTEXTS PRINTED: 4
+
+del_mbf:
+REF FROM: Entry Point
+TYPE: EXTERNAL
+OWNER: <no containing function>
+
+REF FROM: 00104c58
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_maincnt_freeThread @ 00104c2c
+INSTRUCTION: bl 0x00100108
+CALLER CONTEXT:
+00104c38 | adrp x19,0x10d000
+00104c3c | ldr x0,[x19, #0x9e0]
+00104c40 | cbz x0,0x00104c4c
+00104c44 | bl 0x0010e050
+00104c48 | str xzr,[x19, #0x9e0]
+00104c4c | add x19,x19,#0x9e0
+00104c50 | ldr x0,[x19, #0x10]
+00104c54 | cbz x0,0x00104c60
+00104c58 | bl 0x00100108
+---- TARGET 00104c58 ----
+00104c5c | str xzr,[x19, #0x10]
+00104c60 | ldr x19,[sp, #0x10]
+00104c64 | ldp x29,x30,[sp], #0x20
+00104c68 | ret
+
+REF FROM: 00104d8c
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: bl 0x00100108
+CALLER CONTEXT:
+00104d6c | adrp x0,0x10c000
+00104d70 | add x1,x1,#0x9b0
+00104d74 | add x0,x0,#0xb48
+00104d78 | mov w2,#0xb38
+00104d7c | bl 0x0010e098
+00104d80 | mov w0,#0x1
+00104d84 | b 0x00104d44
+00104d88 | ldr x0,[x21, #0x10]
+00104d8c | bl 0x00100108
+---- TARGET 00104d8c ----
+00104d90 | str xzr,[x21, #0x10]
+00104d94 | adrp x3,0x10b000
+00104d98 | add x3,x3,#0x7c8
+00104d9c | add x3,x3,#0x58
+
+REF FROM: 00106f10
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_drvcnt_freeThread @ 00106ee4
+INSTRUCTION: bl 0x00100108
+CALLER CONTEXT:
+00106ef0 | adrp x19,0x10d000
+00106ef4 | ldr x0,[x19, #0x9f8]
+00106ef8 | cbz x0,0x00106f04
+00106efc | bl 0x0010e050
+00106f00 | str xzr,[x19, #0x9f8]
+00106f04 | add x19,x19,#0x9f8
+00106f08 | ldr x0,[x19, #0x10]
+00106f0c | cbz x0,0x00106f18
+00106f10 | bl 0x00100108
+---- TARGET 00106f10 ----
+00106f14 | str xzr,[x19, #0x10]
+00106f18 | ldr x19,[sp, #0x10]
+00106f1c | ldp x29,x30,[sp], #0x20
+00106f20 | ret
+
+REF FROM: 00107058
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_drvcnt_allocThread @ 00106f24
+INSTRUCTION: bl 0x00100108
+CALLER CONTEXT:
+00107038 | adrp x0,0x10c000
+0010703c | add x1,x1,#0xb78
+00107040 | add x0,x0,#0xf20
+00107044 | mov w2,#0x5db
+00107048 | bl 0x0010e098
+0010704c | mov w0,#0x1
+00107050 | b 0x00107010
+00107054 | ldr x0,[x21, #0x10]
+00107058 | bl 0x00100108
+---- TARGET 00107058 ----
+0010705c | str xzr,[x21, #0x10]
+00107060 | adrp x3,0x10b000
+00107064 | add x3,x3,#0xf80
+00107068 | adrp x1,0x10c000
+
+REFERENCE COUNT: 5
+REFERENCE CONTEXTS PRINTED: 5
+
+snd_mbf:
+REF FROM: Entry Point
+TYPE: EXTERNAL
+OWNER: <no containing function>
+
+REF FROM: 00102dc8
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00102db0 @ 00102db0
+INSTRUCTION: bl 0x0010013c
+CALLER CONTEXT:
+00102db0 | stp x29,x30,[sp, #-0x10]!
+00102db4 | adrp x3,0x10d000
+00102db8 | mov w2,w1
+00102dbc | mov x29,sp
+00102dc0 | mov x1,x0
+00102dc4 | ldr x0,[x3, #0x9f0]
+00102dc8 | bl 0x0010013c
+---- TARGET 00102dc8 ----
+00102dcc | cbnz w0,0x00102dd8
+00102dd0 | ldp x29,x30,[sp], #0x10
+00102dd4 | ret
+00102dd8 | adrp x3,0x10b000
+00102ddc | adrp x1,0x10c000
+00102de0 | add x3,x3,#0x7c8
+
+REF FROM: 00105b38
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00105b20 @ 00105b20
+INSTRUCTION: bl 0x0010013c
+CALLER CONTEXT:
+00105b20 | stp x29,x30,[sp, #-0x10]!
+00105b24 | adrp x3,0x10d000
+00105b28 | mov w2,w1
+00105b2c | mov x29,sp
+00105b30 | mov x1,x0
+00105b34 | ldr x0,[x3, #0xa08]
+00105b38 | bl 0x0010013c
+---- TARGET 00105b38 ----
+00105b3c | cbnz w0,0x00105b48
+00105b40 | ldp x29,x30,[sp], #0x10
+00105b44 | ret
+00105b48 | adrp x3,0x10b000
+00105b4c | add x3,x3,#0xf80
+00105b50 | add x3,x3,#0x10
+
+REFERENCE COUNT: 3
+REFERENCE CONTEXTS PRINTED: 3
+
+rcv_mbf:
+REF FROM: Entry Point
+TYPE: EXTERNAL
+OWNER: <no containing function>
+
+REF FROM: 00105bb0
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00105b70 @ 00105b70
+INSTRUCTION: bl 0x00100208
+CALLER CONTEXT:
+00105b90 | adrp x21,0x10d000
+00105b94 | add x21,x21,#0x648
+00105b98 | ldr x3,[x22, #0x448]
+00105b9c | str x3,[sp, #0xb8]
+00105ba0 | mov x3,#0x0
+00105ba4 | str x0,[x1, #0x9f8]
+00105ba8 | ldr x0,[x19, #0x10]
+00105bac | add x1,sp,#0x30
+00105bb0 | bl 0x00100208
+---- TARGET 00105bb0 ----
+00105bb4 | cmp w0,#0x0
+00105bb8 | cbz w0,0x00105ba8
+00105bbc | b.lt 0x00105c1c
+00105bc0 | mov w1,w20
+
+REF FROM: 001031f0
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_001031b0 @ 001031b0
+INSTRUCTION: bl 0x00100208
+CALLER CONTEXT:
+001031d0 | adrp x21,0x10d000
+001031d4 | add x21,x21,#0x590
+001031d8 | ldr x3,[x22, #0x448]
+001031dc | str x3,[sp, #0xb8]
+001031e0 | mov x3,#0x0
+001031e4 | str x0,[x1, #0x9e0]
+001031e8 | ldr x0,[x19, #0x10]
+001031ec | add x1,sp,#0x30
+001031f0 | bl 0x00100208
+---- TARGET 001031f0 ----
+001031f4 | cmp w0,#0x0
+001031f8 | cbz w0,0x001031e8
+001031fc | b.lt 0x00103254
+00103200 | mov w1,w20
+
+REFERENCE COUNT: 3
+REFERENCE CONTEXTS PRINTED: 3
+
+================================================================
+8. FUN_00104ED8 - CALLBACK DATAFLOW
+================================================================
+FUNCTION: FUN_00104ed8
+ENTRY: 00104ed8
+00104ed8 | stp x29,x30,[sp, #-0x20]!
+00104edc | mov x29,sp
+00104ee0 | stp x19,x20,[sp, #0x10]
+00104ee4 | adrp x19,0x10d000
+00104ee8 | add x19,x19,#0x9f8
+00104eec | mov x20,x0
+00104ef0 | ldr x0,[x19, #0x8]
+00104ef4 | ldr x0,[x0, #0x48]
+00104ef8 | bl 0x001071c0
+00104efc | ldr x1,[x19, #0x8]
+00104f00 | ldr x5,[x20, #0x8]
+00104f04 | ldr x4,[x1, #0x48]
+00104f08 | ldr w6,[x4, #0x20]
+00104f0c | ldrb w2,[x4, #0x30]
+00104f10 | ldr x3,[x4, #0x28]
+00104f14 | ldr w1,[x4, #0x34]
+00104f18 | sub w1,w6,w1
+00104f1c | blr x5
+00104f20 | ldr x0,[x19, #0x8]
+00104f24 | ldr x0,[x0, #0x48]
+00104f28 | ldr x1,[x0, #0x38]
+00104f2c | cbz x1,0x00104f38
+00104f30 | ldr x0,[x0, #0x40]
+00104f34 | blr x1
+00104f38 | mov w0,#0xff
+00104f3c | ldp x19,x20,[sp, #0x10]
+00104f40 | ldp x29,x30,[sp], #0x20
+00104f44 | ret
+INSTRUCTIONS PRINTED: 28
+
+CALLBACK A:
+00104edc | mov x29,sp
+00104ee0 | stp x19,x20,[sp, #0x10]
+00104ee4 | adrp x19,0x10d000
+00104ee8 | add x19,x19,#0x9f8
+00104eec | mov x20,x0
+00104ef0 | ldr x0,[x19, #0x8]
+---- TARGET 00104ef0 ----
+00104ef4 | ldr x0,[x0, #0x48]
+00104ef8 | bl 0x001071c0
+00104efc | ldr x1,[x19, #0x8]
+00104f00 | ldr x5,[x20, #0x8]
+00104f04 | ldr x4,[x1, #0x48]
+00104eec | mov x20,x0
+00104ef0 | ldr x0,[x19, #0x8]
+00104ef4 | ldr x0,[x0, #0x48]
+00104ef8 | bl 0x001071c0
+00104efc | ldr x1,[x19, #0x8]
+00104f00 | ldr x5,[x20, #0x8]
+---- TARGET 00104f00 ----
+00104f04 | ldr x4,[x1, #0x48]
+00104f08 | ldr w6,[x4, #0x20]
+00104f0c | ldrb w2,[x4, #0x30]
+00104f10 | ldr x3,[x4, #0x28]
+00104f14 | ldr w1,[x4, #0x34]
+00104efc | ldr x1,[x19, #0x8]
+00104f00 | ldr x5,[x20, #0x8]
+00104f04 | ldr x4,[x1, #0x48]
+00104f08 | ldr w6,[x4, #0x20]
+00104f0c | ldrb w2,[x4, #0x30]
+00104f10 | ldr x3,[x4, #0x28]
+00104f14 | ldr w1,[x4, #0x34]
+00104f18 | sub w1,w6,w1
+00104f1c | blr x5
+---- TARGET 00104f1c ----
+00104f20 | ldr x0,[x19, #0x8]
+00104f24 | ldr x0,[x0, #0x48]
+00104f28 | ldr x1,[x0, #0x38]
+00104f2c | cbz x1,0x00104f38
+00104f30 | ldr x0,[x0, #0x40]
+
+CALLBACK B:
+00104f0c | ldrb w2,[x4, #0x30]
+00104f10 | ldr x3,[x4, #0x28]
+00104f14 | ldr w1,[x4, #0x34]
+00104f18 | sub w1,w6,w1
+00104f1c | blr x5
+00104f20 | ldr x0,[x19, #0x8]
+---- TARGET 00104f20 ----
+00104f24 | ldr x0,[x0, #0x48]
+00104f28 | ldr x1,[x0, #0x38]
+00104f2c | cbz x1,0x00104f38
+00104f30 | ldr x0,[x0, #0x40]
+00104f34 | blr x1
+00104f14 | ldr w1,[x4, #0x34]
+00104f18 | sub w1,w6,w1
+00104f1c | blr x5
+00104f20 | ldr x0,[x19, #0x8]
+00104f24 | ldr x0,[x0, #0x48]
+00104f28 | ldr x1,[x0, #0x38]
+---- TARGET 00104f28 ----
+00104f2c | cbz x1,0x00104f38
+00104f30 | ldr x0,[x0, #0x40]
+00104f34 | blr x1
+00104f38 | mov w0,#0xff
+00104f3c | ldp x19,x20,[sp, #0x10]
+00104f14 | ldr w1,[x4, #0x34]
+00104f18 | sub w1,w6,w1
+00104f1c | blr x5
+00104f20 | ldr x0,[x19, #0x8]
+00104f24 | ldr x0,[x0, #0x48]
+00104f28 | ldr x1,[x0, #0x38]
+00104f2c | cbz x1,0x00104f38
+00104f30 | ldr x0,[x0, #0x40]
+00104f34 | blr x1
+---- TARGET 00104f34 ----
+00104f38 | mov w0,#0xff
+00104f3c | ldp x19,x20,[sp, #0x10]
+00104f40 | ldp x29,x30,[sp], #0x20
+00104f44 | ret
+
+REFERENCES TO FUN_00104ED8:
+REFERENCE COUNT: 0
+REFERENCE CONTEXTS PRINTED: 0
+
+OBSERVED DATAFLOW:
+x5 is loaded from [x20 + 0x8].
+x5 is called at 0x00104F1C.
+
+Second callback:
+x1 is loaded from [object + 0x38].
+Pointer is checked for null.
+x0 is loaded from [object + 0x40].
+x1 is called at 0x00104F34.
+
+The actual callback targets remain to be established.
+
+================================================================
+9. storage_execFunc
+================================================================
+FUNCTION: storage_execFunc
+ENTRY: 00102688
+00102688 | stp x29,x30,[sp, #-0x20]!
+0010268c | mov x29,sp
+00102690 | str x19,[sp, #0x10]
+00102694 | mov w19,w1
+00102698 | ldr w4,[x0]
+0010269c | ldr x3,[x2, w19, UXTW #0x3]
+001026a0 | ldr w2,[x3]
+001026a4 | b 0x001026b0
+001026a8 | ldr w2,[x3, #0x10]!
+001026ac | cbz w2,0x001026d4
+001026b0 | cmp w4,w2
+001026b4 | b.ne 0x001026a8
+001026b8 | ldr x1,[x3, #0x8]
+001026bc | blr x1
+001026c0 | cmp w0,#0xff
+001026c4 | csel w0,w0,w19,ne
+001026c8 | ldr x19,[sp, #0x10]
+001026cc | ldp x29,x30,[sp], #0x20
+001026d0 | ret
+001026d4 | mov w0,w19
+001026d8 | cmp w0,#0xff
+001026dc | csel w0,w0,w19,ne
+001026e0 | ldr x19,[sp, #0x10]
+001026e4 | ldp x29,x30,[sp], #0x20
+001026e8 | ret
+INSTRUCTIONS PRINTED: 25
+
+REFERENCES TO DISPATCHER:
+REF FROM: Entry Point
+TYPE: EXTERNAL
+OWNER: <no containing function>
+
+REF FROM: 00105bcc
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00105b70 @ 00105b70
+INSTRUCTION: bl 0x00102688
+CALLER CONTEXT:
+00105ba4 | str x0,[x1, #0x9f8]
+00105ba8 | ldr x0,[x19, #0x10]
+00105bac | add x1,sp,#0x30
+00105bb0 | bl 0x00100208
+00105bb4 | cmp w0,#0x0
+00105bb8 | cbz w0,0x00105ba8
+00105bbc | b.lt 0x00105c1c
+00105bc0 | mov w1,w20
+00105bc4 | mov x2,x21
+00105bc8 | add x0,sp,#0x30
+00105bcc | bl 0x00102688
+---- TARGET 00105bcc ----
+00105bd0 | ldr x1,[x19]
+00105bd4 | mov w20,w0
+00105bd8 | ldr w0,[x1, #0x70]
+00105bdc | cbz w0,0x00105ba8
+00105be0 | ldr x1,[sp, #0x38]
+
+REF FROM: 0010320c
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_001031b0 @ 001031b0
+INSTRUCTION: bl 0x00102688
+CALLER CONTEXT:
+001031e4 | str x0,[x1, #0x9e0]
+001031e8 | ldr x0,[x19, #0x10]
+001031ec | add x1,sp,#0x30
+001031f0 | bl 0x00100208
+001031f4 | cmp w0,#0x0
+001031f8 | cbz w0,0x001031e8
+001031fc | b.lt 0x00103254
+00103200 | mov w1,w20
+00103204 | mov x2,x21
+00103208 | add x0,sp,#0x30
+0010320c | bl 0x00102688
+---- TARGET 0010320c ----
+00103210 | ldr x1,[x19]
+00103214 | mov w20,w0
+00103218 | ldr w0,[x1, #0x70]
+0010321c | cbz w0,0x001031e8
+00103220 | bl 0x001026ec
+
+REFERENCE COUNT: 3
+REFERENCE CONTEXTS PRINTED: 3
+
+PREVIOUSLY OBSERVED TABLE FORMAT:
+Handler record stride: 0x10.
+Message ID offset: +0x00.
+Callback pointer offset: +0x08.
+Zero message ID: terminator.
+Callback return 0xff: preserve current table index.
+
+================================================================
+10. MAIN / DRIVER HANDLER TABLES
+================================================================
+
+TABLE GROUP: MAIN
+TABLE BASE: 0010D590
+POINTER COUNT FROM PREVIOUS AUDIT: 23
+
+SUBTABLE POINTER INDEX: 0
+POINTER SLOT: 0010d590
+SUBTABLE ADDRESS: 0x000000000010BF60
+HANDLER RECORDS AT: 0010bf60
+RECORD 0 | ADDRESS 0010bf60 | MESSAGE_ID 0x00000001 | CALLBACK 0x0000000000102998
+    TARGET: instruction exists,
+    but no containing function is defined.
+TERMINATOR AT RECORD INDEX: 1
+
+SUBTABLE POINTER INDEX: 1
+POINTER SLOT: 0010d598
+SUBTABLE ADDRESS: 0x000000000010BF40
+HANDLER RECORDS AT: 0010bf40
+RECORD 0 | ADDRESS 0010bf40 | MESSAGE_ID 0x00000006 | CALLBACK 0x00000000001029A0
+    TARGET: no function/instruction at address.
+TERMINATOR AT RECORD INDEX: 1
+
+SUBTABLE POINTER INDEX: 2
+POINTER SLOT: 0010d5a0
+SUBTABLE ADDRESS: 0x000000000010BF00
+HANDLER RECORDS AT: 0010bf00
+RECORD 0 | ADDRESS 0010bf00 | MESSAGE_ID 0x00000002 | CALLBACK 0x0000000000102D24
+    TARGET FUNCTION: FUN_00102d24 @ 00102d24
+RECORD 1 | ADDRESS 0010bf10 | MESSAGE_ID 0x00000003 | CALLBACK 0x0000000000102D90
+    TARGET FUNCTION: FUN_00102d90 @ 00102d90
+RECORD 2 | ADDRESS 0010bf20 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 3
+
+SUBTABLE POINTER INDEX: 3
+POINTER SLOT: 0010d5a8
+SUBTABLE ADDRESS: 0x000000000010BEC0
+HANDLER RECORDS AT: 0010bec0
+RECORD 0 | ADDRESS 0010bec0 | MESSAGE_ID 0x00000007 | CALLBACK 0x00000000001033B4
+    TARGET FUNCTION: FUN_001033b4 @ 001033b4
+RECORD 1 | ADDRESS 0010bed0 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102CD4
+    TARGET FUNCTION: FUN_00102cd4 @ 00102cd4
+RECORD 2 | ADDRESS 0010bee0 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 3
+
+SUBTABLE POINTER INDEX: 4
+POINTER SLOT: 0010d5b0
+SUBTABLE ADDRESS: 0x000000000010BE70
+HANDLER RECORDS AT: 0010be70
+RECORD 0 | ADDRESS 0010be70 | MESSAGE_ID 0x00000002 | CALLBACK 0x00000000001029B8
+    TARGET: no function/instruction at address.
+RECORD 1 | ADDRESS 0010be80 | MESSAGE_ID 0x00000003 | CALLBACK 0x00000000001029D0
+    TARGET: no function/instruction at address.
+RECORD 2 | ADDRESS 0010be90 | MESSAGE_ID 0x00000007 | CALLBACK 0x0000000000102AC4
+    TARGET FUNCTION: FUN_00102ac4 @ 00102ac4
+RECORD 3 | ADDRESS 0010bea0 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 4
+
+SUBTABLE POINTER INDEX: 5
+POINTER SLOT: 0010d5b8
+SUBTABLE ADDRESS: 0x000000000010BE30
+HANDLER RECORDS AT: 0010be30
+RECORD 0 | ADDRESS 0010be30 | MESSAGE_ID 0x00000007 | CALLBACK 0x0000000000102A8C
+    TARGET FUNCTION: FUN_00102a8c @ 00102a8c
+RECORD 1 | ADDRESS 0010be40 | MESSAGE_ID 0x00000004 | CALLBACK 0x00000000001039B8
+    TARGET FUNCTION: FUN_001039b8 @ 001039b8
+RECORD 2 | ADDRESS 0010be50 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 3
+
+SUBTABLE POINTER INDEX: 6
+POINTER SLOT: 0010d5c0
+SUBTABLE ADDRESS: 0x000000000010BDD0
+HANDLER RECORDS AT: 0010bdd0
+RECORD 0 | ADDRESS 0010bdd0 | MESSAGE_ID 0x00000002 | CALLBACK 0x00000000001029C0
+    TARGET: no function/instruction at address.
+RECORD 1 | ADDRESS 0010bde0 | MESSAGE_ID 0x00000003 | CALLBACK 0x00000000001029D8
+    TARGET: no function/instruction at address.
+RECORD 2 | ADDRESS 0010bdf0 | MESSAGE_ID 0x00000008 | CALLBACK 0x0000000000102D0C
+    TARGET FUNCTION: FUN_00102d0c @ 00102d0c
+RECORD 3 | ADDRESS 0010be00 | MESSAGE_ID 0x0000000C | CALLBACK 0x0000000000102A30
+    TARGET FUNCTION: FUN_00102a30 @ 00102a30
+RECORD 4 | ADDRESS 0010be10 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 5
+
+SUBTABLE POINTER INDEX: 7
+POINTER SLOT: 0010d5c8
+SUBTABLE ADDRESS: 0x000000000010BD70
+HANDLER RECORDS AT: 0010bd70
+RECORD 0 | ADDRESS 0010bd70 | MESSAGE_ID 0x00000002 | CALLBACK 0x00000000001029C8
+    TARGET: no function/instruction at address.
+RECORD 1 | ADDRESS 0010bd80 | MESSAGE_ID 0x00000003 | CALLBACK 0x00000000001029E0
+    TARGET: no function/instruction at address.
+RECORD 2 | ADDRESS 0010bd90 | MESSAGE_ID 0x00000008 | CALLBACK 0x0000000000102D0C
+    TARGET FUNCTION: FUN_00102d0c @ 00102d0c
+RECORD 3 | ADDRESS 0010bda0 | MESSAGE_ID 0x0000000C | CALLBACK 0x00000000001039F4
+    TARGET FUNCTION: FUN_001039f4 @ 001039f4
+RECORD 4 | ADDRESS 0010bdb0 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 5
+
+SUBTABLE POINTER INDEX: 8
+POINTER SLOT: 0010d5d0
+SUBTABLE ADDRESS: 0x000000000010BD20
+HANDLER RECORDS AT: 0010bd20
+RECORD 0 | ADDRESS 0010bd20 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102CBC
+    TARGET FUNCTION: FUN_00102cbc @ 00102cbc
+RECORD 1 | ADDRESS 0010bd30 | MESSAGE_ID 0x00000008 | CALLBACK 0x0000000000102D6C
+    TARGET FUNCTION: FUN_00102d6c @ 00102d6c
+RECORD 2 | ADDRESS 0010bd40 | MESSAGE_ID 0x0000000C | CALLBACK 0x0000000000103A18
+    TARGET FUNCTION: FUN_00103a18 @ 00103a18
+RECORD 3 | ADDRESS 0010bd50 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 4
+
+SUBTABLE POINTER INDEX: 9
+POINTER SLOT: 0010d5d8
+SUBTABLE ADDRESS: 0x000000000010BCD0
+HANDLER RECORDS AT: 0010bcd0
+RECORD 0 | ADDRESS 0010bcd0 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102CA0
+    TARGET FUNCTION: FUN_00102ca0 @ 00102ca0
+RECORD 1 | ADDRESS 0010bce0 | MESSAGE_ID 0x00000008 | CALLBACK 0x00000000001039D0
+    TARGET FUNCTION: FUN_001039d0 @ 001039d0
+RECORD 2 | ADDRESS 0010bcf0 | MESSAGE_ID 0x0000000C | CALLBACK 0x0000000000103A3C
+    TARGET FUNCTION: FUN_00103a3c @ 00103a3c
+RECORD 3 | ADDRESS 0010bd00 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 4
+
+SUBTABLE POINTER INDEX: 10
+POINTER SLOT: 0010d5e0
+SUBTABLE ADDRESS: 0x000000000010BCA0
+HANDLER RECORDS AT: 0010bca0
+RECORD 0 | ADDRESS 0010bca0 | MESSAGE_ID 0x00000007 | CALLBACK 0x0000000000102A54
+    TARGET FUNCTION: FUN_00102a54 @ 00102a54
+RECORD 1 | ADDRESS 0010bcb0 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 2
+
+SUBTABLE POINTER INDEX: 11
+POINTER SLOT: 0010d5e8
+SUBTABLE ADDRESS: 0x000000000010BC60
+HANDLER RECORDS AT: 0010bc60
+RECORD 0 | ADDRESS 0010bc60 | MESSAGE_ID 0x00000008 | CALLBACK 0x0000000000102D24
+    TARGET FUNCTION: FUN_00102d24 @ 00102d24
+RECORD 1 | ADDRESS 0010bc70 | MESSAGE_ID 0x0000000C | CALLBACK 0x0000000000103A60
+    TARGET FUNCTION: FUN_00103a60 @ 00103a60
+RECORD 2 | ADDRESS 0010bc80 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 3
+
+SUBTABLE POINTER INDEX: 12
+POINTER SLOT: 0010d5f0
+SUBTABLE ADDRESS: 0x000000000010BC20
+HANDLER RECORDS AT: 0010bc20
+RECORD 0 | ADDRESS 0010bc20 | MESSAGE_ID 0x00000008 | CALLBACK 0x0000000000102D24
+    TARGET FUNCTION: FUN_00102d24 @ 00102d24
+RECORD 1 | ADDRESS 0010bc30 | MESSAGE_ID 0x0000000C | CALLBACK 0x0000000000103A60
+    TARGET FUNCTION: FUN_00103a60 @ 00103a60
+RECORD 2 | ADDRESS 0010bc40 | MESSAGE_ID 0x00000009 | CALLBACK 0x0000000000102C08
+    TARGET FUNCTION: FUN_00102c08 @ 00102c08
+TERMINATOR AT RECORD INDEX: 3
+
+SUBTABLE POINTER INDEX: 13
+POINTER SLOT: 0010d5f8
+SUBTABLE ADDRESS: 0x000000000010BBB0
+HANDLER RECORDS AT: 0010bbb0
+RECORD 0 | ADDRESS 0010bbb0 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C50
+    TARGET FUNCTION: FUN_00102c50 @ 00102c50
+RECORD 1 | ADDRESS 0010bbc0 | MESSAGE_ID 0x0000000A | CALLBACK 0x0000000000103B5C
+    TARGET FUNCTION: FUN_00103b5c @ 00103b5c
+RECORD 2 | ADDRESS 0010bbd0 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 3 | ADDRESS 0010bbe0 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+RECORD 4 | ADDRESS 0010bbf0 | MESSAGE_ID 0x00000011 | CALLBACK 0x00000000001029E8
+    TARGET: no function/instruction at address.
+RECORD 5 | ADDRESS 0010bc00 | MESSAGE_ID 0x00000015 | CALLBACK 0x0000000000102AFC
+    TARGET FUNCTION: FUN_00102afc @ 00102afc
+TERMINATOR AT RECORD INDEX: 6
+
+SUBTABLE POINTER INDEX: 14
+POINTER SLOT: 0010d600
+SUBTABLE ADDRESS: 0x000000000010BB50
+HANDLER RECORDS AT: 0010bb50
+RECORD 0 | ADDRESS 0010bb50 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C50
+    TARGET FUNCTION: FUN_00102c50 @ 00102c50
+RECORD 1 | ADDRESS 0010bb60 | MESSAGE_ID 0x0000000B | CALLBACK 0x00000000001033B4
+    TARGET FUNCTION: FUN_001033b4 @ 001033b4
+RECORD 2 | ADDRESS 0010bb70 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 3 | ADDRESS 0010bb80 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+RECORD 4 | ADDRESS 0010bb90 | MESSAGE_ID 0x00000011 | CALLBACK 0x00000000001029E8
+    TARGET: no function/instruction at address.
+TERMINATOR AT RECORD INDEX: 5
+
+SUBTABLE POINTER INDEX: 15
+POINTER SLOT: 0010d608
+SUBTABLE ADDRESS: 0x000000000010BAF0
+HANDLER RECORDS AT: 0010baf0
+RECORD 0 | ADDRESS 0010baf0 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C78
+    TARGET FUNCTION: FUN_00102c78 @ 00102c78
+RECORD 1 | ADDRESS 0010bb00 | MESSAGE_ID 0x0000000C | CALLBACK 0x0000000000103944
+    TARGET FUNCTION: FUN_00103944 @ 00103944
+RECORD 2 | ADDRESS 0010bb10 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 3 | ADDRESS 0010bb20 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+RECORD 4 | ADDRESS 0010bb30 | MESSAGE_ID 0x00000011 | CALLBACK 0x00000000001029E8
+    TARGET: no function/instruction at address.
+TERMINATOR AT RECORD INDEX: 5
+
+SUBTABLE POINTER INDEX: 16
+POINTER SLOT: 0010d610
+SUBTABLE ADDRESS: 0x000000000010BA90
+HANDLER RECORDS AT: 0010ba90
+RECORD 0 | ADDRESS 0010ba90 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C78
+    TARGET FUNCTION: FUN_00102c78 @ 00102c78
+RECORD 1 | ADDRESS 0010baa0 | MESSAGE_ID 0x0000000C | CALLBACK 0x0000000000104044
+    TARGET FUNCTION: FUN_00104044 @ 00104044
+RECORD 2 | ADDRESS 0010bab0 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 3 | ADDRESS 0010bac0 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+RECORD 4 | ADDRESS 0010bad0 | MESSAGE_ID 0x00000011 | CALLBACK 0x00000000001029E8
+    TARGET: no function/instruction at address.
+TERMINATOR AT RECORD INDEX: 5
+
+SUBTABLE POINTER INDEX: 17
+POINTER SLOT: 0010d618
+SUBTABLE ADDRESS: 0x000000000010BA20
+HANDLER RECORDS AT: 0010ba20
+RECORD 0 | ADDRESS 0010ba20 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C50
+    TARGET FUNCTION: FUN_00102c50 @ 00102c50
+RECORD 1 | ADDRESS 0010ba30 | MESSAGE_ID 0x0000000D | CALLBACK 0x0000000000103974
+    TARGET FUNCTION: FUN_00103974 @ 00103974
+RECORD 2 | ADDRESS 0010ba40 | MESSAGE_ID 0x0000000E | CALLBACK 0x0000000000102CEC
+    TARGET FUNCTION: FUN_00102cec @ 00102cec
+RECORD 3 | ADDRESS 0010ba50 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 4 | ADDRESS 0010ba60 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+RECORD 5 | ADDRESS 0010ba70 | MESSAGE_ID 0x00000011 | CALLBACK 0x00000000001029E8
+    TARGET: no function/instruction at address.
+TERMINATOR AT RECORD INDEX: 6
+
+SUBTABLE POINTER INDEX: 18
+POINTER SLOT: 0010d620
+SUBTABLE ADDRESS: 0x000000000010B9C0
+HANDLER RECORDS AT: 0010b9c0
+RECORD 0 | ADDRESS 0010b9c0 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C50
+    TARGET FUNCTION: FUN_00102c50 @ 00102c50
+RECORD 1 | ADDRESS 0010b9d0 | MESSAGE_ID 0x00000013 | CALLBACK 0x0000000000103700
+    TARGET FUNCTION: FUN_00103700 @ 00103700
+RECORD 2 | ADDRESS 0010b9e0 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 3 | ADDRESS 0010b9f0 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+RECORD 4 | ADDRESS 0010ba00 | MESSAGE_ID 0x00000011 | CALLBACK 0x00000000001029E8
+    TARGET: no function/instruction at address.
+TERMINATOR AT RECORD INDEX: 5
+
+SUBTABLE POINTER INDEX: 19
+POINTER SLOT: 0010d628
+SUBTABLE ADDRESS: 0x000000000010B960
+HANDLER RECORDS AT: 0010b960
+RECORD 0 | ADDRESS 0010b960 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C50
+    TARGET FUNCTION: FUN_00102c50 @ 00102c50
+RECORD 1 | ADDRESS 0010b970 | MESSAGE_ID 0x00000013 | CALLBACK 0x000000000010356C
+    TARGET: no function/instruction at address.
+RECORD 2 | ADDRESS 0010b980 | MESSAGE_ID 0x00000014 | CALLBACK 0x000000000010356C
+    TARGET: no function/instruction at address.
+RECORD 3 | ADDRESS 0010b990 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 4 | ADDRESS 0010b9a0 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+TERMINATOR AT RECORD INDEX: 5
+
+SUBTABLE POINTER INDEX: 20
+POINTER SLOT: 0010d630
+SUBTABLE ADDRESS: 0x000000000010B8F0
+HANDLER RECORDS AT: 0010b8f0
+RECORD 0 | ADDRESS 0010b8f0 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C50
+    TARGET FUNCTION: FUN_00102c50 @ 00102c50
+RECORD 1 | ADDRESS 0010b900 | MESSAGE_ID 0x0000000F | CALLBACK 0x00000000001038CC
+    TARGET FUNCTION: FUN_001038cc @ 001038cc
+RECORD 2 | ADDRESS 0010b910 | MESSAGE_ID 0x00000010 | CALLBACK 0x00000000001037D0
+    TARGET FUNCTION: FUN_001037d0 @ 001037d0
+RECORD 3 | ADDRESS 0010b920 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 4 | ADDRESS 0010b930 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+RECORD 5 | ADDRESS 0010b940 | MESSAGE_ID 0x00000011 | CALLBACK 0x00000000001029E8
+    TARGET: no function/instruction at address.
+TERMINATOR AT RECORD INDEX: 6
+
+SUBTABLE POINTER INDEX: 21
+POINTER SLOT: 0010d638
+SUBTABLE ADDRESS: 0x000000000010B890
+HANDLER RECORDS AT: 0010b890
+RECORD 0 | ADDRESS 0010b890 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C78
+    TARGET FUNCTION: FUN_00102c78 @ 00102c78
+RECORD 1 | ADDRESS 0010b8a0 | MESSAGE_ID 0x0000000C | CALLBACK 0x000000000010434C
+    TARGET FUNCTION: FUN_0010434c @ 0010434c
+RECORD 2 | ADDRESS 0010b8b0 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 3 | ADDRESS 0010b8c0 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+RECORD 4 | ADDRESS 0010b8d0 | MESSAGE_ID 0x00000011 | CALLBACK 0x00000000001029E8
+    TARGET: no function/instruction at address.
+TERMINATOR AT RECORD INDEX: 5
+
+SUBTABLE POINTER INDEX: 22
+POINTER SLOT: 0010d640
+SUBTABLE ADDRESS: 0x000000000010B840
+HANDLER RECORDS AT: 0010b840
+RECORD 0 | ADDRESS 0010b840 | MESSAGE_ID 0x00000004 | CALLBACK 0x0000000000102C50
+    TARGET FUNCTION: FUN_00102c50 @ 00102c50
+RECORD 1 | ADDRESS 0010b850 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000102C2C
+    TARGET FUNCTION: FUN_00102c2c @ 00102c2c
+RECORD 2 | ADDRESS 0010b860 | MESSAGE_ID 0x00000009 | CALLBACK 0x00000000001035D4
+    TARGET: no function/instruction at address.
+RECORD 3 | ADDRESS 0010b870 | MESSAGE_ID 0x00000012 | CALLBACK 0x00000000001033B4
+    TARGET FUNCTION: FUN_001033b4 @ 001033b4
+TERMINATOR AT RECORD INDEX: 4
+
+TABLE GROUP: DRIVER
+TABLE BASE: 0010D648
+POINTER COUNT FROM PREVIOUS AUDIT: 2
+
+SUBTABLE POINTER INDEX: 0
+POINTER SLOT: 0010d648
+SUBTABLE ADDRESS: 0x000000000010C048
+HANDLER RECORDS AT: 0010c048
+RECORD 0 | ADDRESS 0010c048 | MESSAGE_ID 0x00000002 | CALLBACK 0x00000000001059E8
+    TARGET: no function/instruction at address.
+RECORD 1 | ADDRESS 0010c058 | MESSAGE_ID 0x00000004 | CALLBACK 0x000000000010589C
+    TARGET FUNCTION: FUN_0010589c @ 0010589c
+RECORD 2 | ADDRESS 0010c068 | MESSAGE_ID 0x00000001 | CALLBACK 0x0000000000104EC0
+    TARGET: instruction exists,
+    but no containing function is defined.
+TERMINATOR AT RECORD INDEX: 3
+
+SUBTABLE POINTER INDEX: 1
+POINTER SLOT: 0010d650
+SUBTABLE ADDRESS: 0x000000000010BFF8
+HANDLER RECORDS AT: 0010bff8
+RECORD 0 | ADDRESS 0010bff8 | MESSAGE_ID 0x00000003 | CALLBACK 0x000000000010593C
+    TARGET: no function/instruction at address.
+RECORD 1 | ADDRESS 0010c008 | MESSAGE_ID 0x00000004 | CALLBACK 0x000000000010589C
+    TARGET FUNCTION: FUN_0010589c @ 0010589c
+RECORD 2 | ADDRESS 0010c018 | MESSAGE_ID 0x00000005 | CALLBACK 0x0000000000104F48
+    TARGET FUNCTION: FUN_00104f48 @ 00104f48
+RECORD 3 | ADDRESS 0010c028 | MESSAGE_ID 0x00000006 | CALLBACK 0x0000000000104ED8
+    TARGET FUNCTION: FUN_00104ed8 @ 00104ed8
+TERMINATOR AT RECORD INDEX: 4
+
+All table reads were performed without modification.
+
+================================================================
+11. CALLBACK SITE REFERENCE ANALYSIS
+================================================================
+
+INDIRECT SITE: 00105BE8
+INSTRUCTION: blr x1
+MNEMONIC: blr
+OWNER: FUN_00105b70 @ 00105b70
+No explicit outgoing references.
+
+INDIRECT SITE: 00104F1C
+INSTRUCTION: blr x5
+MNEMONIC: blr
+OWNER: FUN_00104ed8 @ 00104ed8
+No explicit outgoing references.
+
+INDIRECT SITE: 00104F34
+INSTRUCTION: blr x1
+MNEMONIC: blr
+OWNER: FUN_00104ed8 @ 00104ed8
+No explicit outgoing references.
+
+REFERENCES TO CALLBACK FUNCTION:
+REFERENCE COUNT: 0
+REFERENCE CONTEXTS PRINTED: 0
+
+================================================================
+12. GLOBAL STORE SEARCH - CANDIDATE CALLBACK FIELDS
+================================================================
+Scope: all enumerated function bodies.
+Instruction families: STR, STP, STUR, STNP, STLR, STXR.
+
+Categories:
+A. SP + 0x30 / SP + 0x38.
+B. Any base register + 0x8.
+C. Any base register + 0x38.
+D. Any base register + 0x40.
+
+FIELD OFFSET +0x8 | 001000a0 | cre_mbf @ 00100058 | str w0,[x19, #0x8]
+FIELD OFFSET +0x8 | 00100180 | snd_mbf @ 0010013c | str w0,[x19, #0x8]
+FIELD OFFSET +0x8 | 00100290 | rcv_mbf @ 00100208 | str w0,[x19, #0x8]
+FIELD OFFSET +0x40 | 0010037c | FUN_00100368 @ 00100368 | stp x23,x24,[sp, #0x40]
+STACK SP+0x30/SP+0x38 | 001003bc | FUN_00100368 @ 00100368 | stp x21,x22,[sp, #0x30]
+FIELD OFFSET +0x8 | 00100434 | FUN_00100368 @ 00100368 | str x22,[x0, #0x8]
+FIELD OFFSET +0x38 | 0010043c | FUN_00100368 @ 00100368 | stp x1,x26,[x0, #0x38]
+STACK SP+0x30/SP+0x38 | 00100510 | FUN_00100368 @ 00100368 | stp x21,x22,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 00100c18 | FUN_00100bfc @ 00100bfc | stp x23,x24,[sp, #0x30]
+FIELD OFFSET +0x40 | 00100c20 | FUN_00100bfc @ 00100bfc | stp x25,x26,[sp, #0x40]
+STACK SP+0x30/SP+0x38 | 00100ddc | FUN_00100dc0 @ 00100dc0 | str x23,[sp, #0x30]
+FIELD OFFSET +0x8 | 00100e5c | FUN_00100dc0 @ 00100dc0 | str x19,[x20, #0x8]
+FIELD OFFSET +0x38 | 00100e80 | FUN_00100dc0 @ 00100dc0 | str xzr,[x0, #0x38]
+FIELD OFFSET +0x8 | 001010ac | FUN_00100f6c @ 00100f6c | str wzr,[x21, #0x8]
+FIELD OFFSET +0x8 | 00101148 | FUN_00100f6c @ 00100f6c | str w0,[x21, #0x8]
+STACK SP+0x30/SP+0x38 | 0010130c | FUN_001012f8 @ 001012f8 | stp x23,x24,[sp, #0x30]
+FIELD OFFSET +0x40 | 00101314 | FUN_001012f8 @ 001012f8 | stp x25,x26,[sp, #0x40]
+FIELD OFFSET +0x38 | 00101a64 | FUN_001012f8 @ 001012f8 | str x25,[x2, #0x38]
+FIELD OFFSET +0x8 | 00101f00 | FUN_001012f8 @ 001012f8 | str x0,[x24, #0x8]
+FIELD OFFSET +0x8 | 00101f74 | FUN_001012f8 @ 001012f8 | str xzr,[x24, #0x8]
+FIELD OFFSET +0x40 | 001020ac | FUN_001012f8 @ 001012f8 | stp x0,x1,[x26, #0x40]
+FIELD OFFSET +0x40 | 00102304 | FUN_001012f8 @ 001012f8 | stp xzr,xzr,[x26, #0x40]
+FIELD OFFSET +0x8 | 00102644 | FUN_001012f8 @ 001012f8 | stp xzr,xzr,[x27, #0x8]
+STACK SP+0x30/SP+0x38 | 001027f4 | storage_detect_ExtCommand @ 001027d0 | str x3,[sp, #0x38]
+FIELD OFFSET +0x38 | 001027f4 | storage_detect_ExtCommand @ 001027d0 | str x3,[sp, #0x38]
+FIELD OFFSET +0x8 | 00102b48 | FUN_00102afc @ 00102afc | str wzr,[x2, #0x8]
+FIELD OFFSET +0x8 | 00102b58 | FUN_00102afc @ 00102afc | str w0,[x20, #0x8]
+STACK SP+0x30/SP+0x38 | 00102e84 | FUN_00102dfc @ 00102dfc | str x2,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 00102f30 | FUN_00102ef4 @ 00102ef4 | str x3,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 0010306c | FUN_0010300c @ 0010300c | str w2,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 00103120 | FUN_001030b0 @ 001030b0 | str w3,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 001031a0 | FUN_00103130 @ 00103130 | str w3,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 00103358 | FUN_00103318 @ 00103318 | str w2,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 00103404 | FUN_001033b4 @ 001033b4 | str x23,[sp, #0x30]
+FIELD OFFSET +0x8 | 00103434 | FUN_001033b4 @ 001033b4 | str wzr,[x2, #0x8]
+FIELD OFFSET +0x8 | 00103444 | FUN_001033b4 @ 001033b4 | str w0,[x22, #0x8]
+STACK SP+0x30/SP+0x38 | 001036b0 | FUN_00103678 @ 00103678 | str w2,[sp, #0x30]
+FIELD OFFSET +0x8 | 00103760 | FUN_00103700 @ 00103700 | str w6,[x1, #0x8]
+FIELD OFFSET +0x38 | 0010380c | FUN_001037d0 @ 001037d0 | str w4,[x2, #0x38]
+FIELD OFFSET +0x38 | 00103904 | FUN_001038cc @ 001038cc | str w4,[x3, #0x38]
+FIELD OFFSET +0x8 | 0010395c | FUN_00103944 @ 00103944 | str w3,[x2, #0x8]
+FIELD OFFSET +0x8 | 00103bd4 | FUN_00103b5c @ 00103b5c | str w3,[x1, #0x8]
+FIELD OFFSET +0x8 | 00103c1c | FUN_00103b5c @ 00103b5c | str x19,[x2, #0x8]
+FIELD OFFSET +0x38 | 00103c3c | FUN_00103b5c @ 00103b5c | str w2,[x0, #0x38]
+STACK SP+0x30/SP+0x38 | 00103cb4 | FUN_00103b5c @ 00103b5c | str x23,[sp, #0x30]
+FIELD OFFSET +0x8 | 00103d04 | FUN_00103b5c @ 00103b5c | str w0,[x19, #0x8]
+STACK SP+0x30/SP+0x38 | 00103ea4 | FUN_00103e54 @ 00103e54 | str w2,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 00103f9c | FUN_00103f4c @ 00103f4c | str w2,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 0010405c | FUN_00104044 @ 00104044 | stp x23,x24,[sp, #0x30]
+FIELD OFFSET +0x8 | 001040b0 | FUN_00104044 @ 00104044 | str w1,[x22, #0x8]
+FIELD OFFSET +0x40 | 001040d4 | FUN_00104044 @ 00104044 | str x25,[sp, #0x40]
+FIELD OFFSET +0x8 | 001040f0 | FUN_00104044 @ 00104044 | str w25,[x21, #0x8]
+FIELD OFFSET +0x40 | 00104150 | FUN_00104044 @ 00104044 | str x25,[sp, #0x40]
+FIELD OFFSET +0x8 | 0010416c | FUN_00104044 @ 00104044 | str w1,[x21, #0x8]
+FIELD OFFSET +0x8 | 001041cc | FUN_00104044 @ 00104044 | str w1,[x22, #0x8]
+FIELD OFFSET +0x8 | 00104204 | FUN_00104044 @ 00104044 | str w1,[x22, #0x8]
+FIELD OFFSET +0x8 | 00104374 | FUN_0010434c @ 0010434c | str w1,[x0, #0x8]
+STACK SP+0x30/SP+0x38 | 0010439c | FUN_0010434c @ 0010434c | str x23,[sp, #0x30]
+FIELD OFFSET +0x8 | 001043d8 | FUN_0010434c @ 0010434c | str w2,[x22, #0x8]
+STACK SP+0x30/SP+0x38 | 001044cc | FUN_0010434c @ 0010434c | str x23,[sp, #0x30]
+FIELD OFFSET +0x8 | 00104510 | FUN_0010434c @ 0010434c | str w0,[x22, #0x8]
+FIELD OFFSET +0x8 | 00104790 | storage_maincnt_setInitInfo @ 0010474c | str x21,[x19, #0x8]
+STACK SP+0x30/SP+0x38 | 00104798 | storage_maincnt_setInitInfo @ 0010474c | str x23,[sp, #0x30]
+FIELD OFFSET +0x8 | 001047c4 | storage_maincnt_setInitInfo @ 0010474c | str x22,[x21, #0x8]
+FIELD OFFSET +0x8 | 001048f4 | storage_maincnt_setInitInfo @ 0010474c | str xzr,[x19, #0x8]
+FIELD OFFSET +0x8 | 00104948 | storage_maincnt_clearInitInfo @ 00104904 | str xzr,[x19, #0x8]
+STACK SP+0x30/SP+0x38 | 00104a54 | storage_maincnt_reqSetMediaStatus @ 00104a20 | stp x7,x6,[sp, #0x30]
+FIELD OFFSET +0x40 | 00104a5c | storage_maincnt_reqSetMediaStatus @ 00104a20 | str x8,[sp, #0x40]
+STACK SP+0x30/SP+0x38 | 00104b38 | storage_maincnt_compMassStorageReset @ 00104ab8 | str w2,[sp, #0x30]
+FIELD OFFSET +0x40 | 00104ce4 | storage_maincnt_allocThread @ 00104c6c | stp xzr,xzr,[x19, #0x40]
+FIELD OFFSET +0x8 | 00104f84 | FUN_00104f48 @ 00104f48 | str x2,[x0, #0x8]
+FIELD OFFSET +0x38 | 00104fdc | FUN_00104f48 @ 00104f48 | str xzr,[x0, #0x38]
+FIELD OFFSET +0x40 | 00104fe4 | FUN_00104f48 @ 00104f48 | str xzr,[x0, #0x40]
+STACK SP+0x30/SP+0x38 | 00105074 | FUN_0010503c @ 0010503c | stp x23,x24,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 00105158 | FUN_0010503c @ 0010503c | stp x23,x24,[sp, #0x30]
+STACK SP+0x30/SP+0x38 | 00105210 | FUN_0010503c @ 0010503c | stp x23,x24,[sp, #0x30]
+FIELD OFFSET +0x40 | 00105224 | FUN_0010503c @ 0010503c | str x25,[sp, #0x40]
+FIELD OFFSET +0x40 | 001052e8 | FUN_0010503c @ 0010503c | str w2,[x1, #0x40]
+FIELD OFFSET +0x38 | 001052f8 | FUN_0010503c @ 0010503c | str w1,[x2, #0x38]
+FIELD OFFSET +0x40 | 001053c0 | FUN_0010503c @ 0010503c | str w2,[x0, #0x40]
+FIELD OFFSET +0x38 | 001053cc | FUN_0010503c @ 0010503c | str w2,[x0, #0x38]
+FIELD OFFSET +0x40 | 00105408 | FUN_0010503c @ 0010503c | stp x2,x3,[x0, #0x40]
+STACK SP+0x30/SP+0x38 | 00105784 | FUN_0010503c @ 0010503c | stp x23,x24,[sp, #0x30]
+FIELD OFFSET +0x40 | 00105788 | FUN_0010503c @ 0010503c | str x25,[sp, #0x40]
+STACK SP+0x30/SP+0x38 | 00105c88 | storage_drvcnt_setInitInfo @ 00105c80 | stp x23,x24,[sp, #0x30]
+FIELD OFFSET +0x40 | 00105cac | storage_drvcnt_setInitInfo @ 00105c80 | stp x25,x26,[sp, #0x40]
+FIELD OFFSET +0x8 | 00105cd8 | storage_drvcnt_setInitInfo @ 00105c80 | str x20,[x21, #0x8]
+FIELD OFFSET +0x38 | 00105d78 | storage_drvcnt_setInitInfo @ 00105c80 | str wzr,[x0, #0x38]
+FIELD OFFSET +0x40 | 00105d88 | storage_drvcnt_setInitInfo @ 00105c80 | str wzr,[x0, #0x40]
+FIELD OFFSET +0x8 | 00105ee0 | storage_drvcnt_setInitInfo @ 00105c80 | str x26,[x20, #0x8]
+FIELD OFFSET +0x8 | 00105f60 | storage_drvcnt_setInitInfo @ 00105c80 | str x1,[x0, #0x8]
+FIELD OFFSET +0x8 | 00106194 | storage_drvcnt_setInitInfo @ 00105c80 | str x27,[x0, #0x8]
+FIELD OFFSET +0x8 | 00106368 | storage_drvcnt_setInitInfo @ 00105c80 | str xzr,[x21, #0x8]
+STACK SP+0x30/SP+0x38 | 0010692c | storage_drvcnt_clearInitInfo @ 001068e4 | str x23,[sp, #0x30]
+FIELD OFFSET +0x8 | 00106a30 | storage_drvcnt_clearInitInfo @ 001068e4 | str xzr,[x20, #0x8]
+STACK SP+0x30/SP+0x38 | 00106c20 | storage_drvcnt_reqSetMediaStatus @ 00106be4 | str x5,[sp, #0x38]
+FIELD OFFSET +0x38 | 00106c20 | storage_drvcnt_reqSetMediaStatus @ 00106be4 | str x5,[sp, #0x38]
+FIELD OFFSET +0x40 | 00106c28 | storage_drvcnt_reqSetMediaStatus @ 00106be4 | str x4,[sp, #0x40]
+STACK SP+0x30/SP+0x38 | 00106e58 | storage_drvcnt_sndCmdPacket @ 00106e18 | stp x4,x5,[sp, #0x30]
+FIELD OFFSET +0x40 | 00106e5c | storage_drvcnt_sndCmdPacket @ 00106e18 | stp x2,x3,[sp, #0x40]
+FIELD OFFSET +0x40 | 00106fa0 | storage_drvcnt_allocThread @ 00106f24 | stp xzr,xzr,[x19, #0x40]
+FIELD OFFSET +0x38 | 00107208 | storage_cmd_cmdContinue @ 001071c0 | str xzr,[x1, #0x38]
+FIELD OFFSET +0x38 | 00107244 | storage_cmd_cmdContinue @ 001071c0 | str xzr,[x1, #0x38]
+FIELD OFFSET +0x38 | 0010725c | storage_cmd_cmdContinue @ 001071c0 | str xzr,[x1, #0x38]
+FIELD OFFSET +0x40 | 00107520 | modeSense6_ms @ 001074a0 | stp xzr,xzr,[x1, #0x40]
+FIELD OFFSET +0x8 | 001076cc | modeSense6_ms @ 001074a0 | stp x8,x9,[x1, #0x8]
+FIELD OFFSET +0x38 | 001076e4 | modeSense6_ms @ 001074a0 | stp x8,x9,[x1, #0x38]
+FIELD OFFSET +0x40 | 0010779c | modeSense10_ms @ 0010771c | stp xzr,xzr,[x1, #0x40]
+FIELD OFFSET +0x8 | 0010794c | modeSense10_ms @ 0010771c | str w4,[x1, #0x8]
+FIELD OFFSET +0x40 | 0010797c | modeSense10_ms @ 0010771c | stp x8,x9,[x5, #0x40]
+FIELD OFFSET +0x40 | 00107a2c | modeSense6_ata @ 001079ac | stp xzr,xzr,[x1, #0x40]
+FIELD OFFSET +0x40 | 00107bfc | modeSense10_ata @ 00107b7c | stp xzr,xzr,[x1, #0x40]
+FIELD OFFSET +0x8 | 00107eb8 | readFormatCapa_ms @ 00107d58 | strb w5,[x1, #0x8]
+FIELD OFFSET +0x8 | 00107f5c | readFormatCapa_ms @ 00107d58 | strb w4,[x1, #0x8]
+FIELD OFFSET +0x8 | 001080f8 | readFormatCapa_std @ 00107f8c | strb w5,[x1, #0x8]
+FIELD OFFSET +0x38 | 00108fcc | read_std @ 00108d48 | str x2,[x1, #0x38]
+FIELD OFFSET +0x40 | 00108fd4 | read_std @ 00108d48 | str x2,[x1, #0x40]
+STACK SP+0x30/SP+0x38 | 00109b58 | startStop_ata @ 00109984 | str x1,[sp, #0x38]
+FIELD OFFSET +0x38 | 00109b58 | startStop_ata @ 00109984 | str x1,[sp, #0x38]
+STACK SP+0x30/SP+0x38 | 0010a114 | atapi_dvd_cmn @ 0010a0dc | stp xzr,xzr,[sp, #0x38]
+FIELD OFFSET +0x38 | 0010a114 | atapi_dvd_cmn @ 0010a0dc | stp xzr,xzr,[sp, #0x38]
+STACK SP+0x30/SP+0x38 | 0010a128 | atapi_dvd_cmn @ 0010a0dc | str x5,[sp, #0x38]
+FIELD OFFSET +0x38 | 0010a128 | atapi_dvd_cmn @ 0010a0dc | str x5,[sp, #0x38]
+FIELD OFFSET +0x40 | 0010a134 | atapi_dvd_cmn @ 0010a0dc | str w5,[sp, #0x40]
+STACK SP+0x30/SP+0x38 | 0010a384 | atapi_dvd_read_write_continue @ 0010a370 | stp x23,x24,[sp, #0x30]
+FIELD OFFSET +0x8 | 0010a4bc | atapi_dvd_read_write_continue @ 0010a370 | strh w2,[x20, #0x8]
+FIELD OFFSET +0x38 | 0010a674 | atapi_dvd_read_write @ 0010a60c | stp xzr,xzr,[x19, #0x38]
+FIELD OFFSET +0x38 | 0010a720 | atapi_dvd_read_write @ 0010a60c | stp xzr,xzr,[x19, #0x38]
+STACK SP+0x30/SP+0x38 | 0010a8dc | atapi_dvd_set_write_protect @ 0010a894 | stp xzr,xzr,[sp, #0x38]
+FIELD OFFSET +0x38 | 0010a8dc | atapi_dvd_set_write_protect @ 0010a894 | stp xzr,xzr,[sp, #0x38]
+STACK SP+0x30/SP+0x38 | 0010a990 | atapi_dvd_synchronize_cache @ 0010a950 | stp xzr,xzr,[sp, #0x38]
+FIELD OFFSET +0x38 | 0010a990 | atapi_dvd_synchronize_cache @ 0010a950 | stp xzr,xzr,[sp, #0x38]
+FIELD OFFSET +0x8 | 0010abe4 | requestSense_dvd @ 0010aaac | strb w9,[x1, #0x8]
+FIELD OFFSET +0x40 | 0010ae7c | extCmd_writeMedia @ 0010ae20 | stp xzr,xzr,[sp, #0x40]
+FIELD OFFSET +0x40 | 0010b038 | extCmd_readMedia @ 0010afec | stp xzr,xzr,[sp, #0x40]
+FIELD OFFSET +0x40 | 0010b1fc | extCmd_exec @ 0010b1bc | stp xzr,xzr,[sp, #0x40]
+FIELD OFFSET +0x38 | 0010b2d8 | extCmd_exec @ 0010b1bc | stp xzr,x1,[x19, #0x38]
+STACK SP+0x30/SP+0x38 | 0010b4ac | extcmd_cancel @ 0010b484 | stp xzr,xzr,[sp, #0x30]
+FIELD OFFSET +0x40 | 0010b4b0 | extcmd_cancel @ 0010b484 | stp xzr,xzr,[sp, #0x40]
+
+STORE SEARCH COUNTS:
+SP+0x30 / SP+0x38: 38
+Any base +0x8: 45
+Any base +0x38: 25
+Any base +0x40: 31
+
+PRINTED LIMIT PER CATEGORY: 500
+CATEGORY 0 PRINTED: 38
+CATEGORY 1 PRINTED: 45
+CATEGORY 2 PRINTED: 25
+CATEGORY 3 PRINTED: 31
+
+Matches are syntactic. Base registers require data-flow tracing.
+
+================================================================
+13. ALL INDIRECT CALLS / BRANCHES
+================================================================
+001026bc | blr | storage_execFunc @ 00102688 | blr x1
+00104f1c | blr | FUN_00104ed8 @ 00104ed8 | blr x5
+00104f34 | blr | FUN_00104ed8 @ 00104ed8 | blr x1
+00105010 | blr | FUN_00104f48 @ 00104f48 | blr x5
+00105028 | blr | FUN_00104f48 @ 00104f48 | blr x1
+001056c8 | blr | FUN_0010503c @ 0010503c | blr x3
+00105920 | blr | FUN_0010589c @ 0010589c | blr x3
+00105be8 | blr | FUN_00105b70 @ 00105b70 | blr x1
+00107118 | blr | FUN_001070d8 @ 001070d8 | blr x3
+0010718c | blr | FUN_0010714c @ 0010714c | blr x3
+00107224 | blr | storage_cmd_cmdContinue @ 001071c0 | blr x3
+001096f8 | blr | storage_ata_flushCache @ 001096c4 | blr x3
+00109798 | blr | flushCache_ata_cmn @ 00109720 | blr x3
+0010a024 | blr | flushCache_ata @ 00109ff0 | blr x3
+0010a1fc | blr | atapi_dvd_cmn @ 0010a0dc | blr x3
+0010a924 | blr | atapi_dvd_set_write_protect @ 0010a894 | blr x3
+0010a9d4 | blr | atapi_dvd_synchronize_cache @ 0010a950 | blr x3
+0010aa44 | blr | atapi_dvd_reset @ 0010aa00 | blr x3
+0010aa9c | blr | atapi_dvd_set_dma @ 0010aa70 | blr x3
+0010aeac | blr | extCmd_writeMedia @ 0010ae20 | blr x3
+0010b07c | blr | extCmd_readMedia @ 0010afec | blr x3
+0010b27c | blr | extCmd_exec @ 0010b1bc | blr x3
+0010b30c | blr | extCmd_exec @ 0010b1bc | blr x3
+0010b4d0 | blr | extcmd_cancel @ 0010b484 | blr x3
+
+TOTAL BLR: 24
+TOTAL BR: 0
+PRINTED: 24
+OUTPUT LIMIT: 800
+
+================================================================
+14. USB ENDPOINT API REFERENCES
+================================================================
+
+API: usb_ep_queue
+ADDRESS: 0010E1E0
+FUNCTION: usb_ep_queue
+ENTRY: 0010e1e0
+EXTERNAL: false
+THUNK: true
+REF FROM: 001010cc
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00100f6c @ 00100f6c
+INSTRUCTION: bl 0x0010e1e0
+CALLER CONTEXT:
+001010ac | str wzr,[x21, #0x8]
+001010b0 | and w0,w0,#0xfffffff1
+001010b4 | str x1,[x21, #0x30]
+001010b8 | orr w0,w0,#0x4
+001010bc | strb w0,[x21, #0x2a]
+001010c0 | mov x1,x21
+001010c4 | mov x0,x20
+001010c8 | mov w2,#0xa20
+001010cc | bl 0x0010e1e0
+---- TARGET 001010cc ----
+001010d0 | cbz w0,0x00101010
+001010d4 | bl 0x00104c28
+001010d8 | cbz x20,0x001010f4
+001010dc | ldr x0,[x21]
+001010e0 | cbz x0,0x001010e8
+
+REF FROM: 0010118c
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00100f6c @ 00100f6c
+INSTRUCTION: bl 0x0010e1e0
+CALLER CONTEXT:
+0010116c | and w3,w0,#0x1
+00101170 | ldrb w4,[x21, #0x2a]
+00101174 | mov x1,x21
+00101178 | mov x0,x20
+0010117c | mov w2,#0xa20
+00101180 | and w4,w4,#0xfffffff1
+00101184 | orr w3,w4,w3, LSL #0x2
+00101188 | strb w3,[x21, #0x2a]
+0010118c | bl 0x0010e1e0
+---- TARGET 0010118c ----
+00101190 | cbz w0,0x00101010
+00101194 | b 0x001010d4
+00101198 | strb wzr,[x0, #0x3]
+0010119c | b 0x00101098
+
+REF FROM: 00102bbc
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00102afc @ 00102afc
+INSTRUCTION: bl 0x0010e1e0
+CALLER CONTEXT:
+00102b9c | ldp x29,x30,[sp], #0x30
+00102ba0 | ret
+00102ba4 | ldr w0,[x3, #0x68]
+00102ba8 | tst w0,#0xffff00
+00102bac | b.ne 0x00102b84
+00102bb0 | mov x0,x21
+00102bb4 | mov x1,x20
+00102bb8 | mov w2,#0xa20
+00102bbc | bl 0x0010e1e0
+---- TARGET 00102bbc ----
+00102bc0 | cbnz w0,0x00102b84
+00102bc4 | ldr x0,[x19, #0x9e0]
+00102bc8 | add x0,x0,#0x30
+00102bcc | bl 0x0010e180
+00102bd0 | mov w0,#0xd
+
+REF FROM: 00103488
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_001033b4 @ 001033b4
+INSTRUCTION: bl 0x0010e1e0
+CALLER CONTEXT:
+00103468 | ldrb w0,[x3, #0x3c]
+0010346c | cbnz w0,0x001034f0
+00103470 | ldr w0,[x3, #0x68]
+00103474 | tst w0,#0xffff00
+00103478 | b.ne 0x001034f0
+0010347c | mov x1,x22
+00103480 | mov x0,x23
+00103484 | mov w2,#0xa20
+00103488 | bl 0x0010e1e0
+---- TARGET 00103488 ----
+0010348c | cbnz w0,0x00103558
+00103490 | ldr x0,[x19, #0x9e0]
+00103494 | mov w21,#0xd
+00103498 | add x0,x0,#0x30
+0010349c | bl 0x0010e180
+
+REF FROM: 001037a0
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00103700 @ 00103700
+INSTRUCTION: bl 0x0010e1e0
+CALLER CONTEXT:
+00103780 | add x0,x0,#0x30
+00103784 | bl 0x0010e180
+00103788 | mov w0,w20
+0010378c | ldp x19,x20,[sp, #0x10]
+00103790 | ldp x29,x30,[sp], #0x20
+00103794 | ret
+00103798 | mov w2,#0xa20
+0010379c | mov w20,#0xe
+001037a0 | bl 0x0010e1e0
+---- TARGET 001037a0 ----
+001037a4 | cbz w0,0x0010377c
+001037a8 | b 0x00103778
+001037ac | ldr x0,[x19, #0x9e0]
+001037b0 | mov w20,#0x7
+001037b4 | add x0,x0,#0x30
+
+REF FROM: 00103db0
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00103b5c @ 00103b5c
+INSTRUCTION: bl 0x0010e1e0
+CALLER CONTEXT:
+00103d90 | add x0,x0,#0xef4
+00103d94 | bl 0x00106e18
+00103d98 | ldp x21,x22,[sp, #0x20]
+00103d9c | b 0x00103c7c
+00103da0 | mov x1,x19
+00103da4 | mov x0,x23
+00103da8 | mov w2,#0xa20
+00103dac | mov w19,#0x14
+00103db0 | bl 0x0010e1e0
+---- TARGET 00103db0 ----
+00103db4 | cbz w0,0x00103d70
+00103db8 | b 0x00103d6c
+00103dbc | str xzr,[x19, #0x10]
+00103dc0 | b 0x00103d48
+00103dc4 | adrp x0,0x10e000
+
+REF FROM: 0010429c
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00104044 @ 00104044
+INSTRUCTION: bl 0x0010e1e0
+CALLER CONTEXT:
+0010427c | b 0x0010411c
+00104280 | adrp x1,0x10e000
+00104284 | ldr x1,[x1, #0x118]
+00104288 | sub x1,x0,x1
+0010428c | b 0x00104198
+00104290 | mov x1,x21
+00104294 | mov x0,x23
+00104298 | mov w2,#0xa20
+0010429c | bl 0x0010e1e0
+---- TARGET 0010429c ----
+001042a0 | b 0x001041fc
+001042a4 | ldr x0,[x21]
+001042a8 | ldr w1,[x21, #0x8]
+001042ac | cmp x0,#0x0
+001042b0 | ccmp x1,#0x0,#0x4,ne
+
+REF FROM: 00104584
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_0010434c @ 0010434c
+INSTRUCTION: bl 0x0010e1e0
+CALLER CONTEXT:
+00104564 | strb w0,[x22, #0x2a]
+00104568 | str x1,[x22, #0x30]
+0010456c | ldrb w0,[x2, #0x3c]
+00104570 | cbnz w0,0x00104438
+00104574 | mov x1,x22
+00104578 | mov x0,x23
+0010457c | mov w2,#0xa20
+00104580 | mov w22,#0x14
+00104584 | bl 0x0010e1e0
+---- TARGET 00104584 ----
+00104588 | cbz w0,0x0010443c
+0010458c | b 0x00104438
+00104590 | strb wzr,[x0, #0xc]
+00104594 | b 0x0010449c
+00104598 | str xzr,[x22, #0x10]
+
+REFERENCE COUNT: 8
+REFERENCE CONTEXTS PRINTED: 8
+
+API: usb_ep_dequeue
+ADDRESS: 0010E0D0
+FUNCTION: usb_ep_dequeue
+ENTRY: 0010e0d0
+EXTERNAL: false
+THUNK: true
+REF FROM: 0010298c
+TYPE: UNCONDITIONAL_CALL
+OWNER: storage_dequeue_ep @ 00102978
+INSTRUCTION: bl 0x0010e0d0
+CALLER CONTEXT:
+00102978 | stp x29,x30,[sp, #-0x10]!
+0010297c | mov x29,sp
+00102980 | ldr x1,[x0]
+00102984 | ldr x1,[x1]
+00102988 | ldr x1,[x1]
+0010298c | bl 0x0010e0d0
+---- TARGET 0010298c ----
+00102990 | ldp x29,x30,[sp], #0x10
+00102994 | ret
+00102998 | mov w0,#0x2
+0010299c | ret
+
+REF FROM: 00100bc4
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00100b78 @ 00100b78
+INSTRUCTION: bl 0x0010e0d0
+CALLER CONTEXT:
+00100ba4 | mov x19,#0x0
+00100ba8 | ldr x0,[x20, #0x168]
+00100bac | ldr x1,[x0, x19, LSL #0x3]
+00100bb0 | mov x0,x1
+00100bb4 | cbz x1,0x00100bd8
+00100bb8 | ldr x1,[x1]
+00100bbc | ldr x1,[x1]
+00100bc0 | ldr x1,[x1]
+00100bc4 | bl 0x0010e0d0
+---- TARGET 00100bc4 ----
+00100bc8 | ldr x0,[x20, #0x168]
+00100bcc | ldr x0,[x0, x19, LSL #0x3]
+00100bd0 | bl 0x0010093c
+00100bd4 | ldrb w2,[x20, #0x170]
+00100bd8 | add x19,x19,#0x1
+
+REF FROM: 00100b5c
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00100b28 @ 00100b28
+INSTRUCTION: bl 0x0010e0d0
+CALLER CONTEXT:
+00100b3c | mov w0,w1
+00100b40 | ldr x2,[x19]
+00100b44 | ldr x2,[x2]
+00100b48 | ldr x20,[x2]
+00100b4c | bl 0x00104eb4
+00100b50 | bl 0x00104dec
+00100b54 | mov x1,x20
+00100b58 | mov x0,x19
+00100b5c | bl 0x0010e0d0
+---- TARGET 00100b5c ----
+00100b60 | mov x0,x19
+00100b64 | bl 0x0010e1b0
+00100b68 | mov w0,#0x0
+00100b6c | ldp x19,x20,[sp, #0x10]
+00100b70 | ldp x29,x30,[sp], #0x20
+
+REFERENCE COUNT: 3
+REFERENCE CONTEXTS PRINTED: 3
+
+API: usb_ep_set_halt
+ADDRESS: 0010E1B0
+FUNCTION: usb_ep_set_halt
+ENTRY: 0010e1b0
+EXTERNAL: false
+THUNK: true
+REF FROM: 001032ac
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_0010325c @ 0010325c
+INSTRUCTION: bl 0x0010e1b0
+CALLER CONTEXT:
+0010328c | cbz x21,0x001032cc
+00103290 | add x0,x0,#0x30
+00103294 | bl 0x0010e180
+00103298 | ldr x0,[x20, #0x9e0]
+0010329c | mov w19,#0x5
+001032a0 | add x0,x0,#0x30
+001032a4 | bl 0x0010e188
+001032a8 | mov x0,x21
+001032ac | bl 0x0010e1b0
+---- TARGET 001032ac ----
+001032b0 | mov w1,w0
+001032b4 | mov w0,#0xa
+001032b8 | cbz w1,0x001032f8
+001032bc | bl 0x0010e208
+001032c0 | subs w19,w19,#0x1
+
+REF FROM: 00103ad8
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00103a84 @ 00103a84
+INSTRUCTION: bl 0x0010e1b0
+CALLER CONTEXT:
+00103ab8 | add x0,x0,#0x30
+00103abc | bl 0x0010e180
+00103ac0 | mov x0,x20
+00103ac4 | bl 0x00102978
+00103ac8 | ldr x0,[x19, #0x9e0]
+00103acc | add x0,x0,#0x30
+00103ad0 | bl 0x0010e188
+00103ad4 | mov x0,x20
+00103ad8 | bl 0x0010e1b0
+---- TARGET 00103ad8 ----
+00103adc | cbz w0,0x00103b14
+00103ae0 | bl 0x0010295c
+00103ae4 | ldr x0,[x19, #0x9e0]
+00103ae8 | add x0,x0,#0x30
+00103aec | bl 0x0010e180
+
+REF FROM: 00103b24
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00103a84 @ 00103a84
+INSTRUCTION: bl 0x0010e1b0
+CALLER CONTEXT:
+00103b04 | ldp x19,x20,[sp, #0x10]
+00103b08 | ldr x21,[sp, #0x20]
+00103b0c | ldp x29,x30,[sp], #0x30
+00103b10 | ret
+00103b14 | ldr x0,[x21, #0x8]
+00103b18 | ldr x21,[x0, #0x20]
+00103b1c | cbz x21,0x00103ae0
+00103b20 | mov x0,x21
+00103b24 | bl 0x0010e1b0
+---- TARGET 00103b24 ----
+00103b28 | mov w20,w0
+00103b2c | mov x0,x21
+00103b30 | bl 0x00102978
+00103b34 | bl 0x0010295c
+00103b38 | ldr x0,[x19, #0x9e0]
+
+REF FROM: 00100b64
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_00100b28 @ 00100b28
+INSTRUCTION: bl 0x0010e1b0
+CALLER CONTEXT:
+00100b44 | ldr x2,[x2]
+00100b48 | ldr x20,[x2]
+00100b4c | bl 0x00104eb4
+00100b50 | bl 0x00104dec
+00100b54 | mov x1,x20
+00100b58 | mov x0,x19
+00100b5c | bl 0x0010e0d0
+00100b60 | mov x0,x19
+00100b64 | bl 0x0010e1b0
+---- TARGET 00100b64 ----
+00100b68 | mov w0,#0x0
+00100b6c | ldp x19,x20,[sp, #0x10]
+00100b70 | ldp x29,x30,[sp], #0x20
+00100b74 | ret
+
+REFERENCE COUNT: 4
+REFERENCE CONTEXTS PRINTED: 4
+
+API: usb_ep_clear_halt
+ADDRESS: 0010E108
+FUNCTION: usb_ep_clear_halt
+ENTRY: 0010e108
+EXTERNAL: false
+THUNK: true
+REF FROM: 00100a64
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_001009ec @ 001009ec
+INSTRUCTION: bl 0x0010e108
+CALLER CONTEXT:
+00100a44 | mov x0,x20
+00100a48 | bl 0x0010e180
+00100a4c | mov w0,#0x0
+00100a50 | ldp x19,x20,[sp, #0x10]
+00100a54 | ldr x21,[sp, #0x20]
+00100a58 | ldp x29,x30,[sp], #0x30
+00100a5c | ret
+00100a60 | mov x0,x21
+00100a64 | bl 0x0010e108
+---- TARGET 00100a64 ----
+00100a68 | mov x0,x21
+00100a6c | bl 0x00104bbc
+00100a70 | mov x0,x20
+00100a74 | bl 0x0010e180
+00100a78 | mov w0,#0x0
+
+REF FROM: 00100af4
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_001009ec @ 001009ec
+INSTRUCTION: bl 0x0010e108
+CALLER CONTEXT:
+00100ad4 | mov w0,#0x0
+00100ad8 | bl 0x00104df8
+00100adc | mov x19,x0
+00100ae0 | mov w0,#0x1
+00100ae4 | bl 0x00104df8
+00100ae8 | mov x1,x0
+00100aec | mov x0,x19
+00100af0 | mov x19,x1
+00100af4 | bl 0x0010e108
+---- TARGET 00100af4 ----
+00100af8 | cbz w0,0x00100b04
+00100afc | bl 0x00104b68
+00100b00 | b 0x00100a44
+00100b04 | mov x0,x19
+00100b08 | bl 0x0010e108
+
+REF FROM: 00100b08
+TYPE: UNCONDITIONAL_CALL
+OWNER: FUN_001009ec @ 001009ec
+INSTRUCTION: bl 0x0010e108
+CALLER CONTEXT:
+00100ae8 | mov x1,x0
+00100aec | mov x0,x19
+00100af0 | mov x19,x1
+00100af4 | bl 0x0010e108
+00100af8 | cbz w0,0x00100b04
+00100afc | bl 0x00104b68
+00100b00 | b 0x00100a44
+00100b04 | mov x0,x19
+00100b08 | bl 0x0010e108
+---- TARGET 00100b08 ----
+00100b0c | bl 0x00104b68
+00100b10 | b 0x00100a44
+00100b14 | strb wzr,[x19, #0x2]
+00100b18 | orr w0,w0,w1
+00100b1c | tst w0,#0xff
+
+REFERENCE COUNT: 3
+REFERENCE CONTEXTS PRINTED: 3
+
+================================================================
+15. USB ENDPOINT CALL SITE CONTEXT
+================================================================
+
+CALL SITE: 001010CC
+001010a4 | adrp x1,0x100000
+001010a8 | add x1,x1,#0x9a0
+001010ac | str wzr,[x21, #0x8]
+001010b0 | and w0,w0,#0xfffffff1
+001010b4 | str x1,[x21, #0x30]
+001010b8 | orr w0,w0,#0x4
+001010bc | strb w0,[x21, #0x2a]
+001010c0 | mov x1,x21
+001010c4 | mov x0,x20
+001010c8 | mov w2,#0xa20
+001010cc | bl 0x0010e1e0
+---- TARGET 001010cc ----
+001010d0 | cbz w0,0x00101010
+001010d4 | bl 0x00104c28
+001010d8 | cbz x20,0x001010f4
+001010dc | ldr x0,[x21]
+001010e0 | cbz x0,0x001010e8
+001010e4 | bl 0x0010e050
+001010e8 | mov x1,x21
+
+CALL SITE: 0010118C
+00101164 | msub w1,w1,w2,w0
+00101168 | sub w0,w0,w1
+0010116c | and w3,w0,#0x1
+00101170 | ldrb w4,[x21, #0x2a]
+00101174 | mov x1,x21
+00101178 | mov x0,x20
+0010117c | mov w2,#0xa20
+00101180 | and w4,w4,#0xfffffff1
+00101184 | orr w3,w4,w3, LSL #0x2
+00101188 | strb w3,[x21, #0x2a]
+0010118c | bl 0x0010e1e0
+---- TARGET 0010118c ----
+00101190 | cbz w0,0x00101010
+00101194 | b 0x001010d4
+00101198 | strb wzr,[x0, #0x3]
+0010119c | b 0x00101098
+
+CALL SITE: 00102BBC
+00102b94 | ldp x19,x20,[sp, #0x10]
+00102b98 | ldp x21,x22,[sp, #0x20]
+00102b9c | ldp x29,x30,[sp], #0x30
+00102ba0 | ret
+00102ba4 | ldr w0,[x3, #0x68]
+00102ba8 | tst w0,#0xffff00
+00102bac | b.ne 0x00102b84
+00102bb0 | mov x0,x21
+00102bb4 | mov x1,x20
+00102bb8 | mov w2,#0xa20
+00102bbc | bl 0x0010e1e0
+---- TARGET 00102bbc ----
+00102bc0 | cbnz w0,0x00102b84
+00102bc4 | ldr x0,[x19, #0x9e0]
+00102bc8 | add x0,x0,#0x30
+00102bcc | bl 0x0010e180
+00102bd0 | mov w0,#0xd
+00102bd4 | b 0x00102b94
+00102bd8 | ldr x0,[x19, #0x9e0]
+
+CALL SITE: 00103488
+00103460 | strb w2,[x22, #0x2a]
+00103464 | str x1,[x22, #0x30]
+00103468 | ldrb w0,[x3, #0x3c]
+0010346c | cbnz w0,0x001034f0
+00103470 | ldr w0,[x3, #0x68]
+00103474 | tst w0,#0xffff00
+00103478 | b.ne 0x001034f0
+0010347c | mov x1,x22
+00103480 | mov x0,x23
+00103484 | mov w2,#0xa20
+00103488 | bl 0x0010e1e0
+---- TARGET 00103488 ----
+0010348c | cbnz w0,0x00103558
+00103490 | ldr x0,[x19, #0x9e0]
+00103494 | mov w21,#0xd
+00103498 | add x0,x0,#0x30
+0010349c | bl 0x0010e180
+001034a0 | ldr x23,[sp, #0x30]
+001034a4 | mov w0,w21
+
+CALL SITE: 001037A0
+00103778 | mov w20,#0xff
+0010377c | ldr x0,[x19, #0x9e0]
+00103780 | add x0,x0,#0x30
+00103784 | bl 0x0010e180
+00103788 | mov w0,w20
+0010378c | ldp x19,x20,[sp, #0x10]
+00103790 | ldp x29,x30,[sp], #0x20
+00103794 | ret
+00103798 | mov w2,#0xa20
+0010379c | mov w20,#0xe
+001037a0 | bl 0x0010e1e0
+---- TARGET 001037a0 ----
+001037a4 | cbz w0,0x0010377c
+001037a8 | b 0x00103778
+001037ac | ldr x0,[x19, #0x9e0]
+001037b0 | mov w20,#0x7
+001037b4 | add x0,x0,#0x30
+001037b8 | bl 0x0010e180
+001037bc | bl 0x001029f0
+
+CALL SITE: 00103DB0
+00103d88 | adrp x0,0x102000
+00103d8c | mov w19,#0x10
+00103d90 | add x0,x0,#0xef4
+00103d94 | bl 0x00106e18
+00103d98 | ldp x21,x22,[sp, #0x20]
+00103d9c | b 0x00103c7c
+00103da0 | mov x1,x19
+00103da4 | mov x0,x23
+00103da8 | mov w2,#0xa20
+00103dac | mov w19,#0x14
+00103db0 | bl 0x0010e1e0
+---- TARGET 00103db0 ----
+00103db4 | cbz w0,0x00103d70
+00103db8 | b 0x00103d6c
+00103dbc | str xzr,[x19, #0x10]
+00103dc0 | b 0x00103d48
+00103dc4 | adrp x0,0x10e000
+00103dc8 | ldr x0,[x0, #0x118]
+00103dcc | sub x0,x1,x0
+
+CALL SITE: 0010429C
+00104274 | ldr x1,[x1, #0x118]
+00104278 | sub x1,x0,x1
+0010427c | b 0x0010411c
+00104280 | adrp x1,0x10e000
+00104284 | ldr x1,[x1, #0x118]
+00104288 | sub x1,x0,x1
+0010428c | b 0x00104198
+00104290 | mov x1,x21
+00104294 | mov x0,x23
+00104298 | mov w2,#0xa20
+0010429c | bl 0x0010e1e0
+---- TARGET 0010429c ----
+001042a0 | b 0x001041fc
+001042a4 | ldr x0,[x21]
+001042a8 | ldr w1,[x21, #0x8]
+001042ac | cmp x0,#0x0
+001042b0 | ccmp x1,#0x0,#0x4,ne
+001042b4 | b.eq 0x001042e4
+001042b8 | mov w2,#0x1
+
+CALL SITE: 00104584
+0010455c | and w0,w0,#0xfffffff1
+00104560 | add x1,x1,#0xb0
+00104564 | strb w0,[x22, #0x2a]
+00104568 | str x1,[x22, #0x30]
+0010456c | ldrb w0,[x2, #0x3c]
+00104570 | cbnz w0,0x00104438
+00104574 | mov x1,x22
+00104578 | mov x0,x23
+0010457c | mov w2,#0xa20
+00104580 | mov w22,#0x14
+00104584 | bl 0x0010e1e0
+---- TARGET 00104584 ----
+00104588 | cbz w0,0x0010443c
+0010458c | b 0x00104438
+00104590 | strb wzr,[x0, #0xc]
+00104594 | b 0x0010449c
+00104598 | str xzr,[x22, #0x10]
+0010459c | b 0x00104418
+001045a0 | ldr x0,[x21, #0x9e0]
+
+CALL SITE: 0010298C
+00102978 | stp x29,x30,[sp, #-0x10]!
+0010297c | mov x29,sp
+00102980 | ldr x1,[x0]
+00102984 | ldr x1,[x1]
+00102988 | ldr x1,[x1]
+0010298c | bl 0x0010e0d0
+---- TARGET 0010298c ----
+00102990 | ldp x29,x30,[sp], #0x10
+00102994 | ret
+00102998 | mov w0,#0x2
+0010299c | ret
+
+CALL SITE: 00100BC4
+00100b9c | ldrb w2,[x20, #0x170]
+00100ba0 | cbz w2,0x00100be4
+00100ba4 | mov x19,#0x0
+00100ba8 | ldr x0,[x20, #0x168]
+00100bac | ldr x1,[x0, x19, LSL #0x3]
+00100bb0 | mov x0,x1
+00100bb4 | cbz x1,0x00100bd8
+00100bb8 | ldr x1,[x1]
+00100bbc | ldr x1,[x1]
+00100bc0 | ldr x1,[x1]
+00100bc4 | bl 0x0010e0d0
+---- TARGET 00100bc4 ----
+00100bc8 | ldr x0,[x20, #0x168]
+00100bcc | ldr x0,[x0, x19, LSL #0x3]
+00100bd0 | bl 0x0010093c
+00100bd4 | ldrb w2,[x20, #0x170]
+00100bd8 | add x19,x19,#0x1
+00100bdc | cmp w2,w19
+00100be0 | b.gt 0x00100ba8
+
+CALL SITE: 00100B5C
+00100b34 | mov x19,x1
+00100b38 | mov w1,#0xfd
+00100b3c | mov w0,w1
+00100b40 | ldr x2,[x19]
+00100b44 | ldr x2,[x2]
+00100b48 | ldr x20,[x2]
+00100b4c | bl 0x00104eb4
+00100b50 | bl 0x00104dec
+00100b54 | mov x1,x20
+00100b58 | mov x0,x19
+00100b5c | bl 0x0010e0d0
+---- TARGET 00100b5c ----
+00100b60 | mov x0,x19
+00100b64 | bl 0x0010e1b0
+00100b68 | mov w0,#0x0
+00100b6c | ldp x19,x20,[sp, #0x10]
+00100b70 | ldp x29,x30,[sp], #0x20
+00100b74 | ret
+
+CALL SITE: 001032AC
+00103284 | ldr x21,[x0, #0x18]
+00103288 | ldr x0,[x20, #0x9e0]
+0010328c | cbz x21,0x001032cc
+00103290 | add x0,x0,#0x30
+00103294 | bl 0x0010e180
+00103298 | ldr x0,[x20, #0x9e0]
+0010329c | mov w19,#0x5
+001032a0 | add x0,x0,#0x30
+001032a4 | bl 0x0010e188
+001032a8 | mov x0,x21
+001032ac | bl 0x0010e1b0
+---- TARGET 001032ac ----
+001032b0 | mov w1,w0
+001032b4 | mov w0,#0xa
+001032b8 | cbz w1,0x001032f8
+001032bc | bl 0x0010e208
+001032c0 | subs w19,w19,#0x1
+001032c4 | b.ne 0x001032a8
+001032c8 | ldr x0,[x20, #0x9e0]
+
+CALL SITE: 00103AD8
+00103ab0 | cbz x20,0x00103ae0
+00103ab4 | ldr x0,[x19, #0x9e0]
+00103ab8 | add x0,x0,#0x30
+00103abc | bl 0x0010e180
+00103ac0 | mov x0,x20
+00103ac4 | bl 0x00102978
+00103ac8 | ldr x0,[x19, #0x9e0]
+00103acc | add x0,x0,#0x30
+00103ad0 | bl 0x0010e188
+00103ad4 | mov x0,x20
+00103ad8 | bl 0x0010e1b0
+---- TARGET 00103ad8 ----
+00103adc | cbz w0,0x00103b14
+00103ae0 | bl 0x0010295c
+00103ae4 | ldr x0,[x19, #0x9e0]
+00103ae8 | add x0,x0,#0x30
+00103aec | bl 0x0010e180
+00103af0 | bl 0x001029f0
+00103af4 | adrp x0,0x103000
+
+CALL SITE: 00103B24
+00103afc | bl 0x00106b88
+00103b00 | mov w0,#0x7
+00103b04 | ldp x19,x20,[sp, #0x10]
+00103b08 | ldr x21,[sp, #0x20]
+00103b0c | ldp x29,x30,[sp], #0x30
+00103b10 | ret
+00103b14 | ldr x0,[x21, #0x8]
+00103b18 | ldr x21,[x0, #0x20]
+00103b1c | cbz x21,0x00103ae0
+00103b20 | mov x0,x21
+00103b24 | bl 0x0010e1b0
+---- TARGET 00103b24 ----
+00103b28 | mov w20,w0
+00103b2c | mov x0,x21
+00103b30 | bl 0x00102978
+00103b34 | bl 0x0010295c
+00103b38 | ldr x0,[x19, #0x9e0]
+00103b3c | add x0,x0,#0x30
+00103b40 | bl 0x0010e180
+
+CALL SITE: 00100A64
+00100a3c | ldrb w0,[x19, #0x3]
+00100a40 | cbz w0,0x00100a8c
+00100a44 | mov x0,x20
+00100a48 | bl 0x0010e180
+00100a4c | mov w0,#0x0
+00100a50 | ldp x19,x20,[sp, #0x10]
+00100a54 | ldr x21,[sp, #0x20]
+00100a58 | ldp x29,x30,[sp], #0x30
+00100a5c | ret
+00100a60 | mov x0,x21
+00100a64 | bl 0x0010e108
+---- TARGET 00100a64 ----
+00100a68 | mov x0,x21
+00100a6c | bl 0x00104bbc
+00100a70 | mov x0,x20
+00100a74 | bl 0x0010e180
+00100a78 | mov w0,#0x0
+00100a7c | ldp x19,x20,[sp, #0x10]
+00100a80 | ldr x21,[sp, #0x20]
+
+CALL SITE: 00100AF4
+00100acc | ldrb w0,[x19, #0x2]
+00100ad0 | cbnz w0,0x00100a44
+00100ad4 | mov w0,#0x0
+00100ad8 | bl 0x00104df8
+00100adc | mov x19,x0
+00100ae0 | mov w0,#0x1
+00100ae4 | bl 0x00104df8
+00100ae8 | mov x1,x0
+00100aec | mov x0,x19
+00100af0 | mov x19,x1
+00100af4 | bl 0x0010e108
+---- TARGET 00100af4 ----
+00100af8 | cbz w0,0x00100b04
+00100afc | bl 0x00104b68
+00100b00 | b 0x00100a44
+00100b04 | mov x0,x19
+00100b08 | bl 0x0010e108
+00100b0c | bl 0x00104b68
+00100b10 | b 0x00100a44
+
+CALL SITE: 00100B08
+00100ae0 | mov w0,#0x1
+00100ae4 | bl 0x00104df8
+00100ae8 | mov x1,x0
+00100aec | mov x0,x19
+00100af0 | mov x19,x1
+00100af4 | bl 0x0010e108
+00100af8 | cbz w0,0x00100b04
+00100afc | bl 0x00104b68
+00100b00 | b 0x00100a44
+00100b04 | mov x0,x19
+00100b08 | bl 0x0010e108
+---- TARGET 00100b08 ----
+00100b0c | bl 0x00104b68
+00100b10 | b 0x00100a44
+00100b14 | strb wzr,[x19, #0x2]
+00100b18 | orr w0,w0,w1
+00100b1c | tst w0,#0xff
+00100b20 | b.ne 0x00100a44
+00100b24 | b 0x00100ad4
+
+================================================================
+16. QUEUE / CONTEXT / TABLE GLOBAL REFERENCES
+================================================================
+MAIN CONTEXT: 0x0010D9E0
+REF FROM: 00103714
+TYPE: READ
+OWNER: FUN_00103700 @ 00103700
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103700 | stp x29,x30,[sp, #-0x20]!
+00103704 | mov x29,sp
+00103708 | stp x19,x20,[sp, #0x10]
+0010370c | adrp x19,0x10d000
+00103710 | add x20,x19,#0x9e0
+00103714 | ldr x0,[x19, #0x9e0]
+---- TARGET 00103714 ----
+00103718 | add x0,x0,#0x30
+0010371c | bl 0x0010e188
+00103720 | ldr x2,[x20, #0x8]
+00103724 | ldr x0,[x2, #0x18]
+00103728 | cbz x0,0x001037ac
+0010372c | ldr x1,[x0]
+00103730 | mov w4,#0x5355
+
+REF FROM: 0010377c
+TYPE: READ
+OWNER: FUN_00103700 @ 00103700
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+0010375c | and w4,w4,#0xfffffff1
+00103760 | str w6,[x1, #0x8]
+00103764 | str xzr,[x1, #0x10]
+00103768 | strb w4,[x1, #0x2a]
+0010376c | str x3,[x1, #0x30]
+00103770 | ldrb w2,[x2, #0x3c]
+00103774 | cbz w2,0x00103798
+00103778 | mov w20,#0xff
+0010377c | ldr x0,[x19, #0x9e0]
+---- TARGET 0010377c ----
+00103780 | add x0,x0,#0x30
+00103784 | bl 0x0010e180
+00103788 | mov w0,w20
+0010378c | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 001037ac
+TYPE: READ
+OWNER: FUN_00103700 @ 00103700
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+0010378c | ldp x19,x20,[sp, #0x10]
+00103790 | ldp x29,x30,[sp], #0x20
+00103794 | ret
+00103798 | mov w2,#0xa20
+0010379c | mov w20,#0xe
+001037a0 | bl 0x0010e1e0
+001037a4 | cbz w0,0x0010377c
+001037a8 | b 0x00103778
+001037ac | ldr x0,[x19, #0x9e0]
+---- TARGET 001037ac ----
+001037b0 | mov w20,#0x7
+001037b4 | add x0,x0,#0x30
+001037b8 | bl 0x0010e180
+001037bc | bl 0x001029f0
+
+REF FROM: 00104e30
+TYPE: READ
+OWNER: storage_maincnt_setEp @ 00104e1c
+INSTRUCTION: ldr x2,[x21, #0x9e0]
+CALLER CONTEXT:
+00104e1c | stp x29,x30,[sp, #-0x30]!
+00104e20 | mov x29,sp
+00104e24 | stp x21,x22,[sp, #0x20]
+00104e28 | adrp x21,0x10d000
+00104e2c | add x22,x21,#0x9e0
+00104e30 | ldr x2,[x21, #0x9e0]
+---- TARGET 00104e30 ----
+00104e34 | stp x19,x20,[sp, #0x10]
+00104e38 | mov x20,x0
+00104e3c | mov w19,w1
+00104e40 | add x0,x2,#0x30
+00104e44 | bl 0x0010e188
+00104e48 | ldr x1,[x22, #0x8]
+00104e4c | ldr x0,[x21, #0x9e0]
+
+REF FROM: 00104e4c
+TYPE: READ
+OWNER: storage_maincnt_setEp @ 00104e1c
+INSTRUCTION: ldr x0,[x21, #0x9e0]
+CALLER CONTEXT:
+00104e2c | add x22,x21,#0x9e0
+00104e30 | ldr x2,[x21, #0x9e0]
+00104e34 | stp x19,x20,[sp, #0x10]
+00104e38 | mov x20,x0
+00104e3c | mov w19,w1
+00104e40 | add x0,x2,#0x30
+00104e44 | bl 0x0010e188
+00104e48 | ldr x1,[x22, #0x8]
+00104e4c | ldr x0,[x21, #0x9e0]
+---- TARGET 00104e4c ----
+00104e50 | add x19,x1,w19, SXTW  #0x3
+00104e54 | add x0,x0,#0x30
+00104e58 | str x20,[x19, #0x18]
+00104e5c | bl 0x0010e180
+
+REF FROM: 00104c3c
+TYPE: READ
+OWNER: storage_maincnt_freeThread @ 00104c2c
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00104c2c | stp x29,x30,[sp, #-0x20]!
+00104c30 | mov x29,sp
+00104c34 | str x19,[sp, #0x10]
+00104c38 | adrp x19,0x10d000
+00104c3c | ldr x0,[x19, #0x9e0]
+---- TARGET 00104c3c ----
+00104c40 | cbz x0,0x00104c4c
+00104c44 | bl 0x0010e050
+00104c48 | str xzr,[x19, #0x9e0]
+00104c4c | add x19,x19,#0x9e0
+00104c50 | ldr x0,[x19, #0x10]
+00104c54 | cbz x0,0x00104c60
+00104c58 | bl 0x00100108
+00104c5c | str xzr,[x19, #0x10]
+
+REF FROM: 00104c48
+TYPE: WRITE
+OWNER: storage_maincnt_freeThread @ 00104c2c
+INSTRUCTION: str xzr,[x19, #0x9e0]
+CALLER CONTEXT:
+00104c2c | stp x29,x30,[sp, #-0x20]!
+00104c30 | mov x29,sp
+00104c34 | str x19,[sp, #0x10]
+00104c38 | adrp x19,0x10d000
+00104c3c | ldr x0,[x19, #0x9e0]
+00104c40 | cbz x0,0x00104c4c
+00104c44 | bl 0x0010e050
+00104c48 | str xzr,[x19, #0x9e0]
+---- TARGET 00104c48 ----
+00104c4c | add x19,x19,#0x9e0
+00104c50 | ldr x0,[x19, #0x10]
+00104c54 | cbz x0,0x00104c60
+00104c58 | bl 0x00100108
+00104c5c | str xzr,[x19, #0x10]
+
+REF FROM: 00103270
+TYPE: READ
+OWNER: FUN_0010325c @ 0010325c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+0010325c | stp x29,x30,[sp, #-0x30]!
+00103260 | mov x29,sp
+00103264 | stp x19,x20,[sp, #0x10]
+00103268 | adrp x20,0x10d000
+0010326c | add x19,x20,#0x9e0
+00103270 | ldr x0,[x20, #0x9e0]
+---- TARGET 00103270 ----
+00103274 | str x21,[sp, #0x20]
+00103278 | add x0,x0,#0x30
+0010327c | bl 0x0010e188
+00103280 | ldr x0,[x19, #0x8]
+00103284 | ldr x21,[x0, #0x18]
+00103288 | ldr x0,[x20, #0x9e0]
+0010328c | cbz x21,0x001032cc
+
+REF FROM: 00103288
+TYPE: READ
+OWNER: FUN_0010325c @ 0010325c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00103268 | adrp x20,0x10d000
+0010326c | add x19,x20,#0x9e0
+00103270 | ldr x0,[x20, #0x9e0]
+00103274 | str x21,[sp, #0x20]
+00103278 | add x0,x0,#0x30
+0010327c | bl 0x0010e188
+00103280 | ldr x0,[x19, #0x8]
+00103284 | ldr x21,[x0, #0x18]
+00103288 | ldr x0,[x20, #0x9e0]
+---- TARGET 00103288 ----
+0010328c | cbz x21,0x001032cc
+00103290 | add x0,x0,#0x30
+00103294 | bl 0x0010e180
+00103298 | ldr x0,[x20, #0x9e0]
+
+REF FROM: 00103298
+TYPE: READ
+OWNER: FUN_0010325c @ 0010325c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00103278 | add x0,x0,#0x30
+0010327c | bl 0x0010e188
+00103280 | ldr x0,[x19, #0x8]
+00103284 | ldr x21,[x0, #0x18]
+00103288 | ldr x0,[x20, #0x9e0]
+0010328c | cbz x21,0x001032cc
+00103290 | add x0,x0,#0x30
+00103294 | bl 0x0010e180
+00103298 | ldr x0,[x20, #0x9e0]
+---- TARGET 00103298 ----
+0010329c | mov w19,#0x5
+001032a0 | add x0,x0,#0x30
+001032a4 | bl 0x0010e188
+001032a8 | mov x0,x21
+
+REF FROM: 001032c8
+TYPE: READ
+OWNER: FUN_0010325c @ 0010325c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+001032a8 | mov x0,x21
+001032ac | bl 0x0010e1b0
+001032b0 | mov w1,w0
+001032b4 | mov w0,#0xa
+001032b8 | cbz w1,0x001032f8
+001032bc | bl 0x0010e208
+001032c0 | subs w19,w19,#0x1
+001032c4 | b.ne 0x001032a8
+001032c8 | ldr x0,[x20, #0x9e0]
+---- TARGET 001032c8 ----
+001032cc | add x0,x0,#0x30
+001032d0 | bl 0x0010e180
+001032d4 | bl 0x001029f0
+001032d8 | adrp x0,0x103000
+
+REF FROM: 001032f8
+TYPE: READ
+OWNER: FUN_0010325c @ 0010325c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+001032d8 | adrp x0,0x103000
+001032dc | add x0,x0,#0xc
+001032e0 | bl 0x00106b88
+001032e4 | mov w0,#0x7
+001032e8 | ldp x19,x20,[sp, #0x10]
+001032ec | ldr x21,[sp, #0x20]
+001032f0 | ldp x29,x30,[sp], #0x30
+001032f4 | ret
+001032f8 | ldr x0,[x20, #0x9e0]
+---- TARGET 001032f8 ----
+001032fc | add x0,x0,#0x30
+00103300 | bl 0x0010e180
+00103304 | mov w0,#0x12
+00103308 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 00103cb0
+TYPE: READ
+OWNER: FUN_00103b5c @ 00103b5c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00103c90 | str wzr,[x1, #0x1c]
+00103c94 | b 0x00103bfc
+00103c98 | adrp x0,0x102000
+00103c9c | mov w19,#0xf
+00103ca0 | add x0,x0,#0xef4
+00103ca4 | bl 0x00106e18
+00103ca8 | ldp x21,x22,[sp, #0x20]
+00103cac | b 0x00103c7c
+00103cb0 | ldr x0,[x20, #0x9e0]
+---- TARGET 00103cb0 ----
+00103cb4 | str x23,[sp, #0x30]
+00103cb8 | add x0,x0,#0x30
+00103cbc | bl 0x0010e188
+00103cc0 | ldr x0,[x21, #0x8]
+
+REF FROM: 00103d70
+TYPE: READ
+OWNER: FUN_00103b5c @ 00103b5c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00103d50 | ldr x2,[x21, #0x8]
+00103d54 | and w0,w0,#0xfffffff1
+00103d58 | add x1,x1,#0x130
+00103d5c | strb w0,[x19, #0x2a]
+00103d60 | str x1,[x19, #0x30]
+00103d64 | ldrb w0,[x2, #0x3c]
+00103d68 | cbz w0,0x00103da0
+00103d6c | mov w19,#0xff
+00103d70 | ldr x0,[x20, #0x9e0]
+---- TARGET 00103d70 ----
+00103d74 | add x0,x0,#0x30
+00103d78 | bl 0x0010e180
+00103d7c | ldp x21,x22,[sp, #0x20]
+00103d80 | ldr x23,[sp, #0x30]
+
+REF FROM: 00103dd4
+TYPE: READ
+OWNER: FUN_00103b5c @ 00103b5c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00103db4 | cbz w0,0x00103d70
+00103db8 | b 0x00103d6c
+00103dbc | str xzr,[x19, #0x10]
+00103dc0 | b 0x00103d48
+00103dc4 | adrp x0,0x10e000
+00103dc8 | ldr x0,[x0, #0x118]
+00103dcc | sub x0,x1,x0
+00103dd0 | b 0x00103d34
+00103dd4 | ldr x0,[x20, #0x9e0]
+---- TARGET 00103dd4 ----
+00103dd8 | mov w19,#0x7
+00103ddc | add x0,x0,#0x30
+00103de0 | bl 0x0010e180
+00103de4 | bl 0x001029f0
+
+REF FROM: 00104cbc
+TYPE: WRITE
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: str x19,[x20, #0x9e0]
+CALLER CONTEXT:
+00104c9c | mov x2,#0x78
+00104ca0 | mov w1,#0xa20
+00104ca4 | ldr x0,[x0, #0x258]
+00104ca8 | bl 0x0010e080
+00104cac | mov x19,x0
+00104cb0 | mov w2,#0xa20
+00104cb4 | mov x1,#0x78
+00104cb8 | bl 0x0010e058
+00104cbc | str x19,[x20, #0x9e0]
+---- TARGET 00104cbc ----
+00104cc0 | cbz x19,0x00104d88
+00104cc4 | stp xzr,xzr,[x19]
+00104cc8 | add x2,x21,#0x18
+00104ccc | mov x0,x19
+
+REF FROM: 00104cf8
+TYPE: READ
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00104cd8 | add x1,x1,#0xb18
+00104cdc | stp xzr,xzr,[x19, #0x20]
+00104ce0 | stp xzr,xzr,[x19, #0x30]
+00104ce4 | stp xzr,xzr,[x19, #0x40]
+00104ce8 | stp xzr,xzr,[x19, #0x50]
+00104cec | stp xzr,xzr,[x19, #0x60]
+00104cf0 | str xzr,[x19, #0x70]
+00104cf4 | bl 0x0010e178
+00104cf8 | ldr x0,[x20, #0x9e0]
+---- TARGET 00104cf8 ----
+00104cfc | add x0,x0,#0x30
+00104d00 | bl 0x0010e028
+00104d04 | ldr x0,[x20, #0x9e0]
+00104d08 | add x0,x0,#0x50
+
+REF FROM: 00104d04
+TYPE: READ
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00104ce4 | stp xzr,xzr,[x19, #0x40]
+00104ce8 | stp xzr,xzr,[x19, #0x50]
+00104cec | stp xzr,xzr,[x19, #0x60]
+00104cf0 | str xzr,[x19, #0x70]
+00104cf4 | bl 0x0010e178
+00104cf8 | ldr x0,[x20, #0x9e0]
+00104cfc | add x0,x0,#0x30
+00104d00 | bl 0x0010e028
+00104d04 | ldr x0,[x20, #0x9e0]
+---- TARGET 00104d04 ----
+00104d08 | add x0,x0,#0x50
+00104d0c | bl 0x0010e028
+00104d10 | ldr x1,[x20, #0x9e0]
+00104d14 | adrp x3,0x10c000
+
+REF FROM: 00104d10
+TYPE: READ
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: ldr x1,[x20, #0x9e0]
+CALLER CONTEXT:
+00104cf0 | str xzr,[x19, #0x70]
+00104cf4 | bl 0x0010e178
+00104cf8 | ldr x0,[x20, #0x9e0]
+00104cfc | add x0,x0,#0x30
+00104d00 | bl 0x0010e028
+00104d04 | ldr x0,[x20, #0x9e0]
+00104d08 | add x0,x0,#0x50
+00104d0c | bl 0x0010e028
+00104d10 | ldr x1,[x20, #0x9e0]
+---- TARGET 00104d10 ----
+00104d14 | adrp x3,0x10c000
+00104d18 | adrp x0,0x103000
+00104d1c | add x3,x3,#0xb30
+00104d20 | add x0,x0,#0x1b0
+
+REF FROM: 00104e84
+TYPE: READ
+OWNER: storage_maincnt_clearEp @ 00104e70
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00104e70 | stp x29,x30,[sp, #-0x20]!
+00104e74 | mov x29,sp
+00104e78 | stp x19,x20,[sp, #0x10]
+00104e7c | adrp x19,0x10d000
+00104e80 | add x20,x19,#0x9e0
+00104e84 | ldr x0,[x19, #0x9e0]
+---- TARGET 00104e84 ----
+00104e88 | add x0,x0,#0x30
+00104e8c | bl 0x0010e188
+00104e90 | ldr x1,[x20, #0x8]
+00104e94 | ldr x0,[x19, #0x9e0]
+00104e98 | stp xzr,xzr,[x1, #0x18]
+00104e9c | add x0,x0,#0x30
+00104ea0 | str xzr,[x1, #0x28]
+
+REF FROM: 00104e94
+TYPE: READ
+OWNER: storage_maincnt_clearEp @ 00104e70
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00104e74 | mov x29,sp
+00104e78 | stp x19,x20,[sp, #0x10]
+00104e7c | adrp x19,0x10d000
+00104e80 | add x20,x19,#0x9e0
+00104e84 | ldr x0,[x19, #0x9e0]
+00104e88 | add x0,x0,#0x30
+00104e8c | bl 0x0010e188
+00104e90 | ldr x1,[x20, #0x8]
+00104e94 | ldr x0,[x19, #0x9e0]
+---- TARGET 00104e94 ----
+00104e98 | stp xzr,xzr,[x1, #0x18]
+00104e9c | add x0,x0,#0x30
+00104ea0 | str xzr,[x1, #0x28]
+00104ea4 | bl 0x0010e180
+
+REF FROM: 00103a94
+TYPE: READ
+OWNER: FUN_00103a84 @ 00103a84
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103a84 | stp x29,x30,[sp, #-0x30]!
+00103a88 | mov x29,sp
+00103a8c | stp x19,x20,[sp, #0x10]
+00103a90 | adrp x19,0x10d000
+00103a94 | ldr x0,[x19, #0x9e0]
+---- TARGET 00103a94 ----
+00103a98 | str x21,[sp, #0x20]
+00103a9c | add x21,x19,#0x9e0
+00103aa0 | add x0,x0,#0x30
+00103aa4 | bl 0x0010e188
+00103aa8 | ldr x0,[x21, #0x8]
+00103aac | ldr x20,[x0, #0x18]
+00103ab0 | cbz x20,0x00103ae0
+00103ab4 | ldr x0,[x19, #0x9e0]
+
+REF FROM: 00103ab4
+TYPE: READ
+OWNER: FUN_00103a84 @ 00103a84
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103a94 | ldr x0,[x19, #0x9e0]
+00103a98 | str x21,[sp, #0x20]
+00103a9c | add x21,x19,#0x9e0
+00103aa0 | add x0,x0,#0x30
+00103aa4 | bl 0x0010e188
+00103aa8 | ldr x0,[x21, #0x8]
+00103aac | ldr x20,[x0, #0x18]
+00103ab0 | cbz x20,0x00103ae0
+00103ab4 | ldr x0,[x19, #0x9e0]
+---- TARGET 00103ab4 ----
+00103ab8 | add x0,x0,#0x30
+00103abc | bl 0x0010e180
+00103ac0 | mov x0,x20
+00103ac4 | bl 0x00102978
+
+REF FROM: 00103ac8
+TYPE: READ
+OWNER: FUN_00103a84 @ 00103a84
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103aa8 | ldr x0,[x21, #0x8]
+00103aac | ldr x20,[x0, #0x18]
+00103ab0 | cbz x20,0x00103ae0
+00103ab4 | ldr x0,[x19, #0x9e0]
+00103ab8 | add x0,x0,#0x30
+00103abc | bl 0x0010e180
+00103ac0 | mov x0,x20
+00103ac4 | bl 0x00102978
+00103ac8 | ldr x0,[x19, #0x9e0]
+---- TARGET 00103ac8 ----
+00103acc | add x0,x0,#0x30
+00103ad0 | bl 0x0010e188
+00103ad4 | mov x0,x20
+00103ad8 | bl 0x0010e1b0
+
+REF FROM: 00103ae4
+TYPE: READ
+OWNER: FUN_00103a84 @ 00103a84
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103ac4 | bl 0x00102978
+00103ac8 | ldr x0,[x19, #0x9e0]
+00103acc | add x0,x0,#0x30
+00103ad0 | bl 0x0010e188
+00103ad4 | mov x0,x20
+00103ad8 | bl 0x0010e1b0
+00103adc | cbz w0,0x00103b14
+00103ae0 | bl 0x0010295c
+00103ae4 | ldr x0,[x19, #0x9e0]
+---- TARGET 00103ae4 ----
+00103ae8 | add x0,x0,#0x30
+00103aec | bl 0x0010e180
+00103af0 | bl 0x001029f0
+00103af4 | adrp x0,0x103000
+
+REF FROM: 00103b38
+TYPE: READ
+OWNER: FUN_00103a84 @ 00103a84
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103b18 | ldr x21,[x0, #0x20]
+00103b1c | cbz x21,0x00103ae0
+00103b20 | mov x0,x21
+00103b24 | bl 0x0010e1b0
+00103b28 | mov w20,w0
+00103b2c | mov x0,x21
+00103b30 | bl 0x00102978
+00103b34 | bl 0x0010295c
+00103b38 | ldr x0,[x19, #0x9e0]
+---- TARGET 00103b38 ----
+00103b3c | add x0,x0,#0x30
+00103b40 | bl 0x0010e180
+00103b44 | mov w0,#0x16
+00103b48 | cbnz w20,0x00103af0
+
+REF FROM: 00100e68
+TYPE: PARAM
+OWNER: FUN_00100dc0 @ 00100dc0
+INSTRUCTION: add x2,x20,#0x10
+CALLER CONTEXT:
+00100e48 | bl 0x0010e080
+00100e4c | mov x19,x0
+00100e50 | mov w2,#0xa20
+00100e54 | mov x1,#0x40
+00100e58 | bl 0x0010e058
+00100e5c | str x19,[x20, #0x8]
+00100e60 | cbz x19,0x00100eec
+00100e64 | mov x0,x19
+00100e68 | add x2,x20,#0x10
+---- TARGET 00100e68 ----
+00100e6c | adrp x1,0x10c000
+00100e70 | add x1,x1,#0x388
+00100e74 | str xzr,[x0], #0x8
+00100e78 | bl 0x0010e178
+
+REF FROM: 00104df0
+TYPE: READ
+OWNER: storage_maincnt_getThread @ 00104dec
+INSTRUCTION: ldr x0,[x0, #0x9e0]
+CALLER CONTEXT:
+00104dec | adrp x0,0x10d000
+00104df0 | ldr x0,[x0, #0x9e0]
+---- TARGET 00104df0 ----
+00104df4 | ret
+
+REF FROM: 00102e18
+TYPE: READ
+OWNER: FUN_00102dfc @ 00102dfc
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00102dfc | stp x29,x30,[sp, #-0xc0]!
+00102e00 | mov x29,sp
+00102e04 | stp x19,x20,[sp, #0x10]
+00102e08 | adrp x20,0x10d000
+00102e0c | mrs x19,sp_el0
+00102e10 | str x21,[sp, #0x20]
+00102e14 | add x21,x20,#0x9e0
+00102e18 | ldr x0,[x20, #0x9e0]
+---- TARGET 00102e18 ----
+00102e1c | ldr x2,[x19, #0x448]
+00102e20 | str x2,[sp, #0xb8]
+00102e24 | mov x2,#0x0
+00102e28 | add x0,x0,#0x30
+00102e2c | bl 0x0010e188
+
+REF FROM: 00102e40
+TYPE: READ
+OWNER: FUN_00102dfc @ 00102dfc
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00102e20 | str x2,[sp, #0xb8]
+00102e24 | mov x2,#0x0
+00102e28 | add x0,x0,#0x30
+00102e2c | bl 0x0010e188
+00102e30 | ldr x0,[x21, #0x8]
+00102e34 | ldrb w1,[x0, #0x3d]
+00102e38 | cmp w1,#0x1
+00102e3c | b.eq 0x00102e74
+00102e40 | ldr x0,[x20, #0x9e0]
+---- TARGET 00102e40 ----
+00102e44 | add x19,x19,#0x448
+00102e48 | add x0,x0,#0x30
+00102e4c | bl 0x0010e180
+00102e50 | ldr x0,[sp, #0xb8]
+
+REF FROM: 00102a04
+TYPE: READ
+OWNER: FUN_001029f0 @ 001029f0
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00102998 | mov w0,#0x2
+0010299c | ret
+001029f0 | stp x29,x30,[sp, #-0x20]!
+001029f4 | mov x29,sp
+001029f8 | stp x19,x20,[sp, #0x10]
+001029fc | adrp x19,0x10d000
+00102a00 | add x20,x19,#0x9e0
+00102a04 | ldr x0,[x19, #0x9e0]
+---- TARGET 00102a04 ----
+00102a08 | add x0,x0,#0x30
+00102a0c | bl 0x0010e188
+00102a10 | ldr x1,[x20, #0x8]
+00102a14 | ldr x0,[x19, #0x9e0]
+00102a18 | strb wzr,[x1, #0x3c]
+
+REF FROM: 00102a14
+TYPE: READ
+OWNER: FUN_001029f0 @ 001029f0
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+001029f4 | mov x29,sp
+001029f8 | stp x19,x20,[sp, #0x10]
+001029fc | adrp x19,0x10d000
+00102a00 | add x20,x19,#0x9e0
+00102a04 | ldr x0,[x19, #0x9e0]
+00102a08 | add x0,x0,#0x30
+00102a0c | bl 0x0010e188
+00102a10 | ldr x1,[x20, #0x8]
+00102a14 | ldr x0,[x19, #0x9e0]
+---- TARGET 00102a14 ----
+00102a18 | strb wzr,[x1, #0x3c]
+00102a1c | add x0,x0,#0x30
+00102a20 | bl 0x0010e180
+00102a24 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 00102b0c
+TYPE: READ
+OWNER: FUN_00102afc @ 00102afc
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00102afc | stp x29,x30,[sp, #-0x30]!
+00102b00 | mov x29,sp
+00102b04 | stp x19,x20,[sp, #0x10]
+00102b08 | adrp x19,0x10d000
+00102b0c | ldr x0,[x19, #0x9e0]
+---- TARGET 00102b0c ----
+00102b10 | stp x21,x22,[sp, #0x20]
+00102b14 | add x22,x19,#0x9e0
+00102b18 | add x0,x0,#0x30
+00102b1c | bl 0x0010e188
+00102b20 | ldr x0,[x22, #0x8]
+00102b24 | ldr x21,[x0, #0x20]
+00102b28 | cbz x21,0x00102bd8
+00102b2c | ldr x3,[x21]
+
+REF FROM: 00102b84
+TYPE: READ
+OWNER: FUN_00102afc @ 00102afc
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00102b64 | ldr x3,[x22, #0x8]
+00102b68 | add x1,x1,#0x384
+00102b6c | and w2,w2,#0xfffffff1
+00102b70 | str xzr,[x20, #0x10]
+00102b74 | strb w2,[x20, #0x2a]
+00102b78 | str x1,[x20, #0x30]
+00102b7c | ldrb w0,[x3, #0x3c]
+00102b80 | cbz w0,0x00102ba4
+00102b84 | ldr x0,[x19, #0x9e0]
+---- TARGET 00102b84 ----
+00102b88 | add x0,x0,#0x30
+00102b8c | bl 0x0010e180
+00102b90 | mov w0,#0xff
+00102b94 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 00102bc4
+TYPE: READ
+OWNER: FUN_00102afc @ 00102afc
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00102ba4 | ldr w0,[x3, #0x68]
+00102ba8 | tst w0,#0xffff00
+00102bac | b.ne 0x00102b84
+00102bb0 | mov x0,x21
+00102bb4 | mov x1,x20
+00102bb8 | mov w2,#0xa20
+00102bbc | bl 0x0010e1e0
+00102bc0 | cbnz w0,0x00102b84
+00102bc4 | ldr x0,[x19, #0x9e0]
+---- TARGET 00102bc4 ----
+00102bc8 | add x0,x0,#0x30
+00102bcc | bl 0x0010e180
+00102bd0 | mov w0,#0xd
+00102bd4 | b 0x00102b94
+
+REF FROM: 00102bd8
+TYPE: READ
+OWNER: FUN_00102afc @ 00102afc
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00102bb8 | mov w2,#0xa20
+00102bbc | bl 0x0010e1e0
+00102bc0 | cbnz w0,0x00102b84
+00102bc4 | ldr x0,[x19, #0x9e0]
+00102bc8 | add x0,x0,#0x30
+00102bcc | bl 0x0010e180
+00102bd0 | mov w0,#0xd
+00102bd4 | b 0x00102b94
+00102bd8 | ldr x0,[x19, #0x9e0]
+---- TARGET 00102bd8 ----
+00102bdc | add x0,x0,#0x30
+00102be0 | bl 0x0010e180
+00102be4 | bl 0x001029f0
+00102be8 | adrp x0,0x103000
+
+REF FROM: 001033f0
+TYPE: READ
+OWNER: FUN_001033b4 @ 001033b4
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+001033d0 | ldr x1,[x20, #0x8]
+001033d4 | cmp w2,#0x7
+001033d8 | b.ne 0x001033e4
+001033dc | ldrb w0,[x0, #0x8]
+001033e0 | strb w0,[x1, #0x68]
+001033e4 | ldrb w0,[x1, #0x3d]
+001033e8 | mov w21,#0xff
+001033ec | cbnz w0,0x001034a4
+001033f0 | ldr x0,[x19, #0x9e0]
+---- TARGET 001033f0 ----
+001033f4 | ldrb w22,[x1, #0x68]
+001033f8 | add x0,x0,#0x30
+001033fc | cmp w22,#0x1
+00103400 | b.eq 0x00103518
+
+REF FROM: 00103490
+TYPE: READ
+OWNER: FUN_001033b4 @ 001033b4
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103470 | ldr w0,[x3, #0x68]
+00103474 | tst w0,#0xffff00
+00103478 | b.ne 0x001034f0
+0010347c | mov x1,x22
+00103480 | mov x0,x23
+00103484 | mov w2,#0xa20
+00103488 | bl 0x0010e1e0
+0010348c | cbnz w0,0x00103558
+00103490 | ldr x0,[x19, #0x9e0]
+---- TARGET 00103490 ----
+00103494 | mov w21,#0xd
+00103498 | add x0,x0,#0x30
+0010349c | bl 0x0010e180
+001034a0 | ldr x23,[sp, #0x30]
+
+REF FROM: 00103558
+TYPE: READ
+OWNER: FUN_001033b4 @ 001033b4
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103538 | strb w22,[x1, #0x3d]
+0010353c | add x3,x3,#0x64
+00103540 | stp x3,x2,[x1, #0x50]
+00103544 | bl 0x0010e110
+00103548 | ldr x0,[x19, #0x9e0]
+0010354c | add x0,x0,#0x30
+00103550 | bl 0x0010e180
+00103554 | b 0x001034a4
+00103558 | ldr x0,[x19, #0x9e0]
+---- TARGET 00103558 ----
+0010355c | add x0,x0,#0x30
+00103560 | bl 0x0010e180
+00103564 | ldr x23,[sp, #0x30]
+00103568 | b 0x001034a4
+
+REF FROM: 001034f0
+TYPE: READ
+OWNER: FUN_001033b4 @ 001033b4
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+001034d0 | add x0,x0,#0xc
+001034d4 | bl 0x00106b88
+001034d8 | mov w0,w21
+001034dc | ldp x19,x20,[sp, #0x10]
+001034e0 | ldp x21,x22,[sp, #0x20]
+001034e4 | ldr x23,[sp, #0x30]
+001034e8 | ldp x29,x30,[sp], #0x40
+001034ec | ret
+001034f0 | ldr x0,[x19, #0x9e0]
+---- TARGET 001034f0 ----
+001034f4 | mov w21,#0xff
+001034f8 | add x0,x0,#0x30
+001034fc | bl 0x0010e180
+00103500 | mov w0,w21
+
+REF FROM: 001034b8
+TYPE: READ
+OWNER: FUN_001033b4 @ 001033b4
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103498 | add x0,x0,#0x30
+0010349c | bl 0x0010e180
+001034a0 | ldr x23,[sp, #0x30]
+001034a4 | mov w0,w21
+001034a8 | ldp x19,x20,[sp, #0x10]
+001034ac | ldp x21,x22,[sp, #0x20]
+001034b0 | ldp x29,x30,[sp], #0x40
+001034b4 | ret
+001034b8 | ldr x0,[x19, #0x9e0]
+---- TARGET 001034b8 ----
+001034bc | mov w21,#0x7
+001034c0 | add x0,x0,#0x30
+001034c4 | bl 0x0010e180
+001034c8 | bl 0x001029f0
+
+REF FROM: 00103548
+TYPE: READ
+OWNER: FUN_001033b4 @ 001033b4
+INSTRUCTION: ldr x0,[x19, #0x9e0]
+CALLER CONTEXT:
+00103528 | ldr x1,[x20, #0x8]
+0010352c | add x2,x2,#0xdfc
+00103530 | ldr x3,[x0, #0x190]
+00103534 | add x0,x1,#0x40
+00103538 | strb w22,[x1, #0x3d]
+0010353c | add x3,x3,#0x64
+00103540 | stp x3,x2,[x1, #0x50]
+00103544 | bl 0x0010e110
+00103548 | ldr x0,[x19, #0x9e0]
+---- TARGET 00103548 ----
+0010354c | add x0,x0,#0x30
+00103550 | bl 0x0010e180
+00103554 | b 0x001034a4
+00103558 | ldr x0,[x19, #0x9e0]
+
+REF FROM: 00104058
+TYPE: READ
+OWNER: FUN_00104044 @ 00104044
+INSTRUCTION: ldr x1,[x20, #0x9e0]
+CALLER CONTEXT:
+00104044 | stp x29,x30,[sp, #-0x50]!
+00104048 | mov x29,sp
+0010404c | stp x19,x20,[sp, #0x10]
+00104050 | adrp x20,0x10d000
+00104054 | mov x19,x0
+00104058 | ldr x1,[x20, #0x9e0]
+---- TARGET 00104058 ----
+0010405c | stp x23,x24,[sp, #0x30]
+00104060 | add x24,x20,#0x9e0
+00104064 | add x0,x1,#0x30
+00104068 | stp x21,x22,[sp, #0x20]
+0010406c | bl 0x0010e188
+00104070 | ldr x0,[x24, #0x8]
+00104074 | ldp x22,x23,[x0, #0x10]
+
+REF FROM: 001040ac
+TYPE: READ
+OWNER: FUN_00104044 @ 00104044
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+0010408c | ldr x21,[x1]
+00104090 | b.eq 0x001040a4
+00104094 | cmp w0,#0x3
+00104098 | b.eq 0x00104150
+0010409c | cbz w0,0x001040d4
+001040a0 | mov w0,#0x2
+001040a4 | strb w0,[x22, #0xc]
+001040a8 | ldr w1,[x19, #0x8]
+001040ac | ldr x0,[x20, #0x9e0]
+---- TARGET 001040ac ----
+001040b0 | str w1,[x22, #0x8]
+001040b4 | add x0,x0,#0x30
+001040b8 | bl 0x0010e180
+001040bc | bl 0x0010325c
+
+REF FROM: 00104200
+TYPE: READ
+OWNER: FUN_00104044 @ 00104044
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+001041e0 | str xzr,[x21, #0x10]
+001041e4 | b 0x001041a8
+001041e8 | str xzr,[x21, #0x10]
+001041ec | b 0x0010412c
+001041f0 | ldr x0,[x24, #0x8]
+001041f4 | ldrb w0,[x0, #0x3c]
+001041f8 | cbz w0,0x00104290
+001041fc | ldr w1,[x19, #0x8]
+00104200 | ldr x0,[x20, #0x9e0]
+---- TARGET 00104200 ----
+00104204 | str w1,[x22, #0x8]
+00104208 | add x0,x0,#0x30
+0010420c | bl 0x0010e180
+00104210 | ldrb w0,[x19, #0xc]
+
+REF FROM: 001041c8
+TYPE: READ
+OWNER: FUN_00104044 @ 00104044
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+001041a8 | ldrb w0,[x21, #0x2a]
+001041ac | adrp x1,0x104000
+001041b0 | add x1,x1,#0x20
+001041b4 | str x1,[x21, #0x30]
+001041b8 | and w0,w0,#0xfffffff1
+001041bc | strb w0,[x21, #0x2a]
+001041c0 | cbnz w25,0x001041f0
+001041c4 | ldr w1,[x19, #0x8]
+001041c8 | ldr x0,[x20, #0x9e0]
+---- TARGET 001041c8 ----
+001041cc | str w1,[x22, #0x8]
+001041d0 | add x0,x0,#0x30
+001041d4 | bl 0x0010e180
+001041d8 | ldr x25,[sp, #0x40]
+
+REF FROM: 0010423c
+TYPE: READ
+OWNER: FUN_00104044 @ 00104044
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+0010421c | b.ne 0x001041d8
+00104220 | mov w0,#0x11
+00104224 | ldp x19,x20,[sp, #0x10]
+00104228 | ldp x21,x22,[sp, #0x20]
+0010422c | ldp x23,x24,[sp, #0x30]
+00104230 | ldr x25,[sp, #0x40]
+00104234 | ldp x29,x30,[sp], #0x50
+00104238 | ret
+0010423c | ldr x0,[x20, #0x9e0]
+---- TARGET 0010423c ----
+00104240 | add x0,x0,#0x30
+00104244 | bl 0x0010e180
+00104248 | bl 0x001029f0
+0010424c | adrp x0,0x103000
+
+REF FROM: 00103028
+TYPE: READ
+OWNER: FUN_0010300c @ 0010300c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+0010300c | stp x29,x30,[sp, #-0xc0]!
+00103010 | mov x29,sp
+00103014 | stp x19,x20,[sp, #0x10]
+00103018 | adrp x20,0x10d000
+0010301c | mrs x19,sp_el0
+00103020 | str x21,[sp, #0x20]
+00103024 | add x21,x20,#0x9e0
+00103028 | ldr x0,[x20, #0x9e0]
+---- TARGET 00103028 ----
+0010302c | ldr x2,[x19, #0x448]
+00103030 | str x2,[sp, #0xb8]
+00103034 | mov x2,#0x0
+00103038 | add x0,x0,#0x30
+0010303c | bl 0x0010e188
+
+REF FROM: 00103050
+TYPE: READ
+OWNER: FUN_0010300c @ 0010300c
+INSTRUCTION: ldr x0,[x20, #0x9e0]
+CALLER CONTEXT:
+00103030 | str x2,[sp, #0xb8]
+00103034 | mov x2,#0x0
+00103038 | add x0,x0,#0x30
+0010303c | bl 0x0010e188
+00103040 | ldr x0,[x21, #0x8]
+00103044 | ldrb w1,[x0, #0x3d]
+00103048 | cmp w1,#0x1
+0010304c | b.eq 0x00103098
+00103050 | ldr x0,[x20, #0x9e0]
+---- TARGET 00103050 ----
+00103054 | add x19,x19,#0x448
+00103058 | add x0,x0,#0x30
+0010305c | bl 0x0010e180
+00103060 | mov w2,#0x8
+
+REF FROM: 001031e4
+TYPE: WRITE
+OWNER: FUN_001031b0 @ 001031b0
+INSTRUCTION: str x0,[x1, #0x9e0]
+CALLER CONTEXT:
+001031c4 | mov w20,#0x0
+001031c8 | stp x21,x22,[sp, #0x20]
+001031cc | mrs x22,sp_el0
+001031d0 | adrp x21,0x10d000
+001031d4 | add x21,x21,#0x590
+001031d8 | ldr x3,[x22, #0x448]
+001031dc | str x3,[sp, #0xb8]
+001031e0 | mov x3,#0x0
+001031e4 | str x0,[x1, #0x9e0]
+---- TARGET 001031e4 ----
+001031e8 | ldr x0,[x19, #0x10]
+001031ec | add x1,sp,#0x30
+001031f0 | bl 0x00100208
+001031f4 | cmp w0,#0x0
+
+REF FROM: 00103210
+TYPE: READ
+OWNER: FUN_001031b0 @ 001031b0
+INSTRUCTION: ldr x1,[x19]
+CALLER CONTEXT:
+001031f0 | bl 0x00100208
+001031f4 | cmp w0,#0x0
+001031f8 | cbz w0,0x001031e8
+001031fc | b.lt 0x00103254
+00103200 | mov w1,w20
+00103204 | mov x2,x21
+00103208 | add x0,sp,#0x30
+0010320c | bl 0x00102688
+00103210 | ldr x1,[x19]
+---- TARGET 00103210 ----
+00103214 | mov w20,w0
+00103218 | ldr w0,[x1, #0x70]
+0010321c | cbz w0,0x001031e8
+00103220 | bl 0x001026ec
+
+REF FROM: 00104398
+TYPE: READ
+OWNER: FUN_0010434c @ 0010434c
+INSTRUCTION: ldr x0,[x21, #0x9e0]
+CALLER CONTEXT:
+00104378 | ldrb w1,[x19, #0xc]
+0010437c | cmp w1,#0x3
+00104380 | b.eq 0x001044c8
+00104384 | ldrb w3,[x0, #0xc]
+00104388 | cmp w3,#0x3
+0010438c | b.eq 0x00104488
+00104390 | ldr w0,[x2, #0x38]
+00104394 | cbz w0,0x00104468
+00104398 | ldr x0,[x21, #0x9e0]
+---- TARGET 00104398 ----
+0010439c | str x23,[sp, #0x30]
+001043a0 | add x0,x0,#0x30
+001043a4 | bl 0x0010e188
+001043a8 | ldr x1,[x20, #0x8]
+
+REF FROM: 0010443c
+TYPE: READ
+OWNER: FUN_0010434c @ 0010434c
+INSTRUCTION: ldr x0,[x21, #0x9e0]
+CALLER CONTEXT:
+0010441c | ldrb w0,[x22, #0x2a]
+00104420 | add x2,x2,#0xb0
+00104424 | str x2,[x22, #0x30]
+00104428 | and w0,w0,#0xfffffff1
+0010442c | strb w0,[x22, #0x2a]
+00104430 | ldrb w0,[x1, #0x3c]
+00104434 | cbz w0,0x00104574
+00104438 | mov w22,#0xff
+0010443c | ldr x0,[x21, #0x9e0]
+---- TARGET 0010443c ----
+00104440 | add x0,x0,#0x30
+00104444 | bl 0x0010e180
+00104448 | ldrb w0,[x19, #0xc]
+0010444c | cmp w0,#0x3
+
+REF FROM: 001045a0
+TYPE: READ
+OWNER: FUN_0010434c @ 0010434c
+INSTRUCTION: ldr x0,[x21, #0x9e0]
+CALLER CONTEXT:
+00104580 | mov w22,#0x14
+00104584 | bl 0x0010e1e0
+00104588 | cbz w0,0x0010443c
+0010458c | b 0x00104438
+00104590 | strb wzr,[x0, #0xc]
+00104594 | b 0x0010449c
+00104598 | str xzr,[x22, #0x10]
+0010459c | b 0x00104418
+001045a0 | ldr x0,[x21, #0x9e0]
+---- TARGET 001045a0 ----
+001045a4 | mov w22,#0x7
+001045a8 | add x0,x0,#0x30
+001045ac | bl 0x0010e180
+001045b0 | bl 0x001029f0
+
+REF FROM: 001044c8
+TYPE: READ
+OWNER: FUN_0010434c @ 0010434c
+INSTRUCTION: ldr x0,[x21, #0x9e0]
+CALLER CONTEXT:
+001044a8 | mov w22,#0xff
+001044ac | cmp w0,#0x3
+001044b0 | b.ne 0x00104468
+001044b4 | mov w0,w22
+001044b8 | ldp x19,x20,[sp, #0x10]
+001044bc | ldp x21,x22,[sp, #0x20]
+001044c0 | ldp x29,x30,[sp], #0x40
+001044c4 | ret
+001044c8 | ldr x0,[x21, #0x9e0]
+---- TARGET 001044c8 ----
+001044cc | str x23,[sp, #0x30]
+001044d0 | add x0,x0,#0x30
+001044d4 | bl 0x0010e188
+001044d8 | ldr x0,[x20, #0x8]
+
+REFERENCE COUNT: 55
+REFERENCE CONTEXTS PRINTED: 55
+
+MAIN QUEUE: 0x0010D9F0
+REF FROM: 00104c50
+TYPE: READ
+OWNER: storage_maincnt_freeThread @ 00104c2c
+INSTRUCTION: ldr x0,[x19, #0x10]
+CALLER CONTEXT:
+00104c30 | mov x29,sp
+00104c34 | str x19,[sp, #0x10]
+00104c38 | adrp x19,0x10d000
+00104c3c | ldr x0,[x19, #0x9e0]
+00104c40 | cbz x0,0x00104c4c
+00104c44 | bl 0x0010e050
+00104c48 | str xzr,[x19, #0x9e0]
+00104c4c | add x19,x19,#0x9e0
+00104c50 | ldr x0,[x19, #0x10]
+---- TARGET 00104c50 ----
+00104c54 | cbz x0,0x00104c60
+00104c58 | bl 0x00100108
+00104c5c | str xzr,[x19, #0x10]
+00104c60 | ldr x19,[sp, #0x10]
+
+REF FROM: 00104c5c
+TYPE: WRITE
+OWNER: storage_maincnt_freeThread @ 00104c2c
+INSTRUCTION: str xzr,[x19, #0x10]
+CALLER CONTEXT:
+00104c3c | ldr x0,[x19, #0x9e0]
+00104c40 | cbz x0,0x00104c4c
+00104c44 | bl 0x0010e050
+00104c48 | str xzr,[x19, #0x9e0]
+00104c4c | add x19,x19,#0x9e0
+00104c50 | ldr x0,[x19, #0x10]
+00104c54 | cbz x0,0x00104c60
+00104c58 | bl 0x00100108
+00104c5c | str xzr,[x19, #0x10]
+---- TARGET 00104c5c ----
+00104c60 | ldr x19,[sp, #0x10]
+00104c64 | ldp x29,x30,[sp], #0x20
+00104c68 | ret
+
+REF FROM: 00104c90
+TYPE: WRITE
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: str x0,[x21, #0x10]
+CALLER CONTEXT:
+00104c70 | mov w1,#0xa
+00104c74 | mov w0,#0x8c
+00104c78 | mov x29,sp
+00104c7c | stp x19,x20,[sp, #0x10]
+00104c80 | adrp x20,0x10d000
+00104c84 | str x21,[sp, #0x20]
+00104c88 | add x21,x20,#0x9e0
+00104c8c | bl 0x00100058
+00104c90 | str x0,[x21, #0x10]
+---- TARGET 00104c90 ----
+00104c94 | cbz x0,0x00104dc0
+00104c98 | adrp x0,0x10e000
+00104c9c | mov x2,#0x78
+00104ca0 | mov w1,#0xa20
+
+REF FROM: 00104d88
+TYPE: READ
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: ldr x0,[x21, #0x10]
+CALLER CONTEXT:
+00104d68 | adrp x1,0x10c000
+00104d6c | adrp x0,0x10c000
+00104d70 | add x1,x1,#0x9b0
+00104d74 | add x0,x0,#0xb48
+00104d78 | mov w2,#0xb38
+00104d7c | bl 0x0010e098
+00104d80 | mov w0,#0x1
+00104d84 | b 0x00104d44
+00104d88 | ldr x0,[x21, #0x10]
+---- TARGET 00104d88 ----
+00104d8c | bl 0x00100108
+00104d90 | str xzr,[x21, #0x10]
+00104d94 | adrp x3,0x10b000
+00104d98 | add x3,x3,#0x7c8
+
+REF FROM: 00104d90
+TYPE: WRITE
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: str xzr,[x21, #0x10]
+CALLER CONTEXT:
+00104d70 | add x1,x1,#0x9b0
+00104d74 | add x0,x0,#0xb48
+00104d78 | mov w2,#0xb38
+00104d7c | bl 0x0010e098
+00104d80 | mov w0,#0x1
+00104d84 | b 0x00104d44
+00104d88 | ldr x0,[x21, #0x10]
+00104d8c | bl 0x00100108
+00104d90 | str xzr,[x21, #0x10]
+---- TARGET 00104d90 ----
+00104d94 | adrp x3,0x10b000
+00104d98 | add x3,x3,#0x7c8
+00104d9c | add x3,x3,#0x58
+00104da0 | adrp x1,0x10c000
+
+REF FROM: 00102dc4
+TYPE: READ
+OWNER: FUN_00102db0 @ 00102db0
+INSTRUCTION: ldr x0,[x3, #0x9f0]
+CALLER CONTEXT:
+00102db0 | stp x29,x30,[sp, #-0x10]!
+00102db4 | adrp x3,0x10d000
+00102db8 | mov w2,w1
+00102dbc | mov x29,sp
+00102dc0 | mov x1,x0
+00102dc4 | ldr x0,[x3, #0x9f0]
+---- TARGET 00102dc4 ----
+00102dc8 | bl 0x0010013c
+00102dcc | cbnz w0,0x00102dd8
+00102dd0 | ldp x29,x30,[sp], #0x10
+00102dd4 | ret
+00102dd8 | adrp x3,0x10b000
+00102ddc | adrp x1,0x10c000
+00102de0 | add x3,x3,#0x7c8
+
+REF FROM: 001031e8
+TYPE: READ
+OWNER: FUN_001031b0 @ 001031b0
+INSTRUCTION: ldr x0,[x19, #0x10]
+CALLER CONTEXT:
+001031c8 | stp x21,x22,[sp, #0x20]
+001031cc | mrs x22,sp_el0
+001031d0 | adrp x21,0x10d000
+001031d4 | add x21,x21,#0x590
+001031d8 | ldr x3,[x22, #0x448]
+001031dc | str x3,[sp, #0xb8]
+001031e0 | mov x3,#0x0
+001031e4 | str x0,[x1, #0x9e0]
+001031e8 | ldr x0,[x19, #0x10]
+---- TARGET 001031e8 ----
+001031ec | add x1,sp,#0x30
+001031f0 | bl 0x00100208
+001031f4 | cmp w0,#0x0
+001031f8 | cbz w0,0x001031e8
+
+REFERENCE COUNT: 7
+REFERENCE CONTEXTS PRINTED: 7
+
+DRIVER CONTEXT: 0x0010D9F8
+REF FROM: 00106f74
+TYPE: WRITE
+OWNER: storage_drvcnt_allocThread @ 00106f24
+INSTRUCTION: str x19,[x20, #0x9f8]
+CALLER CONTEXT:
+00106f54 | mov x2,#0x78
+00106f58 | mov w1,#0xa20
+00106f5c | ldr x0,[x0, #0x258]
+00106f60 | bl 0x0010e080
+00106f64 | mov x19,x0
+00106f68 | mov w2,#0xa20
+00106f6c | mov x1,#0x78
+00106f70 | bl 0x0010e058
+00106f74 | str x19,[x20, #0x9f8]
+---- TARGET 00106f74 ----
+00106f78 | cbz x19,0x00107054
+00106f7c | stp xzr,xzr,[x19]
+00106f80 | add x22,x21,#0x50
+00106f84 | mov x0,x19
+
+REF FROM: 00106fb4
+TYPE: READ
+OWNER: storage_drvcnt_allocThread @ 00106f24
+INSTRUCTION: ldr x0,[x20, #0x9f8]
+CALLER CONTEXT:
+00106f94 | stp xzr,xzr,[x19, #0x20]
+00106f98 | add x1,x1,#0xef0
+00106f9c | stp xzr,xzr,[x19, #0x30]
+00106fa0 | stp xzr,xzr,[x19, #0x40]
+00106fa4 | stp xzr,xzr,[x19, #0x50]
+00106fa8 | stp xzr,xzr,[x19, #0x60]
+00106fac | str xzr,[x19, #0x70]
+00106fb0 | bl 0x0010e178
+00106fb4 | ldr x0,[x20, #0x9f8]
+---- TARGET 00106fb4 ----
+00106fb8 | add x0,x0,#0x30
+00106fbc | bl 0x0010e028
+00106fc0 | ldr x3,[x20, #0x9f8]
+00106fc4 | mov x2,x22
+
+REF FROM: 00106fc0
+TYPE: READ
+OWNER: storage_drvcnt_allocThread @ 00106f24
+INSTRUCTION: ldr x3,[x20, #0x9f8]
+CALLER CONTEXT:
+00106fa0 | stp xzr,xzr,[x19, #0x40]
+00106fa4 | stp xzr,xzr,[x19, #0x50]
+00106fa8 | stp xzr,xzr,[x19, #0x60]
+00106fac | str xzr,[x19, #0x70]
+00106fb0 | bl 0x0010e178
+00106fb4 | ldr x0,[x20, #0x9f8]
+00106fb8 | add x0,x0,#0x30
+00106fbc | bl 0x0010e028
+00106fc0 | ldr x3,[x20, #0x9f8]
+---- TARGET 00106fc0 ----
+00106fc4 | mov x2,x22
+00106fc8 | add x0,x21,#0x20
+00106fcc | adrp x1,0x10c000
+00106fd0 | add x1,x1,#0xea8
+
+REF FROM: 00106fe0
+TYPE: READ
+OWNER: storage_drvcnt_allocThread @ 00106f24
+INSTRUCTION: ldr x1,[x20, #0x9f8]
+CALLER CONTEXT:
+00106fc0 | ldr x3,[x20, #0x9f8]
+00106fc4 | mov x2,x22
+00106fc8 | add x0,x21,#0x20
+00106fcc | adrp x1,0x10c000
+00106fd0 | add x1,x1,#0xea8
+00106fd4 | str wzr,[x21, #0x18]
+00106fd8 | str wzr,[x3, #0x70]
+00106fdc | bl 0x0010e178
+00106fe0 | ldr x1,[x20, #0x9f8]
+---- TARGET 00106fe0 ----
+00106fe4 | adrp x3,0x10c000
+00106fe8 | adrp x0,0x105000
+00106fec | add x3,x3,#0xf08
+00106ff0 | add x0,x0,#0xb70
+
+REF FROM: 00104cc8
+TYPE: PARAM
+OWNER: storage_maincnt_allocThread @ 00104c6c
+INSTRUCTION: add x2,x21,#0x18
+CALLER CONTEXT:
+00104ca8 | bl 0x0010e080
+00104cac | mov x19,x0
+00104cb0 | mov w2,#0xa20
+00104cb4 | mov x1,#0x78
+00104cb8 | bl 0x0010e058
+00104cbc | str x19,[x20, #0x9e0]
+00104cc0 | cbz x19,0x00104d88
+00104cc4 | stp xzr,xzr,[x19]
+00104cc8 | add x2,x21,#0x18
+---- TARGET 00104cc8 ----
+00104ccc | mov x0,x19
+00104cd0 | stp xzr,xzr,[x19, #0x10]
+00104cd4 | adrp x1,0x10c000
+00104cd8 | add x1,x1,#0xb18
+
+REF FROM: 00105ba4
+TYPE: WRITE
+OWNER: FUN_00105b70 @ 00105b70
+INSTRUCTION: str x0,[x1, #0x9f8]
+CALLER CONTEXT:
+00105b84 | mov w20,#0x0
+00105b88 | stp x21,x22,[sp, #0x20]
+00105b8c | mrs x22,sp_el0
+00105b90 | adrp x21,0x10d000
+00105b94 | add x21,x21,#0x648
+00105b98 | ldr x3,[x22, #0x448]
+00105b9c | str x3,[sp, #0xb8]
+00105ba0 | mov x3,#0x0
+00105ba4 | str x0,[x1, #0x9f8]
+---- TARGET 00105ba4 ----
+00105ba8 | ldr x0,[x19, #0x10]
+00105bac | add x1,sp,#0x30
+00105bb0 | bl 0x00100208
+00105bb4 | cmp w0,#0x0
+
+REF FROM: 00105bd0
+TYPE: READ
+OWNER: FUN_00105b70 @ 00105b70
+INSTRUCTION: ldr x1,[x19]
+CALLER CONTEXT:
+00105bb0 | bl 0x00100208
+00105bb4 | cmp w0,#0x0
+00105bb8 | cbz w0,0x00105ba8
+00105bbc | b.lt 0x00105c1c
+00105bc0 | mov w1,w20
+00105bc4 | mov x2,x21
+00105bc8 | add x0,sp,#0x30
+00105bcc | bl 0x00102688
+00105bd0 | ldr x1,[x19]
+---- TARGET 00105bd0 ----
+00105bd4 | mov w20,w0
+00105bd8 | ldr w0,[x1, #0x70]
+00105bdc | cbz w0,0x00105ba8
+00105be0 | ldr x1,[sp, #0x38]
+
+REF FROM: 00106c9c
+TYPE: READ
+OWNER: storage_drvcnt_checkMediaAccess @ 00106c88
+INSTRUCTION: ldr x1,[x20, #0x9f8]
+CALLER CONTEXT:
+00106c88 | stp x29,x30,[sp, #-0x30]!
+00106c8c | mov x29,sp
+00106c90 | stp x19,x20,[sp, #0x10]
+00106c94 | adrp x20,0x10d000
+00106c98 | mov x19,x0
+00106c9c | ldr x1,[x20, #0x9f8]
+---- TARGET 00106c9c ----
+00106ca0 | str x21,[sp, #0x20]
+00106ca4 | add x21,x20,#0x9f8
+00106ca8 | add x0,x1,#0x30
+00106cac | bl 0x0010e188
+00106cb0 | ldr x5,[x21, #0x8]
+00106cb4 | mov x1,#0x0
+00106cb8 | mov w4,#0x0
+
+REF FROM: 00106ce4
+TYPE: READ
+OWNER: storage_drvcnt_checkMediaAccess @ 00106c88
+INSTRUCTION: ldr x0,[x20, #0x9f8]
+CALLER CONTEXT:
+00106cc4 | ldrb w2,[x3, #0xe8]
+00106cc8 | strb wzr,[x3, #0xe8]
+00106ccc | ldr w3,[x5]
+00106cd0 | lsl w2,w2,w1
+00106cd4 | add x1,x1,#0x1
+00106cd8 | orr w4,w4,w2
+00106cdc | cmp w3,w1
+00106ce0 | b.cs 0x00106cc0
+00106ce4 | ldr x0,[x20, #0x9f8]
+---- TARGET 00106ce4 ----
+00106ce8 | strb w4,[x19]
+00106cec | add x0,x0,#0x30
+00106cf0 | bl 0x0010e180
+00106cf4 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 00106dc8
+TYPE: PARAM
+OWNER: storage_drvcnt_setMediaAccess @ 00106db4
+INSTRUCTION: add x4,x21,#0x9f8
+CALLER CONTEXT:
+00106db4 | stp x29,x30,[sp, #-0x30]!
+00106db8 | mov x3,#0x0
+00106dbc | mov x29,sp
+00106dc0 | str x21,[sp, #0x20]
+00106dc4 | adrp x21,0x10d000
+00106dc8 | add x4,x21,#0x9f8
+---- TARGET 00106dc8 ----
+00106dcc | stp x19,x20,[sp, #0x10]
+00106dd0 | mov w19,#0x1
+00106dd4 | mov x20,x0
+00106dd8 | mov w2,w19
+00106ddc | mov w1,w19
+00106de0 | add x0,x4,#0x20
+00106de4 | str w19,[x4, #0x18]
+
+REF FROM: 00106dec
+TYPE: READ
+OWNER: storage_drvcnt_setMediaAccess @ 00106db4
+INSTRUCTION: ldr x0,[x21, #0x9f8]
+CALLER CONTEXT:
+00106dcc | stp x19,x20,[sp, #0x10]
+00106dd0 | mov w19,#0x1
+00106dd4 | mov x20,x0
+00106dd8 | mov w2,w19
+00106ddc | mov w1,w19
+00106de0 | add x0,x4,#0x20
+00106de4 | str w19,[x4, #0x18]
+00106de8 | bl 0x0010e078
+00106dec | ldr x0,[x21, #0x9f8]
+---- TARGET 00106dec ----
+00106df0 | add x0,x0,#0x30
+00106df4 | bl 0x0010e188
+00106df8 | ldr x0,[x21, #0x9f8]
+00106dfc | strb w19,[x20, #0xe8]
+
+REF FROM: 00106df8
+TYPE: READ
+OWNER: storage_drvcnt_setMediaAccess @ 00106db4
+INSTRUCTION: ldr x0,[x21, #0x9f8]
+CALLER CONTEXT:
+00106dd8 | mov w2,w19
+00106ddc | mov w1,w19
+00106de0 | add x0,x4,#0x20
+00106de4 | str w19,[x4, #0x18]
+00106de8 | bl 0x0010e078
+00106dec | ldr x0,[x21, #0x9f8]
+00106df0 | add x0,x0,#0x30
+00106df4 | bl 0x0010e188
+00106df8 | ldr x0,[x21, #0x9f8]
+---- TARGET 00106df8 ----
+00106dfc | strb w19,[x20, #0xe8]
+00106e00 | add x0,x0,#0x30
+00106e04 | bl 0x0010e180
+00106e08 | ldp x19,x20,[sp, #0x10]
+
+REF FROM: 00104ecc
+TYPE: READ
+OWNER: <no containing function>
+INSTRUCTION: ldr x1,[x1, #0x9f8]
+CALLER CONTEXT:
+00104ea8 | ldp x19,x20,[sp, #0x10]
+00104eac | ldp x29,x30,[sp], #0x20
+00104eb0 | ret
+00104eb4 | ret
+00104eb8 | ret
+00104ec0 | adrp x1,0x10d000
+00104ec4 | mov w2,#0x1
+00104ec8 | mov w0,#0xff
+00104ecc | ldr x1,[x1, #0x9f8]
+---- TARGET 00104ecc ----
+00104ed0 | str w2,[x1, #0x70]
+00104ed4 | ret
+00104ed8 | stp x29,x30,[sp, #-0x20]!
+00104edc | mov x29,sp
+
+REF FROM: 00106ef4
+TYPE: READ
+OWNER: storage_drvcnt_freeThread @ 00106ee4
+INSTRUCTION: ldr x0,[x19, #0x9f8]
+CALLER CONTEXT:
+00106ee4 | stp x29,x30,[sp, #-0x20]!
+00106ee8 | mov x29,sp
+00106eec | str x19,[sp, #0x10]
+00106ef0 | adrp x19,0x10d000
+00106ef4 | ldr x0,[x19, #0x9f8]
+---- TARGET 00106ef4 ----
+00106ef8 | cbz x0,0x00106f04
+00106efc | bl 0x0010e050
+00106f00 | str xzr,[x19, #0x9f8]
+00106f04 | add x19,x19,#0x9f8
+00106f08 | ldr x0,[x19, #0x10]
+00106f0c | cbz x0,0x00106f18
+00106f10 | bl 0x00100108
+00106f14 | str xzr,[x19, #0x10]
+
+REF FROM: 00106f00
+TYPE: WRITE
+OWNER: storage_drvcnt_freeThread @ 00106ee4
+INSTRUCTION: str xzr,[x19, #0x9f8]
+CALLER CONTEXT:
+00106ee4 | stp x29,x30,[sp, #-0x20]!
+00106ee8 | mov x29,sp
+00106eec | str x19,[sp, #0x10]
+00106ef0 | adrp x19,0x10d000
+00106ef4 | ldr x0,[x19, #0x9f8]
+00106ef8 | cbz x0,0x00106f04
+00106efc | bl 0x0010e050
+00106f00 | str xzr,[x19, #0x9f8]
+---- TARGET 00106f00 ----
+00106f04 | add x19,x19,#0x9f8
+00106f08 | ldr x0,[x19, #0x10]
+00106f0c | cbz x0,0x00106f18
+00106f10 | bl 0x00100108
+00106f14 | str xzr,[x19, #0x10]
+
+REFERENCE COUNT: 15
+REFERENCE CONTEXTS PRINTED: 15
+
+DRIVER QUEUE: 0x0010DA08
+REF FROM: 00106f48
+TYPE: WRITE
+OWNER: storage_drvcnt_allocThread @ 00106f24
+INSTRUCTION: str x0,[x21, #0x10]
+CALLER CONTEXT:
+00106f28 | mov w1,#0xa
+00106f2c | mov w0,#0x8c
+00106f30 | mov x29,sp
+00106f34 | stp x19,x20,[sp, #0x10]
+00106f38 | adrp x20,0x10d000
+00106f3c | stp x21,x22,[sp, #0x20]
+00106f40 | add x21,x20,#0x9f8
+00106f44 | bl 0x00100058
+00106f48 | str x0,[x21, #0x10]
+---- TARGET 00106f48 ----
+00106f4c | cbz x0,0x001070a4
+00106f50 | adrp x0,0x10e000
+00106f54 | mov x2,#0x78
+00106f58 | mov w1,#0xa20
+
+REF FROM: 00107054
+TYPE: READ
+OWNER: storage_drvcnt_allocThread @ 00106f24
+INSTRUCTION: ldr x0,[x21, #0x10]
+CALLER CONTEXT:
+00107034 | adrp x1,0x10c000
+00107038 | adrp x0,0x10c000
+0010703c | add x1,x1,#0xb78
+00107040 | add x0,x0,#0xf20
+00107044 | mov w2,#0x5db
+00107048 | bl 0x0010e098
+0010704c | mov w0,#0x1
+00107050 | b 0x00107010
+00107054 | ldr x0,[x21, #0x10]
+---- TARGET 00107054 ----
+00107058 | bl 0x00100108
+0010705c | str xzr,[x21, #0x10]
+00107060 | adrp x3,0x10b000
+00107064 | add x3,x3,#0xf80
+
+REF FROM: 0010705c
+TYPE: WRITE
+OWNER: storage_drvcnt_allocThread @ 00106f24
+INSTRUCTION: str xzr,[x21, #0x10]
+CALLER CONTEXT:
+0010703c | add x1,x1,#0xb78
+00107040 | add x0,x0,#0xf20
+00107044 | mov w2,#0x5db
+00107048 | bl 0x0010e098
+0010704c | mov w0,#0x1
+00107050 | b 0x00107010
+00107054 | ldr x0,[x21, #0x10]
+00107058 | bl 0x00100108
+0010705c | str xzr,[x21, #0x10]
+---- TARGET 0010705c ----
+00107060 | adrp x3,0x10b000
+00107064 | add x3,x3,#0xf80
+00107068 | adrp x1,0x10c000
+0010706c | adrp x0,0x10c000
+
+REF FROM: 00105b34
+TYPE: READ
+OWNER: FUN_00105b20 @ 00105b20
+INSTRUCTION: ldr x0,[x3, #0xa08]
+CALLER CONTEXT:
+00105b20 | stp x29,x30,[sp, #-0x10]!
+00105b24 | adrp x3,0x10d000
+00105b28 | mov w2,w1
+00105b2c | mov x29,sp
+00105b30 | mov x1,x0
+00105b34 | ldr x0,[x3, #0xa08]
+---- TARGET 00105b34 ----
+00105b38 | bl 0x0010013c
+00105b3c | cbnz w0,0x00105b48
+00105b40 | ldp x29,x30,[sp], #0x10
+00105b44 | ret
+00105b48 | adrp x3,0x10b000
+00105b4c | add x3,x3,#0xf80
+00105b50 | add x3,x3,#0x10
+
+REF FROM: 00105ba8
+TYPE: READ
+OWNER: FUN_00105b70 @ 00105b70
+INSTRUCTION: ldr x0,[x19, #0x10]
+CALLER CONTEXT:
+00105b88 | stp x21,x22,[sp, #0x20]
+00105b8c | mrs x22,sp_el0
+00105b90 | adrp x21,0x10d000
+00105b94 | add x21,x21,#0x648
+00105b98 | ldr x3,[x22, #0x448]
+00105b9c | str x3,[sp, #0xb8]
+00105ba0 | mov x3,#0x0
+00105ba4 | str x0,[x1, #0x9f8]
+00105ba8 | ldr x0,[x19, #0x10]
+---- TARGET 00105ba8 ----
+00105bac | add x1,sp,#0x30
+00105bb0 | bl 0x00100208
+00105bb4 | cmp w0,#0x0
+00105bb8 | cbz w0,0x00105ba8
+
+REF FROM: 00106f08
+TYPE: READ
+OWNER: storage_drvcnt_freeThread @ 00106ee4
+INSTRUCTION: ldr x0,[x19, #0x10]
+CALLER CONTEXT:
+00106ee8 | mov x29,sp
+00106eec | str x19,[sp, #0x10]
+00106ef0 | adrp x19,0x10d000
+00106ef4 | ldr x0,[x19, #0x9f8]
+00106ef8 | cbz x0,0x00106f04
+00106efc | bl 0x0010e050
+00106f00 | str xzr,[x19, #0x9f8]
+00106f04 | add x19,x19,#0x9f8
+00106f08 | ldr x0,[x19, #0x10]
+---- TARGET 00106f08 ----
+00106f0c | cbz x0,0x00106f18
+00106f10 | bl 0x00100108
+00106f14 | str xzr,[x19, #0x10]
+00106f18 | ldr x19,[sp, #0x10]
+
+REF FROM: 00106f14
+TYPE: WRITE
+OWNER: storage_drvcnt_freeThread @ 00106ee4
+INSTRUCTION: str xzr,[x19, #0x10]
+CALLER CONTEXT:
+00106ef4 | ldr x0,[x19, #0x9f8]
+00106ef8 | cbz x0,0x00106f04
+00106efc | bl 0x0010e050
+00106f00 | str xzr,[x19, #0x9f8]
+00106f04 | add x19,x19,#0x9f8
+00106f08 | ldr x0,[x19, #0x10]
+00106f0c | cbz x0,0x00106f18
+00106f10 | bl 0x00100108
+00106f14 | str xzr,[x19, #0x10]
+---- TARGET 00106f14 ----
+00106f18 | ldr x19,[sp, #0x10]
+00106f1c | ldp x29,x30,[sp], #0x20
+00106f20 | ret
+
+REFERENCE COUNT: 7
+REFERENCE CONTEXTS PRINTED: 7
+
+MAIN HANDLER TABLE: 0x0010D590
+REF FROM: 00103204
+TYPE: PARAM
+OWNER: FUN_001031b0 @ 001031b0
+INSTRUCTION: mov x2,x21
+CALLER CONTEXT:
+001031e4 | str x0,[x1, #0x9e0]
+001031e8 | ldr x0,[x19, #0x10]
+001031ec | add x1,sp,#0x30
+001031f0 | bl 0x00100208
+001031f4 | cmp w0,#0x0
+001031f8 | cbz w0,0x001031e8
+001031fc | b.lt 0x00103254
+00103200 | mov w1,w20
+00103204 | mov x2,x21
+---- TARGET 00103204 ----
+00103208 | add x0,sp,#0x30
+0010320c | bl 0x00102688
+00103210 | ldr x1,[x19]
+00103214 | mov w20,w0
+
+REFERENCE COUNT: 1
+REFERENCE CONTEXTS PRINTED: 1
+
+DRIVER HANDLER TABLE: 0x0010D648
+REF FROM: 00105bc4
+TYPE: PARAM
+OWNER: FUN_00105b70 @ 00105b70
+INSTRUCTION: mov x2,x21
+CALLER CONTEXT:
+00105ba4 | str x0,[x1, #0x9f8]
+00105ba8 | ldr x0,[x19, #0x10]
+00105bac | add x1,sp,#0x30
+00105bb0 | bl 0x00100208
+00105bb4 | cmp w0,#0x0
+00105bb8 | cbz w0,0x00105ba8
+00105bbc | b.lt 0x00105c1c
+00105bc0 | mov w1,w20
+00105bc4 | mov x2,x21
+---- TARGET 00105bc4 ----
+00105bc8 | add x0,sp,#0x30
+00105bcc | bl 0x00102688
+00105bd0 | ldr x1,[x19]
+00105bd4 | mov w20,w0
+
+REFERENCE COUNT: 1
+REFERENCE CONTEXTS PRINTED: 1
+
+CALLBACK FUNCTION ENTRY: 0x00104ED8
+REFERENCE COUNT: 0
+REFERENCE CONTEXTS PRINTED: 0
+
+================================================================
+17. ARCHITECTURE SUMMARY
+================================================================
+MAIN:
+Context: 0x0010D9E0
+Queue: 0x0010D9F0
+Worker: 0x001031B0
+Sender: 0x00102DB0
+Table: 0x0010D590
+Allocator: 0x00104C6C
+Free: 0x00104C2C
+
+DRIVER:
+Context: 0x0010D9F8
+Queue: 0x0010DA08
+Worker: 0x00105B70
+Sender: 0x00105B20
+Table: 0x0010D648
+Allocator: 0x00106F24
+Free: 0x00106EE4
+
+SHARED:
+Dispatcher: 0x00102688
+Main completion: 0x001026EC
+cre_mbf: 0x00100058
+del_mbf: 0x00100108
+snd_mbf: 0x0010013C
+rcv_mbf: 0x00100208
+
+INDIRECT CALLBACKS:
+Driver worker: 0x00105BE8
+FUN_00104ED8 callback A: 0x00104F1C
+FUN_00104ED8 callback B: 0x00104F34
+
+================================================================
+FINAL NOTES
+================================================================
+Static read-only analysis only.
+No memory or instructions were modified.
+No functions or symbols were renamed.
+No data types or handler tables were modified.
+
+Store matches are candidate field writes.
+They do not automatically prove function pointers.
+
+Indirect calls are not resolved unless their target
+values can be traced through the program.
+
+Handler table reads are bounded and memory-checked.
+Previous hypotheses are kept separate from observations.
