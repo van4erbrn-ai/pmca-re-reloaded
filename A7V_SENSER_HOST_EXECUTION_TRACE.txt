@@ -1,0 +1,1418 @@
+
+============================================================
+SONY A7V HOST EXECUTION TRACE
+============================================================
+Program: libsencore.so
+Language: AARCH64:LE:64:v8A
+Image base: 00100000
+Mode: READ ONLY
+Output: C:\1\A7V_SENSER_HOST_EXECUTION_TRACE.txt
+
+============================================================
+1. TARGET FUNCTION ANALYSIS
+============================================================
+
+============================================================
+DoExecute @ 0010ec84
+============================================================
+Name: DoExecute
+Entry: 0010ec84
+Body: [[0010ec84, 0010ee3b] [0010ee84, 0010ee9f]]
+Signature: undefined __thiscall DoExecute(HostCommunicationCommand * this, SenserPacket * param_1)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* HostCommunicationCommand::DoExecute(SenserPacket*) */
+
+MemoryData * __thiscall
+HostCommunicationCommand::DoExecute(HostCommunicationCommand *this,SenserPacket *param_1)
+
+{
+  HostCommunicationCommand *pHVar1;
+  char cVar2;
+  int iVar3;
+  char *pcVar4;
+  MemoryData *this_00;
+  undefined4 local_18 [2];
+  undefined4 local_10 [2];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  param_1[0xb] = (SenserPacket)0x82;
+  if (0x100 < *(uint *)(this + 0x18)) {
+    this_00 = (MemoryData *)0x0;
+    cpp_logrec(0x81,"Invalid Parameter Length");
+    goto LAB_0010ece0;
+  }
+  pthread_mutex_lock((pthread_mutex_t *)PTR_mutex_00172fe0);
+  local_18[0] = 0xffffffff;
+                    /* try { // try from 0010ed28 to 0010ed2b has its CatchHandler @ 0010ee7c */
+  DeviceIo::open((DeviceIo *)local_18,"/var/fifo/sen_host_req",0x801);
+  local_10[0] = 0xffffffff;
+                    /* try { // try from 0010ed44 to 0010ed47 has its CatchHandler @ 0010ee74 */
+  DeviceIo::open((DeviceIo *)local_10,"/var/fifo/sen_host_res",0x802);
+  pHVar1 = this + 0x10;
+                    /* try { // try from 0010ed58 to 0010ed77 has its CatchHandler @ 0010ee6c */
+  iVar3 = DeviceIo::write((DeviceIo *)local_18,pHVar1,0x10c);
+  if (iVar3 == 0x10c) {
+                    /* try { // try from 0010eda8 to 0010ee1b has its CatchHandler @ 0010ee6c */
+    cppdump_logrec('\x04',"SEND_HOST_COMU_PACKET",(uchar *)pHVar1,0x10c);
+    cVar2 = DeviceIo::poll((DeviceIo *)local_10,1,30000);
+    if (cVar2 == '\0') {
+      pcVar4 = "ResponseQueue timeout or error!";
+      goto LAB_0010ed70;
+    }
+    iVar3 = DeviceIo::read((DeviceIo *)local_10,pHVar1,0x10c);
+    if (iVar3 != 0x10c) {
+      pcVar4 = "ResponseQueue read failed!";
+      goto LAB_0010ed70;
+    }
+    cppdump_logrec('\x04',"RECV_HOST_COMU_PACKET",(uchar *)pHVar1,0x10c);
+    *(HostCommunicationCommand *)(param_1 + 0xb) = this[0x12];
+    this_00 = operator_new(0x30);
+                    /* try { // try from 0010ee34 to 0010ee37 has its CatchHandler @ 0010ee3c */
+    MemoryData::MemoryData
+              (this_00,(_func_int_uchar_ptr_ulong *)PTR_SenserIfSend_00172f40,this + 0x1c,
+               (ulong)*(uint *)(this + 0x18),(_func_void_void_ptr *)0x0);
+  }
+  else {
+    pcVar4 = "RequestQueue write failed!";
+LAB_0010ed70:
+    cpp_logrec(0x81,pcVar4);
+    this_00 = (MemoryData *)0x0;
+  }
+  DeviceIo::close((DeviceIo *)local_10);
+  DeviceIo::close((DeviceIo *)local_18);
+  pthread_mutex_unlock((pthread_mutex_t *)PTR_mutex_00172fe0);
+LAB_0010ece0:
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return this_00;
+}
+
+
+
+----- DISASSEMBLY -----
+0010ec84  stp x29,x30,[sp, #-0x70]!
+0010ec88  mov x29,sp
+0010ec8c  stp x23,x24,[sp, #0x30]
+0010ec90  adrp x24,0x172000
+0010ec94  stp x19,x20,[sp, #0x10]
+0010ec98  mov x19,x0
+0010ec9c  ldr x0,[x24, #0xe58]
+0010eca0  stp x21,x22,[sp, #0x20]
+0010eca4  mov x21,x1
+0010eca8  ldr x1,[x0]
+0010ecac  str x1,[sp, #0x68]
+0010ecb0  mov x1,#0x0
+0010ecb4  str x25,[sp, #0x40]
+0010ecb8  mov w0,#0xffffff82
+0010ecbc  strb w0,[x21, #0xb]
+0010ecc0  ldr w0,[x19, #0x18]
+0010ecc4  cmp w0,#0x100
+0010ecc8  b.ls 0x0010ecfc
+0010eccc  mov x21,#0x0
+0010ecd0  adrp x1,0x118000
+0010ecd4  mov w0,#0xffffff81
+0010ecd8  add x1,x1,#0xdbd
+0010ecdc  bl 0x0010b3a0
+0010ece0  ldr x24,[x24, #0xe58]
+0010ece4  ldr x0,[sp, #0x68]
+0010ece8  ldr x1,[x24]
+0010ecec  subs x0,x0,x1
+0010ecf0  mov x1,#0x0
+0010ecf4  b.eq 0x0010ee84
+0010ecf8  bl 0x0010aa20
+0010ecfc  adrp x20,0x172000
+0010ed00  add x22,sp,#0x58
+0010ed04  ldr x0,[x20, #0xfe0]
+0010ed08  bl 0x0010a9e0
+0010ed0c  mov w0,#0xffffffff
+0010ed10  adrp x1,0x118000
+0010ed14  mov w23,w0
+0010ed18  add x1,x1,#0xdd6
+0010ed1c  mov w2,#0x801
+0010ed20  str w0,[sp, #0x58]
+0010ed24  mov x0,x22
+0010ed28  bl 0x0010aa80
+0010ed2c  str w23,[sp, #0x60]
+0010ed30  add x23,sp,#0x60
+0010ed34  adrp x1,0x118000
+0010ed38  mov x0,x23
+0010ed3c  add x1,x1,#0xded
+0010ed40  mov w2,#0x802
+0010ed44  bl 0x0010aa80
+0010ed48  add x25,x19,#0x10
+0010ed4c  mov x0,x22
+0010ed50  mov x1,x25
+0010ed54  mov x2,#0x10c
+0010ed58  bl 0x0010a8c0
+0010ed5c  mov w3,w0
+0010ed60  cmp w0,#0x10c
+0010ed64  b.eq 0x0010ed98
+0010ed68  adrp x1,0x118000
+0010ed6c  add x1,x1,#0xe04
+0010ed70  mov w0,#0xffffff81
+0010ed74  bl 0x0010b3a0
+0010ed78  mov x21,#0x0
+0010ed7c  mov x0,x23
+0010ed80  bl 0x0010b1b0
+0010ed84  mov x0,x22
+0010ed88  bl 0x0010b1b0
+0010ed8c  ldr x0,[x20, #0xfe0]
+0010ed90  bl 0x0010ac80
+0010ed94  b 0x0010ece0
+0010ed98  adrp x1,0x118000
+0010ed9c  mov x2,x25
+0010eda0  add x1,x1,#0xe1f
+0010eda4  mov w0,#0x4
+0010eda8  bl 0x0010b3e0
+0010edac  mov x0,x23
+0010edb0  mov w2,#0x7530
+0010edb4  mov w1,#0x1
+0010edb8  bl 0x0010aca0
+0010edbc  tst w0,#0xff
+0010edc0  b.ne 0x0010edd0
+0010edc4  adrp x1,0x118000
+0010edc8  add x1,x1,#0xe35
+0010edcc  b 0x0010ed70
+0010edd0  mov x1,x25
+0010edd4  mov x0,x23
+0010edd8  mov x2,#0x10c
+0010eddc  bl 0x0010a8d0
+0010ede0  mov w3,w0
+0010ede4  cmp w0,#0x10c
+0010ede8  b.eq 0x0010edf8
+0010edec  adrp x1,0x118000
+0010edf0  add x1,x1,#0xe55
+0010edf4  b 0x0010ed70
+0010edf8  adrp x1,0x118000
+0010edfc  mov x2,x25
+0010ee00  add x1,x1,#0xe70
+0010ee04  mov w0,#0x4
+0010ee08  bl 0x0010b3e0
+0010ee0c  ldrb w0,[x19, #0x12]
+0010ee10  strb w0,[x21, #0xb]
+0010ee14  mov x0,#0x30
+0010ee18  bl 0x0010b0b0
+0010ee1c  adrp x1,0x172000
+0010ee20  ldr w3,[x19, #0x18]
+0010ee24  mov x21,x0
+0010ee28  add x2,x19,#0x1c
+0010ee2c  ldr x1,[x1, #0xf40]
+0010ee30  mov x4,#0x0
+0010ee34  bl 0x0010a940
+0010ee38  b 0x0010ed7c
+0010ee84  mov x0,x21
+0010ee88  ldp x19,x20,[sp, #0x10]
+0010ee8c  ldp x21,x22,[sp, #0x20]
+0010ee90  ldp x23,x24,[sp, #0x30]
+0010ee94  ldr x25,[sp, #0x40]
+0010ee98  ldp x29,x30,[sp], #0x70
+0010ee9c  ret
+
+----- REFERENCES TO FUNCTION -----
+FROM Entry Point TYPE EXTERNAL CALLER <unknown>
+FROM 0015e1fc TYPE INDIRECTION CALLER <unknown>
+FROM 0015f748 TYPE DATA CALLER <unknown>
+FROM 0016134e TYPE DATA CALLER <unknown>
+FROM 00161371 TYPE DATA CALLER <unknown>
+FROM 00172b08 TYPE DATA CALLER <unknown>
+
+============================================================
+HostCommunicationCommand_DTOR_1 @ 0010f3b0
+============================================================
+Name: ~HostCommunicationCommand
+Entry: 0010f3b0
+Body: [[0010f3b0, 0010f3c3]]
+Signature: undefined __thiscall ~HostCommunicationCommand(HostCommunicationCommand * this)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* HostCommunicationCommand::~HostCommunicationCommand() */
+
+void __thiscall HostCommunicationCommand::~HostCommunicationCommand(HostCommunicationCommand *this)
+
+{
+  *(undefined **)this = PTR_vtable_00172ef0 + 0x10;
+  Command::~Command((Command *)this);
+  return;
+}
+
+
+
+----- DISASSEMBLY -----
+0010f3b0  adrp x1,0x172000
+0010f3b4  ldr x1,[x1, #0xef0]
+0010f3b8  add x1,x1,#0x10
+0010f3bc  str x1,[x0]
+0010f3c0  b 0x0010b370
+
+----- REFERENCES TO FUNCTION -----
+FROM Entry Point TYPE EXTERNAL CALLER <unknown>
+FROM 00173250 TYPE DATA CALLER <unknown>
+FROM 0010accc TYPE COMPUTED_CALL CALLER ~HostCommunicationCommand@0010acc0
+FROM 0015e254 TYPE INDIRECTION CALLER <unknown>
+FROM 0015f8f0 TYPE DATA CALLER <unknown>
+FROM 00172af8 TYPE DATA CALLER <unknown>
+
+============================================================
+HostCommunicationCommand_DTOR_2 @ 0010f3c4
+============================================================
+Name: ~HostCommunicationCommand
+Entry: 0010f3c4
+Body: [[0010f3c4, 0010f3eb]]
+Signature: undefined __thiscall ~HostCommunicationCommand(HostCommunicationCommand * this)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* HostCommunicationCommand::~HostCommunicationCommand() */
+
+void __thiscall HostCommunicationCommand::~HostCommunicationCommand(HostCommunicationCommand *this)
+
+{
+  ~HostCommunicationCommand(this);
+  operator_delete(this,0x120);
+  return;
+}
+
+
+
+----- DISASSEMBLY -----
+0010f3c4  stp x29,x30,[sp, #-0x20]!
+0010f3c8  mov x29,sp
+0010f3cc  str x19,[sp, #0x10]
+0010f3d0  mov x19,x0
+0010f3d4  bl 0x0010acc0
+0010f3d8  mov x0,x19
+0010f3dc  mov x1,#0x120
+0010f3e0  ldr x19,[sp, #0x10]
+0010f3e4  ldp x29,x30,[sp], #0x20
+0010f3e8  b 0x0010b0e0
+
+----- REFERENCES TO FUNCTION -----
+FROM Entry Point TYPE EXTERNAL CALLER <unknown>
+FROM 0015e25c TYPE INDIRECTION CALLER <unknown>
+FROM 0015f904 TYPE DATA CALLER <unknown>
+FROM 00172b00 TYPE DATA CALLER <unknown>
+
+============================================================
+UnloadSenserPluginModules @ 0010f204
+============================================================
+Name: UnloadSenserPluginModules
+Entry: 0010f204
+Body: [[0010f204, 0010f243]]
+Signature: undefined UnloadSenserPluginModules(void)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* UnloadSenserPluginModules() */
+
+void UnloadSenserPluginModules(void)
+
+{
+  long *plVar1;
+  long lVar2;
+  
+  plVar1 = &DAT_00173b88;
+  lVar2 = 0x20;
+  do {
+    if (*plVar1 != 0) {
+      dlclose();
+      *plVar1 = 0;
+    }
+    plVar1 = plVar1 + 2;
+    lVar2 = lVar2 + -1;
+  } while (lVar2 != 0);
+  return;
+}
+
+
+
+----- DISASSEMBLY -----
+0010f204  stp x29,x30,[sp, #-0x20]!
+0010f208  mov x29,sp
+0010f20c  stp x19,x20,[sp, #0x10]
+0010f210  adrp x19,0x173000
+0010f214  add x19,x19,#0xb88
+0010f218  mov x20,#0x20
+0010f21c  ldr x0,[x19]
+0010f220  cbz x0,0x0010f22c
+0010f224  bl 0x0010afc0
+0010f228  str xzr,[x19]
+0010f22c  add x19,x19,#0x10
+0010f230  subs x20,x20,#0x1
+0010f234  b.ne 0x0010f21c
+0010f238  ldp x19,x20,[sp, #0x10]
+0010f23c  ldp x29,x30,[sp], #0x20
+0010f240  ret
+
+----- REFERENCES TO FUNCTION -----
+FROM Entry Point TYPE EXTERNAL CALLER <unknown>
+FROM 001733b8 TYPE DATA CALLER <unknown>
+FROM 0010af9c TYPE COMPUTED_CALL CALLER UnloadSenserPluginModules@0010af90
+FROM 0015e21c TYPE INDIRECTION CALLER <unknown>
+FROM 0015f818 TYPE DATA CALLER <unknown>
+
+============================================================
+GetPluginModule @ 0010f068
+============================================================
+Name: GetPluginModule
+Entry: 0010f068
+Body: [[0010f068, 0010f203]]
+Signature: undefined __cdecl GetPluginModule(char * param_1, ushort param_2, uchar param_3)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* GetPluginModule(char const*, unsigned short, unsigned char) */
+
+void GetPluginModule(char *param_1,ushort param_2,uchar param_3)
+
+{
+  uint uVar1;
+  int iVar2;
+  long lVar3;
+  size_t sVar4;
+  uchar *__s;
+  long *plVar5;
+  char local_28 [8];
+  char local_20 [2];
+  undefined8 local_1e;
+  undefined8 uStack_16;
+  undefined4 local_e;
+  undefined2 local_a;
+  long local_8;
+  
+  uVar1 = (uint)param_3 | (uint)param_2 << 0x10;
+  plVar5 = &DAT_00173b88;
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  lVar3 = 0x21;
+  while ((*plVar5 != 0 && (lVar3 = lVar3 + -1, lVar3 != 0))) {
+    if (uVar1 == *(uint *)(plVar5 + 1)) goto LAB_0010f180;
+    plVar5 = plVar5 + 2;
+  }
+  lVar3 = 0x21;
+  for (plVar5 = &DAT_00173b88; *plVar5 != 0; plVar5 = plVar5 + 2) {
+    lVar3 = lVar3 + -1;
+    if (lVar3 == 0) {
+      plVar5 = &HostCommunicationCommand::mutex;
+      break;
+    }
+  }
+  local_e = 0;
+  local_a = 0;
+  local_28 = (char  [8])s__usr_lib__00119020._0_8_;
+  local_20 = (char  [2])s__usr_lib__00119020._8_2_;
+  local_1e = 0;
+  uStack_16 = 0;
+  if (plVar5 == &HostCommunicationCommand::mutex) {
+    cpp_logrec(0x81,"PluginResourceEmpty!");
+  }
+  else {
+    sVar4 = strlen(local_28);
+    __snprintf_chk(local_28 + sVar4,0x20 - sVar4,1,0xffffffffffffffff,param_1,param_3);
+    iVar2 = access(local_28,0);
+    if (iVar2 == 0) {
+      lVar3 = dlopen(local_28,1);
+      *plVar5 = lVar3;
+      if (lVar3 != 0) {
+        *(uint *)(plVar5 + 1) = uVar1;
+LAB_0010f180:
+        lVar3 = *plVar5;
+        goto LAB_0010f1c0;
+      }
+      iVar2 = access(local_28,0);
+      if (iVar2 == 0) {
+        __s = (uchar *)dlerror();
+        sVar4 = strlen((char *)__s);
+        cppdump_logrec(0x81,"DL_ERROR",__s,(uint)sVar4);
+      }
+    }
+  }
+  lVar3 = 0;
+LAB_0010f1c0:
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar3,local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return;
+}
+
+
+
+----- DISASSEMBLY -----
+0010f068  stp x29,x30,[sp, #-0x70]!
+0010f06c  mov x29,sp
+0010f070  stp x19,x20,[sp, #0x10]
+0010f074  adrp x20,0x172000
+0010f078  stp x23,x24,[sp, #0x30]
+0010f07c  mov x23,x0
+0010f080  and w24,w2,#0xff
+0010f084  ldr x0,[x20, #0xe58]
+0010f088  stp x21,x22,[sp, #0x20]
+0010f08c  orr w22,w24,w1, LSL #0x10
+0010f090  adrp x1,0x173000
+0010f094  add x19,x1,#0xb88
+0010f098  ldr x2,[x0]
+0010f09c  str x2,[sp, #0x68]
+0010f0a0  mov x2,#0x0
+0010f0a4  mov x0,#0x21
+0010f0a8  ldr x2,[x19]
+0010f0ac  cbz x2,0x0010f0cc
+0010f0b0  subs x0,x0,#0x1
+0010f0b4  b.eq 0x0010f0cc
+0010f0b8  ldr w2,[x19, #0x8]
+0010f0bc  cmp w22,w2
+0010f0c0  b.eq 0x0010f180
+0010f0c4  add x19,x19,#0x10
+0010f0c8  b 0x0010f0a8
+0010f0cc  add x19,x1,#0xb88
+0010f0d0  mov x3,#0x21
+0010f0d4  ldr x0,[x19]
+0010f0d8  cbz x0,0x0010f0f4
+0010f0dc  subs x3,x3,#0x1
+0010f0e0  b.eq 0x0010f0ec
+0010f0e4  add x19,x19,#0x10
+0010f0e8  b 0x0010f0d4
+0010f0ec  add x19,x1,#0xb88
+0010f0f0  add x19,x19,#0x200
+0010f0f4  adrp x3,0x119000
+0010f0f8  add x3,x3,#0x20
+0010f0fc  add x1,x1,#0xb88
+0010f100  stur wzr,[sp, #0x62]
+0010f104  strh wzr,[sp, #0x66]
+0010f108  add x1,x1,#0x200
+0010f10c  ldr x0,[x3]
+0010f110  str x0,[sp, #0x48]
+0010f114  ldrh w0,[x3, #0x8]
+0010f118  add x21,sp,#0x48
+0010f11c  strh w0,[sp, #0x50]
+0010f120  add x0,sp,#0x2
+0010f124  cmp x19,x1
+0010f128  stp xzr,xzr,[x0, #0x50]
+0010f12c  b.eq 0x0010f1dc
+0010f130  mov x0,x21
+0010f134  bl 0x0010a9f0
+0010f138  mov w5,w24
+0010f13c  mov x4,x23
+0010f140  mov x3,#-0x1
+0010f144  mov w2,#0x1
+0010f148  mov x1,#0x20
+0010f14c  sub x1,x1,x0
+0010f150  add x0,x21,x0
+0010f154  bl 0x0010ad00
+0010f158  mov x0,x21
+0010f15c  mov w1,#0x0
+0010f160  bl 0x0010ade0
+0010f164  cbnz w0,0x0010f1bc
+0010f168  mov x0,x21
+0010f16c  mov w1,#0x1
+0010f170  bl 0x0010af00
+0010f174  str x0,[x19]
+0010f178  cbz x0,0x0010f188
+0010f17c  str w22,[x19, #0x8]
+0010f180  ldr x0,[x19]
+0010f184  b 0x0010f1c0
+0010f188  mov x0,x21
+0010f18c  mov w1,#0x0
+0010f190  bl 0x0010ade0
+0010f194  cbnz w0,0x0010f1bc
+0010f198  bl 0x0010acd0
+0010f19c  mov x19,x0
+0010f1a0  bl 0x0010a9f0
+0010f1a4  mov w3,w0
+0010f1a8  adrp x1,0x118000
+0010f1ac  mov x2,x19
+0010f1b0  add x1,x1,#0xeca
+0010f1b4  mov w0,#0xffffff81
+0010f1b8  bl 0x0010b3e0
+0010f1bc  mov x0,#0x0
+0010f1c0  ldr x20,[x20, #0xe58]
+0010f1c4  ldr x1,[sp, #0x68]
+0010f1c8  ldr x2,[x20]
+0010f1cc  subs x1,x1,x2
+0010f1d0  mov x2,#0x0
+0010f1d4  b.eq 0x0010f1f0
+0010f1d8  bl 0x0010aa20
+0010f1dc  adrp x1,0x118000
+0010f1e0  mov w0,#0xffffff81
+0010f1e4  add x1,x1,#0xed3
+0010f1e8  bl 0x0010b3a0
+0010f1ec  b 0x0010f1bc
+0010f1f0  ldp x19,x20,[sp, #0x10]
+0010f1f4  ldp x21,x22,[sp, #0x20]
+0010f1f8  ldp x23,x24,[sp, #0x30]
+0010f1fc  ldp x29,x30,[sp], #0x70
+0010f200  ret
+
+----- REFERENCES TO FUNCTION -----
+FROM Entry Point TYPE EXTERNAL CALLER <unknown>
+FROM 001735a0 TYPE DATA CALLER <unknown>
+FROM 0010b36c TYPE COMPUTED_CALL CALLER GetPluginModule@0010b360
+FROM 0015e214 TYPE INDIRECTION CALLER <unknown>
+FROM 0015f7e4 TYPE DATA CALLER <unknown>
+
+============================================================
+CreatePluginCommand @ 0010f994
+============================================================
+Name: CreatePluginCommand
+Entry: 0010f994
+Body: [[0010f994, 0010fb87] [0010fbe0, 0010fbfb]]
+Signature: undefined __cdecl CreatePluginCommand(void * param_1, ushort param_2, ulong param_3)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* CreatePluginCommand(void*, unsigned short, unsigned long) */
+
+long * CreatePluginCommand(void *param_1,ushort param_2,ulong param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  DiscardRecvData *pDVar3;
+  long *plVar4;
+  code *pcVar5;
+  _func_int_int *p_Var6;
+  WriteDeviceData *this;
+  WriteDeviceData *pWVar7;
+  void *pvVar8;
+  MemoryData *this_00;
+  WriteDeviceData *local_20;
+  code *local_18;
+  _func_void_void_ptr *local_10;
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  plVar4 = (long *)0x0;
+  if (param_1 == (void *)0x0) goto LAB_0010fa1c;
+  lVar2 = FUN_0010e9a8(param_1,"command%04X",param_2);
+  if (lVar2 == 0) {
+    pDVar3 = operator_new(8);
+                    /* try { // try from 0010f9f4 to 0010f9f7 has its CatchHandler @ 0010fb88 */
+    NoAction::DiscardRecvData::DiscardRecvData(pDVar3);
+    plVar4 = operator_new(0x18);
+    *plVar4 = (long)(PTR_vtable_00172e60 + 0x10);
+    plVar4[1] = (long)pDVar3;
+    *(undefined1 *)(plVar4 + 2) = 0x80;
+    goto LAB_0010fa1c;
+  }
+  local_20 = (WriteDeviceData *)0x0;
+  pcVar5 = (code *)FUN_0010e9a8(param_1,"open%04X",param_2);
+  if (pcVar5 == (code *)0x0) {
+    pcVar5 = (code *)FUN_0010e9a8(param_1,"memory%04X",param_2);
+    if (pcVar5 != (code *)0x0) {
+      local_18 = (code *)0x0;
+      local_10 = (_func_void_void_ptr *)0x0;
+      (*pcVar5)(&local_18);
+      if (local_18 != (code *)0x0) {
+        pvVar8 = (void *)(*local_18)(param_3);
+        this_00 = operator_new(0x30);
+                    /* try { // try from 0010fb5c to 0010fb5f has its CatchHandler @ 0010fbc8 */
+        MemoryData::MemoryData
+                  (this_00,(_func_int_uchar_ptr_ulong *)PTR_SenserIfReceive_00172e80,pvVar8,param_3,
+                   local_10);
+        pWVar7 = local_20;
+        local_20 = (WriteDeviceData *)this_00;
+        goto LAB_0010faec;
+      }
+    }
+LAB_0010faf4:
+                    /* try { // try from 0010faf8 to 0010fb43 has its CatchHandler @ 0010fbd8 */
+    plVar4 = operator_new(0x18);
+    plVar4[2] = lVar2;
+    *plVar4 = (long)(PTR_vtable_00172f50 + 0x10);
+    plVar4[1] = 0;
+  }
+  else {
+                    /* try { // try from 0010fa60 to 0010fa77 has its CatchHandler @ 0010fbd8 */
+    iVar1 = (*pcVar5)(param_3);
+    if (iVar1 != -1) {
+      p_Var6 = (_func_int_int *)FUN_0010e9a8(param_1,"close%04X",param_2);
+      this = operator_new(0x30);
+                    /* try { // try from 0010fae0 to 0010fae3 has its CatchHandler @ 0010fbbc */
+      WriteDeviceData::WriteDeviceData(this,iVar1,p_Var6,0x8000);
+      pWVar7 = local_20;
+      local_20 = this;
+LAB_0010faec:
+      if (pWVar7 != (WriteDeviceData *)0x0) {
+        FUN_0010eb6c();
+      }
+      goto LAB_0010faf4;
+    }
+    pDVar3 = operator_new(8);
+                    /* try { // try from 0010fa7c to 0010fa7f has its CatchHandler @ 0010fba0 */
+    NoAction::DiscardRecvData::DiscardRecvData(pDVar3);
+                    /* try { // try from 0010fa84 to 0010facf has its CatchHandler @ 0010fbd8 */
+    plVar4 = operator_new(0x18);
+    *plVar4 = (long)(PTR_vtable_00172e60 + 0x10);
+    plVar4[1] = (long)pDVar3;
+    *(undefined1 *)(plVar4 + 2) = 0x82;
+  }
+  std::unique_ptr<PacketData,std::default_delete<PacketData>>::~unique_ptr
+            ((unique_ptr<PacketData,std::default_delete<PacketData>> *)&local_20);
+LAB_0010fa1c:
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return plVar4;
+}
+
+
+
+----- DISASSEMBLY -----
+0010f994  stp x29,x30,[sp, #-0x70]!
+0010f998  mov x29,sp
+0010f99c  stp x21,x22,[sp, #0x20]
+0010f9a0  adrp x21,0x172000
+0010f9a4  mov x22,x2
+0010f9a8  stp x23,x24,[sp, #0x30]
+0010f9ac  and w23,w1,#0xffff
+0010f9b0  ldr x1,[x21, #0xe58]
+0010f9b4  stp x19,x20,[sp, #0x10]
+0010f9b8  mov x19,x0
+0010f9bc  ldr x2,[x1]
+0010f9c0  str x2,[sp, #0x68]
+0010f9c4  mov x2,#0x0
+0010f9c8  str x25,[sp, #0x40]
+0010f9cc  cbz x0,0x0010fa1c
+0010f9d0  mov w2,w23
+0010f9d4  adrp x1,0x118000
+0010f9d8  add x1,x1,#0xf42
+0010f9dc  bl 0x0010e9a8
+0010f9e0  mov x24,x0
+0010f9e4  cbnz x0,0x0010fa38
+0010f9e8  mov x0,#0x8
+0010f9ec  bl 0x0010b0b0
+0010f9f0  mov x20,x0
+0010f9f4  bl 0x0010a960
+0010f9f8  mov x0,#0x18
+0010f9fc  bl 0x0010b0b0
+0010fa00  mov x19,x0
+0010fa04  adrp x0,0x172000
+0010fa08  ldr x0,[x0, #0xe60]
+0010fa0c  add x0,x0,#0x10
+0010fa10  stp x0,x20,[x19]
+0010fa14  mov w0,#0xffffff80
+0010fa18  strb w0,[x19, #0x10]
+0010fa1c  ldr x21,[x21, #0xe58]
+0010fa20  ldr x0,[sp, #0x68]
+0010fa24  ldr x1,[x21]
+0010fa28  subs x0,x0,x1
+0010fa2c  mov x1,#0x0
+0010fa30  b.eq 0x0010fbe0
+0010fa34  bl 0x0010aa20
+0010fa38  adrp x1,0x118000
+0010fa3c  add x1,x1,#0xf4e
+0010fa40  mov w2,w23
+0010fa44  mov x0,x19
+0010fa48  add x20,sp,#0x50
+0010fa4c  str xzr,[sp, #0x50]
+0010fa50  bl 0x0010e9a8
+0010fa54  mov x1,x0
+0010fa58  cbz x0,0x0010fb00
+0010fa5c  mov x0,x22
+0010fa60  blr x1
+0010fa64  mov w25,w0
+0010fa68  cmn w0,#0x1
+0010fa6c  b.ne 0x0010fab0
+0010fa70  mov x0,#0x8
+0010fa74  bl 0x0010b0b0
+0010fa78  mov x22,x0
+0010fa7c  bl 0x0010a960
+0010fa80  mov x0,#0x18
+0010fa84  bl 0x0010b0b0
+0010fa88  mov x19,x0
+0010fa8c  adrp x0,0x172000
+0010fa90  ldr x0,[x0, #0xe60]
+0010fa94  add x0,x0,#0x10
+0010fa98  stp x0,x22,[x19]
+0010fa9c  mov w0,#0xffffff82
+0010faa0  strb w0,[x19, #0x10]
+0010faa4  mov x0,x20
+0010faa8  bl 0x0010b1d0
+0010faac  b 0x0010fa1c
+0010fab0  mov w2,w23
+0010fab4  adrp x1,0x118000
+0010fab8  add x1,x1,#0xf57
+0010fabc  mov x0,x19
+0010fac0  bl 0x0010e9a8
+0010fac4  mov x19,x0
+0010fac8  mov x0,#0x30
+0010facc  bl 0x0010b0b0
+0010fad0  mov x22,x0
+0010fad4  mov x2,x19
+0010fad8  mov w1,w25
+0010fadc  mov x3,#0x8000
+0010fae0  bl 0x0010b8b0
+0010fae4  ldr x0,[sp, #0x50]
+0010fae8  str x22,[sp, #0x50]
+0010faec  cbz x0,0x0010faf4
+0010faf0  bl 0x0010eb6c
+0010faf4  mov x0,#0x18
+0010faf8  bl 0x0010b0b0
+0010fafc  b 0x0010fb6c
+0010fb00  adrp x1,0x118000
+0010fb04  add x1,x1,#0xf61
+0010fb08  mov w2,w23
+0010fb0c  mov x0,x19
+0010fb10  bl 0x0010e9a8
+0010fb14  mov x1,x0
+0010fb18  cbz x0,0x0010faf4
+0010fb1c  stp xzr,xzr,[sp, #0x58]
+0010fb20  add x0,sp,#0x58
+0010fb24  blr x1
+0010fb28  ldr x1,[sp, #0x58]
+0010fb2c  cbz x1,0x0010faf4
+0010fb30  mov x0,x22
+0010fb34  blr x1
+0010fb38  mov x19,x0
+0010fb3c  mov x0,#0x30
+0010fb40  bl 0x0010b0b0
+0010fb44  adrp x1,0x172000
+0010fb48  mov x23,x0
+0010fb4c  ldr x4,[sp, #0x60]
+0010fb50  mov x3,x22
+0010fb54  ldr x1,[x1, #0xe80]
+0010fb58  mov x2,x19
+0010fb5c  bl 0x0010a940
+0010fb60  ldr x0,[sp, #0x50]
+0010fb64  str x23,[sp, #0x50]
+0010fb68  b 0x0010faec
+0010fb6c  adrp x1,0x172000
+0010fb70  mov x19,x0
+0010fb74  str x24,[x0, #0x10]
+0010fb78  ldr x1,[x1, #0xf50]
+0010fb7c  add x1,x1,#0x10
+0010fb80  stp x1,xzr,[x0]
+0010fb84  b 0x0010faa4
+0010fbe0  mov x0,x19
+0010fbe4  ldp x19,x20,[sp, #0x10]
+0010fbe8  ldp x21,x22,[sp, #0x20]
+0010fbec  ldp x23,x24,[sp, #0x30]
+0010fbf0  ldr x25,[sp, #0x40]
+0010fbf4  ldp x29,x30,[sp], #0x70
+0010fbf8  ret
+
+----- REFERENCES TO FUNCTION -----
+FROM Entry Point TYPE EXTERNAL CALLER <unknown>
+FROM 00173338 TYPE DATA CALLER <unknown>
+FROM 0010ae9c TYPE COMPUTED_CALL CALLER CreatePluginCommand@0010ae90
+FROM 0015e2cc TYPE INDIRECTION CALLER <unknown>
+FROM 0015fb1c TYPE DATA CALLER <unknown>
+FROM 001613ea TYPE DATA CALLER <unknown>
+FROM 001613f3 TYPE DATA CALLER <unknown>
+FROM 0016141c TYPE DATA CALLER <unknown>
+
+============================================================
+HostCommunicationCommand_CTOR @ 0010f4a0
+============================================================
+Name: HostCommunicationCommand
+Entry: 0010f4a0
+Body: [[0010f4a0, 0010f543] [0010f56c, 0010f57b]]
+Signature: undefined __thiscall HostCommunicationCommand(HostCommunicationCommand * this, SenserPacket * param_1, CommandCodeType * param_2)
+Thunk: false
+
+----- DECOMPILATION -----
+
+/* HostCommunicationCommand::HostCommunicationCommand(SenserPacket const*, CommandCodeType const&)
+    */
+
+void __thiscall
+HostCommunicationCommand::HostCommunicationCommand
+          (HostCommunicationCommand *this,SenserPacket *param_1,CommandCodeType *param_2)
+
+{
+  undefined4 uVar1;
+  uint uVar2;
+  MemoryData *this_00;
+  long lVar3;
+  
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined **)this = PTR_vtable_00172ef0 + 0x10;
+  uVar2 = (0xc - (int)*(undefined8 *)PTR_NumberOfBytesReceived_00172eb8) + *(int *)param_1;
+  *(uint *)(this + 0x18) = uVar2;
+  if (uVar2 < 0x101) {
+    *(undefined2 *)(this + 0x10) = *(undefined2 *)(param_1 + 4);
+    uVar1 = *(undefined4 *)param_2;
+    this[0x12] = (HostCommunicationCommand)0x0;
+    *(undefined4 *)(this + 0x14) = uVar1;
+                    /* try { // try from 0010f508 to 0010f50b has its CatchHandler @ 0010f564 */
+    this_00 = operator_new(0x30);
+                    /* try { // try from 0010f524 to 0010f527 has its CatchHandler @ 0010f544 */
+    MemoryData::MemoryData
+              (this_00,(_func_int_uchar_ptr_ulong *)PTR_SenserIfReceive_00172e80,this + 0x1c,
+               (ulong)*(uint *)(this + 0x18),(_func_void_void_ptr *)0x0);
+    lVar3 = *(long *)(this + 8);
+    *(MemoryData **)(this + 8) = this_00;
+    if (lVar3 != 0) {
+      FUN_0010eb6c();
+      return;
+    }
+  }
+  return;
+}
+
+
+
+----- DISASSEMBLY -----
+0010f4a0  stp x29,x30,[sp, #-0x30]!
+0010f4a4  mov x29,sp
+0010f4a8  stp x19,x20,[sp, #0x10]
+0010f4ac  mov x19,x0
+0010f4b0  str x21,[sp, #0x20]
+0010f4b4  str xzr,[x0, #0x8]
+0010f4b8  adrp x0,0x172000
+0010f4bc  ldr x0,[x0, #0xef0]
+0010f4c0  add x0,x0,#0x10
+0010f4c4  str x0,[x19]
+0010f4c8  adrp x0,0x172000
+0010f4cc  ldr x0,[x0, #0xeb8]
+0010f4d0  ldr x3,[x0]
+0010f4d4  mov x0,#0xc
+0010f4d8  sub x0,x0,x3
+0010f4dc  ldr w3,[x1]
+0010f4e0  add x0,x0,x3
+0010f4e4  str w0,[x19, #0x18]
+0010f4e8  cmp w0,#0x100
+0010f4ec  b.hi 0x0010f56c
+0010f4f0  ldrh w0,[x1, #0x4]
+0010f4f4  strh w0,[x19, #0x10]
+0010f4f8  ldr w0,[x2]
+0010f4fc  strb wzr,[x19, #0x12]
+0010f500  str w0,[x19, #0x14]
+0010f504  mov x0,#0x30
+0010f508  bl 0x0010b0b0
+0010f50c  adrp x1,0x172000
+0010f510  ldr w3,[x19, #0x18]
+0010f514  mov x21,x0
+0010f518  add x2,x19,#0x1c
+0010f51c  ldr x1,[x1, #0xe80]
+0010f520  mov x4,#0x0
+0010f524  bl 0x0010a940
+0010f528  ldr x0,[x19, #0x8]
+0010f52c  str x21,[x19, #0x8]
+0010f530  cbz x0,0x0010f56c
+0010f534  ldp x19,x20,[sp, #0x10]
+0010f538  ldr x21,[sp, #0x20]
+0010f53c  ldp x29,x30,[sp], #0x30
+0010f540  b 0x0010eb6c
+0010f56c  ldp x19,x20,[sp, #0x10]
+0010f570  ldr x21,[sp, #0x20]
+0010f574  ldp x29,x30,[sp], #0x30
+0010f578  ret
+
+----- REFERENCES TO FUNCTION -----
+FROM Entry Point TYPE EXTERNAL CALLER <unknown>
+FROM 001735f0 TYPE DATA CALLER <unknown>
+FROM 0010b40c TYPE COMPUTED_CALL CALLER HostCommunicationCommand@0010b400
+FROM 0015e294 TYPE INDIRECTION CALLER <unknown>
+FROM 0015f9d0 TYPE DATA CALLER <unknown>
+FROM 001613a6 TYPE DATA CALLER <unknown>
+
+============================================================
+2. HOST VTABLE ANALYSIS
+============================================================
+Vtable candidate: 00172ae8
+Memory readable: true
+FROM Entry Point TYPE EXTERNAL CALLER <unknown>
+FROM 00172ef0 TYPE DATA CALLER <unknown>
+
+Vtable entries:
+OFFSET +0x00 ADDRESS 00172ae8 VALUE 0x0000000000000000
+OFFSET +0x08 ADDRESS 00172af0 VALUE 0x00000000001727D8
+  RESOLVED: no function at raw pointer
+OFFSET +0x10 ADDRESS 00172af8 VALUE 0x000000000010F3B0
+  RESOLVED: ~HostCommunicationCommand @ 0010f3b0
+OFFSET +0x18 ADDRESS 00172b00 VALUE 0x000000000010F3C4
+  RESOLVED: ~HostCommunicationCommand @ 0010f3c4
+OFFSET +0x20 ADDRESS 00172b08 VALUE 0x000000000010EC84
+  RESOLVED: DoExecute @ 0010ec84
+OFFSET +0x28 ADDRESS 00172b10 VALUE 0x00000000001751E0
+  RESOLVED: osal_valloc_msg_wait @ 001751e0
+OFFSET +0x30 ADDRESS 00172b18 VALUE 0x0000000000119857
+  RESOLVED: no function at raw pointer
+OFFSET +0x38 ADDRESS 00172b20 VALUE 0x0000000000175420
+  RESOLVED: fwrite @ 00175420
+OFFSET +0x40 ADDRESS 00172b28 VALUE 0x0000000000119866
+  RESOLVED: no function at raw pointer
+OFFSET +0x48 ADDRESS 00172b30 VALUE 0x0000000100000000
+  RESOLVED: no function at raw pointer
+OFFSET +0x50 ADDRESS 00172b38 VALUE 0x0000000000172B10
+  RESOLVED: no function at raw pointer
+OFFSET +0x58 ADDRESS 00172b40 VALUE 0x0000000000000000
+OFFSET +0x60 ADDRESS 00172b48 VALUE 0x0000000000175420
+  RESOLVED: fwrite @ 00175420
+OFFSET +0x68 ADDRESS 00172b50 VALUE 0x00000000001198A1
+  RESOLVED: no function at raw pointer
+OFFSET +0x70 ADDRESS 00172b58 VALUE 0x0000000200000000
+  RESOLVED: no function at raw pointer
+OFFSET +0x78 ADDRESS 00172b60 VALUE 0x00000000001726E0
+  RESOLVED: no function at raw pointer
+
+============================================================
+3. PLUGIN CACHE REFERENCES
+============================================================
+Cache address: 00173b88
+Memory contains: true
+FROM 0010f0a8 TYPE READ CALLER GetPluginModule@0010f068
+FROM 0010f0d4 TYPE READ CALLER GetPluginModule@0010f068
+FROM 0010f21c TYPE READ CALLER UnloadSenserPluginModules@0010f204
+FROM 0010f228 TYPE WRITE CALLER UnloadSenserPluginModules@0010f204
+
+Known cache access addresses:
+
+ACCESS SITE: 0010f0a8
+Instruction: ldr x2,[x19]
+Function: GetPluginModule @ 0010f068
+
+ACCESS SITE: 0010f0d4
+Instruction: ldr x0,[x19]
+Function: GetPluginModule @ 0010f068
+
+ACCESS SITE: 0010f21c
+Instruction: ldr x0,[x19]
+Function: UnloadSenserPluginModules @ 0010f204
+
+ACCESS SITE: 0010f228
+Instruction: str xzr,[x19]
+Function: UnloadSenserPluginModules @ 0010f204
+
+============================================================
+4. CACHE MEMORY MAP AND INITIALIZATION
+============================================================
+Block: .bss
+Start: 00173ac0
+End: 0017409f
+Size: 1504
+Initialized: false
+Read: true
+Write: true
+Execute: false
+
+First 8 cache slots:
+
+SLOT 0 @ 00173b88
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173b88
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.read64(A7V_SENSER_HOST_EXECUTION_TRACE.java:158)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.auditCacheMemoryMap(A7V_SENSER_HOST_EXECUTION_TRACE.java:399)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.lambda$run$3(A7V_SENSER_HOST_EXECUTION_TRACE.java:83)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.runSection(A7V_SENSER_HOST_EXECUTION_TRACE.java:112)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.run(A7V_SENSER_HOST_EXECUTION_TRACE.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+SLOT 1 @ 00173b98
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173b98
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.read64(A7V_SENSER_HOST_EXECUTION_TRACE.java:158)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.auditCacheMemoryMap(A7V_SENSER_HOST_EXECUTION_TRACE.java:399)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.lambda$run$3(A7V_SENSER_HOST_EXECUTION_TRACE.java:83)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.runSection(A7V_SENSER_HOST_EXECUTION_TRACE.java:112)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.run(A7V_SENSER_HOST_EXECUTION_TRACE.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+SLOT 2 @ 00173ba8
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173ba8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.read64(A7V_SENSER_HOST_EXECUTION_TRACE.java:158)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.auditCacheMemoryMap(A7V_SENSER_HOST_EXECUTION_TRACE.java:399)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.lambda$run$3(A7V_SENSER_HOST_EXECUTION_TRACE.java:83)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.runSection(A7V_SENSER_HOST_EXECUTION_TRACE.java:112)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.run(A7V_SENSER_HOST_EXECUTION_TRACE.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+SLOT 3 @ 00173bb8
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173bb8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.read64(A7V_SENSER_HOST_EXECUTION_TRACE.java:158)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.auditCacheMemoryMap(A7V_SENSER_HOST_EXECUTION_TRACE.java:399)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.lambda$run$3(A7V_SENSER_HOST_EXECUTION_TRACE.java:83)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.runSection(A7V_SENSER_HOST_EXECUTION_TRACE.java:112)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.run(A7V_SENSER_HOST_EXECUTION_TRACE.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+SLOT 4 @ 00173bc8
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173bc8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.read64(A7V_SENSER_HOST_EXECUTION_TRACE.java:158)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.auditCacheMemoryMap(A7V_SENSER_HOST_EXECUTION_TRACE.java:399)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.lambda$run$3(A7V_SENSER_HOST_EXECUTION_TRACE.java:83)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.runSection(A7V_SENSER_HOST_EXECUTION_TRACE.java:112)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.run(A7V_SENSER_HOST_EXECUTION_TRACE.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+SLOT 5 @ 00173bd8
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173bd8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.read64(A7V_SENSER_HOST_EXECUTION_TRACE.java:158)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.auditCacheMemoryMap(A7V_SENSER_HOST_EXECUTION_TRACE.java:399)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.lambda$run$3(A7V_SENSER_HOST_EXECUTION_TRACE.java:83)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.runSection(A7V_SENSER_HOST_EXECUTION_TRACE.java:112)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.run(A7V_SENSER_HOST_EXECUTION_TRACE.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+SLOT 6 @ 00173be8
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173be8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.read64(A7V_SENSER_HOST_EXECUTION_TRACE.java:158)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.auditCacheMemoryMap(A7V_SENSER_HOST_EXECUTION_TRACE.java:399)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.lambda$run$3(A7V_SENSER_HOST_EXECUTION_TRACE.java:83)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.runSection(A7V_SENSER_HOST_EXECUTION_TRACE.java:112)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.run(A7V_SENSER_HOST_EXECUTION_TRACE.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+SLOT 7 @ 00173bf8
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173bf8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.read64(A7V_SENSER_HOST_EXECUTION_TRACE.java:158)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.auditCacheMemoryMap(A7V_SENSER_HOST_EXECUTION_TRACE.java:399)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.lambda$run$3(A7V_SENSER_HOST_EXECUTION_TRACE.java:83)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.runSection(A7V_SENSER_HOST_EXECUTION_TRACE.java:112)
+	at A7V_SENSER_HOST_EXECUTION_TRACE.run(A7V_SENSER_HOST_EXECUTION_TRACE.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+============================================================
+5. CALLER CROSS-REFERENCE ANALYSIS
+============================================================
+
+============================================================
+CALLERS OF DoExecute @ 0010ec84
+============================================================
+
+REF FROM: Entry Point
+TYPE: EXTERNAL
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0015e1fc
+TYPE: INDIRECTION
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0015f748
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0016134e
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 00161371
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 00172b08
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+============================================================
+CALLERS OF HostCommunicationCommand_DTOR_1 @ 0010f3b0
+============================================================
+
+REF FROM: Entry Point
+TYPE: EXTERNAL
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 00173250
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0010accc
+TYPE: COMPUTED_CALL
+CALLER: ~HostCommunicationCommand
+CALLER ENTRY: 0010acc0
+CALLER DECOMPILATION:
+
+void __thiscall HostCommunicationCommand::~HostCommunicationCommand(HostCommunicationCommand *this)
+
+{
+  (*(code *)PTR__HostCommunicationCommand_00173250)();
+  return;
+}
+
+
+
+REF FROM: 0015e254
+TYPE: INDIRECTION
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0015f8f0
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 00172af8
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+============================================================
+CALLERS OF HostCommunicationCommand_DTOR_2 @ 0010f3c4
+============================================================
+
+REF FROM: Entry Point
+TYPE: EXTERNAL
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0015e25c
+TYPE: INDIRECTION
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0015f904
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 00172b00
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+============================================================
+CALLERS OF UnloadSenserPluginModules @ 0010f204
+============================================================
+
+REF FROM: Entry Point
+TYPE: EXTERNAL
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 001733b8
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0010af9c
+TYPE: COMPUTED_CALL
+CALLER: UnloadSenserPluginModules
+CALLER ENTRY: 0010af90
+CALLER DECOMPILATION:
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UnloadSenserPluginModules(void)
+
+{
+  (*(code *)PTR_UnloadSenserPluginModules_001733b8)();
+  return;
+}
+
+
+
+REF FROM: 0015e21c
+TYPE: INDIRECTION
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0015f818
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+============================================================
+CALLERS OF GetPluginModule @ 0010f068
+============================================================
+
+REF FROM: Entry Point
+TYPE: EXTERNAL
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 001735a0
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0010b36c
+TYPE: COMPUTED_CALL
+CALLER: GetPluginModule
+CALLER ENTRY: 0010b360
+CALLER DECOMPILATION:
+
+void GetPluginModule(char *param_1,ushort param_2,uchar param_3)
+
+{
+  (*(code *)PTR_GetPluginModule_001735a0)(param_1,param_2,param_3);
+  return;
+}
+
+
+
+REF FROM: 0015e214
+TYPE: INDIRECTION
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0015f7e4
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+============================================================
+CALLERS OF CreatePluginCommand @ 0010f994
+============================================================
+
+REF FROM: Entry Point
+TYPE: EXTERNAL
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 00173338
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0010ae9c
+TYPE: COMPUTED_CALL
+CALLER: CreatePluginCommand
+CALLER ENTRY: 0010ae90
+CALLER DECOMPILATION:
+
+void CreatePluginCommand(void *param_1,ushort param_2,ulong param_3)
+
+{
+  (*(code *)PTR_CreatePluginCommand_00173338)(param_1,param_2);
+  return;
+}
+
+
+
+REF FROM: 0015e2cc
+TYPE: INDIRECTION
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0015fb1c
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 001613ea
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 001613f3
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0016141c
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+============================================================
+CALLERS OF HostCommunicationCommand_CTOR @ 0010f4a0
+============================================================
+
+REF FROM: Entry Point
+TYPE: EXTERNAL
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 001735f0
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0010b40c
+TYPE: COMPUTED_CALL
+CALLER: HostCommunicationCommand
+CALLER ENTRY: 0010b400
+CALLER DECOMPILATION:
+
+void __thiscall
+HostCommunicationCommand::HostCommunicationCommand
+          (HostCommunicationCommand *this,SenserPacket *param_1,CommandCodeType *param_2)
+
+{
+  (*(code *)PTR_HostCommunicationCommand_001735f0)();
+  return;
+}
+
+
+
+REF FROM: 0015e294
+TYPE: INDIRECTION
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 0015f9d0
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+REF FROM: 001613a6
+TYPE: DATA
+CALLER FUNCTION NOT IDENTIFIED
+
+============================================================
+AUDIT COMPLETE
+============================================================
+No program bytes, functions, symbols or comments modified.
