@@ -1,0 +1,1490 @@
+
+============================================================
+SONY A7V SENSER PLUGIN / HOST COMMAND AUDIT
+============================================================
+Program: libsencore.so
+Language: AARCH64:LE:64:v8A
+Image base: 00100000
+Mode: READ ONLY
+Output: C:\1\A7V_SENSER_PLUGIN_HOST_AUDIT.txt
+
+============================================================
+PLUGIN CACHE
+============================================================
+Base: 00173b88
+Slots: 32
+Stride: 16
+
+slot | address | handle | key
+SLOT 0 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173b88
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 1 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173b98
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 2 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173ba8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 3 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173bb8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 4 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173bc8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 5 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173bd8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 6 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173be8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 7 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173bf8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 8 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c08
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 9 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c18
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 10 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c28
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 11 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c38
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 12 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c48
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 13 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c58
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 14 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c68
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 15 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c78
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 16 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c88
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 17 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173c98
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 18 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173ca8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 19 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173cb8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 20 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173cc8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 21 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173cd8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 22 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173ce8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 23 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173cf8
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 24 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173d08
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 25 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173d18
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 26 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173d28
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 27 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173d38
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 28 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173d48
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 29 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173d58
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 30 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173d68
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+SLOT 31 ERROR:
+ghidra.program.model.mem.MemoryAccessException: Unable to read bytes at ram:00173d78
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1284)
+	at ghidra.program.database.mem.MemoryMapDB.getBytes(MemoryMapDB.java:1256)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.readU64(A7V_SENSER_PLUGIN_HOST_AUDIT.java:160)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.dumpPluginCache(A7V_SENSER_PLUGIN_HOST_AUDIT.java:209)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.lambda$run$0(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.runSection(A7V_SENSER_PLUGIN_HOST_AUDIT.java:111)
+	at A7V_SENSER_PLUGIN_HOST_AUDIT.run(A7V_SENSER_PLUGIN_HOST_AUDIT.java:82)
+	at ghidra.app.script.GhidraScript.executeNormal(GhidraScript.java:460)
+	at ghidra.app.script.GhidraScript.doExecute(GhidraScript.java:314)
+	at ghidra.app.script.GhidraScript.execute(GhidraScript.java:290)
+	at ghidra.app.plugin.core.script.RunScriptTask.run(RunScriptTask.java:46)
+	at ghidra.util.task.Task.monitoredRun(Task.java:134)
+	at ghidra.util.task.TaskRunner.lambda$startTaskThread$0(TaskRunner.java:106)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+CACHE BASE REFERENCES:
+  FROM: 0010f0a8 TYPE: READ CALLER: GetPluginModule@0010f068
+  FROM: 0010f0d4 TYPE: READ CALLER: GetPluginModule@0010f068
+  FROM: 0010f21c TYPE: READ CALLER: UnloadSenserPluginModules@0010f204
+  FROM: 0010f228 TYPE: WRITE CALLER: UnloadSenserPluginModules@0010f204
+
+============================================================
+DYNAMIC DISPATCH
+============================================================
+
+============================================================
+FUN_0010e9a8_SYMBOL_RESOLVER @ 0010e9a8
+============================================================
+Name: FUN_0010e9a8
+Entry: 0010e9a8
+Body: [[0010e9a8, 0010ea2b]]
+Signature: undefined FUN_0010e9a8(void)
+
+----- DECOMPILATION -----
+
+void FUN_0010e9a8(undefined8 param_1,undefined8 param_2,undefined2 param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  undefined8 local_18;
+  undefined8 uStack_10;
+  long local_8;
+  
+  puVar1 = PTR___stack_chk_guard_00172e58;
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  local_28 = 0;
+  uStack_20 = 0;
+  local_18 = 0;
+  uStack_10 = 0;
+  __snprintf_chk(&local_28,0x20,1,0x20,param_2,param_3);
+  uVar2 = dlsym(param_1,&local_28);
+  if (local_8 - *(long *)puVar1 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar2,local_8 - *(long *)puVar1,0);
+  }
+  return;
+}
+
+
+
+----- DISASSEMBLY -----
+0010e9a8  stp x29,x30,[sp, #-0x60]!
+0010e9ac  and w5,w2,#0xffff
+0010e9b0  mov x4,x1
+0010e9b4  mov x29,sp
+0010e9b8  stp x19,x20,[sp, #0x10]
+0010e9bc  adrp x19,0x172000
+0010e9c0  mov x3,#0x20
+0010e9c4  ldr x19,[x19, #0xe58]
+0010e9c8  mov w2,#0x1
+0010e9cc  add x20,sp,#0x38
+0010e9d0  str x21,[sp, #0x20]
+0010e9d4  mov x21,x0
+0010e9d8  ldr x0,[x19]
+0010e9dc  str x0,[sp, #0x58]
+0010e9e0  mov x0,#0x0
+0010e9e4  mov x1,x3
+0010e9e8  mov x0,x20
+0010e9ec  stp xzr,xzr,[sp, #0x38]
+0010e9f0  stp xzr,xzr,[sp, #0x48]
+0010e9f4  bl 0x0010ad00
+0010e9f8  mov x1,x20
+0010e9fc  mov x0,x21
+0010ea00  bl 0x0010ab90
+0010ea04  ldr x1,[sp, #0x58]
+0010ea08  ldr x2,[x19]
+0010ea0c  subs x1,x1,x2
+0010ea10  mov x2,#0x0
+0010ea14  b.eq 0x0010ea1c
+0010ea18  bl 0x0010aa20
+0010ea1c  ldp x19,x20,[sp, #0x10]
+0010ea20  ldr x21,[sp, #0x20]
+0010ea24  ldp x29,x30,[sp], #0x60
+0010ea28  ret
+
+----- REFERENCES -----
+  FROM: 0015e194 TYPE: INDIRECTION CALLER: <unknown>
+  FROM: 0015f5bc TYPE: DATA CALLER: <unknown>
+  FROM: 0010fac0 TYPE: UNCONDITIONAL_CALL CALLER: CreatePluginCommand@0010f994
+  FROM: 0010f9dc TYPE: UNCONDITIONAL_CALL CALLER: CreatePluginCommand@0010f994
+  FROM: 0010fa50 TYPE: UNCONDITIONAL_CALL CALLER: CreatePluginCommand@0010f994
+  FROM: 0010fb10 TYPE: UNCONDITIONAL_CALL CALLER: CreatePluginCommand@0010f994
+
+============================================================
+GetPluginModule @ 0010f068
+============================================================
+Name: GetPluginModule
+Entry: 0010f068
+Body: [[0010f068, 0010f203]]
+Signature: undefined __cdecl GetPluginModule(char * param_1, ushort param_2, uchar param_3)
+
+----- DECOMPILATION -----
+
+/* GetPluginModule(char const*, unsigned short, unsigned char) */
+
+void GetPluginModule(char *param_1,ushort param_2,uchar param_3)
+
+{
+  uint uVar1;
+  int iVar2;
+  long lVar3;
+  size_t sVar4;
+  uchar *__s;
+  long *plVar5;
+  char local_28 [8];
+  char local_20 [2];
+  undefined8 local_1e;
+  undefined8 uStack_16;
+  undefined4 local_e;
+  undefined2 local_a;
+  long local_8;
+  
+  uVar1 = (uint)param_3 | (uint)param_2 << 0x10;
+  plVar5 = &DAT_00173b88;
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  lVar3 = 0x21;
+  while ((*plVar5 != 0 && (lVar3 = lVar3 + -1, lVar3 != 0))) {
+    if (uVar1 == *(uint *)(plVar5 + 1)) goto LAB_0010f180;
+    plVar5 = plVar5 + 2;
+  }
+  lVar3 = 0x21;
+  for (plVar5 = &DAT_00173b88; *plVar5 != 0; plVar5 = plVar5 + 2) {
+    lVar3 = lVar3 + -1;
+    if (lVar3 == 0) {
+      plVar5 = &HostCommunicationCommand::mutex;
+      break;
+    }
+  }
+  local_e = 0;
+  local_a = 0;
+  local_28 = (char  [8])s__usr_lib__00119020._0_8_;
+  local_20 = (char  [2])s__usr_lib__00119020._8_2_;
+  local_1e = 0;
+  uStack_16 = 0;
+  if (plVar5 == &HostCommunicationCommand::mutex) {
+    cpp_logrec(0x81,"PluginResourceEmpty!");
+  }
+  else {
+    sVar4 = strlen(local_28);
+    __snprintf_chk(local_28 + sVar4,0x20 - sVar4,1,0xffffffffffffffff,param_1,param_3);
+    iVar2 = access(local_28,0);
+    if (iVar2 == 0) {
+      lVar3 = dlopen(local_28,1);
+      *plVar5 = lVar3;
+      if (lVar3 != 0) {
+        *(uint *)(plVar5 + 1) = uVar1;
+LAB_0010f180:
+        lVar3 = *plVar5;
+        goto LAB_0010f1c0;
+      }
+      iVar2 = access(local_28,0);
+      if (iVar2 == 0) {
+        __s = (uchar *)dlerror();
+        sVar4 = strlen((char *)__s);
+        cppdump_logrec(0x81,"DL_ERROR",__s,(uint)sVar4);
+      }
+    }
+  }
+  lVar3 = 0;
+LAB_0010f1c0:
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(lVar3,local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return;
+}
+
+
+
+----- DISASSEMBLY -----
+0010f068  stp x29,x30,[sp, #-0x70]!
+0010f06c  mov x29,sp
+0010f070  stp x19,x20,[sp, #0x10]
+0010f074  adrp x20,0x172000
+0010f078  stp x23,x24,[sp, #0x30]
+0010f07c  mov x23,x0
+0010f080  and w24,w2,#0xff
+0010f084  ldr x0,[x20, #0xe58]
+0010f088  stp x21,x22,[sp, #0x20]
+0010f08c  orr w22,w24,w1, LSL #0x10
+0010f090  adrp x1,0x173000
+0010f094  add x19,x1,#0xb88
+0010f098  ldr x2,[x0]
+0010f09c  str x2,[sp, #0x68]
+0010f0a0  mov x2,#0x0
+0010f0a4  mov x0,#0x21
+0010f0a8  ldr x2,[x19]
+0010f0ac  cbz x2,0x0010f0cc
+0010f0b0  subs x0,x0,#0x1
+0010f0b4  b.eq 0x0010f0cc
+0010f0b8  ldr w2,[x19, #0x8]
+0010f0bc  cmp w22,w2
+0010f0c0  b.eq 0x0010f180
+0010f0c4  add x19,x19,#0x10
+0010f0c8  b 0x0010f0a8
+0010f0cc  add x19,x1,#0xb88
+0010f0d0  mov x3,#0x21
+0010f0d4  ldr x0,[x19]
+0010f0d8  cbz x0,0x0010f0f4
+0010f0dc  subs x3,x3,#0x1
+0010f0e0  b.eq 0x0010f0ec
+0010f0e4  add x19,x19,#0x10
+0010f0e8  b 0x0010f0d4
+0010f0ec  add x19,x1,#0xb88
+0010f0f0  add x19,x19,#0x200
+0010f0f4  adrp x3,0x119000
+0010f0f8  add x3,x3,#0x20
+0010f0fc  add x1,x1,#0xb88
+0010f100  stur wzr,[sp, #0x62]
+0010f104  strh wzr,[sp, #0x66]
+0010f108  add x1,x1,#0x200
+0010f10c  ldr x0,[x3]
+0010f110  str x0,[sp, #0x48]
+0010f114  ldrh w0,[x3, #0x8]
+0010f118  add x21,sp,#0x48
+0010f11c  strh w0,[sp, #0x50]
+0010f120  add x0,sp,#0x2
+0010f124  cmp x19,x1
+0010f128  stp xzr,xzr,[x0, #0x50]
+0010f12c  b.eq 0x0010f1dc
+0010f130  mov x0,x21
+0010f134  bl 0x0010a9f0
+0010f138  mov w5,w24
+0010f13c  mov x4,x23
+0010f140  mov x3,#-0x1
+0010f144  mov w2,#0x1
+0010f148  mov x1,#0x20
+0010f14c  sub x1,x1,x0
+0010f150  add x0,x21,x0
+0010f154  bl 0x0010ad00
+0010f158  mov x0,x21
+0010f15c  mov w1,#0x0
+0010f160  bl 0x0010ade0
+0010f164  cbnz w0,0x0010f1bc
+0010f168  mov x0,x21
+0010f16c  mov w1,#0x1
+0010f170  bl 0x0010af00
+0010f174  str x0,[x19]
+0010f178  cbz x0,0x0010f188
+0010f17c  str w22,[x19, #0x8]
+0010f180  ldr x0,[x19]
+0010f184  b 0x0010f1c0
+0010f188  mov x0,x21
+0010f18c  mov w1,#0x0
+0010f190  bl 0x0010ade0
+0010f194  cbnz w0,0x0010f1bc
+0010f198  bl 0x0010acd0
+0010f19c  mov x19,x0
+0010f1a0  bl 0x0010a9f0
+0010f1a4  mov w3,w0
+0010f1a8  adrp x1,0x118000
+0010f1ac  mov x2,x19
+0010f1b0  add x1,x1,#0xeca
+0010f1b4  mov w0,#0xffffff81
+0010f1b8  bl 0x0010b3e0
+0010f1bc  mov x0,#0x0
+0010f1c0  ldr x20,[x20, #0xe58]
+0010f1c4  ldr x1,[sp, #0x68]
+0010f1c8  ldr x2,[x20]
+0010f1cc  subs x1,x1,x2
+0010f1d0  mov x2,#0x0
+0010f1d4  b.eq 0x0010f1f0
+0010f1d8  bl 0x0010aa20
+0010f1dc  adrp x1,0x118000
+0010f1e0  mov w0,#0xffffff81
+0010f1e4  add x1,x1,#0xed3
+0010f1e8  bl 0x0010b3a0
+0010f1ec  b 0x0010f1bc
+0010f1f0  ldp x19,x20,[sp, #0x10]
+0010f1f4  ldp x21,x22,[sp, #0x20]
+0010f1f8  ldp x23,x24,[sp, #0x30]
+0010f1fc  ldp x29,x30,[sp], #0x70
+0010f200  ret
+
+----- REFERENCES -----
+  FROM: Entry Point TYPE: EXTERNAL CALLER: <unknown>
+  FROM: 001735a0 TYPE: DATA CALLER: <unknown>
+  FROM: 0010b36c TYPE: COMPUTED_CALL CALLER: GetPluginModule@0010b360
+  FROM: 0015e214 TYPE: INDIRECTION CALLER: <unknown>
+  FROM: 0015f7e4 TYPE: DATA CALLER: <unknown>
+
+============================================================
+CreatePluginCommand @ 0010f994
+============================================================
+Name: CreatePluginCommand
+Entry: 0010f994
+Body: [[0010f994, 0010fb87] [0010fbe0, 0010fbfb]]
+Signature: undefined __cdecl CreatePluginCommand(void * param_1, ushort param_2, ulong param_3)
+
+----- DECOMPILATION -----
+
+/* CreatePluginCommand(void*, unsigned short, unsigned long) */
+
+long * CreatePluginCommand(void *param_1,ushort param_2,ulong param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  DiscardRecvData *pDVar3;
+  long *plVar4;
+  code *pcVar5;
+  _func_int_int *p_Var6;
+  WriteDeviceData *this;
+  WriteDeviceData *pWVar7;
+  void *pvVar8;
+  MemoryData *this_00;
+  WriteDeviceData *local_20;
+  code *local_18;
+  _func_void_void_ptr *local_10;
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  plVar4 = (long *)0x0;
+  if (param_1 == (void *)0x0) goto LAB_0010fa1c;
+  lVar2 = FUN_0010e9a8(param_1,"command%04X",param_2);
+  if (lVar2 == 0) {
+    pDVar3 = operator_new(8);
+                    /* try { // try from 0010f9f4 to 0010f9f7 has its CatchHandler @ 0010fb88 */
+    NoAction::DiscardRecvData::DiscardRecvData(pDVar3);
+    plVar4 = operator_new(0x18);
+    *plVar4 = (long)(PTR_vtable_00172e60 + 0x10);
+    plVar4[1] = (long)pDVar3;
+    *(undefined1 *)(plVar4 + 2) = 0x80;
+    goto LAB_0010fa1c;
+  }
+  local_20 = (WriteDeviceData *)0x0;
+  pcVar5 = (code *)FUN_0010e9a8(param_1,"open%04X",param_2);
+  if (pcVar5 == (code *)0x0) {
+    pcVar5 = (code *)FUN_0010e9a8(param_1,"memory%04X",param_2);
+    if (pcVar5 != (code *)0x0) {
+      local_18 = (code *)0x0;
+      local_10 = (_func_void_void_ptr *)0x0;
+      (*pcVar5)(&local_18);
+      if (local_18 != (code *)0x0) {
+        pvVar8 = (void *)(*local_18)(param_3);
+        this_00 = operator_new(0x30);
+                    /* try { // try from 0010fb5c to 0010fb5f has its CatchHandler @ 0010fbc8 */
+        MemoryData::MemoryData
+                  (this_00,(_func_int_uchar_ptr_ulong *)PTR_SenserIfReceive_00172e80,pvVar8,param_3,
+                   local_10);
+        pWVar7 = local_20;
+        local_20 = (WriteDeviceData *)this_00;
+        goto LAB_0010faec;
+      }
+    }
+LAB_0010faf4:
+                    /* try { // try from 0010faf8 to 0010fb43 has its CatchHandler @ 0010fbd8 */
+    plVar4 = operator_new(0x18);
+    plVar4[2] = lVar2;
+    *plVar4 = (long)(PTR_vtable_00172f50 + 0x10);
+    plVar4[1] = 0;
+  }
+  else {
+                    /* try { // try from 0010fa60 to 0010fa77 has its CatchHandler @ 0010fbd8 */
+    iVar1 = (*pcVar5)(param_3);
+    if (iVar1 != -1) {
+      p_Var6 = (_func_int_int *)FUN_0010e9a8(param_1,"close%04X",param_2);
+      this = operator_new(0x30);
+                    /* try { // try from 0010fae0 to 0010fae3 has its CatchHandler @ 0010fbbc */
+      WriteDeviceData::WriteDeviceData(this,iVar1,p_Var6,0x8000);
+      pWVar7 = local_20;
+      local_20 = this;
+LAB_0010faec:
+      if (pWVar7 != (WriteDeviceData *)0x0) {
+        FUN_0010eb6c();
+      }
+      goto LAB_0010faf4;
+    }
+    pDVar3 = operator_new(8);
+                    /* try { // try from 0010fa7c to 0010fa7f has its CatchHandler @ 0010fba0 */
+    NoAction::DiscardRecvData::DiscardRecvData(pDVar3);
+                    /* try { // try from 0010fa84 to 0010facf has its CatchHandler @ 0010fbd8 */
+    plVar4 = operator_new(0x18);
+    *plVar4 = (long)(PTR_vtable_00172e60 + 0x10);
+    plVar4[1] = (long)pDVar3;
+    *(undefined1 *)(plVar4 + 2) = 0x82;
+  }
+  std::unique_ptr<PacketData,std::default_delete<PacketData>>::~unique_ptr
+            ((unique_ptr<PacketData,std::default_delete<PacketData>> *)&local_20);
+LAB_0010fa1c:
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return plVar4;
+}
+
+
+
+----- DISASSEMBLY -----
+0010f994  stp x29,x30,[sp, #-0x70]!
+0010f998  mov x29,sp
+0010f99c  stp x21,x22,[sp, #0x20]
+0010f9a0  adrp x21,0x172000
+0010f9a4  mov x22,x2
+0010f9a8  stp x23,x24,[sp, #0x30]
+0010f9ac  and w23,w1,#0xffff
+0010f9b0  ldr x1,[x21, #0xe58]
+0010f9b4  stp x19,x20,[sp, #0x10]
+0010f9b8  mov x19,x0
+0010f9bc  ldr x2,[x1]
+0010f9c0  str x2,[sp, #0x68]
+0010f9c4  mov x2,#0x0
+0010f9c8  str x25,[sp, #0x40]
+0010f9cc  cbz x0,0x0010fa1c
+0010f9d0  mov w2,w23
+0010f9d4  adrp x1,0x118000
+0010f9d8  add x1,x1,#0xf42
+0010f9dc  bl 0x0010e9a8
+0010f9e0  mov x24,x0
+0010f9e4  cbnz x0,0x0010fa38
+0010f9e8  mov x0,#0x8
+0010f9ec  bl 0x0010b0b0
+0010f9f0  mov x20,x0
+0010f9f4  bl 0x0010a960
+0010f9f8  mov x0,#0x18
+0010f9fc  bl 0x0010b0b0
+0010fa00  mov x19,x0
+0010fa04  adrp x0,0x172000
+0010fa08  ldr x0,[x0, #0xe60]
+0010fa0c  add x0,x0,#0x10
+0010fa10  stp x0,x20,[x19]
+0010fa14  mov w0,#0xffffff80
+0010fa18  strb w0,[x19, #0x10]
+0010fa1c  ldr x21,[x21, #0xe58]
+0010fa20  ldr x0,[sp, #0x68]
+0010fa24  ldr x1,[x21]
+0010fa28  subs x0,x0,x1
+0010fa2c  mov x1,#0x0
+0010fa30  b.eq 0x0010fbe0
+0010fa34  bl 0x0010aa20
+0010fa38  adrp x1,0x118000
+0010fa3c  add x1,x1,#0xf4e
+0010fa40  mov w2,w23
+0010fa44  mov x0,x19
+0010fa48  add x20,sp,#0x50
+0010fa4c  str xzr,[sp, #0x50]
+0010fa50  bl 0x0010e9a8
+0010fa54  mov x1,x0
+0010fa58  cbz x0,0x0010fb00
+0010fa5c  mov x0,x22
+0010fa60  blr x1
+0010fa64  mov w25,w0
+0010fa68  cmn w0,#0x1
+0010fa6c  b.ne 0x0010fab0
+0010fa70  mov x0,#0x8
+0010fa74  bl 0x0010b0b0
+0010fa78  mov x22,x0
+0010fa7c  bl 0x0010a960
+0010fa80  mov x0,#0x18
+0010fa84  bl 0x0010b0b0
+0010fa88  mov x19,x0
+0010fa8c  adrp x0,0x172000
+0010fa90  ldr x0,[x0, #0xe60]
+0010fa94  add x0,x0,#0x10
+0010fa98  stp x0,x22,[x19]
+0010fa9c  mov w0,#0xffffff82
+0010faa0  strb w0,[x19, #0x10]
+0010faa4  mov x0,x20
+0010faa8  bl 0x0010b1d0
+0010faac  b 0x0010fa1c
+0010fab0  mov w2,w23
+0010fab4  adrp x1,0x118000
+0010fab8  add x1,x1,#0xf57
+0010fabc  mov x0,x19
+0010fac0  bl 0x0010e9a8
+0010fac4  mov x19,x0
+0010fac8  mov x0,#0x30
+0010facc  bl 0x0010b0b0
+0010fad0  mov x22,x0
+0010fad4  mov x2,x19
+0010fad8  mov w1,w25
+0010fadc  mov x3,#0x8000
+0010fae0  bl 0x0010b8b0
+0010fae4  ldr x0,[sp, #0x50]
+0010fae8  str x22,[sp, #0x50]
+0010faec  cbz x0,0x0010faf4
+0010faf0  bl 0x0010eb6c
+0010faf4  mov x0,#0x18
+0010faf8  bl 0x0010b0b0
+0010fafc  b 0x0010fb6c
+0010fb00  adrp x1,0x118000
+0010fb04  add x1,x1,#0xf61
+0010fb08  mov w2,w23
+0010fb0c  mov x0,x19
+0010fb10  bl 0x0010e9a8
+0010fb14  mov x1,x0
+0010fb18  cbz x0,0x0010faf4
+0010fb1c  stp xzr,xzr,[sp, #0x58]
+0010fb20  add x0,sp,#0x58
+0010fb24  blr x1
+0010fb28  ldr x1,[sp, #0x58]
+0010fb2c  cbz x1,0x0010faf4
+0010fb30  mov x0,x22
+0010fb34  blr x1
+0010fb38  mov x19,x0
+0010fb3c  mov x0,#0x30
+0010fb40  bl 0x0010b0b0
+0010fb44  adrp x1,0x172000
+0010fb48  mov x23,x0
+0010fb4c  ldr x4,[sp, #0x60]
+0010fb50  mov x3,x22
+0010fb54  ldr x1,[x1, #0xe80]
+0010fb58  mov x2,x19
+0010fb5c  bl 0x0010a940
+0010fb60  ldr x0,[sp, #0x50]
+0010fb64  str x23,[sp, #0x50]
+0010fb68  b 0x0010faec
+0010fb6c  adrp x1,0x172000
+0010fb70  mov x19,x0
+0010fb74  str x24,[x0, #0x10]
+0010fb78  ldr x1,[x1, #0xf50]
+0010fb7c  add x1,x1,#0x10
+0010fb80  stp x1,xzr,[x0]
+0010fb84  b 0x0010faa4
+0010fbe0  mov x0,x19
+0010fbe4  ldp x19,x20,[sp, #0x10]
+0010fbe8  ldp x21,x22,[sp, #0x20]
+0010fbec  ldp x23,x24,[sp, #0x30]
+0010fbf0  ldr x25,[sp, #0x40]
+0010fbf4  ldp x29,x30,[sp], #0x70
+0010fbf8  ret
+
+----- REFERENCES -----
+  FROM: Entry Point TYPE: EXTERNAL CALLER: <unknown>
+  FROM: 00173338 TYPE: DATA CALLER: <unknown>
+  FROM: 0010ae9c TYPE: COMPUTED_CALL CALLER: CreatePluginCommand@0010ae90
+  FROM: 0015e2cc TYPE: INDIRECTION CALLER: <unknown>
+  FROM: 0015fb1c TYPE: DATA CALLER: <unknown>
+  FROM: 001613ea TYPE: DATA CALLER: <unknown>
+  FROM: 001613f3 TYPE: DATA CALLER: <unknown>
+  FROM: 0016141c TYPE: DATA CALLER: <unknown>
+
+============================================================
+HostCommunicationCommand @ 0010f4a0
+============================================================
+Name: HostCommunicationCommand
+Entry: 0010f4a0
+Body: [[0010f4a0, 0010f543] [0010f56c, 0010f57b]]
+Signature: undefined __thiscall HostCommunicationCommand(HostCommunicationCommand * this, SenserPacket * param_1, CommandCodeType * param_2)
+
+----- DECOMPILATION -----
+
+/* HostCommunicationCommand::HostCommunicationCommand(SenserPacket const*, CommandCodeType const&)
+    */
+
+void __thiscall
+HostCommunicationCommand::HostCommunicationCommand
+          (HostCommunicationCommand *this,SenserPacket *param_1,CommandCodeType *param_2)
+
+{
+  undefined4 uVar1;
+  uint uVar2;
+  MemoryData *this_00;
+  long lVar3;
+  
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined **)this = PTR_vtable_00172ef0 + 0x10;
+  uVar2 = (0xc - (int)*(undefined8 *)PTR_NumberOfBytesReceived_00172eb8) + *(int *)param_1;
+  *(uint *)(this + 0x18) = uVar2;
+  if (uVar2 < 0x101) {
+    *(undefined2 *)(this + 0x10) = *(undefined2 *)(param_1 + 4);
+    uVar1 = *(undefined4 *)param_2;
+    this[0x12] = (HostCommunicationCommand)0x0;
+    *(undefined4 *)(this + 0x14) = uVar1;
+                    /* try { // try from 0010f508 to 0010f50b has its CatchHandler @ 0010f564 */
+    this_00 = operator_new(0x30);
+                    /* try { // try from 0010f524 to 0010f527 has its CatchHandler @ 0010f544 */
+    MemoryData::MemoryData
+              (this_00,(_func_int_uchar_ptr_ulong *)PTR_SenserIfReceive_00172e80,this + 0x1c,
+               (ulong)*(uint *)(this + 0x18),(_func_void_void_ptr *)0x0);
+    lVar3 = *(long *)(this + 8);
+    *(MemoryData **)(this + 8) = this_00;
+    if (lVar3 != 0) {
+      FUN_0010eb6c();
+      return;
+    }
+  }
+  return;
+}
+
+
+
+----- DISASSEMBLY -----
+0010f4a0  stp x29,x30,[sp, #-0x30]!
+0010f4a4  mov x29,sp
+0010f4a8  stp x19,x20,[sp, #0x10]
+0010f4ac  mov x19,x0
+0010f4b0  str x21,[sp, #0x20]
+0010f4b4  str xzr,[x0, #0x8]
+0010f4b8  adrp x0,0x172000
+0010f4bc  ldr x0,[x0, #0xef0]
+0010f4c0  add x0,x0,#0x10
+0010f4c4  str x0,[x19]
+0010f4c8  adrp x0,0x172000
+0010f4cc  ldr x0,[x0, #0xeb8]
+0010f4d0  ldr x3,[x0]
+0010f4d4  mov x0,#0xc
+0010f4d8  sub x0,x0,x3
+0010f4dc  ldr w3,[x1]
+0010f4e0  add x0,x0,x3
+0010f4e4  str w0,[x19, #0x18]
+0010f4e8  cmp w0,#0x100
+0010f4ec  b.hi 0x0010f56c
+0010f4f0  ldrh w0,[x1, #0x4]
+0010f4f4  strh w0,[x19, #0x10]
+0010f4f8  ldr w0,[x2]
+0010f4fc  strb wzr,[x19, #0x12]
+0010f500  str w0,[x19, #0x14]
+0010f504  mov x0,#0x30
+0010f508  bl 0x0010b0b0
+0010f50c  adrp x1,0x172000
+0010f510  ldr w3,[x19, #0x18]
+0010f514  mov x21,x0
+0010f518  add x2,x19,#0x1c
+0010f51c  ldr x1,[x1, #0xe80]
+0010f520  mov x4,#0x0
+0010f524  bl 0x0010a940
+0010f528  ldr x0,[x19, #0x8]
+0010f52c  str x21,[x19, #0x8]
+0010f530  cbz x0,0x0010f56c
+0010f534  ldp x19,x20,[sp, #0x10]
+0010f538  ldr x21,[sp, #0x20]
+0010f53c  ldp x29,x30,[sp], #0x30
+0010f540  b 0x0010eb6c
+0010f56c  ldp x19,x20,[sp, #0x10]
+0010f570  ldr x21,[sp, #0x20]
+0010f574  ldp x29,x30,[sp], #0x30
+0010f578  ret
+
+----- REFERENCES -----
+  FROM: Entry Point TYPE: EXTERNAL CALLER: <unknown>
+  FROM: 001735f0 TYPE: DATA CALLER: <unknown>
+  FROM: 0010b40c TYPE: COMPUTED_CALL CALLER: HostCommunicationCommand@0010b400
+  FROM: 0015e294 TYPE: INDIRECTION CALLER: <unknown>
+  FROM: 0015f9d0 TYPE: DATA CALLER: <unknown>
+  FROM: 001613a6 TYPE: DATA CALLER: <unknown>
+
+============================================================
+TestMode @ 00110380
+============================================================
+Name: TestMode
+Entry: 00110380
+Body: [[00110380, 001103f3] [0011040c, 0011043b]]
+Signature: undefined __cdecl TestMode(SenserPacket * param_1)
+
+----- DECOMPILATION -----
+
+/* TestMode(SenserPacket const*) */
+
+HostCommunicationCommand * TestMode(SenserPacket *param_1)
+
+{
+  HostCommunicationCommand *this;
+  CommandCodeType aCStack_10 [8];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_00172e58;
+  Serialize((_func_int_uchar_ptr_ulong *)PTR_SenserIfReceive_00172e80,aCStack_10,4);
+  cppdump_logrec(0x83,"TEST_MODE",(uchar *)aCStack_10,4);
+  this = operator_new(0x120);
+                    /* try { // try from 001103ec to 001103ef has its CatchHandler @ 001103f4 */
+  HostCommunicationCommand::HostCommunicationCommand(this,param_1,aCStack_10);
+  if (local_8 - *(long *)PTR___stack_chk_guard_00172e58 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(local_8 - *(long *)PTR___stack_chk_guard_00172e58,0);
+  }
+  return this;
+}
+
+
+
+----- DISASSEMBLY -----
+00110380  stp x29,x30,[sp, #-0x40]!
+00110384  mov x2,#0x4
+00110388  mov x29,sp
+0011038c  stp x19,x20,[sp, #0x10]
+00110390  adrp x19,0x172000
+00110394  add x20,sp,#0x30
+00110398  stp x21,x22,[sp, #0x20]
+0011039c  mov x22,x0
+001103a0  ldr x0,[x19, #0xe58]
+001103a4  ldr x1,[x0]
+001103a8  str x1,[sp, #0x38]
+001103ac  mov x1,#0x0
+001103b0  adrp x0,0x172000
+001103b4  mov x1,x20
+001103b8  ldr x0,[x0, #0xe80]
+001103bc  bl 0x0010afa0
+001103c0  mov x2,x20
+001103c4  adrp x1,0x119000
+001103c8  add x1,x1,#0x19d
+001103cc  mov w3,#0x4
+001103d0  mov w0,#0xffffff83
+001103d4  bl 0x0010b3e0
+001103d8  mov x0,#0x120
+001103dc  bl 0x0010b0b0
+001103e0  mov x21,x0
+001103e4  mov x2,x20
+001103e8  mov x1,x22
+001103ec  bl 0x0010b400
+001103f0  b 0x0011040c
+0011040c  ldr x19,[x19, #0xe58]
+00110410  ldr x0,[sp, #0x38]
+00110414  ldr x1,[x19]
+00110418  subs x0,x0,x1
+0011041c  mov x1,#0x0
+00110420  b.eq 0x00110428
+00110424  bl 0x0010aa20
+00110428  mov x0,x21
+0011042c  ldp x19,x20,[sp, #0x10]
+00110430  ldp x21,x22,[sp, #0x20]
+00110434  ldp x29,x30,[sp], #0x40
+00110438  ret
+
+----- REFERENCES -----
+  FROM: Entry Point TYPE: EXTERNAL CALLER: <unknown>
+  FROM: 0015e344 TYPE: INDIRECTION CALLER: <unknown>
+  FROM: 0015fd54 TYPE: DATA CALLER: <unknown>
+  FROM: 0016146b TYPE: DATA CALLER: <unknown>
+  FROM: 00161474 TYPE: DATA CALLER: <unknown>
+
+============================================================
+SonarFunc @ 0011043c
+============================================================
+Name: SonarFunc
+Entry: 0011043c
+Body: [[0011043c, 0011046f]]
+Signature: undefined __cdecl SonarFunc(SenserPacket * param_1)
+
+----- DECOMPILATION -----
+
+/* SonarFunc(SenserPacket const*) */
+
+void SonarFunc(SenserPacket *param_1)
+
+{
+  long *plVar1;
+  
+  plVar1 = operator_new(0x18);
+  *plVar1 = (long)(PTR_vtable_00172f68 + 0x10);
+  plVar1[1] = 0;
+  plVar1[2] = (long)FUN_0010fcec;
+  return;
+}
+
+
+
+----- DISASSEMBLY -----
+0011043c  stp x29,x30,[sp, #-0x10]!
+00110440  mov x0,#0x18
+00110444  mov x29,sp
+00110448  bl 0x0010b0b0
+0011044c  adrp x2,0x172000
+00110450  ldr x2,[x2, #0xf68]
+00110454  add x2,x2,#0x10
+00110458  stp x2,xzr,[x0]
+0011045c  adrp x2,0x10f000
+00110460  add x2,x2,#0xcec
+00110464  str x2,[x0, #0x10]
+00110468  ldp x29,x30,[sp], #0x10
+0011046c  ret
+
+----- REFERENCES -----
+  FROM: Entry Point TYPE: EXTERNAL CALLER: <unknown>
+  FROM: 0015e34c TYPE: INDIRECTION CALLER: <unknown>
+  FROM: 0015fd84 TYPE: DATA CALLER: <unknown>
+
+============================================================
+HOST VTABLE
+============================================================
+Vtable pointer slot: 00172ef0
+Raw pointer: 0x172ae8
+Interpreted address: 00172ae8
+
+References to pointer slot:
+  FROM: 0010f4bc TYPE: READ CALLER: HostCommunicationCommand@0010f4a0
+  FROM: 0010f3b4 TYPE: READ CALLER: ~HostCommunicationCommand@0010f3b0
+
+Vtable entries:
+OFFSET +0x10 ENTRY 00172af8 VALUE 0x000000000010F3B0
+  FUNCTION: ~HostCommunicationCommand @ 0010f3b0
+OFFSET +0x18 ENTRY 00172b00 VALUE 0x000000000010F3C4
+  FUNCTION: ~HostCommunicationCommand @ 0010f3c4
+OFFSET +0x20 ENTRY 00172b08 VALUE 0x000000000010EC84
+  FUNCTION: DoExecute @ 0010ec84
+OFFSET +0x28 ENTRY 00172b10 VALUE 0x00000000001751E0
+  FUNCTION: osal_valloc_msg_wait @ 001751e0
+OFFSET +0x30 ENTRY 00172b18 VALUE 0x0000000000119857
+  FUNCTION: unresolved
+OFFSET +0x38 ENTRY 00172b20 VALUE 0x0000000000175420
+  FUNCTION: fwrite @ 00175420
+OFFSET +0x40 ENTRY 00172b28 VALUE 0x0000000000119866
+  FUNCTION: unresolved
+OFFSET +0x48 ENTRY 00172b30 VALUE 0x0000000100000000
+  FUNCTION: unresolved
+OFFSET +0x50 ENTRY 00172b38 VALUE 0x0000000000172B10
+  FUNCTION: unresolved
+OFFSET +0x58 ENTRY 00172b40 VALUE 0x0000000000000000
+OFFSET +0x60 ENTRY 00172b48 VALUE 0x0000000000175420
+  FUNCTION: fwrite @ 00175420
+OFFSET +0x68 ENTRY 00172b50 VALUE 0x00000000001198A1
+  FUNCTION: unresolved
+OFFSET +0x70 ENTRY 00172b58 VALUE 0x0000000200000000
+  FUNCTION: unresolved
+OFFSET +0x78 ENTRY 00172b60 VALUE 0x00000000001726E0
+  FUNCTION: unresolved
+OFFSET +0x80 ENTRY 00172b68 VALUE 0x0000000000000002
+  FUNCTION: unresolved
+OFFSET +0x88 ENTRY 00172b70 VALUE 0x0000000000172B20
+  FUNCTION: unresolved
+
+============================================================
+EXPORT STRINGS
+============================================================
+
+STRING: command%04X
+MATCH: 00118f42 BLOCK: .rodata
+  FROM: 0010f9d8 TYPE: PARAM CALLER: CreatePluginCommand@0010f994
+MATCH COUNT: 1
+
+STRING: open%04X
+MATCH: 00118f4e BLOCK: .rodata
+  FROM: 0010fa3c TYPE: PARAM CALLER: CreatePluginCommand@0010f994
+MATCH COUNT: 1
+
+STRING: memory%04X
+MATCH: 00118f61 BLOCK: .rodata
+  FROM: 0010fb04 TYPE: PARAM CALLER: CreatePluginCommand@0010f994
+MATCH COUNT: 1
+
+STRING: close%04X
+MATCH: 00118f57 BLOCK: .rodata
+  FROM: 0010fab8 TYPE: PARAM CALLER: CreatePluginCommand@0010f994
+MATCH COUNT: 1
+
+STRING: libSnr.so
+MATCH: 00119040 BLOCK: .rodata
+  FROM: 0010fd08 TYPE: PARAM CALLER: FUN_0010fcec@0010fcec
+MATCH COUNT: 1
+
+STRING: libpro%02X.so
+MATCH: 0011918f BLOCK: .rodata
+  FROM: 001102c0 TYPE: PARAM CALLER: ProductInfoFunc@001101f4
+MATCH COUNT: 1
+
+STRING: Sonar_Packet
+MATCH: 0011904a BLOCK: .rodata
+  FROM: 0010fd1c TYPE: PARAM CALLER: FUN_0010fcec@0010fcec
+MATCH COUNT: 1
+
+============================================================
+AUDIT COMPLETE
+============================================================
+Read-only audit finished.
