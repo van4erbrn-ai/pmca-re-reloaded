@@ -1,0 +1,470 @@
+====================================================================
+SONY A7V - OBJECT IDENTITY CFG AUDIT
+====================================================================
+Program: usbg_storage.ko
+Language: AARCH64:LE:64:v8A
+Image base: 00100000
+Output: C:\1\USBG_OBJECT_IDENTITY_CFG_AUDIT.txt
+Mode: static, read-only, CFG-aware worklist tracer
+Timestamp: Sat Dec 26 14:23:54 GMT+07:00 2026
+
+--------------------------------------------------------------------
+1. FUNCTION INVENTORY
+--------------------------------------------------------------------
+FunctionManager count: 274
+
+--------------------------------------------------------------------
+2. CFG-AWARE PROVENANCE IN FUN_0010503C
+--------------------------------------------------------------------
+Entry: 0010503c
+Body size: 2144 bytes
+
+Basic blocks: 77
+  BB 0010503c .. 00105068  instrs=12
+  BB 0010506c .. 0010506c  instrs=1
+  BB 00105070 .. 001050a8  instrs=15
+  BB 001050ac .. 001050d4  instrs=11
+  BB 001050d8 .. 001050ec  instrs=6
+  BB 001050f0 .. 00105108  instrs=7
+  BB 0010510c .. 00105114  instrs=3
+  BB 00105118 .. 00105120  instrs=3
+  BB 00105124 .. 00105138  instrs=6
+  BB 0010513c .. 00105148  instrs=4
+  BB 0010514c .. 00105154  instrs=3
+  BB 00105158 .. 00105188  instrs=13
+  BB 0010518c .. 001051a0  instrs=6
+  BB 001051a4 .. 001051b0  instrs=4
+  BB 001051b4 .. 001051b4  instrs=1
+  BB 001051b8 .. 001051c0  instrs=3
+  BB 001051c4 .. 001051d8  instrs=6
+  BB 001051dc .. 001051e4  instrs=3
+  BB 001051e8 .. 001051ec  instrs=2
+  BB 001051f0 .. 001051fc  instrs=4
+  BB 00105200 .. 00105204  instrs=2
+  BB 00105208 .. 0010520c  instrs=2
+  BB 00105210 .. 0010523c  instrs=12
+  BB 00105240 .. 00105244  instrs=2
+  BB 00105248 .. 00105248  instrs=1
+  BB 0010524c .. 00105250  instrs=2
+  BB 00105254 .. 0010525c  instrs=3
+  BB 00105260 .. 00105264  instrs=2
+  BB 00105268 .. 0010528c  instrs=10
+  BB 00105290 .. 00105294  instrs=2
+  BB 00105298 .. 0010529c  instrs=2
+  BB 001052a0 .. 001052d4  instrs=14
+  BB 001052d8 .. 001052e4  instrs=4
+  BB 001052e8 .. 0010532c  instrs=18
+  BB 00105330 .. 0010533c  instrs=4
+  BB 00105340 .. 001053a0  instrs=25
+  BB 001053a4 .. 001053a4  instrs=1
+  BB 001053a8 .. 0010544c  instrs=42
+  BB 00105450 .. 00105458  instrs=3
+  BB 0010545c .. 001054c4  instrs=27
+  BB 001054c8 .. 001054cc  instrs=2
+  BB 001054d0 .. 001054f8  instrs=11
+  BB 001054fc .. 00105524  instrs=11
+  BB 00105528 .. 00105540  instrs=7
+  BB 00105544 .. 00105550  instrs=4
+  BB 00105554 .. 00105574  instrs=9
+  BB 00105578 .. 00105580  instrs=3
+  BB 00105584 .. 0010559c  instrs=7
+  BB 001055a0 .. 001055a4  instrs=2
+  BB 001055a8 .. 001055c0  instrs=7
+  BB 001055c4 .. 001055d4  instrs=5
+  BB 001055d8 .. 001055e0  instrs=3
+  BB 001055e4 .. 001055e8  instrs=2
+  BB 001055ec .. 00105608  instrs=8
+  BB 0010560c .. 00105628  instrs=8
+  BB 0010562c .. 0010563c  instrs=5
+  BB 00105640 .. 00105644  instrs=2
+  BB 00105648 .. 00105654  instrs=4
+  BB 00105658 .. 00105660  instrs=3
+  BB 00105664 .. 00105680  instrs=8
+  BB 00105684 .. 00105698  instrs=6
+  BB 0010569c .. 0010569c  instrs=1
+  BB 001056a0 .. 001056ac  instrs=4
+  BB 001056b0 .. 001056e8  instrs=15
+  BB 001056ec .. 00105714  instrs=11
+  BB 00105718 .. 00105720  instrs=3
+  BB 00105724 .. 0010572c  instrs=3
+  BB 00105730 .. 0010574c  instrs=8
+  BB 00105750 .. 00105758  instrs=3
+  BB 0010575c .. 00105760  instrs=2
+  BB 00105764 .. 00105780  instrs=8
+  BB 00105784 .. 001057bc  instrs=15
+  BB 001057c0 .. 001057ec  instrs=12
+  BB 001057f0 .. 0010581c  instrs=12
+  BB 00105820 .. 00105848  instrs=11
+  BB 0010584c .. 0010586c  instrs=9
+  BB 00105870 .. 00105898  instrs=11
+
+Worklist iterations: 514
+
+--- 2.1 Blocks loading object A / B ---
+  001052b4 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001052c4 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001052ec | ldr x2,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001052fc | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105304 | ldr x2,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105318 | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105320 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  0010534c | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105354 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105360 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105368 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105370 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105378 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105380 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105388 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105390 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001053b8 | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001053c4 | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001053d0 | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001053dc | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  0010540c | ldp x2,x3,[x19, #0x68]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105414 | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105420 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105434 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  0010543c | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105468 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105470 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  0010547c | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105484 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  0010548c | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105494 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  0010549c | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001054a4 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001054ac | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001054b4 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105530 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105560 | str x0,[x20, #0x30]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  0010556c | ldr x25,[x20, #0x30]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001055c4 | str xzr,[x20, #0x30]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001055c8 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001055e8 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001055f8 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105618 | str x0,[x20, #0x30]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105624 | ldr x25,[x20, #0x30]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105650 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001056a8 | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  001056b0 | ldr x0,[x25, #0x28]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105700 | str x0,[x20, #0x30]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105710 | ldr x25,[x20, #0x30]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  0010571c | str xzr,[x20, #0x30]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105738 | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105740 | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105760 | ldr x0,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+  00105770 | ldr x1,[x22, #0x8]
+    stateIn  x22=null
+    stateIn  x20=null
+    stateIn  x25=null
+    stateIn  x19=[ARG(+0) x19 = x0 (msg)]
+
+--- 2.2 Identity analysis: store @00105410 vs load @001056B4 ---
+Store site 00105410:
+  x0 = [[x22+8]+0x58]  (candidate A)
+  store pair at [A+0x50]
+
+Load site 001056B4:
+  x0 = [x25+0x28]      (candidate B)
+  load callback from [B+0x50]
+
+--- 2.3 Root comparison ---
+A root: x22 = x0 entry (msg argument)
+B root: x25 = [x20+0x30], x20 = [0x10D9F8+8][index]
+=> Different roots unless msg aliases Driver context array element
+=> Identity NOT established by CFG alone; need msg provenance (section 3)
+
+--------------------------------------------------------------------
+3. MSG PROVENANCE: x0 ARGUMENT OF FUN_0010503C
+--------------------------------------------------------------------
+Call sites:
+  00105998 (ID 0x03) -> FUN_0010503C
+  00105A98 (ID 0x02) -> FUN_0010503C
+  001058DC (ID 0x04) -> FUN_0010503C
+
+--- Call site 00105998 ---
+  no listing instruction
+
+--- Call site 00105a98 ---
+  no listing instruction
+
+--- Call site 001058dc ---
+  001058dc | bl 0x0010503c
+  def 001058d8 | add x0,x19,#0x10
+
+Expected chain:
+  worker rcv_mbf -> storage_execFunc -> handler -> FUN_0010503C
+  msg is [sp+0x30] buffer filled by rcv_mbf (0x100208)
+  => msg is a message buffer in Main/Driver queue, not Driver ctx array
+  => A (from msg) and B (from Driver ctx) are DIFFERENT roots
+  => identity A==B is NOT plausible unless msg buffer is reused
+
+--------------------------------------------------------------------
+4. PACKET DISPATCHER SELECTOR TABLE
+--------------------------------------------------------------------
+Selector | MS branch  | HDD branch | Same?
+---------+------------+------------+------
+0x12      | 00109e00 | 00109f2c | NO
+0x1A      | 00109d3c | 00109e68 | NO
+0x1B      | 00109e08 | 00109f34 | NO
+0x23      | 00109df8 | 00109f24 | NO
+0x25      | 00109d3c | 00109e68 | NO
+0x28      | 00109d90 | 00109ebc | NO
+0x2A      | 00109dac | 00109ed8 | NO
+0x2F      | 00109d3c | 00109e68 | NO
+0x3      | 00109e20 | 00109f4c | NO
+0x35      | 00109e10 | 00109f3c | NO
+0x59      | 00109d3c | 00109e68 | NO
+0x5A      | 00109e18 | 00109f44 | NO
+0x8      | 00109d3c | 00109e68 | NO
+0xA8      | 00109d90 | 00109ebc | NO
+0xAA      | 00109d3c | 00109e68 | NO
+
+Summary:
+  Total selectors: 15
+  Different MS/HDD: 15
+  Expected differences: 0x23, 0x5A, 0x1A
+
+--- storage_cmd_cmdPacket dispatch ---
+Entry: 00109f54
+Dispatches by [x0+0x10] byte:
+  0x00 -> execPacketCmd_ms  (0x109CFC)
+  0x04 -> execPacketCmd_dvd (0x10AD20)
+  0x01..0x03, 0x06..0x09 -> execPacketCmd_hdd (0x109E28)
+  other -> error log (0x10E098), return 0
+
+--------------------------------------------------------------------
+5. EVIDENCE MATRIX
+--------------------------------------------------------------------
+Claim                                        | Status
+---------------------------------------------+--------
+A == B (object identity)                    | NOT PROVEN (different roots)
+x22 = msg arg (x0 entry)                    | PROVEN (mov x19,x0)
+x25 = [x20+0x30]                            | PROVEN (0x105624)
+x20 = [0x10D9F8+8][index]                   | PROVEN (0x1057C, 0x10588)
+Store [A+0x50] from [x19+0x68]              | PROVEN (0x105410)
+Load [B+0x50] as callback                   | PROVEN (0x1056B4)
+Callback in ID 0x02 gated by w19!=0         | PROVEN (0x105AA0)
+Callback in ID 0x03 unconditional           | PROVEN (0x1059B8)
+MS/HDD selector table differs at 0x23,5A,1A | PROVEN (section 4)
+msg buffer = stack [sp+0x30]                | PROVEN (worker 0x1031EC/0x105BAC)
+A == B requires msg aliases Driver ctx      | OPEN (no evidence)
+
+Next audit if OPEN persists:
+  - trace snd_mbf/rcv_mbf payload origin
+  - check whether msg buffer is reused for Driver ctx
+  - or prove disjoint allocation lifetimes
+
